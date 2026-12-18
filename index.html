@@ -4,11 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>淨零碳規劃管理進階培訓｜115 年 iPAS 中級互動學習網</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.min.css" />
   <style>
     :root {
       --brand-dark: #074642;
@@ -17,7 +13,7 @@
       --accent-amber: #D98A1B;
     }
     body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       background-color: #F4F7F6;
       color: #1E293B;
       -webkit-tap-highlight-color: transparent;
@@ -695,6 +691,7 @@
     <span id="toastText"></span>
   </div>
 
+<script src="./js/icons-inline.js"></script>
 <script src="./js/sync-guard.js"></script>
 <script>
   const SG = window.IpasSyncGuard;
@@ -1255,7 +1252,7 @@
     }).join('');
 
     updateKPIs();
-    if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
   }
 
   function findModuleById(modId) {
@@ -1354,7 +1351,7 @@
       : 'px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition';
 
     openAccessibleModal(document.getElementById('moduleModal'), document.getElementById('mmCloseBtn'));
-    if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+    if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
   }
 
   function closeModuleModal() {
@@ -2522,7 +2519,7 @@
       calcLab3();
       calcLab4();
       calcLab5();
-      if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
+      if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
       window.addEventListener('online', () => { flushPendingOutbox(false); });
       window.addEventListener('pagehide', stopMockTimerIfActive);
       flushPendingOutbox(true);
