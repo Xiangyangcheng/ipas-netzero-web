@@ -57,6 +57,37 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    button,
+    select,
+    input[type="text"],
+    input[type="number"],
+    input[type="url"] {
+      min-height: 44px;
+    }
+    button {
+      min-width: 44px;
+    }
+    :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+      outline: 3px solid #0F766E;
+      outline-offset: 2px;
+    }
+    .nav-gradient :where(button, a):focus-visible,
+    .hero-gradient :where(button, a):focus-visible,
+    #mobileMenu :where(button, a):focus-visible {
+      outline: 3px solid #FACC15;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -64,53 +95,54 @@
   <!-- Top Navbar -->
   <header class="nav-gradient text-white sticky top-0 z-40 shadow-md">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <button type="button" onclick="switchView('home')" class="flex items-center gap-3 text-left focus:outline-none group">
-        <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-300/30 flex items-center justify-center shrink-0 group-hover:bg-emerald-400/30 transition">
-          <i data-lucide="leaf" class="w-5 h-5 text-emerald-300"></i>
-        </div>
-
+      <button type="button" onclick="switchView('home')" aria-label="返回首頁總覽" class="inline-flex items-center gap-2.5 text-left rounded-xl group">
+        <span class="w-11 h-11 rounded-xl bg-emerald-400/20 border border-emerald-300/30 inline-flex items-center justify-center shrink-0 group-hover:bg-emerald-400/30 transition">
+          <i data-lucide="leaf" class="w-5 h-5 text-emerald-300" aria-hidden="true"></i>
+        </span>
+        <span class="sr-only">淨零碳規劃管理進階培訓首頁</span>
       </button>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1.5">
-        <button type="button" data-nav="home" onclick="switchView('home')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition">總覽地圖</button>
-        <button type="button" data-nav="labs" onclick="switchView('labs')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition">計算實驗室</button>
-        <button type="button" data-nav="exam" onclick="switchView('exam')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition">全庫考點測驗</button>
-        <button type="button" data-nav="refs" onclick="switchView('refs')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition">官方與趨勢參考</button>
+      <nav aria-label="主導覽列" class="hidden md:flex items-center gap-1.5">
+        <button type="button" data-nav="home" onclick="switchView('home')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">總覽地圖</button>
+        <button type="button" data-nav="labs" onclick="switchView('labs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">計算實驗室</button>
+        <button type="button" data-nav="exam" onclick="switchView('exam')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">全庫考點測驗</button>
+        <button type="button" data-nav="refs" onclick="switchView('refs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">官方與趨勢參考</button>
       </nav>
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openGasModal()" title="GAS 試算表後端連線設定" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
+        <button type="button" onclick="exportObsidianMarkdown()" title="匯出 Obsidian Markdown 學習筆記" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
+          <i data-lucide="download" class="w-4 h-4 text-purple-200" aria-hidden="true"></i>
+          <span>匯出筆記</span>
+        </button>
+        <button type="button" onclick="openGasModal()" title="GAS 試算表後端連線設定" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
           <span id="gasStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span>GAS 連線</span>
         </button>
-        <button type="button" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="開啟功能選單" class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <button type="button" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="開啟功能選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden w-11 h-11 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition">
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
       </div>
     </div>
 
-    <!-- Dropdown / Mobile Drawer Menu -->
-    <div id="mobileMenu" class="hidden border-t border-white/10 bg-[#063632]">
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#063632]">
       <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-        <button type="button" onclick="switchView('home'); toggleMobileMenu(false)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="map" class="w-4 h-4 text-emerald-300"></i> 12 單元總覽
+        <button type="button" onclick="switchView('home'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
+          <i data-lucide="map" class="w-4 h-4 text-emerald-300" aria-hidden="true"></i> 總覽地圖
         </button>
-        <button type="button" onclick="switchView('labs'); toggleMobileMenu(false)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="calculator" class="w-4 h-4 text-amber-300"></i> 五大計算模擬器
+        <button type="button" onclick="switchView('labs'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
+          <i data-lucide="calculator" class="w-4 h-4 text-amber-300" aria-hidden="true"></i> 計算實驗室
         </button>
-        <button type="button" onclick="switchView('exam'); toggleMobileMenu(false)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="check-square" class="w-4 h-4 text-sky-300"></i> 全庫考點測驗
+        <button type="button" onclick="switchView('exam'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
+          <i data-lucide="check-square" class="w-4 h-4 text-sky-300" aria-hidden="true"></i> 全庫考點測驗
         </button>
-        <button type="button" onclick="switchView('refs'); toggleMobileMenu(false)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="book-open" class="w-4 h-4 text-teal-300"></i> 官方與趨勢 (<span class="js-ref-count">18</span> 筆)
+        <button type="button" onclick="switchView('refs'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-teal-300" aria-hidden="true"></i> 官方與趨勢參考 (<span class="js-ref-count tabular-nums">18</span> 筆)
         </button>
-        <button type="button" onclick="openGasModal(); toggleMobileMenu(false)" class="px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="database" class="w-4 h-4 text-emerald-300"></i> GAS 試算表設定
-        </button>
-        <button type="button" onclick="exportObsidianMarkdown(); toggleMobileMenu(false)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="download" class="w-4 h-4 text-purple-300"></i> 匯出 Obsidian 筆記
+        <button type="button" onclick="exportObsidianMarkdown(); toggleMobileMenu(false)" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4 text-purple-300" aria-hidden="true"></i> 匯出 Obsidian 筆記
         </button>
       </div>
     </div>
@@ -136,7 +168,7 @@
           </h1>
 
           <p class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
-            對應 115 年 iPAS 淨零碳規劃管理師中級能力鑑定。本互動教學網站整理 12 單元核心摘要與必考公式、實作演練、五大即時計算模擬器與全庫考點測驗（<span id="heroQuestionCount">離線備援 24 題，連線同步 GAS 全題庫</span>）。
+            整合 12 單元核心摘要與必考公式、實作演練、五大即時計算模擬器與全庫考點測驗（<span id="heroQuestionCount" class="tabular-nums">離線備援 24 題，連線同步 GAS 全題庫</span>）。
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -160,26 +192,26 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
           <div class="text-xs font-medium text-slate-500">課程總時數</div>
-          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-800">42 <span class="text-base font-bold">小時</span></div>
-          <div class="mt-1 text-[11px] sm:text-xs text-slate-400">6 次上課 × 12 單元</div>
+          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-800 tabular-nums">42 <span class="text-base font-bold">小時</span></div>
+          <div class="mt-1 text-[11px] sm:text-xs text-slate-400 tabular-nums">6 次上課 × 12 單元</div>
         </div>
 
-        <button type="button" onclick="scrollToCurriculum()" class="text-left bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow card-hover">
-          <div class="text-xs font-medium text-slate-500">我的單元進度</div>
-          <div id="kpiModuleProgress" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-teal-700">0 / 12</div>
-          <div id="kpiModuleRate" class="mt-1 text-[11px] sm:text-xs text-slate-400">完成率 0%</div>
+        <button type="button" onclick="scrollToCurriculum()" class="block w-full text-left bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow card-hover">
+          <span class="block text-xs font-medium text-slate-500">我的單元進度</span>
+          <span id="kpiModuleProgress" class="block mt-1.5 text-2xl sm:text-3xl font-extrabold text-teal-700 tabular-nums">0 / 12</span>
+          <span id="kpiModuleRate" class="block mt-1 text-[11px] sm:text-xs text-slate-400 tabular-nums">完成率 0%</span>
         </button>
 
-        <button type="button" onclick="switchView('exam')" class="text-left bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow card-hover">
-          <div class="text-xs font-medium text-slate-500">考點測驗正確率</div>
-          <div id="kpiExamAccuracy" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600">尚未作答</div>
-          <div id="kpiExamDetail" class="mt-1 text-[11px] sm:text-xs text-slate-400">正在載入 GAS 全題庫...</div>
+        <button type="button" onclick="switchView('exam')" class="block w-full text-left bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow card-hover">
+          <span class="block text-xs font-medium text-slate-500">考點測驗正確率</span>
+          <span id="kpiExamAccuracy" class="block mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums">尚未作答</span>
+          <span id="kpiExamDetail" class="block mt-1 text-[11px] sm:text-xs text-slate-400 tabular-nums">正在載入 GAS 全題庫...</span>
         </button>
 
-        <button type="button" onclick="switchView('refs')" class="text-left bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow card-hover">
-          <div class="text-xs font-medium text-slate-500">官方與趨勢參考</div>
-          <div class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-800"><span class="js-ref-count">18</span> <span class="text-base font-bold">筆</span></div>
-          <div class="mt-1 text-[11px] sm:text-xs text-slate-400">含法規、國際準則與 2026 趨勢</div>
+        <button type="button" onclick="switchView('refs')" class="block w-full text-left bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow card-hover">
+          <span class="block text-xs font-medium text-slate-500">官方與趨勢參考</span>
+          <span class="block mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-800 tabular-nums"><span class="js-ref-count">18</span> <span class="text-base font-bold">筆</span></span>
+          <span class="block mt-1 text-[11px] sm:text-xs text-slate-400">含法規、國際準則與 2026 趨勢</span>
         </button>
       </div>
 
@@ -196,9 +228,9 @@
             </p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="filterSessions('all')" data-sfilter="all" class="sfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-700 text-white">全部</button>
-            <button type="button" onclick="filterSessions('考科一')" data-sfilter="考科一" class="sfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">考科一</button>
-            <button type="button" onclick="filterSessions('考科二')" data-sfilter="考科二" class="sfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">考科二</button>
+            <button type="button" onclick="filterSessions('all')" data-sfilter="all" class="sfilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white">全部</button>
+            <button type="button" onclick="filterSessions('考科一')" data-sfilter="考科一" class="sfilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">考科一</button>
+            <button type="button" onclick="filterSessions('考科二')" data-sfilter="考科二" class="sfilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">考科二</button>
           </div>
         </div>
 
@@ -221,25 +253,25 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div class="rounded-xl p-4 bg-slate-50/90 border border-slate-200/80 space-y-2">
-            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold">01</div>
+            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold tabular-nums">01</div>
             <h3 class="font-bold text-sm text-slate-800">公式換算</h3>
             <p class="text-xs text-slate-600 leading-relaxed">kWh→kgCO₂e→tCO₂e、溫室氣體當量、容量因數、碳費扣抵與範疇三排放估算，首重單位與邊界查核。</p>
           </div>
 
           <div class="rounded-xl p-4 bg-slate-50/90 border border-slate-200/80 space-y-2">
-            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold">02</div>
+            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold tabular-nums">02</div>
             <h3 class="font-bold text-sm text-slate-800">財務判斷</h3>
             <p class="text-xs text-slate-600 leading-relaxed">簡單回收期 PP、淨現值 NPV、內部報酬率 IRR、年金現值與影子碳價對投資排序的影響。</p>
           </div>
 
           <div class="rounded-xl p-4 bg-slate-50/90 border border-slate-200/80 space-y-2">
-            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-800 text-white text-xs font-bold">03</div>
+            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-800 text-white text-xs font-bold tabular-nums">03</div>
             <h3 class="font-bold text-sm text-slate-800">法規與盤查邊界</h3>
             <p class="text-xs text-slate-600 leading-relaxed">ISO 14064-1:2018 類別 1–6、GHG Protocol 雙重報導、氣候變遷因應法碳費與歐盟 CBAM 門檻。</p>
           </div>
 
           <div class="rounded-xl p-4 bg-slate-50/90 border border-slate-200/80 space-y-2">
-            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-600 text-white text-xs font-bold">04</div>
+            <div class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-600 text-white text-xs font-bold tabular-nums">04</div>
             <h3 class="font-bold text-sm text-slate-800">情境決策與行動</h3>
             <p class="text-xs text-slate-600 leading-relaxed">IPMVP 選項 A–D 邊界隔離、SBTi 1.5°C 路徑、綠電 CPPA/T-REC 優先序與供應鏈減碳管理。</p>
           </div>
@@ -276,16 +308,16 @@
           <h3 class="font-bold text-base text-slate-800">電力節電量與碳排放換算器</h3>
           <div class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">年度用電量或節電量 (kWh)</label>
-              <input id="l1_kwh" type="number" value="43200" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+              <label for="l1_kwh" class="block text-xs font-semibold text-slate-600 mb-1">年度用電量或節電量 (kWh)</label>
+              <input id="l1_kwh" type="number" value="43200" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">電力排碳係數 (kgCO₂e / kWh)</label>
-              <input id="l1_ef" type="number" step="0.001" value="0.474" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+              <label for="l1_ef" class="block text-xs font-semibold text-slate-600 mb-1">電力排碳係數 (kgCO₂e / kWh)</label>
+              <input id="l1_ef" type="number" step="0.001" value="0.474" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">電價單價 (元 / kWh，選填)</label>
-              <input id="l1_price" type="number" step="0.1" value="4.2" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+              <label for="l1_price" class="block text-xs font-semibold text-slate-600 mb-1">電價單價 (元 / kWh，選填)</label>
+              <input id="l1_price" type="number" step="0.1" value="4.2" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
             </div>
           </div>
         </div>
@@ -295,16 +327,16 @@
             <div class="grid grid-cols-2 gap-3">
               <div class="bg-white p-3 rounded-xl border border-emerald-100">
                 <div class="text-[11px] text-slate-500">排放 / 減碳量 (kgCO₂e)</div>
-                <div id="l1_kg" class="text-lg font-extrabold text-slate-800 mt-0.5">20,476.8 kgCO₂e</div>
+                <div id="l1_kg" class="text-lg font-extrabold text-slate-800 mt-0.5 tabular-nums">20,476.8 kgCO₂e</div>
               </div>
               <div class="bg-white p-3 rounded-xl border border-emerald-100">
                 <div class="text-[11px] text-slate-500">排放 / 減碳量 (tCO₂e)</div>
-                <div id="l1_t" class="text-lg font-extrabold text-teal-700 mt-0.5">20.48 tCO₂e</div>
+                <div id="l1_t" class="text-lg font-extrabold text-teal-700 mt-0.5 tabular-nums">20.48 tCO₂e</div>
               </div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">預估電費金額</div>
-              <div id="l1_cost" class="text-lg font-extrabold text-amber-600 mt-0.5">NT$ 181,440</div>
+              <div id="l1_cost" class="text-lg font-extrabold text-amber-600 mt-0.5 tabular-nums">NT$ 181,440</div>
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
@@ -319,25 +351,25 @@
           <h3 class="font-bold text-base text-slate-800">冰水主機 COP/EER 與泵浦親和定律</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">製冷量 (kW)</label>
-              <input id="l2_cool" type="number" value="350" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l2_cool" class="block text-xs font-semibold text-slate-600 mb-1">製冷量 (kW)</label>
+              <input id="l2_cool" type="number" value="350" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">主機耗電 (kW)</label>
-              <input id="l2_pwr" type="number" value="70" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l2_pwr" class="block text-xs font-semibold text-slate-600 mb-1">主機耗電 (kW)</label>
+              <input id="l2_pwr" type="number" value="70" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">泵浦原頻率 (Hz)</label>
-              <input id="l2_f1" type="number" value="60" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l2_f1" class="block text-xs font-semibold text-slate-600 mb-1">泵浦原頻率 (Hz)</label>
+              <input id="l2_f1" type="number" value="60" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">變頻後頻率 (Hz)</label>
-              <input id="l2_f2" type="number" value="48" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l2_f2" class="block text-xs font-semibold text-slate-600 mb-1">變頻後頻率 (Hz)</label>
+              <input id="l2_f2" type="number" value="48" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">泵浦原軸功率 P₁ (kW)</label>
-            <input id="l2_p1" type="number" value="30" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l2_p1" class="block text-xs font-semibold text-slate-600 mb-1">泵浦原軸功率 P₁ (kW)</label>
+            <input id="l2_p1" type="number" value="30" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
         </div>
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
@@ -345,11 +377,11 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">主機 COP / EER</div>
-              <div id="l2_cop" class="text-base font-extrabold text-teal-700 mt-0.5">COP 5.00 / EER 4.30</div>
+              <div id="l2_cop" class="text-base font-extrabold text-teal-700 mt-0.5 tabular-nums">COP 5.00 / EER 4.30</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">親和定律理論功率 P₂</div>
-              <div id="l2_p2" class="text-base font-extrabold text-amber-600 mt-0.5">15.36 kW (省 48.8%)</div>
+              <div id="l2_p2" class="text-base font-extrabold text-amber-600 mt-0.5 tabular-nums">15.36 kW (省 48.8%)</div>
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100 space-y-1">
@@ -365,28 +397,28 @@
           <h3 class="font-bold text-base text-slate-800">節能專案財務評估 (PP / NPV + 影子碳價)</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">期初投資額 I₀ (萬元)</label>
-              <input id="l3_inv" type="number" value="120" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l3_inv" class="block text-xs font-semibold text-slate-600 mb-1">期初投資額 I₀ (萬元)</label>
+              <input id="l3_inv" type="number" value="120" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">年節省電費 (萬元/年)</label>
-              <input id="l3_cf" type="number" value="35" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l3_cf" class="block text-xs font-semibold text-slate-600 mb-1">年節省電費 (萬元/年)</label>
+              <input id="l3_cf" type="number" value="35" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">評估年限 (年)</label>
-              <input id="l3_yr" type="number" value="5" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l3_yr" class="block text-xs font-semibold text-slate-600 mb-1">評估年限 (年)</label>
+              <input id="l3_yr" type="number" value="5" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">折現率 r (%)</label>
-              <input id="l3_r" type="number" step="0.5" value="5" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l3_r" class="block text-xs font-semibold text-slate-600 mb-1">折現率 r (%)</label>
+              <input id="l3_r" type="number" step="0.5" value="5" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">年減碳量 (tCO₂e/年)</label>
-              <input id="l3_co2" type="number" value="40" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l3_co2" class="block text-xs font-semibold text-slate-600 mb-1">年減碳量 (tCO₂e/年)</label>
+              <input id="l3_co2" type="number" value="40" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">內部影子碳價 (元/tCO₂e)</label>
-              <input id="l3_cp" type="number" value="1500" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              <label for="l3_cp" class="block text-xs font-semibold text-slate-600 mb-1">內部影子碳價 (元/tCO₂e)</label>
+              <input id="l3_cp" type="number" value="1500" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
           </div>
         </div>
@@ -395,15 +427,15 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">簡單回收期 (含碳價前)</div>
-              <div id="l3_pp" class="text-base font-extrabold text-slate-800 mt-0.5">3.43 年</div>
+              <div id="l3_pp" class="text-base font-extrabold text-slate-800 mt-0.5 tabular-nums">3.43 年</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">含影子碳價回收期</div>
-              <div id="l3_pp_c" class="text-base font-extrabold text-teal-700 mt-0.5">2.93 年</div>
+              <div id="l3_pp_c" class="text-base font-extrabold text-teal-700 mt-0.5 tabular-nums">2.93 年</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100 col-span-2">
               <div class="text-[11px] text-slate-500">專案淨現值 NPV（含影子碳價效益）</div>
-              <div id="l3_npv" class="text-xl font-extrabold text-amber-600 mt-0.5">+57.50 萬元（建議投資）</div>
+              <div id="l3_npv" class="text-xl font-extrabold text-amber-600 mt-0.5 tabular-nums">+57.50 萬元（建議投資）</div>
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
@@ -417,16 +449,16 @@
         <div class="space-y-3">
           <h3 class="font-bold text-base text-slate-800">再生能源容量因數與 T-REC 憑證估算</h3>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">太陽光電 / 風電裝置容量 (kW)</label>
-            <input id="l4_kw" type="number" value="500" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l4_kw" class="block text-xs font-semibold text-slate-600 mb-1">太陽光電 / 風電裝置容量 (kW)</label>
+            <input id="l4_kw" type="number" value="500" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">容量因數 Capacity Factor (%)</label>
-            <input id="l4_cf" type="number" step="0.5" value="14.5" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l4_cf" class="block text-xs font-semibold text-slate-600 mb-1">容量因數 Capacity Factor (%)</label>
+            <input id="l4_cf" type="number" step="0.5" value="14.5" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">替代電網電力排碳係數 (kgCO₂e/kWh)</label>
-            <input id="l4_ef" type="number" step="0.001" value="0.474" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l4_ef" class="block text-xs font-semibold text-slate-600 mb-1">替代電網電力排碳係數 (kgCO₂e/kWh)</label>
+            <input id="l4_ef" type="number" step="0.001" value="0.474" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
         </div>
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
@@ -434,15 +466,15 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">年預估發電量</div>
-              <div id="l4_gen" class="text-base font-extrabold text-slate-800 mt-0.5">635,100 kWh</div>
+              <div id="l4_gen" class="text-base font-extrabold text-slate-800 mt-0.5 tabular-nums">635,100 kWh</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">可核發 T-REC 張數</div>
-              <div id="l4_trec" class="text-base font-extrabold text-teal-700 mt-0.5">635 張</div>
+              <div id="l4_trec" class="text-base font-extrabold text-teal-700 mt-0.5 tabular-nums">635 張</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100 col-span-2">
               <div class="text-[11px] text-slate-500">範疇二（市場基礎法）年減碳效益</div>
-              <div id="l4_co2" class="text-lg font-extrabold text-amber-600 mt-0.5">301.04 tCO₂e / 年</div>
+              <div id="l4_co2" class="text-lg font-extrabold text-amber-600 mt-0.5 tabular-nums">301.04 tCO₂e / 年</div>
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
@@ -456,16 +488,16 @@
         <div class="space-y-3">
           <h3 class="font-bold text-base text-slate-800">台灣碳費徵收與自主減量優惠費率試算</h3>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">年度盤查應計碳排放量 (tCO₂e)</label>
-            <input id="l5_emit" type="number" value="85000" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l5_emit" class="block text-xs font-semibold text-slate-600 mb-1">年度盤查應計碳排放量 (tCO₂e)</label>
+            <input id="l5_emit" type="number" value="85000" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">起徵免徵額 (tCO₂e，現行 25,000 tCO₂e)</label>
-            <input id="l5_exempt" type="number" value="25000" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l5_exempt" class="block text-xs font-semibold text-slate-600 mb-1">起徵免徵額 (tCO₂e，現行 25,000 tCO₂e)</label>
+            <input id="l5_exempt" type="number" value="25000" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">高碳洩漏風險係數 (未申請填 1.0；申請核准首期 0.2)</label>
-            <input id="l5_leak" type="number" step="0.1" value="1.0" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            <label for="l5_leak" class="block text-xs font-semibold text-slate-600 mb-1">高碳洩漏風險係數 (未申請填 1.0；申請核准首期 0.2)</label>
+            <input id="l5_leak" type="number" step="0.1" value="1.0" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
         </div>
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
@@ -473,15 +505,15 @@
           <div class="space-y-2">
             <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center">
               <span class="text-xs font-semibold text-slate-600">一般費率 (300 元/tCO₂e)</span>
-              <span id="l5_std" class="text-sm font-extrabold text-rose-600">NT$ 18,000,000</span>
+              <span id="l5_std" class="text-sm font-extrabold text-rose-600 tabular-nums">NT$ 18,000,000</span>
             </div>
             <div class="bg-white p-3 rounded-xl border border-amber-200 flex justify-between items-center">
               <span class="text-xs font-semibold text-slate-600">優惠費率 B (100 元/tCO₂e，技術標竿)</span>
-              <span id="l5_b" class="text-sm font-extrabold text-amber-600">NT$ 6,000,000</span>
+              <span id="l5_b" class="text-sm font-extrabold text-amber-600 tabular-nums">NT$ 6,000,000</span>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-200 flex justify-between items-center">
               <span class="text-xs font-semibold text-slate-600">優惠費率 A (50 元/tCO₂e，行業別/SBTi)</span>
-              <span id="l5_a" class="text-sm font-extrabold text-teal-700">NT$ 3,000,000</span>
+              <span id="l5_a" class="text-sm font-extrabold text-teal-700 tabular-nums">NT$ 3,000,000</span>
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
@@ -500,49 +532,49 @@
             <span>iPAS × IPMVP 全庫考點測驗（串連綠色行動試題庫）</span>
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            自動從 GAS 試算表載入全題庫（100% 分類至 M01–M12，目前 <span id="examBankCountText">24</span> 題）並寫回成績（<span id="examSourceLabel" class="font-semibold text-teal-700">正在連線 GAS 載入全題庫...</span>）
+            自動從 GAS 試算表載入全題庫（100% 分類至 M01–M12，目前 <span id="examBankCountText" class="tabular-nums">24</span> 題）並寫回成績（<span id="examSourceLabel" class="font-semibold text-teal-700 tabular-nums">正在連線 GAS 載入全題庫...</span>）
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <select id="gasTrackSelect" onchange="fetchQuestionsFromGas()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+          <select id="gasTrackSelect" aria-label="選擇雲端題庫考科軌道" onchange="fetchQuestionsFromGas()" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
             <option value="all">全部題庫混合</option>
             <option value="ipas">只抽 IPAS中級</option>
             <option value="ipmvp">只抽 IPMVP</option>
           </select>
-          <button type="button" onclick="startDailyReview()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <button type="button" onclick="startDailyReview()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>今日 15 題複習</span>
           </button>
-          <button type="button" id="mockTimerBtn" onclick="toggleMockTimer()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-            <span id="mockTimerLabel">90 分鐘限時模考</span>
+          <button type="button" id="mockTimerBtn" onclick="toggleMockTimer()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="clock" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span id="mockTimerLabel" class="tabular-nums">90 分鐘限時模考</span>
           </button>
-          <button type="button" onclick="fetchQuestionsFromGas()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <button type="button" onclick="fetchQuestionsFromGas()" class="px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>從 GAS 同步題庫</span>
           </button>
-          <button type="button" onclick="resetExam()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">重新作答</button>
-          <button type="button" onclick="switchView('home')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">← 返回總覽</button>
+          <button type="button" onclick="resetExam()" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">重新作答</button>
+          <button type="button" onclick="switchView('home')" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">← 返回總覽</button>
         </div>
       </div>
 
       <!-- Exam Filter & Progress Bar -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="filterExam('all')" data-efilter="all" class="efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-700 text-white">全部題庫</button>
-          <button type="button" onclick="filterExam('考科一')" data-efilter="考科一" class="efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科一</button>
-          <button type="button" onclick="filterExam('考科二')" data-efilter="考科二" class="efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科二</button>
-          <button type="button" onclick="filterExam('IPMVP')" data-efilter="IPMVP" class="efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">IPMVP 專區</button>
-          <button type="button" onclick="filterExam('srs')" data-efilter="srs" class="efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">待複習佇列</button>
-          <button type="button" onclick="filterExam('wrong')" data-efilter="wrong" class="efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">只看錯題</button>
-          <select id="examModuleFilter" onchange="onExamModuleChange()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+          <button type="button" onclick="filterExam('all')" data-efilter="all" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white">全部題庫</button>
+          <button type="button" onclick="filterExam('考科一')" data-efilter="考科一" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科一</button>
+          <button type="button" onclick="filterExam('考科二')" data-efilter="考科二" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科二</button>
+          <button type="button" onclick="filterExam('IPMVP')" data-efilter="IPMVP" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">IPMVP 專區</button>
+          <button type="button" onclick="filterExam('srs')" data-efilter="srs" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">待複習佇列</button>
+          <button type="button" onclick="filterExam('wrong')" data-efilter="wrong" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">只看錯題</button>
+          <select id="examModuleFilter" aria-label="依 M01 至 M12 單元篩選試題" onchange="onExamModuleChange()" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
             <option value="all">全部 12 單元</option>
           </select>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <span id="examScoreLive" class="text-xs font-bold text-slate-700">作答進度：0 題｜尚未交卷</span>
-          <button type="button" data-submit-exam="true" onclick="submitAndGradeExam()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
-            <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+          <span id="examScoreLive" class="text-xs font-bold text-slate-700 tabular-nums">作答進度：0 題｜尚未交卷</span>
+          <button type="button" data-submit-exam="true" onclick="submitAndGradeExam()" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="check-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>交卷並批改</span>
           </button>
         </div>
@@ -571,8 +603,8 @@
       </div>
 
       <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow flex flex-col sm:flex-row gap-3">
-        <input id="refSearchInput" type="text" oninput="renderRefs()" placeholder="搜尋法規名稱、ISO 編號、關鍵字（如 14064、CBAM、碳費）..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
-        <select id="refCatFilter" onchange="renderRefs()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+        <input id="refSearchInput" aria-label="搜尋官方與趨勢參考資料庫" type="text" oninput="renderRefs()" placeholder="搜尋法規名稱、ISO 編號、關鍵字（如 14064、CBAM、碳費）..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500" />
+        <select id="refCatFilter" aria-label="依類別篩選參考資料" onchange="renderRefs()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
           <option id="refAllCountOpt" value="all">全部類別 (18 筆索引)</option>
           <option value="國際標準">ISO 與國際標準</option>
           <option value="臺灣法規">臺灣法規與碳費</option>
@@ -590,29 +622,30 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 mt-10">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-end text-xs text-slate-500">
-      <button type="button" onclick="openGasModal()" class="text-teal-700 font-semibold hover:underline">GAS 試算表設定</button>
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between text-xs text-slate-500">
+      <span>115 年 iPAS 淨零碳規劃管理師中級互動學習網</span>
+      <span>支援本機離線暫存與佇列補發</span>
     </div>
   </footer>
 
   <!-- ==================== MODAL: MODULE LEARNING ==================== -->
-  <div id="moduleModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="moduleModal" role="dialog" aria-modal="true" aria-labelledby="mmTitle" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="nav-gradient text-white px-5 py-4 flex items-center justify-between">
+      <div class="nav-gradient text-white px-5 py-4 flex items-center justify-between gap-2">
         <div>
           <div id="mmBadge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">MODULE 01</div>
           <h3 id="mmTitle" class="text-base sm:text-lg font-bold">減碳目標與排放熱區</h3>
         </div>
-        <button type="button" onclick="closeModuleModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" id="mmCloseBtn" onclick="closeModuleModal()" aria-label="關閉單元學習視窗" class="w-11 h-11 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
         </button>
       </div>
       <div id="mmBody" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
         <!-- Populated by JS -->
       </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <button type="button" id="mmToggleDoneBtn" onclick="toggleCurrentModuleDone()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition">
-          <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <i data-lucide="check-circle" class="w-4 h-4" aria-hidden="true"></i>
           <span>標記為已完成</span>
         </button>
         <div class="flex flex-wrap items-center gap-2">
@@ -625,25 +658,25 @@
   </div>
 
   <!-- ==================== MODAL: GAS CONNECTION SETTINGS ==================== -->
-  <div id="gasModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="gasModal" role="dialog" aria-modal="true" aria-labelledby="gasModalTitle" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="nav-gradient text-white px-5 py-4 flex items-center justify-between">
+      <div class="nav-gradient text-white px-5 py-4 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <i data-lucide="database" class="w-5 h-5 text-emerald-300"></i>
-          <h3 class="font-bold text-base">GAS 試算表後端串連設定</h3>
+          <i data-lucide="database" class="w-5 h-5 text-emerald-300" aria-hidden="true"></i>
+          <h3 id="gasModalTitle" class="font-bold text-base">GAS 試算表後端串連設定</h3>
         </div>
-        <button type="button" onclick="closeGasModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" id="gasCloseBtn" onclick="closeGasModal()" aria-label="關閉 GAS 設定視窗" class="w-11 h-11 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
         </button>
       </div>
       <div class="p-5 space-y-4 text-xs sm:text-sm">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Google 試算表 ID（綠色行動試題庫）</label>
+          <label for="gasSheetIdInput" class="block font-semibold text-slate-700 mb-1">Google 試算表 ID（綠色行動試題庫）</label>
           <input id="gasSheetIdInput" type="text" readonly value="1EUeiiccXBjxQnsG4Qo4h2cD7o0sNqJHVbh_bVFL6ISc" class="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 font-mono text-xs" />
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">GAS Web App 部署網址 (/exec)</label>
-          <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+          <label for="gasUrlInput" class="block font-semibold text-slate-700 mb-1">GAS Web App 部署網址 (/exec)</label>
+          <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-teal-500" />
           <p class="text-[11px] text-slate-500 mt-1">支援 `action=getQuestions` 讀取「IPAS中級 / IPMVP」與 `action=submitExam` 寫回「歷次成績與錯題紀錄」。</p>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -658,7 +691,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
     <span id="toastText"></span>
   </div>
 
@@ -1079,10 +1112,85 @@
 
   function toggleMobileMenu(forceState) {
     const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('menuToggleBtn');
+    if (!menu) return;
     if (typeof forceState === 'boolean') {
       menu.classList.toggle('hidden', !forceState);
     } else {
       menu.classList.toggle('hidden');
+    }
+    const isOpen = !menu.classList.contains('hidden');
+    if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  // ==================== ACCESSIBLE MODAL FOCUS TRAP & ESC / BACKDROP ====================
+  const MODAL_FOCUSABLE_SELECTOR = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let activeModalId = null;
+  let modalReturnFocusEl = null;
+
+  function openAccessibleModal(modalEl, initialFocusEl) {
+    if (!modalEl) return;
+    const wasHidden = modalEl.classList.contains('hidden');
+    if (wasHidden) {
+      modalReturnFocusEl = (document.activeElement && document.activeElement instanceof HTMLElement)
+        ? document.activeElement
+        : null;
+      modalEl.classList.remove('hidden');
+    }
+    activeModalId = modalEl.id;
+    if (wasHidden) {
+      const target = initialFocusEl || modalEl.querySelector(MODAL_FOCUSABLE_SELECTOR);
+      if (target && typeof target.focus === 'function') {
+        setTimeout(() => {
+          try { target.focus(); } catch (e) {}
+        }, 0);
+      }
+    }
+  }
+
+  function closeAccessibleModal(modalEl) {
+    if (!modalEl) return;
+    modalEl.classList.add('hidden');
+    if (activeModalId === modalEl.id) {
+      activeModalId = null;
+    }
+    const ret = modalReturnFocusEl;
+    modalReturnFocusEl = null;
+    if (ret && typeof ret.focus === 'function' && document.contains(ret)) {
+      try { ret.focus(); } catch (e) {}
+    }
+  }
+
+  function handleGlobalModalKeydown(e) {
+    if (!activeModalId) return;
+    const modalEl = document.getElementById(activeModalId);
+    if (!modalEl || modalEl.classList.contains('hidden')) {
+      activeModalId = null;
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (activeModalId === 'gasModal') closeGasModal();
+      else if (activeModalId === 'moduleModal') closeModuleModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(modalEl.querySelectorAll(MODAL_FOCUSABLE_SELECTOR))
+        .filter(el => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !modalEl.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !modalEl.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
   }
 
@@ -1100,8 +1208,8 @@
     document.querySelectorAll('.sfilter-btn').forEach(btn => {
       const active = btn.getAttribute('data-sfilter') === subject;
       btn.className = active
-        ? 'sfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-teal-700 text-white'
-        : 'sfilter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        ? 'sfilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white'
+        : 'sfilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
     });
     renderSessions();
   }
@@ -1122,15 +1230,15 @@
         const modCount = (state.byModuleCounts && state.byModuleCounts[m.id] != null) ? SG.toFiniteNumber(state.byModuleCounts[m.id], 0) : (state.moduleBank[m.id] || []).length;
         return `
           <button type="button" onclick="openModuleModal('${escJs(m.id)}')" class="module-row w-full text-left p-3 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'} flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="text-[11px] font-bold ${done ? 'text-emerald-700' : 'text-teal-700'} tracking-wide flex flex-wrap items-center gap-1.5">
+            <span class="block min-w-0">
+              <span class="text-[11px] font-bold ${done ? 'text-emerald-700' : 'text-teal-700'} tracking-wide flex flex-wrap items-center gap-1.5">
                 <span>${esc(m.time)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 text-[10px]">${modCount} 題</span>
+                <span class="px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 text-[10px] tabular-nums">${modCount} 題</span>
                 ${done ? '<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px]">已完成</span>' : ''}
-              </div>
-              <div class="text-sm font-bold text-slate-800 mt-0.5 truncate">${esc(m.name)}</div>
-            </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              </span>
+              <span class="block text-sm font-bold text-slate-800 mt-0.5 truncate">${esc(m.name)}</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
           </button>
         `;
       }).join('');
@@ -1200,14 +1308,14 @@
             <div class="rounded-xl p-3.5 border border-slate-200 bg-white space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">${esc(qId)}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold tabular-nums">${esc(qId)}</span>
                   <span class="px-2 py-0.5 rounded ${multi ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-600'} text-[10px] font-bold">${multi ? '複選題' : '單選題'}</span>
                 </div>
                 ${showResult ? `<span class="text-[11px] font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? '✓ 答對' : '✗ 答錯（正解 ' + esc(q.answer) + '）'}</span>` : ''}
               </div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${idx + 1}. ${esc(q.question)}</p>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed"><span class="tabular-nums">${idx + 1}.</span> ${esc(q.question)}</p>
               <div class="grid grid-cols-1 gap-1.5">${optsHtml}</div>
-              ${multi && !showResult ? `<button type="button" onclick="checkMultiInModule('${escJs(modId)}', '${escJs(qId)}')" class="px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold">確認複選答案</button>` : ''}
+              ${multi && !showResult ? `<button type="button" onclick="checkMultiInModule('${escJs(modId)}', '${escJs(qId)}')" class="px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">確認複選答案</button>` : ''}
               ${showResult ? `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed"><strong class="text-teal-800">解析：</strong>${esc(q.explanation || '請參閱對應單元規範。')}</div>` : ''}
             </div>
           `;
@@ -1228,10 +1336,10 @@
       <div class="pt-2 border-t border-slate-200 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs sm:text-sm font-bold text-teal-800 flex items-center gap-1.5">
-            <i data-lucide="help-circle" class="w-4 h-4"></i>
-            <span>本單元專屬試題（已載入 ${modQuestions.length} 題 / 題庫共 ${totalInSheet} 題）</span>
+            <i data-lucide="help-circle" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="tabular-nums">本單元專屬試題（已載入 ${modQuestions.length} 題 / 題庫共 ${totalInSheet} 題）</span>
           </div>
-          <button type="button" onclick="fetchMoreForModule('${escJs(modId)}')" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-semibold shrink-0">載入更多試題</button>
+          <button type="button" onclick="fetchMoreForModule('${escJs(modId)}')" class="px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shrink-0">載入更多試題</button>
         </div>
         <div class="space-y-3">${modQuizHtml}</div>
       </div>
@@ -1239,18 +1347,18 @@
 
     const btn = document.getElementById('mmToggleDoneBtn');
     btn.innerHTML = done
-      ? '<i data-lucide="check-circle" class="w-4 h-4"></i><span>已完成此單元（點擊取消）</span>'
-      : '<i data-lucide="circle" class="w-4 h-4"></i><span>標記為已完成</span>';
+      ? '<i data-lucide="check-circle" class="w-4 h-4" aria-hidden="true"></i><span>已完成此單元（點擊取消）</span>'
+      : '<i data-lucide="circle" class="w-4 h-4" aria-hidden="true"></i><span>標記為已完成</span>';
     btn.className = done
       ? 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition'
       : 'px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition';
 
-    document.getElementById('moduleModal').classList.remove('hidden');
+    openAccessibleModal(document.getElementById('moduleModal'), document.getElementById('mmCloseBtn'));
     if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons();
   }
 
   function closeModuleModal() {
-    document.getElementById('moduleModal').classList.add('hidden');
+    closeAccessibleModal(document.getElementById('moduleModal'));
     state.currentModalModuleId = null;
     if (state.moduleAbortController) {
       try { state.moduleAbortController.abort(); } catch (e) {}
@@ -1407,13 +1515,13 @@
     const detEl = document.getElementById('kpiExamDetail');
     if (answered === 0 || !state.examSubmitted) {
       accEl.textContent = answered > 0 ? `已答 ${answered} 題` : '尚未作答';
-      accEl.className = 'mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600';
+      accEl.className = 'block mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums';
     } else {
       const pct = SG.safePct(correct, answered);
       accEl.textContent = `${pct}%`;
       accEl.className = pct >= 80
-        ? 'mt-1.5 text-2xl sm:text-3xl font-extrabold text-emerald-600'
-        : 'mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600';
+        ? 'block mt-1.5 text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums'
+        : 'block mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums';
     }
     const pendingOutbox = SG.loadOutbox().length;
     const outboxHint = pendingOutbox > 0 ? `（離線待補發 ${pendingOutbox} 筆）` : '';
@@ -1499,7 +1607,7 @@
     document.getElementById('l3_pp_c').textContent = ppC;
     const npvEl = document.getElementById('l3_npv');
     npvEl.textContent = `${npv >= 0 ? '+' : ''}${npv.toFixed(2)} 萬元（${npv >= 0 ? '建議投資' : '財務不可行'}）`;
-    npvEl.className = npv >= 0 ? 'text-xl font-extrabold text-emerald-700 mt-0.5' : 'text-xl font-extrabold text-rose-600 mt-0.5';
+    npvEl.className = npv >= 0 ? 'text-xl font-extrabold text-emerald-700 mt-0.5 tabular-nums' : 'text-xl font-extrabold text-rose-600 mt-0.5 tabular-nums';
   }
 
   function calcLab4() {
@@ -1642,20 +1750,20 @@
       const active = f === mode;
       if (f === 'wrong') {
         btn.className = active
-          ? 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white'
-          : 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
+          ? 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white'
+          : 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
       } else if (f === 'IPMVP') {
         btn.className = active
-          ? 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
-          : 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
+          ? 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+          : 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
       } else if (f === 'srs') {
         btn.className = active
-          ? 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white'
-          : 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          ? 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white'
+          : 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
       } else {
         btn.className = active
-          ? 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-700 text-white'
-          : 'efilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600';
+          ? 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white'
+          : 'efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600';
       }
     });
     renderExam();
@@ -1665,6 +1773,15 @@
     state.examModuleFilter = modId;
     const sel = document.getElementById('examModuleFilter');
     if (sel) sel.value = modId;
+    filterExam('wrong');
+    const c = document.getElementById('questionsContainer');
+    if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function reviewAllWrongQuestions() {
+    state.examModuleFilter = 'all';
+    const sel = document.getElementById('examModuleFilter');
+    if (sel) sel.value = 'all';
     filterExam('wrong');
     const c = document.getElementById('questionsContainer');
     if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1710,9 +1827,9 @@
 
     const pagerHtml = totalPages > 1 ? `
       <div class="bg-white rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-700">
-        <button type="button" onclick="changeExamPage(-1)" ${state.examPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40">← 上一頁</button>
-        <span>第 ${state.examPage} / ${totalPages} 頁（本頁 ${pageItems.length} 題，共 ${list.length} 題）</span>
-        <button type="button" onclick="changeExamPage(1)" ${state.examPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40">下一頁 →</button>
+        <button type="button" onclick="changeExamPage(-1)" ${state.examPage <= 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40">← 上一頁</button>
+        <span class="tabular-nums">第 ${state.examPage} / ${totalPages} 頁（本頁 ${pageItems.length} 題，共 ${list.length} 題）</span>
+        <button type="button" onclick="changeExamPage(1)" ${state.examPage >= totalPages ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40">下一頁 →</button>
       </div>
     ` : '';
 
@@ -1767,9 +1884,9 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 card-shadow space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-bold">${esc(qId)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-bold tabular-nums">${esc(qId)}</span>
               <span class="px-2 py-0.5 rounded-md ${multi ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'bg-slate-100 text-slate-700'} text-[11px] font-bold">${multi ? '複選題' : '單選題'}</span>
-              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold">${esc(modId)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold tabular-nums">${esc(modId)}</span>
               <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-semibold">${esc(q.unit || q.subject)}</span>
             </div>
             ${state.examSubmitted
@@ -1778,13 +1895,13 @@
                   : `<span class="text-xs font-bold text-slate-400">未作答（正解：${esc(q.answer)}）</span>`)
               : (isAnswered ? `<span class="text-xs font-bold text-teal-700">已選：${esc(uaArr.join(','))}</span>` : '')}
           </div>
-          <p class="text-sm font-semibold text-slate-800 leading-relaxed">${startIdx + idx + 1}. ${esc(q.question)}</p>
+          <p class="text-sm font-semibold text-slate-800 leading-relaxed"><span class="tabular-nums">${startIdx + idx + 1}.</span> ${esc(q.question)}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optionsHtml}</div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button type="button" onclick="toggleGuess('${escJs(qId)}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${state.examGuesses[qId] ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'}">
+            <button type="button" onclick="toggleGuess('${escJs(qId)}')" class="px-3 py-2 rounded-lg border text-xs font-semibold transition ${state.examGuesses[qId] ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'}">
               ${state.examGuesses[qId] ? '⚑ 已標記沒把握（將排入明日複習）' : '☆ 沒把握／猜的'}
             </button>
-            <button type="button" onclick="openModuleModal('${escJs(modId)}')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-[11px] font-semibold">
+            <button type="button" onclick="openModuleModal('${escJs(modId)}')" class="px-3 py-2 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold">
               查看 ${esc(modId)} 單元原理與公式 →
             </button>
           </div>
@@ -1794,7 +1911,7 @@
               ${!isCorrect ? `
                 <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200">
                   <span class="text-[11px] font-bold text-rose-700">錯因標籤：</span>
-                  ${ERROR_REASONS.map(r => `<button type="button" onclick="setErrorReason('${escJs(qId)}', '${escJs(r)}')" class="px-2 py-0.5 rounded-md text-[10px] font-semibold border ${state.errorReasons[qId] === r ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-300'}">${esc(r)}</button>`).join('')}
+                  ${ERROR_REASONS.map(r => `<button type="button" onclick="setErrorReason('${escJs(qId)}', '${escJs(r)}')" class="px-2.5 py-2 rounded-md text-xs font-semibold border ${state.errorReasons[qId] === r ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-300'}">${esc(r)}</button>`).join('')}
                 </div>
               ` : ''}
             </div>
@@ -1990,31 +2107,27 @@
           <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border ${isWeak ? 'border-rose-200 bg-rose-50/60' : 'border-slate-200 bg-slate-50/50'}">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">${esc(m.id)}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold tabular-nums">${esc(m.id)}</span>
                 <span class="text-xs font-bold text-slate-800">${esc(m.name)}</span>
                 ${isWeak ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">優先補強</span>' : ''}
               </div>
-              <div class="text-[11px] text-slate-600 mt-1">作答 ${m.total} 題｜對 ${m.correct} 題｜錯 ${m.wrong} 題｜正確率 <strong class="${isWeak ? 'text-rose-700' : 'text-emerald-700'}">${m.pct}%</strong></div>
+              <div class="text-[11px] text-slate-600 mt-1 tabular-nums">作答 ${m.total} 題｜對 ${m.correct} 題｜錯 ${m.wrong} 題｜正確率 <strong class="${isWeak ? 'text-rose-700' : 'text-emerald-700'}">${m.pct}%</strong></div>
             </div>
-            ${m.wrong > 0 ? `<button type="button" onclick="drillWeakModule('${escJs(m.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shrink-0">重練該單元錯題</button>` : ''}
+            ${m.wrong > 0 ? `<button type="button" onclick="drillWeakModule('${escJs(m.id)}')" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">重練該單元錯題</button>` : ''}
           </div>
         `;
       }).join('');
 
-      const wrongDetailHtml = wrongItems.length === 0
+      const wrongSummaryIds = wrongItems.slice(0, 10).map(w => esc(normId(w.q.id, ''))).join('、') + (wrongItems.length > 10 ? ' 等' : '');
+      const wrongSummaryHtml = wrongItems.length === 0
         ? `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">太厲害了！本次作答全數正確，沒有錯題。</div>`
-        : wrongItems.map(({ q, uaStr, modId }, i) => `
-            <div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50/40 space-y-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold text-rose-800">${i + 1}. [${esc(normId(q.id, ''))} / ${esc(modId)}]</span>
-                <span class="text-xs font-bold text-slate-700">考生選擇：<span class="text-rose-600">${esc(uaStr)}</span> ｜ 正確答案：<span class="text-emerald-700">${esc(q.answer)}</span></span>
-              </div>
-              <p class="text-xs sm:text-sm font-semibold text-slate-800">${esc(q.question)}</p>
-              <div class="p-2.5 rounded-lg bg-white border border-rose-100 text-xs text-slate-700 leading-relaxed">
-                <strong class="text-teal-800">解析：</strong>${esc(q.explanation || '請參閱對應單元規範。')}
-              </div>
+        : `<div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50/50 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="text-xs font-bold text-rose-800 tabular-nums">本次錯題共 ${wrongItems.length} 題（完整逐題解析與錯因標籤已展開於下方試題區）</div>
+              <div class="text-[11px] text-slate-600 tabular-nums break-all">錯題題號：${wrongSummaryIds}</div>
             </div>
-          `).join('');
+            <button type="button" onclick="reviewAllWrongQuestions()" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0 tabular-nums">只看全部錯題與解析（${wrongItems.length} 題）</button>
+          </div>`;
 
       const panel = document.getElementById('examResultPanel');
       panel.innerHTML = `
@@ -2022,26 +2135,26 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-base sm:text-lg font-extrabold text-slate-800">即時批改成績與弱點分析報告</h3>
-              <p class="text-xs text-slate-500">答對 ${correctCount} / ${totalAnswered} 題｜作答耗時 ${elapsedSec} 秒</p>
+              <p class="text-xs text-slate-500 tabular-nums">答對 ${correctCount} / ${totalAnswered} 題｜作答耗時 ${elapsedSec} 秒</p>
             </div>
             <div class="flex items-center gap-2">
               ${passBadge}
-              <span class="text-2xl sm:text-3xl font-black ${score >= 70 ? 'text-emerald-600' : 'text-rose-600'}">${score} 分</span>
+              <span class="text-2xl sm:text-3xl font-black tabular-nums ${score >= 70 ? 'text-emerald-600' : 'text-rose-600'}">${score} 分</span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
               <div class="text-[11px] font-bold text-teal-800">iPAS 考科一（獨立計分）</div>
-              <div class="text-lg font-extrabold text-slate-800 mt-0.5">${s1Pct === null ? '本次未作答' : `${s1Pct}%（${subStats['考科一'].correct}/${subStats['考科一'].total}）`}</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5 tabular-nums">${s1Pct === null ? '本次未作答' : `${s1Pct}%（${subStats['考科一'].correct}/${subStats['考科一'].total}）`}</div>
             </div>
             <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
               <div class="text-[11px] font-bold text-amber-800">iPAS 考科二（獨立計分）</div>
-              <div class="text-lg font-extrabold text-slate-800 mt-0.5">${s2Pct === null ? '本次未作答' : `${s2Pct}%（${subStats['考科二'].correct}/${subStats['考科二'].total}）`}</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5 tabular-nums">${s2Pct === null ? '本次未作答' : `${s2Pct}%（${subStats['考科二'].correct}/${subStats['考科二'].total}）`}</div>
             </div>
             <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
               <div class="text-[11px] font-bold text-indigo-800">IPMVP 專軌（獨立計分）</div>
-              <div class="text-lg font-extrabold text-slate-800 mt-0.5">${ipmvpPct === null ? '本次未作答' : `${ipmvpPct}%（${subStats['IPMVP'].correct}/${subStats['IPMVP'].total}）`}</div>
+              <div class="text-lg font-extrabold text-slate-800 mt-0.5 tabular-nums">${ipmvpPct === null ? '本次未作答' : `${ipmvpPct}%（${subStats['IPMVP'].correct}/${subStats['IPMVP'].total}）`}</div>
             </div>
           </div>
 
@@ -2051,8 +2164,8 @@
           </div>
 
           <div class="space-y-2">
-            <div class="text-xs font-bold text-rose-700">逐題錯題解析（共 ${wrongItems.length} 題）</div>
-            <div class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">${wrongDetailHtml}</div>
+            <div class="text-xs font-bold text-rose-700">錯題檢視入口</div>
+            ${wrongSummaryHtml}
           </div>
         </div>
       `;
@@ -2107,12 +2220,13 @@
 
   // ==================== GAS CONNECTION ====================
   function openGasModal() {
-    document.getElementById('gasUrlInput').value = state.gasUrl || '';
-    document.getElementById('gasModal').classList.remove('hidden');
+    const inputEl = document.getElementById('gasUrlInput');
+    if (inputEl) inputEl.value = state.gasUrl || '';
+    openAccessibleModal(document.getElementById('gasModal'), inputEl || document.getElementById('gasCloseBtn'));
   }
 
   function closeGasModal() {
-    document.getElementById('gasModal').classList.add('hidden');
+    closeAccessibleModal(document.getElementById('gasModal'));
   }
 
   function saveGasSettings() {
@@ -2364,7 +2478,7 @@
     openModuleModal, closeModuleModal, answerInModule, checkMultiInModule,
     fetchMoreForModule, toggleCurrentModuleDone, switchLab,
     calcLab1, calcLab2, calcLab3, calcLab4, calcLab5,
-    onExamModuleChange, changeExamPage, filterExam, drillWeakModule,
+    onExamModuleChange, changeExamPage, filterExam, drillWeakModule, reviewAllWrongQuestions,
     selectAnswer, resetExam, submitAndGradeExam, flushPendingOutbox, startDailyReview, toggleMockTimer, toggleGuess, setErrorReason,
     openGasModal, closeGasModal, saveGasSettings, testGasConnection,
     fetchQuestionsFromGas, renderRefs, exportObsidianMarkdown
@@ -2377,10 +2491,27 @@
     if (refOpt) refOpt.textContent = `全部類別 (${refLen} 筆索引)`;
   }
 
+  function bindModalAccessibility() {
+    const modModal = document.getElementById('moduleModal');
+    if (modModal) {
+      modModal.addEventListener('click', (e) => {
+        if (e.target === modModal) closeModuleModal();
+      });
+    }
+    const gasModal = document.getElementById('gasModal');
+    if (gasModal) {
+      gasModal.addEventListener('click', (e) => {
+        if (e.target === gasModal) closeGasModal();
+      });
+    }
+    document.addEventListener('keydown', handleGlobalModalKeydown);
+  }
+
   function initApp() {
     try {
       loadState();
       syncStaticCounts();
+      bindModalAccessibility();
       populateModuleFilterDropdown();
       switchView('home');
       renderSessions();
