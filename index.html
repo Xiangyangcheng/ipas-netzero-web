@@ -1195,12 +1195,19 @@
       const active = btn.getAttribute('data-nav') === viewName;
       btn.classList.toggle('tab-active', active);
     });
-    if (viewName === 'exam' && state.questions.length === 0) {
-      const targetMod = (state.examModuleFilter && state.examModuleFilter !== 'all') ? state.examModuleFilter : 'M01';
-      ensureModuleLoaded(targetMod, { silent: false }).then(() => {
-        populateModuleFilterDropdown();
+    if (viewName === 'exam') {
+      const selectedMod = (state.examModuleFilter && state.examModuleFilter !== 'all') ? state.examModuleFilter : '';
+      const needMod = selectedMod && !(state.moduleBank[selectedMod] && state.moduleBank[selectedMod].length > 0)
+        ? selectedMod
+        : (state.questions.length === 0 ? 'M01' : '');
+      if (needMod) {
+        ensureModuleLoaded(needMod, { silent: false }).then(() => {
+          populateModuleFilterDropdown();
+          renderExam();
+        });
+      } else {
         renderExam();
-      });
+      }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1373,6 +1380,9 @@
     document.getElementById('mmTitle').textContent = module.name;
 
     const modQuestions = (state.moduleBank && state.moduleBank[modId]) ? state.moduleBank[modId] : [];
+    if (!state.gasConnected && BL && modQuestions.length > 0) {
+      BL.getCachedModule(modId);
+    }
     const totalInSheet = (state.byModuleCounts && state.byModuleCounts[modId] != null)
       ? SG.toFiniteNumber(state.byModuleCounts[modId], modQuestions.length)
       : modQuestions.length;

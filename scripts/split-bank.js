@@ -132,13 +132,21 @@ function normalizeQuestion(raw, idx) {
   var isMulti = ansList.length > 1 || /multi|複選/.test(qTypeRaw) || question.indexOf('複選') >= 0;
   var difficulty = normalizeDifficulty(raw.difficulty || raw['難度']);
 
+  var resolvedModId = inferModuleId({
+    moduleId: raw.moduleId || raw.module_id || raw['模組代碼'],
+    unit: unit,
+    question: question,
+    explanation: explanation,
+    subject: subject
+  });
+
   var item = {
     id: id,
-    moduleId: inferModuleId({ moduleId: raw.moduleId || raw.module_id || raw['模組代碼'], unit: unit, question: question, explanation: explanation, subject: subject }),
+    moduleId: resolvedModId,
     questionType: isMulti ? 'multi' : 'single',
     difficulty: difficulty,
-    subject: subject || ((/M0[1-6]/.test(unit) || /IPMVP/i.test(id)) ? '考科一' : '考科二'),
-    unit: unit || ('MODULE ' + inferModuleId({ unit: unit, question: question, explanation: explanation, subject: subject }).slice(1)),
+    subject: subject || ((/^M0[1-6]$/.test(resolvedModId) || /IPMVP/i.test(id)) ? '考科一' : '考科二'),
+    unit: unit || ('MODULE ' + resolvedModId.slice(1)),
     question: question,
     options: opts,
     answer: ansList.join(','),

@@ -305,14 +305,14 @@
         };
       })
       .catch(function (err) {
-        // 優雅降級回既有離線題庫，不拋錯、不白屏
+        // 優雅降級回既有離線題庫，不拋錯、不白屏（僅在有備援題目時寫入 LRU，避免快取空陣列）
         var fbList = resolveFallbackQuestions(id);
         stats.fallbackLoads += 1;
-        var evictedIds = putInLru(id, fbList);
+        var evictedIds = fbList.length > 0 ? putInLru(id, fbList) : [];
         return {
           ok: fbList.length > 0,
           moduleId: id,
-          questions: cacheMap[id],
+          questions: fbList.length > 0 ? cacheMap[id] : [],
           fromCache: false,
           fromFallback: true,
           evictedIds: evictedIds,
