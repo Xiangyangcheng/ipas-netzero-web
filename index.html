@@ -691,10 +691,13 @@
     <span id="toastText"></span>
   </div>
 
+<script src="./data/manifest.js"></script>
 <script src="./js/icons-inline.js"></script>
 <script src="./js/sync-guard.js"></script>
+<script src="./js/bank-loader.js"></script>
 <script>
   const SG = window.IpasSyncGuard;
+  const BL = window.IpasBankLoader;
   const esc = (v) => SG.escapeHtmlSafe(v);
   const escJs = (v) => SG.escapeJsArg(v);
   const normId = (v, fb) => SG.normalizeQuestionId(v, fb);
@@ -1012,11 +1015,11 @@
     return result;
   }
 
-  const INITIAL_SHUFFLED = shuffleQuestionsWithAntiStreak(OFFLINE_FALLBACK_QUESTIONS);
-
   let state = {
     completedModules: [],
     examAnswers: {},       // { stableQId: ['原始選項內容', ...] } — 防止洗牌後答案錯位
+    wrongQuestionIds: [],  // 輕量錯題 ID 紀錄（不存完整題幹）
+    bankVersion: BL ? BL.getBankVersion() : 'offline-fallback',
     examGuesses: {},       // { qId: true } — 沒把握/猜的
     errorReasons: {},      // { qId: '公式選錯' }
     srsMap: {},            // { qId: { streak: 0, nextReviewAt: ms } }
@@ -1028,6 +1031,8 @@
     examSubmitted: false,
     isSubmitting: false,
     isTestingGas: false,
+    quotaWarned: false,
+    loadingModules: {},
     lastSubmissionId: null,
     gasRequestSeq: 0,
     gasAbortController: null,
@@ -1035,11 +1040,11 @@
     moduleAbortController: null,
     examStartTime: Date.now(),
     examEndTime: null,
-    questions: INITIAL_SHUFFLED,
-    moduleBank: buildLocalModuleBank(INITIAL_SHUFFLED),
-    byModuleCounts: null,
+    questions: [],         // 按需載入：僅保留 LRU 快取中的單元題目（上限 2 單元）
+    moduleBank: {},        // 僅存放目前 LRU 快取中的分片（避免 4GB RAM 裝置 OOM）
+    byModuleCounts: BL ? BL.getByModuleCounts() : null,
     gasConnected: false,
-    gasLoading: true,
+    gasLoading: false,
     gasUrl: DEFAULT_GAS_URL,
     sessionFilter: 'all',
     examFilter: 'all',
@@ -1049,11 +1054,93 @@
     currentModalModuleId: null
   };
 
+  function getManifestTotalCount() {
+    if (state.gasConnected && state.questions.length > 0) return state.questions.length;
+    if (state.byModuleCounts && typeof state.byModuleCounts === 'object') {
+      const sum = Object.values(state.byModuleCounts).reduce((acc, n) => acc + SG.toFiniteNumber(n, 0), 0);
+      if (sum > 0) return sum;
+    }
+    return BL ? BL.getTotalQuestionCount() : OFFLINE_FALLBACK_QUESTIONS.length;
+  }
+
+  function rebuildActiveQuestionsFromCache() {
+    if (state.gasConnected) return;
+    const cachedIds = BL ? BL.getCachedModuleIds() : Object.keys(state.moduleBank);
+    const merged = [];
+    const seen = new Set();
+    cachedIds.forEach(mId => {
+      (state.moduleBank[mId] || []).forEach(q => {
+        const sid = normId(q.id, '');
+        if (sid && !seen.has(sid)) {
+          seen.add(sid);
+          merged.push(q);
+        }
+      });
+    });
+    state.questions = merged;
+  }
+
+  function initBankLoaderBridge() {
+    if (!BL) return;
+    BL.setFallbackProvider((modId) => {
+      return OFFLINE_FALLBACK_QUESTIONS.filter(q => inferModuleId(q) === modId);
+    });
+    BL.setEvictListener((evictedId) => {
+      if (!state.gasConnected && state.moduleBank[evictedId]) {
+        delete state.moduleBank[evictedId];
+        rebuildActiveQuestionsFromCache();
+      }
+    });
+  }
+
+  async function ensureModuleLoaded(modId, options = {}) {
+    const id = BL ? BL.normalizeModuleId(modId) : String(modId || '').toUpperCase();
+    if (!id) return [];
+    if (state.gasConnected && Array.isArray(state.moduleBank[id]) && state.moduleBank[id].length > 0) {
+      return state.moduleBank[id];
+    }
+    if (!BL) {
+      if (!state.moduleBank[id]) {
+        const fb = OFFLINE_FALLBACK_QUESTIONS.filter(q => inferModuleId(q) === id);
+        state.moduleBank[id] = shuffleQuestionsWithAntiStreak(fb);
+        rebuildActiveQuestionsFromCache();
+      }
+      return state.moduleBank[id] || [];
+    }
+    state.loadingModules[id] = true;
+    try {
+      const res = await BL.loadModule(id, options);
+      if (!res.fromCache || !Array.isArray(state.moduleBank[id]) || state.moduleBank[id].length === 0) {
+        const shuffled = shuffleQuestionsWithAntiStreak(res.questions || []);
+        shuffled.forEach(q => { q.moduleId = id; });
+        state.moduleBank[id] = shuffled;
+      }
+      rebuildActiveQuestionsFromCache();
+      if (res.fromFallback && res.warning && !options.silent) {
+        showToast(res.warning);
+      }
+      return state.moduleBank[id] || [];
+    } finally {
+      delete state.loadingModules[id];
+    }
+  }
+
+  function notifyQuotaIfNeeded(storageRes) {
+    if (!storageRes || state.quotaWarned) return;
+    if (SG.isQuotaError(storageRes) || (storageRes.backend === 'memoryStore' && storageRes.error)) {
+      state.quotaWarned = true;
+      showToast('本機儲存空間已滿（QuotaExceededError），已切換暫存記憶體模式，建議完成後匯出筆記或清理快取');
+    }
+  }
+
   function loadState() {
     try {
       const parsed = SG.ResilientStorage.getJson(STORAGE_KEY, null);
       if (parsed && typeof parsed === 'object') {
         if (Array.isArray(parsed.completedModules)) state.completedModules = parsed.completedModules;
+        if (Array.isArray(parsed.wrongQuestionIds)) {
+          state.wrongQuestionIds = parsed.wrongQuestionIds.map(id => normId(id, '')).filter(Boolean).slice(0, 500);
+        }
         if (parsed.answerStorageVersion === ANSWER_STORAGE_VERSION && parsed.examAnswers && typeof parsed.examAnswers === 'object') {
           const cleanAnswers = {};
           Object.keys(parsed.examAnswers).forEach(rawId => {
@@ -1080,15 +1167,19 @@
   }
 
   function saveState() {
+    // 嚴格僅儲存輕量狀態（作答 Token、錯題 ID、單元版本號），絕不寫入 1,800 題完整題幹與詳解
     const res = SG.ResilientStorage.setJson(STORAGE_KEY, {
       answerStorageVersion: ANSWER_STORAGE_VERSION,
+      bankVersion: state.bankVersion || (BL ? BL.getBankVersion() : 'offline-fallback'),
       completedModules: state.completedModules,
       examAnswers: state.examAnswers,
+      wrongQuestionIds: state.wrongQuestionIds,
       examGuesses: state.examGuesses,
       errorReasons: state.errorReasons,
       srsMap: state.srsMap,
       gasUrl: state.gasUrl
     });
+    notifyQuotaIfNeeded(res);
     if (!res.ok) {
       SG.logSyncEvent({ kind: 'STATE_SAVE_FAIL', ok: false, errorReason: res.error || 'SAVE_FAILED' });
     }
@@ -1104,6 +1195,13 @@
       const active = btn.getAttribute('data-nav') === viewName;
       btn.classList.toggle('tab-active', active);
     });
+    if (viewName === 'exam' && state.questions.length === 0) {
+      const targetMod = (state.examModuleFilter && state.examModuleFilter !== 'all') ? state.examModuleFilter : 'M01';
+      ensureModuleLoaded(targetMod, { silent: false }).then(() => {
+        populateModuleFilterDropdown();
+        renderExam();
+      });
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1278,8 +1376,11 @@
     const totalInSheet = (state.byModuleCounts && state.byModuleCounts[modId] != null)
       ? SG.toFiniteNumber(state.byModuleCounts[modId], modQuestions.length)
       : modQuestions.length;
+    const needsShardLoad = !state.gasConnected && modQuestions.length === 0 && totalInSheet > 0;
 
-    const modQuizHtml = modQuestions.length === 0
+    const modQuizHtml = needsShardLoad
+      ? `<div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-800 text-center">正在按需載入 ${esc(modId)} 題庫分片（LRU 快取上限 2 單元）...</div>`
+      : (modQuestions.length === 0
       ? `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">此單元目前暫無分類試題，可點擊下方「載入更多試題」從 GAS 同步。</div>`
       : modQuestions.map((q, idx) => {
           const multi = isMultiQuestion(q);
@@ -1316,7 +1417,7 @@
               ${showResult ? `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed"><strong class="text-teal-800">解析：</strong>${esc(q.explanation || '請參閱對應單元規範。')}</div>` : ''}
             </div>
           `;
-        }).join('');
+        }).join(''));
 
     document.getElementById('mmBody').innerHTML = `
       <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
@@ -1352,6 +1453,16 @@
 
     openAccessibleModal(document.getElementById('moduleModal'), document.getElementById('mmCloseBtn'));
     if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
+    if (needsShardLoad && !state.loadingModules[modId]) {
+      ensureModuleLoaded(modId, { silent: false }).then(() => {
+        populateModuleFilterDropdown();
+        updateKPIs();
+        const modalEl = document.getElementById('moduleModal');
+        if (modalEl && !modalEl.classList.contains('hidden') && state.currentModalModuleId === modId) {
+          openModuleModal(modId);
+        }
+      });
+    }
   }
 
   function closeModuleModal() {
@@ -1488,24 +1599,29 @@
     document.getElementById('kpiModuleProgress').textContent = `${doneCount} / 12`;
     document.getElementById('kpiModuleRate').textContent = `完成率 ${modRate}%`;
 
-    const totalQ = state.questions.length;
-    let answered = 0;
+    const manifestTotal = getManifestTotalCount();
+    const loadedQ = state.questions.length;
+    const totalDisplay = manifestTotal > 0 ? manifestTotal : loadedQ;
+    let answeredLoaded = 0;
     let correct = 0;
     state.questions.forEach(q => {
       const uaArr = getUserAnsArray(q);
       if (uaArr.length > 0) {
-        answered++;
+        answeredLoaded++;
         if (isAnswerCorrect(q, uaArr)) correct++;
       }
     });
+    const storedAnsweredTotal = Object.keys(state.examAnswers || {}).length;
+    const answered = Math.max(answeredLoaded, storedAnsweredTotal);
+    const cachedCount = BL ? BL.getCachedModuleIds().length : Object.keys(state.moduleBank || {}).length;
 
     const bankCountEl = document.getElementById('examBankCountText');
-    if (bankCountEl) bankCountEl.textContent = String(totalQ);
+    if (bankCountEl) bankCountEl.textContent = String(totalDisplay);
     const heroCountEl = document.getElementById('heroQuestionCount');
     if (heroCountEl) {
       heroCountEl.textContent = state.gasConnected
-        ? `已同步 GAS 雲端題庫 ${totalQ} 題`
-        : `離線備援 ${totalQ} 題，連線同步 GAS 全題庫`;
+        ? `已同步 GAS 雲端題庫 ${totalDisplay} 題`
+        : `分片索引共 ${totalDisplay} 題（按需載入，記憶體上限 2 單元）`;
     }
 
     const accEl = document.getElementById('kpiExamAccuracy');
@@ -1514,7 +1630,7 @@
       accEl.textContent = answered > 0 ? `已答 ${answered} 題` : '尚未作答';
       accEl.className = 'block mt-1.5 text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums';
     } else {
-      const pct = SG.safePct(correct, answered);
+      const pct = SG.safePct(correct, answeredLoaded || answered);
       accEl.textContent = `${pct}%`;
       accEl.className = pct >= 80
         ? 'block mt-1.5 text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums'
@@ -1523,19 +1639,19 @@
     const pendingOutbox = SG.loadOutbox().length;
     const outboxHint = pendingOutbox > 0 ? `（離線待補發 ${pendingOutbox} 筆）` : '';
     const bankHint = state.gasConnected
-      ? `全題庫共 ${totalQ} 題${outboxHint}`
-      : (state.gasLoading ? '連線 GAS 載入中...' : `離線備援 ${totalQ} 題${outboxHint}`);
+      ? `全題庫共 ${totalDisplay} 題${outboxHint}`
+      : (state.gasLoading ? '連線 GAS 載入中...' : `索引 ${totalDisplay} 題｜已載 ${cachedCount}/2 單元${outboxHint}`);
     detEl.textContent = state.examSubmitted
-      ? `已答 ${answered} / ${totalQ} 題（對 ${correct} 題）${outboxHint}`
+      ? `已答 ${answered} / ${totalDisplay} 題（對 ${correct} 題）${outboxHint}`
       : `已選 ${answered} 題｜${bankHint}`;
 
     const liveEl = document.getElementById('examScoreLive');
     if (liveEl) {
       if (state.examSubmitted) {
-        const pct = answered > 0 ? SG.safePct(correct, answered) : 0;
-        liveEl.textContent = `已交卷：${answered} / ${totalQ} 題｜得分：${pct} 分${outboxHint}`;
+        const pct = answeredLoaded > 0 ? SG.safePct(correct, answeredLoaded) : 0;
+        liveEl.textContent = `已交卷：${answeredLoaded} / ${loadedQ || totalDisplay} 題｜得分：${pct} 分${outboxHint}`;
       } else {
-        liveEl.textContent = `作答進度：${answered} / ${totalQ} 題｜尚未交卷${outboxHint}`;
+        liveEl.textContent = `作答進度：${answered} 題｜已載入 ${loadedQ} / 索引 ${totalDisplay} 題${outboxHint}`;
       }
     }
   }
@@ -1636,10 +1752,13 @@
     const sel = document.getElementById('examModuleFilter');
     if (!sel) return;
     const cur = state.examModuleFilter || 'all';
-    const opts = [`<option value="all">全部 12 單元 (${state.questions.length} 題)</option>`];
+    const totalDisplay = getManifestTotalCount();
+    const opts = [`<option value="all">全部 12 單元 (索引 ${totalDisplay} 題)</option>`];
     SESSIONS.forEach(sess => {
       sess.modules.forEach(m => {
-        const cnt = (state.moduleBank[m.id] || []).length;
+        const cnt = (state.byModuleCounts && state.byModuleCounts[m.id] != null)
+          ? SG.toFiniteNumber(state.byModuleCounts[m.id], 0)
+          : (state.moduleBank[m.id] || []).length;
         opts.push(`<option value="${esc(m.id)}">${esc(m.id)} ${esc(m.name)} (${cnt} 題)</option>`);
       });
     });
@@ -1652,6 +1771,12 @@
     state.examModuleFilter = sel ? sel.value : 'all';
     state.examPage = 1;
     saveState();
+    if (state.examModuleFilter !== 'all') {
+      ensureModuleLoaded(state.examModuleFilter, { silent: false }).then(() => {
+        renderExam();
+      });
+      return;
+    }
     renderExam();
   }
 
@@ -1697,7 +1822,10 @@
     showToast('已啟動 90 分鐘全真限時模考！');
   }
 
-  function startDailyReview() {
+  async function startDailyReview() {
+    if (state.questions.length === 0) {
+      await ensureModuleLoaded('M01', { silent: true });
+    }
     const now = Date.now();
     const due = state.questions.filter(q => {
       const s = state.srsMap[q.id];
@@ -1770,9 +1898,11 @@
     state.examModuleFilter = modId;
     const sel = document.getElementById('examModuleFilter');
     if (sel) sel.value = modId;
-    filterExam('wrong');
-    const c = document.getElementById('questionsContainer');
-    if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    ensureModuleLoaded(modId, { silent: true }).then(() => {
+      filterExam('wrong');
+      const c = document.getElementById('questionsContainer');
+      if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   function reviewAllWrongQuestions() {
@@ -1996,14 +2126,18 @@
     });
   }
 
-  async function flushPendingOutbox(silent = true) {
+  async function flushPendingOutbox(silent = true, useJitter = false) {
     if (SG.loadOutbox().length === 0) return { ok: true, flushed: 0, failed: 0, pendingCount: 0 };
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
       return { ok: false, flushed: 0, failed: SG.loadOutbox().length, pendingCount: SG.loadOutbox().length };
     }
-    try {
-      const res = await SG.flushOutbox(sendExamPayloadToGas);
+    const handleResult = (res) => {
       updateKPIs();
+      if (!res) return;
+      if (res.serverBusy && res.pendingCount > 0) {
+        if (!silent) showToast(`後端併發忙碌中，剩餘 ${res.pendingCount} 筆已排程隨機抖動重試`);
+        return;
+      }
       if (!silent || res.flushed > 0) {
         if (res.flushed > 0 && res.pendingCount === 0) {
           showToast(`離線佇列已全數補發完成（共 ${res.flushed} 筆）！`);
@@ -2011,6 +2145,23 @@
           showToast(`已補發 ${res.flushed} 筆，尚有 ${res.pendingCount} 筆待連線後重試`);
         }
       }
+    };
+    if (useJitter) {
+      return SG.scheduleOutboxFlush(sendExamPayloadToGas, {
+        minJitterMs: SG.DEFAULT_JITTER_MIN_MS,
+        maxJitterMs: SG.DEFAULT_JITTER_MAX_MS,
+        autoRetryOnBusy: true,
+        onFlushDone: handleResult
+      });
+    }
+    try {
+      const res = await SG.flushOutbox(sendExamPayloadToGas, {
+        minJitterMs: SG.DEFAULT_JITTER_MIN_MS,
+        maxJitterMs: SG.DEFAULT_JITTER_MAX_MS,
+        autoRetryOnBusy: true,
+        onFlushDone: handleResult
+      });
+      handleResult(res);
       return res;
     } catch (err) {
       return { ok: false, flushed: 0, failed: SG.loadOutbox().length, pendingCount: SG.loadOutbox().length };
@@ -2074,6 +2225,14 @@
           wrongItems.push({ q, uaStr: uaArr.join(','), modId });
         }
       });
+      const wrongIdSet = new Set(state.wrongQuestionIds || []);
+      answeredList.forEach(q => {
+        const sid = normId(q.id, '');
+        if (!sid) return;
+        if (isAnswerCorrect(q, getUserAnsArray(q))) wrongIdSet.delete(sid);
+        else wrongIdSet.add(sid);
+      });
+      state.wrongQuestionIds = Array.from(wrongIdSet).slice(0, 500);
       saveState();
 
       const totalAnswered = answeredList.length;
@@ -2195,11 +2354,12 @@
         await sendExamPayloadToGas(payload);
         SG.logSyncEvent({ kind: 'EXAM_SUBMIT_OK', submissionId: submissionId, ok: true, pendingCount: SG.loadOutbox().length });
         showToast(`批改完成（${score} 分）並已驗證寫回 GAS 歷次成績與錯題紀錄！`);
-        flushPendingOutbox(true);
+        flushPendingOutbox(true, true);
       } catch (err) {
         const queued = SG.enqueueOutbox(payload);
+        const isBusy = SG.isBusySignal(err);
         SG.logSyncEvent({
-          kind: 'EXAM_SUBMIT_QUEUED',
+          kind: isBusy ? 'EXAM_SUBMIT_BUSY_QUEUED' : 'EXAM_SUBMIT_QUEUED',
           submissionId: submissionId,
           ok: false,
           queued: true,
@@ -2207,7 +2367,13 @@
           pendingCount: queued.pendingCount
         });
         updateKPIs();
-        showToast(`已完成即時批改（${score} 分）；雲端同步失敗，已暫存至離線佇列（待補發 ${queued.pendingCount} 筆）`);
+        if (isBusy) {
+          const sched = await flushPendingOutbox(false, true);
+          const sec = sched && sched.delayMs != null ? (sched.delayMs / 1000).toFixed(1) : '3.0';
+          showToast(`已完成即時批改（${score} 分）；後端併發忙碌，已保留於離線佇列並將於 ${sec} 秒後自動重試`);
+        } else {
+          showToast(`已完成即時批改（${score} 分）；雲端同步失敗，已暫存至離線佇列（待補發 ${queued.pendingCount} 筆）`);
+        }
       }
     } finally {
       state.isSubmitting = false;
@@ -2506,24 +2672,30 @@
 
   function initApp() {
     try {
+      initBankLoaderBridge();
       loadState();
       syncStaticCounts();
       bindModalAccessibility();
       populateModuleFilterDropdown();
       switchView('home');
       renderSessions();
-      renderExam();
       renderRefs();
       calcLab1();
       calcLab2();
       calcLab3();
       calcLab4();
       calcLab5();
+      const srcEl = document.getElementById('examSourceLabel');
+      if (srcEl) {
+        srcEl.textContent = `離線分片就緒（版本 ${state.bankVersion}，索引 ${getManifestTotalCount()} 題，按需載入）`;
+      }
       if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
-      window.addEventListener('online', () => { flushPendingOutbox(false); });
+      window.addEventListener('online', () => { flushPendingOutbox(false, true); });
       window.addEventListener('pagehide', stopMockTimerIfActive);
-      flushPendingOutbox(true);
-      fetchQuestionsFromGas(true);
+      // 啟動背景補發改採 0–5 秒隨機抖動，避免多人同時重連撞上 GAS 併發上限
+      if (SG.loadOutbox().length > 0) {
+        flushPendingOutbox(true, true);
+      }
     } catch (err) {
       console.error('initApp error:', err);
       showToast('初始化發生錯誤：' + err.message);

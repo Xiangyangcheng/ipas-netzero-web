@@ -19,6 +19,9 @@
   var MAX_DIAG_LOGS = 20;
   var DEFAULT_GET_TIMEOUT_MS = 10000;
   var DEFAULT_POST_TIMEOUT_MS = 15000;
+  var DEFAULT_JITTER_MIN_MS = 0;
+  var DEFAULT_JITTER_MAX_MS = 5000;
+  var MAX_BUSY_AUTO_RETRIES = 4;
   var ORIG_KEY_PREFIX = '__ORIG_KEY__:';
 
   var FORMULA_PREFIX_RE = /^[\u0000-\u0020]*[=+\-@\uFF1D\uFF0B\uFF0D\t\r]/;
@@ -378,8 +381,45 @@
     if (extra && typeof extra === 'object') {
       if (extra.httpStatus != null) err.httpStatus = extra.httpStatus;
       if (extra.data !== undefined) err.data = extra.data;
+      if (extra.busy === true) err.busy = true;
     }
     return err;
+  }
+
+  function isQuotaError(errOrRes) {
+    if (!errOrRes) return false;
+    var text = '';
+    if (typeof errOrRes === 'string') {
+      text = errOrRes;
+    } else if (typeof errOrRes === 'object') {
+      text = String(errOrRes.name || '') + ' ' + String(errOrRes.error || '') + ' ' + String(errOrRes.message || '');
+    }
+    return /QuotaExceededError|NS_ERROR_DOM_QUOTA_REACHED|QUOTA/i.test(text);
+  }
+
+  function isBusySignal(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (obj.busy === true || obj.code === 'SERVER_BUSY') return true;
+    if (obj.data && typeof obj.data === 'object' && obj.data.busy === true) return true;
+    return false;
+  }
+
+  function computeRetryJitterMs(minMs, maxMs) {
+    var lo = Math.max(0, Math.floor(toFiniteNumber(minMs, DEFAULT_JITTER_MIN_MS)));
+    var hi = Math.max(lo, Math.floor(toFiniteNumber(maxMs, DEFAULT_JITTER_MAX_MS)));
+    if (hi <= lo) return lo;
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+
+  function delayMs(ms, customDelayFn) {
+    var wait = Math.max(0, Math.floor(toFiniteNumber(ms, 0)));
+    if (wait <= 0) return Promise.resolve();
+    if (typeof customDelayFn === 'function') {
+      return Promise.resolve(customDelayFn(wait));
+    }
+    return new Promise(function (resolve) {
+      setTimeout(resolve, wait);
+    });
   }
 
   function fetchJsonWithTimeout(url, options) {
@@ -458,6 +498,10 @@
           if (!parsed || typeof parsed !== 'object') {
             throw makeSyncError('INVALID_JSON_SHAPE', '伺服器回傳格式異常', { httpStatus: httpStatus, data: parsed });
           }
+          if (parsed.busy === true) {
+            var busyMsg = trimText(parsed.error || parsed.message || '後端忙碌中（已排入佇列重試）');
+            throw makeSyncError('SERVER_BUSY', busyMsg, { httpStatus: httpStatus, data: parsed, busy: true });
+          }
           if (requireOkTrue && parsed.ok !== true) {
             var srvErr = trimText(parsed.error || parsed.message || '伺服器未回傳 ok:true');
             throw makeSyncError('SERVER_NOT_OK', srvErr, { httpStatus: httpStatus, data: parsed });
@@ -508,6 +552,10 @@
           reject(makeSyncError('INVALID_GAS_RESPONSE', 'GAS 回傳格式異常'));
           return;
         }
+        if (res.busy === true) {
+          reject(makeSyncError('SERVER_BUSY', trimText(res.error || res.message || 'GAS 忙碌中（已排入佇列重試）'), { data: res, busy: true }));
+          return;
+        }
         if (needOk && res.ok !== true) {
           reject(makeSyncError('SERVER_NOT_OK', trimText(res.error || res.message || 'GAS 未確認成功'), { data: res }));
           return;
@@ -531,9 +579,11 @@
     });
   }
 
-  // ---------- 7. 離線佇列 ipas_outbox_v1（整批確認才清除，不吞錯） ----------
+  // ---------- 7. 離線佇列 ipas_outbox_v1（整批確認才清除 + 0-5s 隨機抖動 + busy:true 排程重試） ----------
 
   var isFlushingOutbox = false;
+  var scheduledRetryTimer = null;
+  var busyAutoRetryRounds = 0;
 
   function loadOutbox() {
     var list = ResilientStorage.getJson(OUTBOX_KEY, []);
@@ -603,22 +653,71 @@
     return { ok: saveRes.ok, submissionId: cleanPayload.submissionId, pendingCount: saveRes.pendingCount };
   }
 
-  function flushOutbox(senderFn) {
+  function cancelScheduledOutboxFlush() {
+    if (scheduledRetryTimer !== null) {
+      clearTimeout(scheduledRetryTimer);
+      scheduledRetryTimer = null;
+    }
+  }
+
+  function scheduleOutboxFlush(senderFn, options) {
+    var opts = (options && typeof options === 'object') ? options : {};
+    if (loadOutbox().length === 0) {
+      cancelScheduledOutboxFlush();
+      return { scheduled: false, delayMs: 0 };
+    }
+    var waitMs = computeRetryJitterMs(
+      opts.minJitterMs != null ? opts.minJitterMs : DEFAULT_JITTER_MIN_MS,
+      opts.maxJitterMs != null ? opts.maxJitterMs : DEFAULT_JITTER_MAX_MS
+    );
+    if (scheduledRetryTimer !== null) {
+      return { scheduled: true, coalesced: true, delayMs: waitMs };
+    }
+    logSyncEvent({
+      kind: 'OUTBOX_RETRY_SCHEDULED',
+      queued: true,
+      pendingCount: loadOutbox().length,
+      errorReason: 'jitter=' + waitMs + 'ms'
+    });
+    scheduledRetryTimer = setTimeout(function () {
+      scheduledRetryTimer = null;
+      flushOutbox(senderFn, {
+        minJitterMs: opts.minJitterMs,
+        maxJitterMs: opts.maxJitterMs,
+        jitterBeforeFirst: false,
+        delayFn: opts.delayFn,
+        autoRetryOnBusy: opts.autoRetryOnBusy,
+        onFlushDone: opts.onFlushDone
+      }).then(function (res) {
+        if (typeof opts.onFlushDone === 'function') {
+          try { opts.onFlushDone(res); } catch (e) {}
+        }
+      }).catch(function () {});
+    }, waitMs);
+    return { scheduled: true, coalesced: false, delayMs: waitMs };
+  }
+
+  function flushOutbox(senderFn, options) {
+    var opts = (options && typeof options === 'object') ? options : {};
     if (isFlushingOutbox) {
       return Promise.resolve({
         ok: false,
         busy: true,
+        serverBusy: false,
         flushed: 0,
         failed: 0,
+        busyCount: 0,
         pendingCount: loadOutbox().length
       });
     }
     var snapshot = loadOutbox();
     if (!snapshot.length) {
-      return Promise.resolve({ ok: true, busy: false, flushed: 0, failed: 0, pendingCount: 0 });
+      busyAutoRetryRounds = 0;
+      cancelScheduledOutboxFlush();
+      return Promise.resolve({ ok: true, busy: false, serverBusy: false, flushed: 0, failed: 0, busyCount: 0, pendingCount: 0 });
     }
     if (typeof senderFn !== 'function') {
-      return Promise.resolve({ ok: false, busy: false, flushed: 0, failed: snapshot.length, pendingCount: snapshot.length });
+      return Promise.resolve({ ok: false, busy: false, serverBusy: false, flushed: 0, failed: snapshot.length, busyCount: 0, pendingCount: snapshot.length });
     }
 
     isFlushingOutbox = true;
@@ -626,17 +725,27 @@
     var failedMetaById = {};
     var flushedCount = 0;
     var failedCount = 0;
+    var busyCount = 0;
+    var jitterMin = opts.minJitterMs != null ? opts.minJitterMs : DEFAULT_JITTER_MIN_MS;
+    var jitterMax = opts.maxJitterMs != null ? opts.maxJitterMs : DEFAULT_JITTER_MAX_MS;
+    var jitterBeforeFirst = opts.jitterBeforeFirst === true;
+    var customDelayFn = opts.delayFn;
 
     function processIndex(idx) {
       if (idx >= snapshot.length) {
         return Promise.resolve();
       }
       var item = snapshot[idx];
-      return Promise.resolve()
+      var shouldJitter = (idx > 0) || jitterBeforeFirst;
+      var waitBeforeSend = shouldJitter ? computeRetryJitterMs(jitterMin, jitterMax) : 0;
+      return delayMs(waitBeforeSend, customDelayFn)
         .then(function () {
           return senderFn(item.payload, item);
         })
         .then(function (res) {
+          if (isBusySignal(res)) {
+            throw makeSyncError('SERVER_BUSY', '後端併發忙碌中（busy:true），保留佇列稍後重試', { busy: true, data: res });
+          }
           var verified = !!(res && (res.data && typeof res.data === 'object' ? res.data.ok === true : res.ok === true));
           if (!verified) {
             throw makeSyncError('UNVERIFIED_OUTBOX_SEND', '伺服器未回傳 ok:true');
@@ -652,13 +761,16 @@
         })
         .catch(function (err) {
           failedCount += 1;
+          var isSrvBusy = isBusySignal(err);
+          if (isSrvBusy) busyCount += 1;
           var nextAttempts = toFiniteNumber(item.attempts, 0) + 1;
           var errNote = sanitizeDiagError(err && err.message ? err.message : String(err || 'SEND_FAILED'));
-          failedMetaById[item.submissionId] = { attempts: nextAttempts, lastError: errNote };
+          failedMetaById[item.submissionId] = { attempts: nextAttempts, lastError: errNote, busy: isSrvBusy };
           logSyncEvent({
-            kind: 'OUTBOX_FLUSH_FAIL',
+            kind: isSrvBusy ? 'OUTBOX_FLUSH_BUSY' : 'OUTBOX_FLUSH_FAIL',
             submissionId: item.submissionId,
             ok: false,
+            queued: true,
             errorReason: errNote,
             pendingCount: snapshot.length - flushedCount
           });
@@ -669,7 +781,7 @@
     }
 
     return processIndex(0).then(function () {
-      // 整批執行完畢後，僅移除已獲得 {ok:true} 確認的項目；保留期間新加入與未確認項目並回寫重試紀錄
+      // 整批執行完畢後，僅移除已獲得 {ok:true} 確認的項目；保留期間新加入與未確認（含 busy:true）項目並回寫重試紀錄
       var latest = loadOutbox();
       var remaining = latest.filter(function (it) {
         return !(it && succeededIds[it.submissionId]);
@@ -685,15 +797,33 @@
         };
       });
       var saveRes = saveOutboxList(remaining);
+      var serverBusy = busyCount > 0;
+      if (saveRes.pendingCount === 0) {
+        busyAutoRetryRounds = 0;
+      }
       return {
         ok: failedCount === 0 && saveRes.pendingCount === 0,
         busy: false,
+        serverBusy: serverBusy,
         flushed: flushedCount,
         failed: failedCount,
+        busyCount: busyCount,
         pendingCount: saveRes.pendingCount
       };
     }).then(function (result) {
       isFlushingOutbox = false;
+      if (result.serverBusy && result.pendingCount > 0 && opts.autoRetryOnBusy !== false && busyAutoRetryRounds < MAX_BUSY_AUTO_RETRIES) {
+        busyAutoRetryRounds += 1;
+        var sched = scheduleOutboxFlush(senderFn, {
+          minJitterMs: jitterMin,
+          maxJitterMs: jitterMax,
+          delayFn: customDelayFn,
+          autoRetryOnBusy: true,
+          onFlushDone: opts.onFlushDone
+        });
+        result.retryScheduled = sched.scheduled;
+        result.retryDelayMs = sched.delayMs;
+      }
       return result;
     }, function (err) {
       isFlushingOutbox = false;
@@ -749,6 +879,8 @@
     MAX_OUTBOX_ITEMS: MAX_OUTBOX_ITEMS,
     DEFAULT_GET_TIMEOUT_MS: DEFAULT_GET_TIMEOUT_MS,
     DEFAULT_POST_TIMEOUT_MS: DEFAULT_POST_TIMEOUT_MS,
+    DEFAULT_JITTER_MIN_MS: DEFAULT_JITTER_MIN_MS,
+    DEFAULT_JITTER_MAX_MS: DEFAULT_JITTER_MAX_MS,
     GAS_EXEC_URL_RE: GAS_EXEC_URL_RE,
     stripControlChars: stripControlChars,
     trimText: trimText,
@@ -767,12 +899,17 @@
     getDiagLogs: getDiagLogs,
     clearDiagLogs: clearDiagLogs,
     ResilientStorage: ResilientStorage,
+    isQuotaError: isQuotaError,
+    isBusySignal: isBusySignal,
+    computeRetryJitterMs: computeRetryJitterMs,
     generateSubmissionId: generateSubmissionId,
     fetchJsonWithTimeout: fetchJsonWithTimeout,
     runGasScriptWithTimeout: runGasScriptWithTimeout,
     loadOutbox: loadOutbox,
     enqueueOutbox: enqueueOutbox,
     flushOutbox: flushOutbox,
+    scheduleOutboxFlush: scheduleOutboxFlush,
+    cancelScheduledOutboxFlush: cancelScheduledOutboxFlush,
     isOutboxBusy: isOutboxBusy,
     sanitizeExamPayload: sanitizeExamPayload,
     encodeOptionToken: encodeOptionToken,
