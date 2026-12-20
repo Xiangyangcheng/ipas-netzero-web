@@ -124,6 +124,24 @@
     el.style.color = isError ? '#b91c1c' : '#0f766e';
   }
 
+  function getWrongIdSet() {
+    var parsed = null;
+    try {
+      if (window.SG && window.SG.ResilientStorage && typeof window.SG.ResilientStorage.getJson === 'function') {
+        parsed = window.SG.ResilientStorage.getJson('ipas_netzero_v7_state', null);
+      } else {
+        parsed = JSON.parse(localStorage.getItem('ipas_netzero_v7_state') || 'null');
+      }
+    } catch (e) {}
+    var arr = (parsed && Array.isArray(parsed.wrongQuestionIds)) ? parsed.wrongQuestionIds : [];
+    var set = {};
+    for (var i = 0; i < arr.length; i++) {
+      var id = String(arr[i] || '').trim();
+      if (id) set[id] = true;
+    }
+    return set;
+  }
+
   function loadSequentialAndExport(scopeVal, mode, statusEl, btnEl) {
     var loader = window.IpasBankLoader;
     if (!loader || typeof loader.loadModule !== 'function') {
@@ -131,8 +149,17 @@
       return;
     }
 
-    var mods = scopeVal === 'IPMVP' ? (mode === 'B' ? ['M03', 'M04', 'M09'] : ['M03', 'M04']) : [scopeVal];
-    var trackFilter = scopeVal === 'IPMVP' ? 'ipmvp' : 'ipas';
+    var isWrong = (scopeVal === 'WRONG_IPAS' || scopeVal === 'WRONG_IPMVP');
+    var wrongSet = isWrong ? getWrongIdSet() : null;
+    if (isWrong && Object.keys(wrongSet).length === 0) {
+      setStatus(statusEl, '目前本機尚無錯題紀錄（wrongQuestionIds 為空）。', true);
+      return;
+    }
+    var trackFilter = (scopeVal === 'IPMVP' || scopeVal === 'WRONG_IPMVP') ? 'ipmvp' : 'ipas';
+    var allIds = (loader.ALL_MODULE_IDS && loader.ALL_MODULE_IDS.length) ? loader.ALL_MODULE_IDS.slice() : ['M01','M02','M03','M04','M05','M06','M07','M08','M09','M10','M11','M12'];
+    var mods = scopeVal === 'WRONG_IPAS'
+      ? allIds
+      : (trackFilter === 'ipmvp' ? (mode === 'B' ? ['M03', 'M04', 'M09'] : ['M03', 'M04']) : [scopeVal]);
     var collected = [];
     var idx = 0;
 
@@ -146,11 +173,16 @@
           if (btnEl) btnEl.disabled = false;
           return;
         }
-        var fname = scopeVal === 'IPMVP'
-          ? ('anki_ipmvp_' + todayStamp() + '.tsv')
-          : ('anki_ipas_' + scopeVal + '_' + todayStamp() + '.tsv');
+        var fname = scopeVal === 'WRONG_IPMVP'
+          ? ('anki_ipmvp_wrong_' + todayStamp() + '.tsv')
+          : scopeVal === 'WRONG_IPAS'
+            ? ('anki_ipas_wrong_' + todayStamp() + '.tsv')
+            : scopeVal === 'IPMVP'
+              ? ('anki_ipmvp_' + todayStamp() + '.tsv')
+              : ('anki_ipas_' + scopeVal + '_' + todayStamp() + '.tsv');
+        var label = trackFilter === 'ipmvp' ? 'IPMVP專軌' : ('iPAS淨零中級' + (scopeVal === 'WRONG_IPAS' ? '（僅錯題）' : '::' + scopeVal));
         downloadTsv(fname, collected);
-        setStatus(statusEl, '已匯出 ' + collected.length + ' 張卡片至 ' + fname + '（' + (scopeVal === 'IPMVP' ? 'IPMVP專軌' : 'iPAS淨零中級::' + scopeVal) + '）。', false);
+        setStatus(statusEl, '已匯出 ' + collected.length + ' 張卡片至 ' + fname + '（' + label + '）。', false);
         if (btnEl) btnEl.disabled = false;
         return;
       }
@@ -158,6 +190,9 @@
       var modId = mods[idx++];
       Promise.resolve(loader.loadModule(modId)).then(function (payload) {
         var qs = extractQuestions(payload);
+        if (isWrong) {
+          qs = qs.filter(function (q) { return q && wrongSet[String(q.id || '').trim()]; });
+        }
         var built = buildTsv(qs, modId, trackFilter, mode);
         for (var i = 0; i < built.length; i++) collected.push(built[i]);
         next();
@@ -179,7 +214,11 @@
     var modIds = Object.keys(modules).sort();
     var savedMode = getSavedMode();
 
-    var optionsHtml = '<option value="IPMVP">IPMVP 專軌（與 iPAS 嚴格隔離）</option>';
+    var wrongCount = Object.keys(getWrongIdSet()).length;
+    var optionsHtml = ''
+      + '<option value="WRONG_IPAS">僅錯題｜iPAS 淨零中級（本機共 ' + wrongCount + ' 筆錯題，自動排除 IPMVP）</option>'
+      + '<option value="WRONG_IPMVP">僅錯題｜IPMVP 專軌（自動排除 iPAS）</option>'
+      + '<option value="IPMVP">IPMVP 專軌（全部，與 iPAS 嚴格隔離）</option>';
     for (var i = 0; i < modIds.length; i++) {
       var id = modIds[i];
       var cnt = modules[id] && typeof modules[id].count === 'number' ? modules[id].count : '?';
@@ -226,7 +265,7 @@
           '<a href="' + ANKIDROID_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid #0f766e;background:#ffffff;color:#0f766e;font-size:13px;font-weight:700;text-decoration:none;">取得 AnkiDroid（需連網）</a>' +
         '</div>' +
         '<div id="studyhub-status" role="status" aria-live="polite" style="font-size:12px;color:#0f766e;min-height:18px;"></div>' +
-        '<div style="font-size:11px;color:#64748b;">註：目前提供單一模組與 IPMVP 專軌匯出；「僅錯題／弱點題」匯出待 T4 核對本機錯題紀錄鍵名後接入。</div>' +
+        '<div style="font-size:11px;color:#64748b;">註：已接入本機錯題紀錄（ipas_netzero_v7_state / wrongQuestionIds），匯出時仍嚴格維持 iPAS 與 IPMVP 雙軌隔離。</div>' +
       '</div>';
 
     var modeSel = document.getElementById('studyhub-mode');
