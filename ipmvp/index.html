@@ -1812,6 +1812,268 @@ strong, b, th, h1, h2, h3, h4 {
   .tree-l1-row { grid-template-columns: 1fr; }
 }
 
+
+/* === 通用型即時搜尋框 ＋ 單屏智能分頁器 ＋ 步驟卡片切換 === */
+.uni-search-bar {
+  background: #0F172A;
+  border: 2px solid #38BDF8;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #F8FAFC;
+}
+.uni-search-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.uni-search-input-wrap {
+  flex: 1 1 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.uni-search-input {
+  width: 100%;
+  padding: 10px 40px 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #38BDF8;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-size: 0.94rem;
+  font-weight: 700;
+  font-family: inherit;
+  outline: none;
+}
+.uni-search-input::placeholder { color: #94A3B8; }
+.uni-search-input:focus { border-color: #7DD3FC; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
+.uni-clear-btn {
+  position: absolute;
+  right: 8px;
+  background: #334155;
+  color: #F8FAFC;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.uni-clear-btn:hover { background: #DC2626; }
+.uni-count-badge {
+  background: #38BDF8;
+  color: #0F172A;
+  font-size: 0.84rem;
+  font-weight: 900;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.uni-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.uni-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #38BDF8;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+.uni-pill.active {
+  background: #38BDF8;
+  color: #0F172A;
+  border-color: #E0F2FE;
+}
+.uni-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  background: #1E293B;
+  border: 2px solid #38BDF8;
+  border-radius: 12px;
+  color: #F8FAFC;
+}
+.uni-pager-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.uni-pg-btn {
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1.5px solid #38BDF8;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-size: 0.86rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 38px;
+}
+.uni-pg-btn:hover:not(:disabled) { background: #38BDF8; color: #0F172A; }
+.uni-pg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.uni-pg-info {
+  padding: 6px 12px;
+  background: #0F172A;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #FDE047;
+  white-space: nowrap;
+}
+.uni-pg-size {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #38BDF8;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-family: inherit;
+}
+.stepper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  background: #1E293B;
+  border: 2px solid #38BDF8;
+  border-radius: 12px;
+  color: #F8FAFC;
+}
+.stepper-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid #38BDF8;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.step-dot.active {
+  background: #38BDF8;
+  color: #0F172A;
+  border-color: #FFFFFF;
+}
+.term-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.term-compact-card {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-top: 4px solid #0284C7;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.term-compact-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.term-compact-en {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0369A1;
+}
+.term-compact-def {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.55;
+}
+.term-compact-trap {
+  background: #FEF2F2;
+  border-left: 4px solid #DC2626;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #991B1B;
+}
+.quiz-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.q-card-uni {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.q-opt-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.q-opt-btn:hover { border-color: #0284C7; background: #EFF6FF; }
+.q-opt-btn.correct { border-color: #16A34A; background: #DCFCE7; color: #14532D; font-weight: 900; }
+.q-opt-btn.wrong { border-color: #DC2626; background: #FEE2E2; color: #991B1B; font-weight: 900; }
+.q-exp-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border: 1.5px solid #94A3B8;
+  border-left: 5px solid #0284C7;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+@media (max-width: 860px) {
+  .term-compact-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -4336,8 +4598,14 @@ strong, b, th, h1, h2, h3, h4 {
       // 更新頂部與底部「演練本子題專屬考題」按鈕
       renderSubCtaStrips(foundSub);
 
-      // 依子題初始化專屬互動組件
-      if (foundSub.id === 'L2_Sys') {
+      // 依子題初始化專屬互動組件（含單屏步驟分頁、70 詞條分頁與 694 題分科搜尋分頁）
+      if (foundSub.id === 'L1_Core') {
+        try { if (typeof renderStepper === 'function') renderStepper('core', false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L1_Term') {
+        try { if (typeof renderTermPaged === 'function') renderTermPaged(false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L2_Case') {
+        try { if (typeof renderStepper === 'function') renderStepper('cases', false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L2_Sys') {
         try { renderSysDiagram('chiller'); } catch (e) { console.error(e); }
       } else if (foundSub.id === 'L3_Base') {
         try { loadBasePreset('pass'); } catch (e) { console.error(e); }
@@ -4346,7 +4614,9 @@ strong, b, th, h1, h2, h3, h4 {
         var fCount = document.getElementById('f-count');
         if (fMode) fMode.value = foundSub.quizMode || 'practice';
         if (fCount && foundSub.quizMode === 'exam') fCount.value = '30';
-        try { if (typeof updatePoolInfo === 'function') updatePoolInfo(); } catch (e) { console.error(e); }
+        try { if (typeof updatePoolInfo === 'function') updatePoolInfo();
+      if (typeof renderQuizPaged === 'function') { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); } } catch (e) { console.error(e); }
+        try { if (typeof renderQuizPaged === 'function') renderQuizPaged(false); } catch (e) { console.error(e); }
       } else if (foundSub.id === 'L4_Weakness') {
         try { renderWeaknessRadar(); } catch (e) { console.error(e); }
       }
@@ -4790,6 +5060,460 @@ strong, b, th, h1, h2, h3, h4 {
 
     window.renderSysDiagram = renderSysDiagram;
     window.selectSysPoint = selectSysPoint;
+
+    
+    // ==================== 通用即時關鍵字搜尋框 ＋ 單屏智能分頁器引擎 ====================
+    function debounceFn(fn, waitMs) {
+      var timer = null;
+      return function () {
+        var args = arguments;
+        clearTimeout(timer);
+        timer = setTimeout(function () { fn.apply(null, args); }, waitMs || 200);
+      };
+    }
+
+    function smoothTopViewport() {
+      var vp = document.getElementById('active-viewport');
+      if (vp && vp.scrollIntoView) vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function buildPagerHtml(prefix, curPage, totalPages, totalItems, pageSize, showSizeSelect) {
+      var safeTotal = Math.max(1, totalPages);
+      var sizeHtml = showSizeSelect
+        ? '<label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:800;">每頁顯示 ' +
+            '<select class="uni-pg-size" onchange="uniSetPageSize(\'' + prefix + '\', this.value)">' +
+              '<option value="5"' + (pageSize === 5 ? ' selected' : '') + '>5 筆</option>' +
+              '<option value="10"' + (pageSize === 10 ? ' selected' : '') + '>10 筆</option>' +
+              '<option value="20"' + (pageSize === 20 ? ' selected' : '') + '>20 筆</option>' +
+            '</select></label>'
+        : '<span style="font-size:0.84rem; font-weight:800; color:#BAE6FD;">單題專注模式（1 題／頁）</span>';
+      return '<div class="uni-pager">' +
+        '<div class="uni-pager-btns">' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage <= 1 ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', 1)">首頁</button>' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage <= 1 ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', ' + (curPage - 1) + ')">上一頁</button>' +
+          '<span class="uni-pg-info">第 ' + curPage + ' / ' + safeTotal + ' 頁（共 ' + totalItems + ' 筆）</span>' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage >= safeTotal ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', ' + (curPage + 1) + ')">下一頁</button>' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage >= safeTotal ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', ' + safeTotal + ')">末頁</button>' +
+        '</div>' +
+        sizeHtml +
+      '</div>';
+    }
+
+    // ---------- A. L1_Core & L2_Case 單屏步驟卡片分頁器 ----------
+    var STEPPER_STATE = {
+      core: { idx: 0, query: '' },
+      cases: { idx: 0, query: '' }
+    };
+
+    function getStepCards(key) {
+      var panelId = (key === 'core') ? 'tab-infographics' : 'tab-warmup';
+      var panel = document.getElementById(panelId);
+      if (!panel) return [];
+      var allCards = Array.from(panel.querySelectorAll(':scope > article, :scope > #infographics-mount > article, :scope > #warmup-mount > article, :scope > #metaphors-mount > article, :scope > .card, :scope > .grid-2 > article'));
+      // Deduplicate and keep top-level content cards
+      var unique = [];
+      allCards.forEach(function (el) {
+        if (unique.indexOf(el) === -1 && !el.closest('.uni-search-bar') && !el.closest('.stepper-bar')) {
+          unique.push(el);
+        }
+      });
+      return unique;
+    }
+
+    function ensureStepperShell(key) {
+      var panelId = (key === 'core') ? 'tab-infographics' : 'tab-warmup';
+      var panel = document.getElementById(panelId);
+      if (!panel || document.getElementById('stepper-top-' + key)) return;
+      var titleTxt = (key === 'core') ? '核心主題單屏瀏覽（每次聚焦 1 個主題）' : '實務步驟與案例單屏瀏覽（每次聚焦 1 個步驟）';
+      var searchBar = document.createElement('div');
+      searchBar.className = 'uni-search-bar';
+      searchBar.innerHTML =
+        '<div class="uni-search-top">' +
+          '<div class="uni-search-input-wrap">' +
+            '<input type="text" class="uni-search-input" id="step-search-' + key + '" placeholder="即時搜尋' + (key === 'core' ? '主題關鍵字（如：反事實、Option C、ASHRAE 14）' : '案例步驟關鍵字（如：ESCO、14項、冰水、空調）') + '..." />' +
+            '<button type="button" class="uni-clear-btn" onclick="clearStepSearch(\'' + key + '\')">✕</button>' +
+          '</div>' +
+          '<span class="uni-count-badge" id="step-count-' + key + '">符合條件共 0 筆</span>' +
+        '</div>';
+      var topBar = document.createElement('div');
+      topBar.id = 'stepper-top-' + key;
+      topBar.className = 'stepper-bar';
+      var botBar = document.createElement('div');
+      botBar.id = 'stepper-bot-' + key;
+      botBar.className = 'stepper-bar';
+
+      panel.insertBefore(topBar, panel.firstChild);
+      panel.insertBefore(searchBar, panel.firstChild);
+      panel.appendChild(botBar);
+
+      var inp = document.getElementById('step-search-' + key);
+      if (inp) {
+        inp.addEventListener('input', debounceFn(function () {
+          STEPPER_STATE[key].query = (inp.value || '').trim().toLowerCase();
+          STEPPER_STATE[key].idx = 0;
+          renderStepper(key, false);
+        }, 200));
+      }
+    }
+
+    function renderStepper(key, doScroll) {
+      ensureStepperShell(key);
+      var cards = getStepCards(key);
+      var q = STEPPER_STATE[key].query;
+      var matched = cards.filter(function (el) {
+        if (!q) return true;
+        return (el.textContent || '').toLowerCase().indexOf(q) !== -1;
+      });
+      var cntEl = document.getElementById('step-count-' + key);
+      if (cntEl) cntEl.textContent = '符合條件共 ' + matched.length + ' 個主題';
+
+      cards.forEach(function (el) { el.style.display = 'none'; });
+      if (STEPPER_STATE[key].idx >= matched.length) STEPPER_STATE[key].idx = Math.max(0, matched.length - 1);
+      var cur = STEPPER_STATE[key].idx;
+      if (matched[cur]) matched[cur].style.display = '';
+
+      var total = Math.max(1, matched.length);
+      var dotsHtml = matched.map(function (_, i) {
+        return '<button type="button" class="step-dot' + (i === cur ? ' active' : '') + '" onclick="stepGo(\'' + key + '\',' + i + ')">' + (i + 1) + '</button>';
+      }).join('');
+      var barHtml =
+        '<button type="button" class="uni-pg-btn" ' + (cur <= 0 ? 'disabled' : '') + ' onclick="stepGo(\'' + key + '\',' + (cur - 1) + ')">◀ 上一主題</button>' +
+        '<div style="display:flex; flex-direction:column; align-items:center; gap:6px;">' +
+          '<span class="uni-pg-info">單屏聚焦：第 ' + (matched.length ? cur + 1 : 0) + ' / ' + matched.length + ' 個</span>' +
+          '<div class="stepper-dots">' + dotsHtml + '</div>' +
+        '</div>' +
+        '<button type="button" class="uni-pg-btn" ' + (cur >= total - 1 ? 'disabled' : '') + ' onclick="stepGo(\'' + key + '\',' + (cur + 1) + ')">下一主題 ▶</button>';
+
+      var tBar = document.getElementById('stepper-top-' + key);
+      var bBar = document.getElementById('stepper-bot-' + key);
+      if (tBar) tBar.innerHTML = barHtml;
+      if (bBar) bBar.innerHTML = barHtml;
+      if (doScroll) smoothTopViewport();
+    }
+
+    function stepGo(key, newIdx) {
+      STEPPER_STATE[key].idx = Math.max(0, newIdx);
+      renderStepper(key, true);
+    }
+
+    function clearStepSearch(key) {
+      var inp = document.getElementById('step-search-' + key);
+      if (inp) inp.value = '';
+      STEPPER_STATE[key].query = '';
+      STEPPER_STATE[key].idx = 0;
+      renderStepper(key, false);
+    }
+
+    // ---------- B. L1_Term（70 詞條百科）即時搜尋框 ＋ 每頁 10 筆分頁器 ----------
+    var TERM_STATE = { query: '', pill: 'ALL', page: 1, pageSize: 10 };
+
+    function ensureTermUniShell() {
+      var panel = document.getElementById('tab-glossary');
+      if (!panel || document.getElementById('term-uni-shell')) return;
+      // Hide legacy unpaginated glossary controls/list to prevent double rendering
+      Array.from(panel.children).forEach(function (ch) {
+        if (!ch.classList.contains('section-intro')) ch.style.display = 'none';
+      });
+      var shell = document.createElement('div');
+      shell.id = 'term-uni-shell';
+      shell.innerHTML =
+        '<div class="uni-search-bar">' +
+          '<div class="uni-search-top">' +
+            '<div class="uni-search-input-wrap">' +
+              '<input type="text" class="uni-search-input" id="term-live-search" placeholder="即時搜尋 70 詞條名稱、費曼白話解釋、公式或法規依據（免按 Enter）..." />' +
+              '<button type="button" class="uni-clear-btn" onclick="clearTermSearch()">✕</button>' +
+            '</div>' +
+            '<span class="uni-count-badge" id="term-live-count">符合條件共 70 筆</span>' +
+          '</div>' +
+          '<div class="uni-pills-row" id="term-pills-row">' +
+            '<button type="button" class="uni-pill active" data-pill="ALL" onclick="setTermPill(\'ALL\')">全部詞條</button>' +
+            '<button type="button" class="uni-pill" data-pill="HOT" onclick="setTermPill(\'HOT\')">⭐ 高頻考點（5★）</button>' +
+            '<button type="button" class="uni-pill" data-pill="TRAP" onclick="setTermPill(\'TRAP\')">🚨 易混淆陷阱</button>' +
+            '<button type="button" class="uni-pill" data-pill="LAW" onclick="setTermPill(\'LAW\')">📜 法規與邊界</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="term-pager-top"></div>' +
+        '<div id="term-compact-list" class="term-compact-grid"></div>' +
+        '<div id="term-pager-bot"></div>';
+      panel.appendChild(shell);
+
+      var inp = document.getElementById('term-live-search');
+      if (inp) {
+        inp.addEventListener('input', debounceFn(function () {
+          TERM_STATE.query = (inp.value || '').trim().toLowerCase();
+          TERM_STATE.page = 1;
+          renderTermPaged(false);
+        }, 200));
+      }
+    }
+
+    function renderTermPaged(doScroll) {
+      ensureTermUniShell();
+      var allTerms = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+      var q = TERM_STATE.query;
+      var pill = TERM_STATE.pill;
+      var filtered = allTerms.filter(function (t) {
+        var blob = [t.term_zh, t.term_en, t.category, t.analogy_definition, t.standard_basis, t.formula_and_unit, t.exam_trap_and_stars].join(' ').toLowerCase();
+        if (q && blob.indexOf(q) === -1) return false;
+        if (pill === 'HOT' && blob.indexOf('★★★★★') === -1 && blob.indexOf('5星') === -1) return false;
+        if (pill === 'TRAP' && blob.indexOf('陷阱') === -1 && blob.indexOf('混淆') === -1 && blob.indexOf('誤') === -1) return false;
+        if (pill === 'LAW' && blob.indexOf('iso') === -1 && blob.indexOf('ashrae') === -1 && blob.indexOf('邊界') === -1 && blob.indexOf('法') === -1) return false;
+        return true;
+      });
+
+      var cntEl = document.getElementById('term-live-count');
+      if (cntEl) cntEl.textContent = '符合條件共 ' + filtered.length + ' 筆';
+
+      var totalPages = Math.max(1, Math.ceil(filtered.length / TERM_STATE.pageSize));
+      if (TERM_STATE.page > totalPages) TERM_STATE.page = totalPages;
+      var start = (TERM_STATE.page - 1) * TERM_STATE.pageSize;
+      var slice = filtered.slice(start, start + TERM_STATE.pageSize);
+
+      var pagerHtml = buildPagerHtml('term', TERM_STATE.page, totalPages, filtered.length, TERM_STATE.pageSize, true);
+      var pt = document.getElementById('term-pager-top');
+      var pb = document.getElementById('term-pager-bot');
+      if (pt) pt.innerHTML = pagerHtml;
+      if (pb) pb.innerHTML = pagerHtml;
+
+      var list = document.getElementById('term-compact-list');
+      if (list) {
+        if (!slice.length) {
+          list.innerHTML = '<div class="iso-card" style="grid-column:1/-1; text-align:center;">查無符合關鍵字的詞條，請嘗試清除搜尋條件。</div>';
+        } else {
+          list.innerHTML = slice.map(function (t) {
+            return '<article class="term-compact-card">' +
+              '<div style="display:flex; justify-content:space-between; gap:6px; align-items:flex-start;">' +
+                '<h4>' + escHtml(t.term_zh || '') + '</h4>' +
+                '<span class="mm-leaf-cnt">' + escHtml(t.category || '核心') + '</span>' +
+              '</div>' +
+              '<div class="term-compact-en">' + escHtml(t.term_en || '') + '</div>' +
+              '<p class="term-compact-def">' + escHtml(t.analogy_definition || '') + '</p>' +
+              '<div class="term-compact-trap">🛡️ 考場防雷：' + escHtml(t.exam_trap_and_stars || '') + '</div>' +
+            '</article>';
+          }).join('');
+        }
+      }
+      if (doScroll) smoothTopViewport();
+    }
+
+    function setTermPill(p) {
+      TERM_STATE.pill = p;
+      TERM_STATE.page = 1;
+      document.querySelectorAll('#term-pills-row .uni-pill').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pill') === p);
+      });
+      renderTermPaged(false);
+    }
+
+    function clearTermSearch() {
+      var inp = document.getElementById('term-live-search');
+      if (inp) inp.value = '';
+      TERM_STATE.query = '';
+      TERM_STATE.pill = 'ALL';
+      TERM_STATE.page = 1;
+      setTermPill('ALL');
+    }
+
+    // ---------- C. L4_Practice（694 題分科練習）即時搜尋框 ＋ 單題專注（1題/頁）與列表檢視（10題/頁） ----------
+    var QUIZ_UNI_STATE = { query: '', pill: 'ALL', viewMode: 'single', page: 1, pageSize: 10, answers: {} };
+
+    function ensureQuizUniShell() {
+      var panel = document.getElementById('tab-quiz');
+      if (!panel || document.getElementById('quiz-uni-shell')) return;
+      var controls = panel.querySelector('.quiz-controls');
+      var shell = document.createElement('div');
+      shell.id = 'quiz-uni-shell';
+      shell.innerHTML =
+        '<div class="uni-search-bar">' +
+          '<div class="uni-search-top">' +
+            '<div class="uni-search-input-wrap">' +
+              '<input type="text" class="uni-search-input" id="quiz-live-search" placeholder="即時搜尋 694 題題目、選項、七大解析或法規依據（免按 Enter）..." />' +
+              '<button type="button" class="uni-clear-btn" onclick="clearQuizLiveSearch()">✕</button>' +
+            '</div>' +
+            '<span class="uni-count-badge" id="quiz-live-count">符合條件共 694 筆</span>' +
+          '</div>' +
+          '<div class="uni-pills-row" id="quiz-pills-row">' +
+            '<button type="button" class="uni-pill active" data-pill="ALL" onclick="setQuizPill(\'ALL\')">全部題目</button>' +
+            '<button type="button" class="uni-pill" data-pill="CALC" onclick="setQuizPill(\'CALC\')">🧮 計算與公式</button>' +
+            '<button type="button" class="uni-pill" data-pill="TRAP" onclick="setQuizPill(\'TRAP\')">🚨 易混淆陷阱</button>' +
+            '<button type="button" class="uni-pill" data-pill="LAW" onclick="setQuizPill(\'LAW\')">📜 法規邊界</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="quiz-mode-switch">' +
+          '<button type="button" class="uni-pill active" id="qvm-single" onclick="setQuizViewMode(\'single\')">🎯 單題專注模式（1 題／頁，作答即展開七大解析）</button>' +
+          '<button type="button" class="uni-pill" id="qvm-list" onclick="setQuizViewMode(\'list\')">📋 列表檢視模式（每頁 10 題，可切換 5／10／20 筆）</button>' +
+        '</div>' +
+        '<div id="quiz-pager-top"></div>' +
+        '<div id="quiz-uni-list"></div>' +
+        '<div id="quiz-pager-bot"></div>';
+
+      if (controls && controls.parentNode) {
+        controls.parentNode.insertBefore(shell, controls.nextSibling);
+      } else {
+        panel.appendChild(shell);
+      }
+
+      var inp = document.getElementById('quiz-live-search');
+      if (inp) {
+        inp.addEventListener('input', debounceFn(function () {
+          QUIZ_UNI_STATE.query = (inp.value || '').trim().toLowerCase();
+          QUIZ_UNI_STATE.page = 1;
+          renderQuizPaged(false);
+        }, 200));
+      }
+      var fUnit = document.getElementById('f-unit');
+      var fQtype = document.getElementById('f-qtype');
+      if (fUnit) fUnit.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); });
+      if (fQtype) fQtype.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); });
+    }
+
+    function getQuizFilteredUni() {
+      var u = document.getElementById('f-unit') ? document.getElementById('f-unit').value : 'ALL';
+      var qt = document.getElementById('f-qtype') ? document.getElementById('f-qtype').value : 'ALL';
+      var q = QUIZ_UNI_STATE.query;
+      var pill = QUIZ_UNI_STATE.pill;
+      return (QUESTIONS || []).filter(function (item) {
+        if (u !== 'ALL' && item.unit !== u && item.origUnit !== u) return false;
+        if (qt !== 'ALL' && item.qtype !== qt) return false;
+        var blob = [item.id, item.unit, item.origUnit, item.q, (item.opts || []).join(' '), item.exp].join(' ').toLowerCase();
+        if (q && blob.indexOf(q) === -1) return false;
+        if (pill === 'CALC' && item.qtype !== '基礎計算題' && blob.indexOf('計算') === -1 && blob.indexOf('公式') === -1) return false;
+        if (pill === 'TRAP' && blob.indexOf('陷阱') === -1 && blob.indexOf('混淆') === -1 && blob.indexOf('誤') === -1) return false;
+        if (pill === 'LAW' && blob.indexOf('法') === -1 && blob.indexOf('iso') === -1 && blob.indexOf('邊界') === -1) return false;
+        return true;
+      });
+    }
+
+    function renderQuizPaged(doScroll) {
+      ensureQuizUniShell();
+      var shell = document.getElementById('quiz-uni-shell');
+      if (!shell) return;
+      // Show paged practice UI in L4_Practice; keep legacy timed exam clean in L4_Mock
+      if (ACTIVE_SUB_ID === 'L4_Mock') {
+        shell.style.display = 'none';
+        return;
+      }
+      shell.style.display = 'block';
+
+      var filtered = getQuizFilteredUni();
+      var cntEl = document.getElementById('quiz-live-count');
+      if (cntEl) cntEl.textContent = '符合條件共 ' + filtered.length + ' 筆';
+
+      var effSize = (QUIZ_UNI_STATE.viewMode === 'single') ? 1 : QUIZ_UNI_STATE.pageSize;
+      var totalPages = Math.max(1, Math.ceil(filtered.length / effSize));
+      if (QUIZ_UNI_STATE.page > totalPages) QUIZ_UNI_STATE.page = totalPages;
+      var start = (QUIZ_UNI_STATE.page - 1) * effSize;
+      var slice = filtered.slice(start, start + effSize);
+
+      var pagerHtml = buildPagerHtml('quiz', QUIZ_UNI_STATE.page, totalPages, filtered.length, QUIZ_UNI_STATE.pageSize, QUIZ_UNI_STATE.viewMode === 'list');
+      var pt = document.getElementById('quiz-pager-top');
+      var pb = document.getElementById('quiz-pager-bot');
+      if (pt) pt.innerHTML = pagerHtml;
+      if (pb) pb.innerHTML = pagerHtml;
+
+      var list = document.getElementById('quiz-uni-list');
+      if (!list) return;
+      if (!slice.length) {
+        list.innerHTML = '<div class="iso-card" style="text-align:center;">查無符合條件的題目，請切換節點或清除搜尋關鍵字。</div>';
+      } else {
+        var letters = ['A', 'B', 'C', 'D'];
+        list.innerHTML = slice.map(function (item, idx) {
+          var chosen = QUIZ_UNI_STATE.answers[item.id];
+          var optsHtml = (item.opts || []).map(function (optTxt, oi) {
+            var L = letters[oi];
+            var cls = 'q-opt-btn';
+            if (chosen) {
+              if (L === item.ans) cls += ' correct';
+              else if (L === chosen && chosen !== item.ans) cls += ' wrong';
+            }
+            return '<button type="button" class="' + cls + '" onclick="pickUniAns(\'' + item.id + '\',\'' + L + '\')">(' + L + ') ' + escHtml(optTxt) + '</button>';
+          }).join('');
+          var expHtml = chosen
+            ? '<div class="q-exp-box"><strong>' + (chosen === item.ans ? '✅ 答對了！標準答案：' + item.ans : '❌ 選錯了（您選 ' + chosen + '，正解為 ' + item.ans + '）') + '</strong>\n\n' + escHtml(item.exp || '') + '</div>'
+            : '';
+          return '<article class="q-card-uni">' +
+            '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">' +
+              '<span class="mm-leaf-cnt">' + escHtml(item.id) + '｜' + escHtml(item.unit) + '</span>' +
+              '<span style="font-size:0.82rem; font-weight:800; color:#475569;">第 ' + (start + idx + 1) + ' 題｜' + escHtml(item.diff || '') + '｜' + escHtml(item.qtype || '') + '</span>' +
+            '</div>' +
+            '<p style="margin:0 0 12px; font-size:0.98rem; font-weight:800; color:#0F172A; line-height:1.65;">' + escHtml(item.q || '') + '</p>' +
+            optsHtml +
+            expHtml +
+          '</article>';
+        }).join('');
+      }
+      if (doScroll) smoothTopViewport();
+    }
+
+    function pickUniAns(qid, letter) {
+      QUIZ_UNI_STATE.answers[qid] = letter;
+      renderQuizPaged(false);
+    }
+
+    function setQuizPill(p) {
+      QUIZ_UNI_STATE.pill = p;
+      QUIZ_UNI_STATE.page = 1;
+      document.querySelectorAll('#quiz-pills-row .uni-pill').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pill') === p);
+      });
+      renderQuizPaged(false);
+    }
+
+    function setQuizViewMode(m) {
+      QUIZ_UNI_STATE.viewMode = m;
+      QUIZ_UNI_STATE.page = 1;
+      var sBtn = document.getElementById('qvm-single');
+      var lBtn = document.getElementById('qvm-list');
+      if (sBtn) sBtn.classList.toggle('active', m === 'single');
+      if (lBtn) lBtn.classList.toggle('active', m === 'list');
+      renderQuizPaged(false);
+    }
+
+    function clearQuizLiveSearch() {
+      var inp = document.getElementById('quiz-live-search');
+      if (inp) inp.value = '';
+      QUIZ_UNI_STATE.query = '';
+      QUIZ_UNI_STATE.pill = 'ALL';
+      QUIZ_UNI_STATE.page = 1;
+      setQuizPill('ALL');
+    }
+
+    function uniGoPage(prefix, newPage) {
+      if (prefix === 'term') {
+        TERM_STATE.page = Math.max(1, newPage);
+        renderTermPaged(true);
+      } else if (prefix === 'quiz') {
+        QUIZ_UNI_STATE.page = Math.max(1, newPage);
+        renderQuizPaged(true);
+      }
+    }
+
+    function uniSetPageSize(prefix, val) {
+      var sz = Math.max(5, parseInt(val, 10) || 10);
+      if (prefix === 'term') {
+        TERM_STATE.pageSize = sz;
+        TERM_STATE.page = 1;
+        renderTermPaged(false);
+      } else if (prefix === 'quiz') {
+        QUIZ_UNI_STATE.pageSize = sz;
+        QUIZ_UNI_STATE.page = 1;
+        renderQuizPaged(false);
+      }
+    }
+
+    window.stepGo = stepGo;
+    window.clearStepSearch = clearStepSearch;
+    window.setTermPill = setTermPill;
+    window.clearTermSearch = clearTermSearch;
+    window.setQuizPill = setQuizPill;
+    window.setQuizViewMode = setQuizViewMode;
+    window.clearQuizLiveSearch = clearQuizLiveSearch;
+    window.pickUniAns = pickUniAns;
+    window.uniGoPage = uniGoPage;
+    window.uniSetPageSize = uniSetPageSize;
+    window.renderStepper = renderStepper;
+    window.renderTermPaged = renderTermPaged;
+    window.renderQuizPaged = renderQuizPaged;
 
     // 1. 優先啟動三階樹狀架構（預設載入 trunk_1 -> L1_Core）
     updateTrunkBadges();
