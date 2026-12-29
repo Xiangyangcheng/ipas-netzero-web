@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPMVP 國際績效量測與驗證協定｜一頁式圖解・公式實驗室・140題實戰平台</title>
+  <style>
+    :root {
+      --green-dark: #14532D;
+      --green-mid: #166534;
+      --green-soft: #DCFCE7;
+      --blue-dark: #1E3A8A;
+      --blue-mid: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --red-badge: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber-warn: #B45309;
+      --amber-soft: #FEF3C7;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-page: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    /* 專有名詞與徽章防斷字鐵律 */
+    .nowrap-badge {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    /* 網址容器防截斷鐵律 */
+    .url-safe {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      white-space: normal;
+    }
+
+    /* 頂部主導覽列 */
+    .app-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #14532D 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .red-pill {
+      background: var(--red-badge);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .header-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: var(--slate-900);
+      border-color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    /* 主內容區 */
+    .main-container {
+      max-width: 1280px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-intro {
+      background: var(--card-bg);
+      border-left: 6px solid var(--blue-dark);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-intro h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: var(--slate-900);
+    }
+
+    .section-intro p {
+      margin: 0;
+      color: var(--slate-700);
+    }
+
+    /* 平板雙欄網格鐵律：minmax(0, 1fr) 防止撐破 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 767px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* 暖身卡片與五大比喻 */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tag-green {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .tag-blue {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .formula-box {
+      background: #F1F5F9;
+      border-left: 4px solid var(--blue-dark);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .key-kpi-highlight {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .tts-btn {
+      appearance: none;
+      border: 1px solid var(--blue-mid);
+      background: #EFF6FF;
+      color: var(--blue-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .tts-btn:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       三段式標準資訊圖表（Infographic Visual Spec V2）
+       ============================================================ */
+    .infographic-board {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 36px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    /* 第一段：頂部標題橫幅（主標題 + 紅底白字標籤 + 扁平化 SVG 插畫） */
+    .info-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 26px;
+      background: linear-gradient(90deg, #F8FAFC 0%, #EEF2FF 100%);
+      border-bottom: 4px solid var(--header-accent, #14532D);
+    }
+
+    .info-banner-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-banner-title {
+      margin: 8px 0 6px;
+      font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1.3;
+    }
+
+    .info-banner-svg {
+      flex: 0 0 150px;
+      width: 150px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .info-banner-top {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+      .info-banner-svg {
+        width: 120px;
+        height: 88px;
+      }
+    }
+
+    /* 第二段：中部五欄式矩陣看板 */
+    .matrix-wrapper {
+      padding: 18px 20px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+      table-layout: fixed;
+    }
+
+    .matrix-table thead th {
+      background: var(--header-accent, #14532D);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 13px 12px;
+      text-align: left;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .matrix-table thead th:last-child {
+      border-right: none;
+    }
+
+    .matrix-table tbody td {
+      padding: 14px 12px;
+      vertical-align: top;
+      border-top: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
+      font-size: 0.92rem;
+      color: var(--slate-900);
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .matrix-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .matrix-table tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    .num-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--header-accent, #14532D);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .topic-cell-flex {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .big-metric-box {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      background: #0F172A;
+      color: #FDE047;
+      font-weight: 900;
+      font-size: 0.96rem;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* 手機直向 (< 768px) 五欄矩陣無痛轉卡片，零溢出、零截斷 */
+    @media (max-width: 767px) {
+      .matrix-table, .matrix-table thead, .matrix-table tbody, .matrix-table th, .matrix-table td, .matrix-table tr {
+        display: block;
+        width: 100%;
+      }
+      .matrix-table thead {
+        display: none;
+      }
+      .matrix-table tbody tr {
+        border: 1px solid #CBD5E1;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        overflow: hidden;
+        background: #FFFFFF;
+      }
+      .matrix-table tbody td {
+        border-right: none;
+        padding: 10px 14px;
+      }
+      .matrix-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--header-accent, #14532D);
+        margin-bottom: 4px;
+      }
+    }
+
+    /* 第三段：底部雙橫幅規範區（比例對比視覺框 + 圓形驚嘆號警示橫幅） */
+    .info-banner-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 0 20px 22px;
+    }
+
+    @media (max-width: 820px) {
+      .info-banner-bottom {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .ratio-visual-box {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .ratio-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin: 0 0 10px;
+      color: var(--slate-900);
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--slate-700);
+    }
+
+    .bar-track {
+      background: #E2E8F0;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .bar-fill {
+      height: 100%;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      border-radius: 6px;
+      transition: width 0.35s ease;
+    }
+
+    .warning-banner-box {
+      background: #FFFBEB;
+      border: 2px solid #F59E0B;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .excl-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 1.6rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+    }
+
+    .warning-title {
+      margin: 0 0 4px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #991B1B;
+    }
+
+    .warning-text {
+      margin: 0;
+      font-size: 0.89rem;
+      color: #78350F;
+    }
+
+    /* ============================================================
+       互動數學公式實驗室
+       ============================================================ */
+    .lab-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 5px solid var(--blue-dark);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-card.green-top {
+      border-top-color: var(--green-dark);
+    }
+
+    .lab-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .lab-sub {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: var(--slate-500);
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--slate-700);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--blue-dark);
+    }
+
+    .input-row input[type="number"], .input-row select {
+      width: 110px;
+      padding: 6px 8px;
+      border: 1px solid #94A3B8;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    .lab-result-box {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .lab-result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .res-metric {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .res-metric-label {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+    }
+
+    .res-metric-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #FDE047;
+    }
+
+    .lab-zh-formula {
+      font-size: 0.86rem;
+      color: #E2E8F0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 8px;
+    }
+
+    .status-pass {
+      display: inline-block;
+      background: #16A34A;
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .status-fail {
+      display: inline-block;
+      background: #DC2626;
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .beer-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       140 題雙模式測驗與弱點診斷
+       ============================================================ */
+    .quiz-controls {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .control-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .control-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .control-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--slate-700);
+      margin-bottom: 4px;
+    }
+
+    .control-field select, .control-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #94A3B8;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--green-dark);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--blue-dark);
+      background: #FFFFFF;
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: #EFF6FF;
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    .question-stem {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .option-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--slate-900);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .option-btn:hover {
+      border-color: var(--blue-mid);
+      background: #F8FAFC;
+    }
+
+    .option-btn.selected {
+      border-color: var(--blue-dark);
+      background: #DBEAFE;
+    }
+
+    .option-btn.correct {
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .option-btn.wrong {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .explanation-panel {
+      margin-top: 16px;
+      padding: 16px;
+      background: #F8FAFC;
+      border-left: 5px solid var(--green-dark);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .radar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 18px 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.85rem;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid #E2E8F0;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">
+          <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
+          <span class="red-pill">一頁式圖解・公式實驗室・140 題實戰</span>
+        </h1>
+        <div class="header-stats">
+          <span class="stat-chip">四大核心圖解</span>
+          <span class="stat-chip">六大互動實驗室</span>
+          <span class="stat-chip" id="header-q-count">題庫載入中</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="main-nav" aria-label="主功能分頁">
+        <button class="nav-btn active" data-action="switch-tab" data-tab="tab-infographics">四大主題一頁式圖解看板</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">大學生學科基礎暖身艙</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">互動數學公式實驗室</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">140 題雙模式測驗與弱點診斷</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== 分頁 1：四大主題一頁式圖解看板 ==================== -->
+    <section id="tab-infographics" class="tab-panel active">
+      <div class="section-intro">
+        <h2>四大核心主題標準三段式資訊圖表看板</h2>
+        <p>每個主題皆採「頂部標題橫幅＋主題扁平插畫」、「中部深色表頭五欄式矩陣（含圓形數字徽章與大字體核心指標）」與「底部比例對比視覺框＋驚嘆號適用邊界警示」三段式結構，一眼看懂全盤架構。</p>
+      </div>
+      <div id="infographics-mount"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：大學生學科基礎暖身艙 ==================== -->
+    <section id="tab-warmup" class="tab-panel">
+      <div class="section-intro">
+        <h2>大學生學科基礎暖身艙與五大生活化比喻</h2>
+        <p>零基礎也能快速建立節能驗證直覺！所有公式皆以清晰中文運算詞彙撰寫，點擊「語音朗讀」即可直接透過瀏覽器聆聽學習。</p>
+      </div>
+      <h3 style="margin: 0 0 12px; color: var(--blue-dark);">一、四大學科暖身核心概念</h3>
+      <div id="warmup-mount" class="grid-2" style="margin-bottom: 28px;"></div>
+
+      <h3 style="margin: 0 0 12px; color: var(--green-dark);">二、五大生活化比喻記憶錨點</h3>
+      <div id="metaphors-mount" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== 分頁 3：互動數學公式實驗室 ==================== -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="section-intro">
+        <h2>互動式數學公式實驗室（六大即時模擬器）</h2>
+        <p>拖曳滑桿或輸入工程數值，即時連動生啤酒杯比例圖、騎車頂風阻力條與中文算式推演；內建除以零與負數防呆保護。</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 實驗室 1：相似定律三次方 -->
+        <article class="lab-card">
+          <h3 class="lab-title">實驗室一：相似定律三次方（騎車頂風阻力模擬）</h3>
+          <p class="lab-sub">調整離心水泵或風機頻率，觀察轉速微降帶來的三次方省電爆發力。</p>
+          <div class="input-group">
+            <label><span>原全速耗電功率（千瓦）</span><span id="l1-p1-lbl">50 kW</span></label>
+            <div class="input-row">
+              <input type="range" id="l1-p1" min="5" max="500" step="5" value="50" data-lab="1">
+              <input type="number" id="l1-p1-num" min="1" max="5000" value="50" data-lab="1">
+            </div>
+          </div>
+          <div class="input-group">
+            <label><span>變頻後運轉頻率（原 60 赫茲）</span><span id="l1-f2-lbl">48 Hz</span></label>
+            <div class="input-row">
+              <input type="range" id="l1-f2" min="20" max="60" step="1" value="48" data-lab="1">
+              <input type="number" id="l1-f2-num" min="15" max="60" value="48" data-lab="1">
+            </div>
+          </div>
+          <div class="input-group">
+            <label><span>變頻器效率（%）</span><span id="l1-eff-lbl">97%</span></label>
+            <div class="input-row">
+              <input type="range" id="l1-eff" min="85" max="100" step="1" value="97" data-lab="1">
+              <input type="number" id="l1-eff-num" min="80" max="100" value="97" data-lab="1">
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">原定速全開耗電（100%）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:#B91C1C;">100%</div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">變頻降速後實際輸入耗電（含變頻器損耗）</div>
+            <div class="bar-track"><div class="bar-fill" id="l1-bar" style="width:52.8%; background:#1D4ED8;">52.8%</div></div>
+          </div>
+          <div class="lab-result-box">
+            <div class="lab-result-grid">
+              <div class="res-metric"><div class="res-metric-label">新輸入功率</div><div class="res-metric-val" id="l1-out-p2">26.39 千瓦</div></div>
+              <div class="res-metric"><div class="res-metric-label">實質省電率</div><div class="res-metric-val" id="l1-out-sav">47.2%</div></div>
+            </div>
+            <div class="lab-zh-formula" id="l1-zh"></div>
+          </div>
+        </article>
+
+        <!-- 實驗室 2：功率因數生啤酒實驗室 -->
+        <article class="lab-card green-top">
+          <h3 class="lab-title">實驗室二：生啤酒功率因數與電容補償模擬</h3>
+          <p class="lab-sub">觀察實功（金黃啤酒液）與虛功（白色泡沫）的動態比例，並計算電容容量與銅損降幅。</p>
+          <div class="input-group">
+            <label><span>工廠平均實功負載（千瓦）</span><span id="l2-kw-lbl">400 kW</span></label>
+            <div class="input-row">
+              <input type="range" id="l2-kw" min="50" max="2000" step="10" value="400" data-lab="2">
+              <input type="number" id="l2-kw-num" min="10" max="10000" value="400" data-lab="2">
+            </div>
+          </div>
+          <div class="input-group">
+            <label><span>目前功率因數（0.50 至 0.98）</span><span id="l2-pf1-lbl">0.80</span></label>
+            <div class="input-row">
+              <input type="range" id="l2-pf1" min="50" max="98" step="1" value="80" data-lab="2">
+              <input type="number" id="l2-pf1-num" min="0.50" max="0.99" step="0.01" value="0.80" data-lab="2">
+            </div>
+          </div>
+          <div class="input-group">
+            <label><span>目標改善功率因數（0.80 至 0.99）</span><span id="l2-pf2-lbl">0.95</span></label>
+            <div class="input-row">
+              <input type="range" id="l2-pf2" min="80" max="99" step="1" value="95" data-lab="2">
+              <input type="number" id="l2-pf2-num" min="0.80" max="0.99" step="0.01" value="0.95" data-lab="2">
+            </div>
+          </div>
+          <div class="beer-stage">
+            <svg width="110" height="125" viewBox="0 0 110 125" aria-label="生啤酒功率因數示意圖">
+              <rect x="18" y="15" width="64" height="96" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
+              <path d="M82 32 C98 32, 98 78, 82 78" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+              <rect id="beer-foam" x="21" y="18" width="58" height="24" rx="4" fill="#F8FAFC"/>
+              <rect id="beer-liquid" x="21" y="42" width="58" height="66" rx="4" fill="#D97706"/>
+              <text x="50" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">泡沫虛功</text>
+              <text x="50" y="78" text-anchor="middle" font-size="11" font-weight="900" fill="#FFFFFF">啤酒實功</text>
+            </svg>
+            <div style="font-size:0.88rem; flex:1; min-width:160px;">
+              <div>目前視在功率：<strong id="l2-s1">500.0 千伏安</strong></div>
+              <div>目前落後虛功：<strong id="l2-q1">300.0 千乏</strong></div>
+              <div>改善後視在功率：<strong id="l2-s2">421.1 千伏安</strong></div>
+              <div>線路銅損減少：<strong id="l2-loss" style="color:#15803D;">29.1%</strong></div>
+            </div>
+          </div>
+          <div class="lab-result-box">
+            <div class="lab-result-grid">
+              <div class="res-metric"><div class="res-metric-label">所需電容器容量</div><div class="res-metric-val" id="l2-out-cap">168.5 千乏</div></div>
+              <div class="res-metric"><div class="res-metric-label">釋放變壓器容量</div><div class="res-metric-val" id="l2-out-free">78.9 千伏安</div></div>
+            </div>
+            <div class="lab-zh-formula" id="l2-zh"></div>
+          </div>
+        </article>
+
+        <!-- 實驗室 3：冷凍噸與 COP / kW/RT -->
+        <article class="lab-card green-top">
+          <h3 class="lab-title">實驗室三：冷凍噸與性能係數（熱力搬運模擬）</h3>
+          <p class="lab-sub">換算製冷量、性能係數與每冷凍噸耗電量，評估年運轉電費與碳排。</p>
+          <div class="input-group">
+            <label><span>平均冷房負載（冷凍噸）</span><span id="l3-rt-lbl">250 RT</span></label>
+            <div class="input-row">
+              <input type="range" id="l3-rt" min="20" max="1000" step="10" value="250" data-lab="3">
+              <input type="number" id="l3-rt-num" min="1" max="5000" value="250" data-lab="3">
+            </div>
+          </div>
+          <div class="input-group">
+            <label><span>冰水主機性能係數（COP）</span><span id="l3-cop-lbl">5.5</span></label>
+            <div class="input-row">
+              <input type="range" id="l3-cop" min="25" max="80" step="1" value="55" data-lab="3">
+              <input type="number" id="l3-cop-num" min="1.5" max="10.0" step="0.1" value="5.5" data-lab="3">
+            </div>
+          </div>
+          <div class="input-group">
+            <label><span>年運轉時數（小時）</span><span id="l3-hr-lbl">3000 小時</span></label>
+            <div class="input-row">
+              <input type="range" id="l3-hr" min="500" max="8760" step="100" value="3000" data-lab="3">
+              <input type="number" id="l3-hr-num" min="1" max="8760" value="3000" data-lab="3">
+            </div>
+          </div>
+          <div class="lab-result-box">
+            <div class="lab-result-grid">
+              <div class="res-metric"><div class="res-metric-label">每冷凍噸耗電量</div><div class="res-metric-val" id="l3-out-kwrt">0.639 kW/RT</div></div>
+              <div class="res-metric"><div class="res-metric-label">主機耗電功率</div><div class="res-metric-val" id="l3-out-kw">159.9 千瓦</div></div>
+              <div class="res-metric"><div class="res-metric-label">年總耗電量</div><div class="res-metric-val" id="l3-out-kwh">479,591 度</div></div>
+              <div class="res-metric"><div class="res-metric-label">年排放二氧化碳當量</div><div class="res-metric-val" id="l3-out-co2">236.9 公噸</div></div>
+            </div>
+            <div class="lab-zh-formula" id="l3-zh"></div>
+          </div>
+        </article>
+
+        <!-- 實驗室 4：IPMVP 基準線與非常態調整 -->
+        <article class="lab-card">
+          <h3 class="lab-title">實驗室四：平行宇宙基準線與雙重調整計算器</h3>
+          <p class="lab-sub">模擬氣候產量（例行性）與廠房擴建（非例行性）對真實節能量的影響。</p>
+          <div class="input-group">
+            <label><span>基準期用電量（度）</span></label>
+            <div class="input-row"><input type="number" id="l4-base" value="120000" min="0" style="width:100%;" data-lab="4"></div>
+          </div>
+          <div class="input-group">
+            <label><span>報告期實測用電量（度）</span></label>
+            <div class="input-row"><input type="number" id="l4-rep" value="92000" min="0" style="width:100%;" data-lab="4"></div>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="input-group">
+              <label><span>例行性調整（度，可正負）</span></label>
+              <div class="input-row"><input type="number" id="l4-rout" value="8000" style="width:100%;" data-lab="4"></div>
+            </div>
+            <div class="input-group">
+              <label><span>非例行性調整（度，可正負）</span></label>
+              <div class="input-row"><input type="number" id="l4-nonr" value="-5000" style="width:100%;" data-lab="4"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" id="l4-adj-lbl">調整後基準線：123,000 度</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:#475569;">調整後基準線 100%</div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" id="l4-rep-lbl">報告期實測：92,000 度</div>
+            <div class="bar-track"><div class="bar-fill" id="l4-rep-bar" style="width:74.8%; background:#059669;">74.8%</div></div>
+          </div>
+          <div class="lab-result-box">
+            <div class="lab-result-grid">
+              <div class="res-metric"><div class="res-metric-label">真實淨節能量</div><div class="res-metric-val" id="l4-out-sav">31,000 度</div></div>
+              <div class="res-metric"><div class="res-metric-label">實質節電率</div><div class="res-metric-val" id="l4-out-pct">25.2%</div></div>
+            </div>
+            <div class="lab-zh-formula" id="l4-zh"></div>
+          </div>
+        </article>
+
+        <!-- 實驗室 5：CV(RMSE) 與 NMBE 統計檢定 -->
+        <article class="lab-card">
+          <h3 class="lab-title">實驗室五：CV(RMSE) 與 NMBE 模型統計檢定</h3>
+          <p class="lab-sub">切換月資料（15%／正負5%）或逐時資料（30%／正負10%）即時判讀合格狀態。</p>
+          <div class="input-group">
+            <label><span>資料時間尺度</span></label>
+            <div class="input-row">
+              <select id="l5-scale" style="width:100%;" data-lab="5">
+                <option value="monthly">月資料模型（門檻：變異係數小於 15%，偏差正負 5%）</option>
+                <option value="hourly">逐時資料模型（門檻：變異係數小於 30%，偏差正負 10%）</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="input-group">
+              <label><span>基準期平均用電（度）</span></label>
+              <div class="input-row"><input type="number" id="l5-mean" value="10000" min="1" style="width:100%;" data-lab="5"></div>
+            </div>
+            <div class="input-group">
+              <label><span>模型均方根誤差 RMSE</span></label>
+              <div class="input-row"><input type="number" id="l5-rmse" value="1200" min="0" style="width:100%;" data-lab="5"></div>
+            </div>
+            <div class="input-group">
+              <label><span>殘差總和（可正負）</span></label>
+              <div class="input-row"><input type="number" id="l5-sumerr" value="3300" style="width:100%;" data-lab="5"></div>
+            </div>
+            <div class="input-group">
+              <label><span>自由度（樣本數減變數數）</span></label>
+              <div class="input-row"><input type="number" id="l5-df" value="11" min="1" style="width:100%;" data-lab="5"></div>
+            </div>
+          </div>
+          <div class="lab-result-box">
+            <div class="lab-result-grid">
+              <div class="res-metric"><div class="res-metric-label">均方根誤差變異係數</div><div class="res-metric-val" id="l5-out-cv">12.0%</div><div id="l5-cv-badge"></div></div>
+              <div class="res-metric"><div class="res-metric-label">標準化平均偏差誤差</div><div class="res-metric-val" id="l5-out-nmbe">+3.0%</div><div id="l5-nmbe-badge"></div></div>
+            </div>
+            <div class="lab-zh-formula" id="l5-zh"></div>
+          </div>
+        </article>
+
+        <!-- 實驗室 6：90/10 抽樣數計算器 -->
+        <article class="lab-card green-top">
+          <h3 class="lab-title">實驗室六：民調 90/10 法則與有限母體抽樣數</h3>
+          <p class="lab-sub">計算群組燈具或馬達抽樣驗證之最少抽測台數，兼顧統計公信力與儀表預算。</p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="input-group">
+              <label><span>信賴水準</span></label>
+              <div class="input-row">
+                <select id="l6-z" style="width:100%;" data-lab="6">
+                  <option value="1.645">百分之九十（信賴係數 1.645）</option>
+                  <option value="1.96">百分之九十五（信賴係數 1.960）</option>
+                  <option value="1.282">百分之八十（信賴係數 1.282）</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label><span>允許相對精度（%）</span></label>
+              <div class="input-row"><input type="number" id="l6-p" value="10" min="1" max="50" style="width:100%;" data-lab="6"></div>
+            </div>
+            <div class="input-group">
+              <label><span>變異係數 CV（預設 0.5）</span></label>
+              <div class="input-row"><input type="number" id="l6-cv" value="0.5" min="0.05" max="2.0" step="0.05" style="width:100%;" data-lab="6"></div>
+            </div>
+            <div class="input-group">
+              <label><span>設備母體總數量 N</span></label>
+              <div class="input-row"><input type="number" id="l6-n" value="100" min="1" max="1000000" style="width:100%;" data-lab="6"></div>
+            </div>
+          </div>
+          <div class="lab-result-box">
+            <div class="lab-result-grid">
+              <div class="res-metric"><div class="res-metric-label">無限母體基本樣本數</div><div class="res-metric-val" id="l6-out-n0">68 台</div></div>
+              <div class="res-metric"><div class="res-metric-label">有限母體實際最少抽測</div><div class="res-metric-val" id="l6-out-nfin">41 台</div></div>
+            </div>
+            <div class="lab-zh-formula" id="l6-zh"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：140 題雙模式測驗與弱點診斷 ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-intro">
+        <h2>140 題雙模式測驗系統與四大領域弱點雷達圖</h2>
+        <p>完整收錄基礎計算題 40 題、基礎觀念題 40 題、多重考量綜合題 60 題。計算與綜合題全數提供「一步一步四階段拆解」詳解與語音朗讀，畫面完全隱藏後端稽核出處。</p>
+      </div>
+
+      <div class="quiz-controls">
+        <div class="control-grid">
+          <div class="control-field">
+            <label for="f-unit">主題領域篩選</label>
+            <select id="f-unit">
+              <option value="ALL">全部四大領域（140 題）</option>
+              <option value="冷凍空調與熱力系統">冷凍空調與熱力系統（35 題）</option>
+              <option value="流體機械與馬達變頻">流體機械與馬達變頻（35 題）</option>
+              <option value="電力系統與功率因數">電力系統與功率因數（35 題）</option>
+              <option value="IPMVP驗證選項與統計">IPMVP驗證選項與統計（35 題）</option>
+            </select>
+          </div>
+          <div class="control-field">
+            <label for="f-qtype">題型篩選</label>
+            <select id="f-qtype">
+              <option value="ALL">全部題型（140 題）</option>
+              <option value="基礎計算題">基礎計算題（40 題）</option>
+              <option value="基礎觀念題">基礎觀念題（40 題）</option>
+              <option value="綜合題">綜合題（60 題）</option>
+            </select>
+          </div>
+          <div class="control-field">
+            <label for="f-mode">測驗模式</label>
+            <select id="f-mode">
+              <option value="practice">逐題練習模式（即時看詳解）</option>
+              <option value="exam">計時模擬考模式（交卷出雷達圖）</option>
+            </select>
+          </div>
+          <div class="control-field">
+            <label for="f-count">出題題數</label>
+            <select id="f-count">
+              <option value="10">10 題（快速演練）</option>
+              <option value="20" selected>20 題（標準模擬）</option>
+              <option value="40">40 題（高強度）</option>
+              <option value="140">全部符合條件題目</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn-primary" data-action="start-quiz">開始測驗</button>
+            <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
+          </div>
+          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：140 題</div>
+        </div>
+      </div>
+
+      <div id="quiz-stage"></div>
+    </section>
+
+    <footer class="footer-note">
+      IPMVP 國際績效量測與驗證協定全端學習平台｜支援平板橫向與手機直向自適應・繁體中文語音友善排版
+    </footer>
+  </main>
+
+  <!-- 載入離線／線上雙軌安全資料包（已完全剝離後端稽核欄位） -->
+  <script src="data/ipmvp_bundle.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ==================== 1. 安全資料載入與防崩潰保護 ====================
+    var KNOWLEDGE = (window.IPMVP_KNOWLEDGE && typeof window.IPMVP_KNOWLEDGE === 'object') ? window.IPMVP_KNOWLEDGE : { metaphors: [], warmup_cards: [], infographics: [] };
+    var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : [];
+
+    // 嘗試於 HTTP/HTTPS 環境下動態讀取最新 ipmvp_knowledge.json（含 try/catch 降級）
+    function tryRefreshFromRemote() {
+      if (location.protocol === 'file:') return;
+      fetch('data/ipmvp_knowledge.json')
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (txt) {
+          if (!txt) return;
+          try {
+            var parsed = JSON.parse(txt);
+            if (parsed && Array.isArray(parsed.infographics)) {
+              KNOWLEDGE = parsed;
+              renderInfographics();
+              renderWarmup();
+            }
+          } catch (e) { /* 保留 bundle 降級資料 */ }
+        })
+        .catch(function () { /* 靜默降級 */ });
+    }
+
+    // ==================== 2. 瀏覽器中文語音朗讀 (TTS) ====================
+    function speakZh(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器目前不支援語音朗讀功能。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var clean = String(text || '').replace(/[#*_`]/g, ' ');
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'zh-TW';
+      u.rate = 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ==================== 3. 主題扁平化 SVG 向量插畫工廠 ====================
+    function getTopicSvg(type) {
+      if (type === 'hvac') {
+        return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+          '<rect x="10" y="25" width="76" height="62" rx="10" fill="#14532D"/>' +
+          '<circle cx="48" cy="56" r="21" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="3"/>' +
+          '<path d="M48 39 L48 73 M31 56 L65 56 M36 44 L60 68 M60 44 L36 68" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>' +
+          '<rect x="96" y="18" width="44" height="69" rx="8" fill="#1E3A8A"/>' +
+          '<path d="M104 34 L132 34 M104 48 L132 48 M104 62 L132 62" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M86 42 L96 42 M86 72 L96 72" stroke="#DC2626" stroke-width="4"/>' +
+          '</svg>';
+      }
+      if (type === 'pump') {
+        return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+          '<circle cx="52" cy="58" r="34" fill="#1E3A8A"/>' +
+          '<circle cx="52" cy="58" r="14" fill="#DBEAFE"/>' +
+          '<path d="M52 24 L98 24 L98 42 L78 42" fill="#2563EB"/>' +
+          '<rect x="102" y="28" width="38" height="58" rx="6" fill="#0F172A"/>' +
+          '<rect x="108" y="36" width="26" height="16" rx="3" fill="#22C55E"/>' +
+          '<text x="121" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#0F172A">48Hz</text>' +
+          '<circle cx="121" cy="68" r="7" fill="#FDE047"/>' +
+          '</svg>';
+      }
+      if (type === 'power') {
+        return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+          '<polygon points="18,92 128,92 128,22" fill="#DCFCE7" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>' +
+          '<path d="M18 92 L128 92" stroke="#D97706" stroke-width="5"/>' +
+          '<path d="M128 92 L128 22" stroke="#64748B" stroke-width="5"/>' +
+          '<path d="M62 20 L48 50 L62 50 L52 78 L80 42 L64 42 Z" fill="#DC2626"/>' +
+          '</svg>';
+      }
+      return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+        '<rect x="12" y="16" width="126" height="78" rx="10" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="3"/>' +
+        '<path d="M24 76 L54 44 L86 58 L124 28" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-dasharray="6,4"/>' +
+        '<path d="M24 76 L54 58 L86 72 L124 52" fill="none" stroke="#16A34A" stroke-width="4"/>' +
+        '<circle cx="124" cy="28" r="5" fill="#DC2626"/>' +
+        '<circle cx="124" cy="52" r="5" fill="#16A34A"/>' +
+        '</svg>';
+    }
+
+    // ==================== 4. 渲染四大主題三段式標準資訊圖表 ====================
+    function renderInfographics() {
+      var mount = document.getElementById('infographics-mount');
+      if (!mount) return;
+      var html = '';
+      var boards = KNOWLEDGE.infographics || [];
+
+      for (var i = 0; i < boards.length; i++) {
+        var b = boards[i];
+        var rowsHtml = '';
+        for (var r = 0; r < b.rows.length; r++) {
+          var row = b.rows[r];
+          rowsHtml += '<tr>' +
+            '<td data-label="核心主題"><div class="topic-cell-flex"><span class="num-circle">' + row.num + '</span><span>' + escHtml(row.topic) + '</span></div></td>' +
+            '<td data-label="白話原理拆解">' + escHtml(row.plain) + '</td>' +
+            '<td data-label="標準公式與判準">' + escHtml(row.formula) + '</td>' +
+            '<td data-label="關鍵指標">' + escHtml(row.kpi) + '<div><span class="big-metric-box">' + escHtml(row.highlight) + '</span></div></td>' +
+            '<td data-label="量化節能效益">' + escHtml(row.benefit) + '</td>' +
+            '</tr>';
+        }
+
+        html += '<article class="infographic-board" style="--header-accent:' + escHtml(b.header_color) + ';">' +
+          '<div class="info-banner-top">' +
+            '<div class="info-banner-text">' +
+              '<span class="red-pill">' + escHtml(b.badge_red) + '</span>' +
+              '<h3 class="info-banner-title">' + escHtml(b.title) + '</h3>' +
+              '<button class="tts-btn" data-action="speak-board" data-idx="' + i + '">語音朗讀本圖解重點</button>' +
+            '</div>' +
+            '<div class="info-banner-svg">' + getTopicSvg(b.svg_type) + '</div>' +
+          '</div>' +
+          '<div class="matrix-wrapper">' +
+            '<table class="matrix-table">' +
+              '<thead><tr>' +
+                '<th style="width:17%;">核心主題</th>' +
+                '<th style="width:21%;">白話原理拆解</th>' +
+                '<th style="width:24%;">標準公式與判準</th>' +
+                '<th style="width:19%;">關鍵指標</th>' +
+                '<th style="width:19%;">量化節能效益</th>' +
+              '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="info-banner-bottom">' +
+            '<div class="ratio-visual-box">' +
+              '<h4 class="ratio-title">' + escHtml(b.ratio_box.title) + '</h4>' +
+              '<div class="bar-row">' +
+                '<div class="bar-label">' + escHtml(b.ratio_box.left_label) + '</div>' +
+                '<div class="bar-track"><div class="bar-fill" style="width:' + b.ratio_box.left_pct + '%; background:' + escHtml(b.ratio_box.left_color) + ';">' + b.ratio_box.left_pct + '%</div></div>' +
+              '</div>' +
+              '<div class="bar-row" style="margin-bottom:0;">' +
+                '<div class="bar-label">' + escHtml(b.ratio_box.right_label) + '</div>' +
+                '<div class="bar-track"><div class="bar-fill" style="width:' + b.ratio_box.right_pct + '%; background:' + escHtml(b.ratio_box.right_color) + ';">' + b.ratio_box.right_pct + '%</div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="warning-banner-box">' +
+              '<div class="excl-circle" aria-hidden="true">!</div>' +
+              '<div>' +
+                '<h4 class="warning-title">' + escHtml(b.warning_box.title) + '</h4>' +
+                '<p class="warning-text">' + escHtml(b.warning_box.text) + '</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+      mount.innerHTML = html;
+    }
+
+    // ==================== 5. 渲染暖身艙與五大生活化比喻 ====================
+    function renderWarmup() {
+      var wMount = document.getElementById('warmup-mount');
+      var mMount = document.getElementById('metaphors-mount');
+      if (wMount) {
+        wMount.innerHTML = (KNOWLEDGE.warmup_cards || []).map(function (c, idx) {
+          return '<article class="card">' +
+            '<div class="card-header-flex">' +
+              '<div><span class="tag-blue">' + escHtml(c.badge) + '</span><h4 style="margin:6px 0 0; font-size:1.1rem;">' + escHtml(c.title) + '</h4></div>' +
+              '<button class="tts-btn" data-action="speak-warmup" data-idx="' + idx + '">朗讀</button>' +
+            '</div>' +
+            '<p style="margin:0; color:var(--slate-700);">' + escHtml(c.body) + '</p>' +
+            '<div class="formula-box">' + escHtml(c.formula) + '</div>' +
+          '</article>';
+        }).join('');
+      }
+      if (mMount) {
+        mMount.innerHTML = (KNOWLEDGE.metaphors || []).map(function (m, idx) {
+          return '<article class="card">' +
+            '<div class="card-header-flex">' +
+              '<div><span class="tag-green">' + escHtml(m.tag) + '</span> <span class="tag-blue">' + escHtml(m.domain) + '</span>' +
+              '<h4 style="margin:6px 0 0; font-size:1.1rem;">' + escHtml(m.title) + '</h4></div>' +
+              '<button class="tts-btn" data-action="speak-metaphor" data-idx="' + idx + '">朗讀</button>' +
+            '</div>' +
+            '<p style="margin:0 0 8px;"><strong>核心觀念：</strong>' + escHtml(m.concept) + '</p>' +
+            '<p style="margin:0; color:var(--slate-700);"><strong>生活比喻：</strong>' + escHtml(m.analogy) + '</p>' +
+            '<div class="formula-box">' + escHtml(m.formula_zh) + '</div>' +
+            '<div class="key-kpi-highlight">必背關鍵數值：' + escHtml(m.key_value) + '</div>' +
+          '</article>';
+        }).join('');
+      }
+    }
+
+    // ==================== 6. 六大互動公式實驗室（含防呆機制） ====================
+    function clamp(val, min, max, fallback) {
+      var n = Number(val);
+      if (!isFinite(n)) return fallback;
+      if (n < min) return min;
+      if (n > max) return max;
+      return n;
+    }
+
+    function updateLab1(sourceId) {
+      var p1 = clamp(sourceId === 'l1-p1-num' ? document.getElementById('l1-p1-num').value : document.getElementById('l1-p1').value, 1, 5000, 50);
+      var f2 = clamp(sourceId === 'l1-f2-num' ? document.getElementById('l1-f2-num').value : document.getElementById('l1-f2').value, 15, 60, 48);
+      var eff = clamp(sourceId === 'l1-eff-num' ? document.getElementById('l1-eff-num').value : document.getElementById('l1-eff').value, 80, 100, 97);
+
+      document.getElementById('l1-p1').value = Math.min(500, p1);
+      document.getElementById('l1-p1-num').value = p1;
+      document.getElementById('l1-f2').value = f2;
+      document.getElementById('l1-f2-num').value = f2;
+      document.getElementById('l1-eff').value = eff;
+      document.getElementById('l1-eff-num').value = eff;
+
+      document.getElementById('l1-p1-lbl').textContent = p1 + ' kW';
+      document.getElementById('l1-f2-lbl').textContent = f2 + ' Hz';
+      document.getElementById('l1-eff-lbl').textContent = eff + '%';
+
+      var ratio = f2 / 60;
+      var idealP2 = p1 * Math.pow(ratio, 3);
+      var actualP2 = idealP2 / (eff / 100);
+      var pctRemain = Math.min(100, (actualP2 / p1) * 100);
+      var savPct = ((p1 - actualP2) / p1) * 100;
+
+      document.getElementById('l1-bar').style.width = Math.max(8, pctRemain).toFixed(1) + '%';
+      document.getElementById('l1-bar').textContent = pctRemain.toFixed(1) + '%';
+      document.getElementById('l1-out-p2').textContent = actualP2.toFixed(2) + ' 千瓦';
+      document.getElementById('l1-out-sav').textContent = (savPct >= 0 ? savPct.toFixed(1) + '%' : '增耗 ' + Math.abs(savPct).toFixed(1) + '%');
+      document.getElementById('l1-zh').textContent =
+        '中文推演：' + p1 + ' 千瓦 乘以 括號 ' + f2 + ' 除以 60 括號的立方 除以 百分之 ' + eff + ' 等於 ' + actualP2.toFixed(2) + ' 千瓦。';
+    }
+
+    function updateLab2(sourceId) {
+      var kw = clamp(sourceId === 'l2-kw-num' ? document.getElementById('l2-kw-num').value : document.getElementById('l2-kw').value, 10, 10000, 400);
+      var pf1 = sourceId === 'l2-pf1-num'
+        ? clamp(document.getElementById('l2-pf1-num').value, 0.50, 0.99, 0.80)
+        : clamp(Number(document.getElementById('l2-pf1').value) / 100, 0.50, 0.99, 0.80);
+      var pf2 = sourceId === 'l2-pf2-num'
+        ? clamp(document.getElementById('l2-pf2-num').value, 0.50, 0.99, 0.95)
+        : clamp(Number(document.getElementById('l2-pf2').value) / 100, 0.50, 0.99, 0.95);
+      if (pf2 < pf1) pf2 = pf1;
+
+      document.getElementById('l2-kw').value = Math.min(2000, kw);
+      document.getElementById('l2-kw-num').value = kw;
+      document.getElementById('l2-pf1').value = Math.round(pf1 * 100);
+      document.getElementById('l2-pf1-num').value = pf1.toFixed(2);
+      document.getElementById('l2-pf2').value = Math.round(pf2 * 100);
+      document.getElementById('l2-pf2-num').value = pf2.toFixed(2);
+
+      document.getElementById('l2-kw-lbl').textContent = kw + ' kW';
+      document.getElementById('l2-pf1-lbl').textContent = pf1.toFixed(2);
+      document.getElementById('l2-pf2-lbl').textContent = pf2.toFixed(2);
+
+      var s1 = kw / pf1;
+      var q1 = Math.sqrt(Math.max(0, s1 * s1 - kw * kw));
+      var s2 = kw / pf2;
+      var tan1 = Math.tan(Math.acos(pf1));
+      var tan2 = Math.tan(Math.acos(pf2));
+      var cap = Math.max(0, kw * (tan1 - tan2));
+      var lossRed = (1 - Math.pow(pf1 / pf2, 2)) * 100;
+      var freeKva = Math.max(0, s1 - s2);
+
+      // 連動生啤酒杯高度（杯內總高 90px）
+      var liqH = Math.round(90 * pf1);
+      var foamH = 90 - liqH;
+      document.getElementById('beer-foam').setAttribute('height', String(Math.max(4, foamH)));
+      document.getElementById('beer-liquid').setAttribute('y', String(18 + foamH));
+      document.getElementById('beer-liquid').setAttribute('height', String(Math.max(10, liqH)));
+
+      document.getElementById('l2-s1').textContent = s1.toFixed(1) + ' 千伏安';
+      document.getElementById('l2-q1').textContent = q1.toFixed(1) + ' 千乏';
+      document.getElementById('l2-s2').textContent = s2.toFixed(1) + ' 千伏安';
+      document.getElementById('l2-loss').textContent = lossRed.toFixed(1) + '%';
+      document.getElementById('l2-out-cap').textContent = cap.toFixed(1) + ' 千乏';
+      document.getElementById('l2-out-free').textContent = freeKva.toFixed(1) + ' 千伏安';
+      document.getElementById('l2-zh').textContent =
+        '中文推演：所需電容 等於 ' + kw + ' 乘以 括號 ' + tan1.toFixed(3) + ' 減 ' + tan2.toFixed(3) + ' 括號 等於 ' + cap.toFixed(1) + ' 千乏。';
+    }
+
+    function updateLab3(sourceId) {
+      var rt = clamp(sourceId === 'l3-rt-num' ? document.getElementById('l3-rt-num').value : document.getElementById('l3-rt').value, 1, 5000, 250);
+      var cop = sourceId === 'l3-cop-num'
+        ? clamp(document.getElementById('l3-cop-num').value, 1.5, 10.0, 5.5)
+        : clamp(Number(document.getElementById('l3-cop').value) / 10, 1.5, 10.0, 5.5);
+      var hr = clamp(sourceId === 'l3-hr-num' ? document.getElementById('l3-hr-num').value : document.getElementById('l3-hr').value, 1, 8760, 3000);
+
+      document.getElementById('l3-rt').value = Math.min(1000, rt);
+      document.getElementById('l3-rt-num').value = rt;
+      document.getElementById('l3-cop').value = Math.round(cop * 10);
+      document.getElementById('l3-cop-num').value = cop.toFixed(1);
+      document.getElementById('l3-hr').value = hr;
+      document.getElementById('l3-hr-num').value = hr;
+
+      document.getElementById('l3-rt-lbl').textContent = rt + ' RT';
+      document.getElementById('l3-cop-lbl').textContent = cop.toFixed(1);
+      document.getElementById('l3-hr-lbl').textContent = hr + ' 小時';
+
+      var kwrt = 3.517 / cop;
+      var kw = rt * kwrt;
+      var kwh = kw * hr;
+      var tco2 = kwh * 0.494 / 1000;
+
+      document.getElementById('l3-out-kwrt').textContent = kwrt.toFixed(3) + ' kW/RT';
+      document.getElementById('l3-out-kw').textContent = kw.toFixed(1) + ' 千瓦';
+      document.getElementById('l3-out-kwh').textContent = Math.round(kwh).toLocaleString() + ' 度';
+      document.getElementById('l3-out-co2').textContent = tco2.toFixed(1) + ' 公噸';
+      document.getElementById('l3-zh').textContent =
+        '中文推演：每冷凍噸耗電 等於 三點五一七 除以 ' + cop.toFixed(1) + ' 等於 ' + kwrt.toFixed(3) + ' 千瓦；乘以 ' + rt + ' 冷凍噸再乘以 ' + hr + ' 小時等於 ' + Math.round(kwh).toLocaleString() + ' 度。';
+    }
+
+    function updateLab4() {
+      var base = clamp(document.getElementById('l4-base').value, 0, 1e9, 120000);
+      var rep = clamp(document.getElementById('l4-rep').value, 0, 1e9, 92000);
+      var rout = clamp(document.getElementById('l4-rout').value, -1e9, 1e9, 0);
+      var nonr = clamp(document.getElementById('l4-nonr').value, -1e9, 1e9, 0);
+
+      var adj = base + rout + nonr;
+      var sav = adj - rep;
+      var pct = adj > 0 ? (sav / adj) * 100 : 0;
+      var repBarPct = adj > 0 ? Math.max(5, Math.min(100, (rep / adj) * 100)) : 50;
+
+      document.getElementById('l4-adj-lbl').textContent = '調整後基準線：' + Math.round(adj).toLocaleString() + ' 度';
+      document.getElementById('l4-rep-lbl').textContent = '報告期實測：' + Math.round(rep).toLocaleString() + ' 度';
+      document.getElementById('l4-rep-bar').style.width = repBarPct.toFixed(1) + '%';
+      document.getElementById('l4-rep-bar').textContent = repBarPct.toFixed(1) + '%';
+
+      document.getElementById('l4-out-sav').textContent = Math.round(sav).toLocaleString() + ' 度';
+      document.getElementById('l4-out-pct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('l4-zh').textContent =
+        '中文推演：調整後基準線 等於 ' + Math.round(base).toLocaleString() + ' 加 ' + Math.round(rout).toLocaleString() + ' 加 ' + Math.round(nonr).toLocaleString() + ' 等於 ' + Math.round(adj).toLocaleString() + ' 度；減報告期 ' + Math.round(rep).toLocaleString() + ' 度等於淨節電 ' + Math.round(sav).toLocaleString() + ' 度。';
+    }
+
+    function updateLab5() {
+      var scale = document.getElementById('l5-scale').value;
+      var mean = clamp(document.getElementById('l5-mean').value, 1, 1e9, 10000);
+      var rmse = clamp(document.getElementById('l5-rmse').value, 0, 1e9, 1200);
+      var sumerr = clamp(document.getElementById('l5-sumerr').value, -1e9, 1e9, 3300);
+      var df = clamp(document.getElementById('l5-df').value, 1, 100000, 11);
+
+      var cv = (rmse / mean) * 100;
+      var nmbe = (sumerr / (df * mean)) * 100;
+
+      var cvLim = scale === 'monthly' ? 15 : 30;
+      var nmbeLim = scale === 'monthly' ? 5 : 10;
+      var cvOk = cv < cvLim;
+      var nmbeOk = Math.abs(nmbe) <= nmbeLim;
+
+      document.getElementById('l5-out-cv').textContent = cv.toFixed(2) + '%';
+      document.getElementById('l5-out-nmbe').textContent = (nmbe >= 0 ? '+' : '') + nmbe.toFixed(2) + '%';
+      document.getElementById('l5-cv-badge').innerHTML = cvOk
+        ? '<span class="status-pass">合格（小於 ' + cvLim + '%）</span>'
+        : '<span class="status-fail">超標（門檻 ' + cvLim + '%）</span>';
+      document.getElementById('l5-nmbe-badge').innerHTML = nmbeOk
+        ? '<span class="status-pass">合格（正負 ' + nmbeLim + '% 內）</span>'
+        : '<span class="status-fail">超標（門檻正負 ' + nmbeLim + '%）</span>';
+      document.getElementById('l5-zh').textContent =
+        '中文推演：均方根誤差變異係數 等於 ' + rmse + ' 除以 ' + mean + ' 乘以百分之百；標準化平均偏差誤差 等於 ' + sumerr + ' 除以 括號 ' + df + ' 乘以 ' + mean + ' 括號 乘以百分之百。';
+    }
+
+    function updateLab6() {
+      var z = clamp(document.getElementById('l6-z').value, 1.0, 3.0, 1.645);
+      var pPct = clamp(document.getElementById('l6-p').value, 1, 50, 10);
+      var cv = clamp(document.getElementById('l6-cv').value, 0.05, 2.0, 0.5);
+      var N = clamp(document.getElementById('l6-n').value, 1, 1e7, 100);
+
+      var p = pPct / 100;
+      var n0Raw = Math.pow((z * cv) / p, 2);
+      var n0 = Math.ceil(n0Raw);
+      var nFinRaw = (n0Raw * N) / (n0Raw + N);
+      var nFin = Math.min(N, Math.ceil(nFinRaw));
+
+      document.getElementById('l6-out-n0').textContent = n0 + ' 台';
+      document.getElementById('l6-out-nfin').textContent = nFin + ' 台';
+      document.getElementById('l6-zh').textContent =
+        '中文推演：無限母體樣本數 等於 括號 ' + z + ' 乘以 ' + cv + ' 除以 百分之 ' + pPct + ' 括號的平方（約 ' + n0Raw.toFixed(2) + '）；有限母體修正後至少需抽測 ' + nFin + ' 台。';
+    }
+
+    // ==================== 7. 140 題雙模式測驗與 SVG 弱點雷達圖 ====================
+    var quizState = {
+      active: false,
+      mode: 'practice',
+      list: [],
+      idx: 0,
+      answers: {},
+      startTime: 0,
+      timerId: null,
+      finished: false
+    };
+
+    function getFilteredQuestions() {
+      var unit = document.getElementById('f-unit').value;
+      var qtype = document.getElementById('f-qtype').value;
+      return QUESTIONS.filter(function (q) {
+        if (unit !== 'ALL' && q.unit !== unit) return false;
+        if (qtype !== 'ALL' && q.qtype !== qtype) return false;
+        return true;
+      });
+    }
+
+    function updatePoolInfo() {
+      var pool = getFilteredQuestions();
+      var el = document.getElementById('quiz-pool-info');
+      if (el) el.textContent = '符合條件題數：' + pool.length + ' 題';
+    }
+
+    function shuffle(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      if (quizState.timerId) clearInterval(quizState.timerId);
+      var pool = getFilteredQuestions();
+      if (pool.length === 0) {
+        document.getElementById('quiz-stage').innerHTML = '<div class="card">目前篩選條件無符合題目，請放寬條件。</div>';
+        return;
+      }
+      var countVal = Number(document.getElementById('f-count').value) || 20;
+      var mode = document.getElementById('f-mode').value;
+      var selected = countVal >= pool.length ? pool.slice() : shuffle(pool).slice(0, countVal);
+
+      quizState = {
+        active: true,
+        mode: mode,
+        list: selected,
+        idx: 0,
+        answers: {},
+        startTime: Date.now(),
+        timerId: null,
+        finished: false
+      };
+
+      if (mode === 'exam') {
+        quizState.timerId = setInterval(updateTimerBadge, 1000);
+      }
+      renderQuizQuestion();
+    }
+
+    function updateTimerBadge() {
+      var el = document.getElementById('quiz-timer');
+      if (!el || quizState.finished) return;
+      var sec = Math.floor((Date.now() - quizState.startTime) / 1000);
+      var mm = String(Math.floor(sec / 60)).padStart(2, '0');
+      var ss = String(sec % 60).padStart(2, '0');
+      el.textContent = '計時 ' + mm + ':' + ss;
+    }
+
+    function formatOneByOne(text) {
+      var safe = escHtml(text);
+      return safe
+        .replace(/步驟一：/g, '<div style="margin-top:6px;"><span class="step-badge">步驟一</span>')
+        .replace(/步驟二：/g, '</div><div style="margin-top:6px;"><span class="step-badge">步驟二</span>')
+        .replace(/步驟三：/g, '</div><div style="margin-top:6px;"><span class="step-badge">步驟三</span>')
+        .replace(/步驟四：/g, '</div><div style="margin-top:6px;"><span class="step-badge">步驟四</span>') +
+        (safe.indexOf('步驟一：') !== -1 ? '</div>' : '');
+    }
+
+    function renderQuizQuestion() {
+      var stage = document.getElementById('quiz-stage');
+      var q = quizState.list[quizState.idx];
+      if (!q) return;
+      var userAns = quizState.answers[q.id];
+      var showExp = (quizState.mode === 'practice' && !!userAns);
+
+      var opts = [
+        { k: 'A', t: q.optionA },
+        { k: 'B', t: q.optionB },
+        { k: 'C', t: q.optionC },
+        { k: 'D', t: q.optionD }
+      ];
+
+      var optsHtml = opts.map(function (o) {
+        var cls = 'option-btn';
+        if (showExp) {
+          if (o.k === q.answer) cls += ' correct';
+          else if (o.k === userAns && o.k !== q.answer) cls += ' wrong';
+        } else if (userAns === o.k) {
+          cls += ' selected';
+        }
+        return '<button class="' + cls + '" data-action="choose-opt" data-opt="' + o.k + '">(' + o.k + ') ' + escHtml(o.t) + '</button>';
+      }).join('');
+
+      var expHtml = '';
+      if (showExp) {
+        var isRight = userAns === q.answer;
+        expHtml = '<div class="explanation-panel">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+            '<strong>' + (isRight ? '答對了！' : '答錯了，正確答案為 (' + q.answer + ')') + '</strong>' +
+            '<button class="tts-btn" data-action="speak-exp">語音朗讀詳解</button>' +
+          '</div>' +
+          '<div>' + formatOneByOne(q.explanation) + '</div>' +
+          (q.note ? '<div style="margin-top:8px;"><span class="tag-green">' + escHtml(q.note) + '</span></div>' : '') +
+        '</div>';
+      }
+
+      var answeredCount = Object.keys(quizState.answers).length;
+      stage.innerHTML = '<div class="quiz-card">' +
+        '<div class="quiz-meta-bar">' +
+          '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">' +
+            '<span class="tag-blue">' + escHtml(q.id) + '</span>' +
+            '<span class="tag-green">' + escHtml(q.unit) + '</span>' +
+            '<span class="red-pill">' + escHtml(q.qtype) + '</span>' +
+            '<span class="tag-blue">難度：' + escHtml(q.difficulty) + '</span>' +
+          '</div>' +
+          '<div style="display:flex; gap:10px; align-items:center;">' +
+            (quizState.mode === 'exam' ? '<span class="tag-green" id="quiz-timer">計時 00:00</span>' : '') +
+            '<strong>第 ' + (quizState.idx + 1) + ' / ' + quizState.list.length + ' 題（已作答 ' + answeredCount + ' 題）</strong>' +
+            '<button class="tts-btn" data-action="speak-q">朗讀題目</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="question-stem">' + escHtml(q.question) + '</div>' +
+        '<div class="option-list">' + optsHtml + '</div>' +
+        expHtml +
+        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:18px;">' +
+          '<button class="btn-secondary" data-action="prev-q"' + (quizState.idx === 0 ? ' disabled' : '') + '>上一題</button>' +
+          '<div style="display:flex; gap:10px;">' +
+            (quizState.idx < quizState.list.length - 1
+              ? '<button class="btn-primary" data-action="next-q">下一題</button>'
+              : '') +
+            '<button class="btn-primary" style="background:var(--blue-dark);" data-action="finish-quiz">交卷並查看弱點雷達圖</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+      if (quizState.mode === 'exam') updateTimerBadge();
+    }
+
+    function buildRadarSvg(domainStats) {
+      // 四軸：上(冷凍空調)、右(流體機械)、下(電力系統)、左(IPMVP統計)
+      var cx = 160, cy = 150, maxR = 100;
+      var axes = [
+        { name: '冷凍空調與熱力系統', short: '冷凍空調', dx: 0, dy: -1, tx: 160, ty: 26, anchor: 'middle' },
+        { name: '流體機械與馬達變頻', short: '流體馬達', dx: 1, dy: 0, tx: 274, ty: 154, anchor: 'start' },
+        { name: '電力系統與功率因數', short: '電力功因', dx: 0, dy: 1, tx: 160, ty: 282, anchor: 'middle' },
+        { name: 'IPMVP驗證選項與統計', short: '驗證統計', dx: -1, dy: 0, tx: 46, ty: 154, anchor: 'end' }
+      ];
+
+      var gridPolys = [0.25, 0.5, 0.75, 1.0].map(function (lv) {
+        var pts = axes.map(function (a) { return (cx + a.dx * maxR * lv) + ',' + (cy + a.dy * maxR * lv); }).join(' ');
+        return '<polygon points="' + pts + '" fill="none" stroke="#CBD5E1" stroke-width="1"/>';
+      }).join('');
+
+      var dataPts = axes.map(function (a) {
+        var st = domainStats[a.name] || { total: 0, correct: 0 };
+        var ratio = st.total > 0 ? (st.correct / st.total) : 0;
+        return (cx + a.dx * maxR * ratio).toFixed(1) + ',' + (cy + a.dy * maxR * ratio).toFixed(1);
+      }).join(' ');
+
+      var labels = axes.map(function (a) {
+        var st = domainStats[a.name] || { total: 0, correct: 0 };
+        var pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) + '%' : '未測';
+        return '<text x="' + a.tx + '" y="' + a.ty + '" text-anchor="' + a.anchor + '" font-size="12" font-weight="800" fill="#0F172A">' + a.short + ' (' + pct + ')</text>';
+      }).join('');
+
+      return '<svg width="340" height="300" viewBox="0 0 340 300" aria-label="四大主題弱點診斷雷達圖">' +
+        gridPolys +
+        '<line x1="160" y1="50" x2="160" y2="250" stroke="#94A3B8" stroke-width="1"/>' +
+        '<line x1="60" y1="150" x2="260" y2="150" stroke="#94A3B8" stroke-width="1"/>' +
+        '<polygon points="' + dataPts + '" fill="rgba(22, 163, 74, 0.28)" stroke="#14532D" stroke-width="3"/>' +
+        labels +
+      '</svg>';
+    }
+
+    function finishQuiz() {
+      if (quizState.timerId) clearInterval(quizState.timerId);
+      quizState.finished = true;
+      var total = quizState.list.length;
+      var correct = 0;
+      var domainStats = {};
+      var reviewHtml = '';
+
+      for (var i = 0; i < total; i++) {
+        var q = quizState.list[i];
+        var ua = quizState.answers[q.id] || '未作答';
+        var ok = ua === q.answer;
+        if (ok) correct++;
+        if (!domainStats[q.unit]) domainStats[q.unit] = { total: 0, correct: 0 };
+        domainStats[q.unit].total++;
+        if (ok) domainStats[q.unit].correct++;
+
+        reviewHtml += '<div class="card" style="margin-bottom:14px; border-left:5px solid ' + (ok ? '#16A34A' : '#DC2626') + ';">' +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:8px;">' +
+            '<div><span class="tag-blue">' + escHtml(q.id) + '</span> <span class="tag-green">' + escHtml(q.unit) + '</span> <span class="red-pill">' + escHtml(q.qtype) + '</span></div>' +
+            '<strong style="color:' + (ok ? '#15803D' : '#DC2626') + ';">你的答案：' + escHtml(ua) + '｜正確答案：' + escHtml(q.answer) + '</strong>' +
+          '</div>' +
+          '<div style="font-weight:700; margin-bottom:8px;">' + escHtml(q.question) + '</div>' +
+          '<div class="explanation-panel" style="margin-top:8px;">' + formatOneByOne(q.explanation) + '</div>' +
+        '</div>';
+      }
+
+      var score = total > 0 ? Math.round((correct / total) * 100) : 0;
+      var elapsed = Math.floor((Date.now() - quizState.startTime) / 1000);
+      var stage = document.getElementById('quiz-stage');
+      stage.innerHTML = '<div class="card" style="margin-bottom:22px;">' +
+        '<h3 style="margin:0 0 12px; font-size:1.35rem;">測驗結算與四大領域弱點雷達圖</h3>' +
+        '<div class="radar-wrap">' +
+          buildRadarSvg(domainStats) +
+          '<div style="flex:1; min-width:220px;">' +
+            '<div style="font-size:2.4rem; font-weight:900; color:' + (score >= 80 ? '#15803D' : '#DC2626') + ';">' + score + ' 分</div>' +
+            '<p style="margin:4px 0;">答對題數：<strong>' + correct + ' / ' + total + ' 題</strong>｜作答耗時：<strong>' + elapsed + ' 秒</strong></p>' +
+            '<p style="margin:4px 0; color:var(--slate-700);">' + (score >= 80 ? '表現優異！已達高標準驗證熟練度。' : '建議針對雷達圖得分較低的領域，回頭檢視一頁式圖解並重做錯題。') + '</p>' +
+            '<button class="btn-primary" style="margin-top:10px;" data-action="start-quiz">重新抽題再測一次</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<h3 style="margin:0 0 12px;">逐題 ONE BY ONE 逐步驟詳解清單</h3>' +
+      reviewHtml;
+    }
+
+    function escHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 8. 全域 data-* 事件委派（防崩潰鐵律） ====================
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-action]');
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+
+      if (action === 'switch-tab') {
+        var targetId = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        var panel = document.getElementById(targetId);
+        if (panel) panel.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'speak-board') {
+        var b = (KNOWLEDGE.infographics || [])[Number(btn.getAttribute('data-idx'))];
+        if (b) {
+          var txt = b.title + '。' + b.rows.map(function (r) { return '第' + r.num + '點，' + r.topic + '，' + r.plain + '公式：' + r.formula + '。'; }).join('') + '警示：' + b.warning_box.text;
+          speakZh(txt);
+        }
+      } else if (action === 'speak-warmup') {
+        var w = (KNOWLEDGE.warmup_cards || [])[Number(btn.getAttribute('data-idx'))];
+        if (w) speakZh(w.title + '。' + w.body + '公式：' + w.formula);
+      } else if (action === 'speak-metaphor') {
+        var m = (KNOWLEDGE.metaphors || [])[Number(btn.getAttribute('data-idx'))];
+        if (m) speakZh(m.title + '。' + m.concept + m.analogy + '公式：' + m.formula_zh);
+      } else if (action === 'start-quiz') {
+        startQuiz();
+      } else if (action === 'reset-quiz') {
+        document.getElementById('f-unit').value = 'ALL';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'practice';
+        document.getElementById('f-count').value = '20';
+        updatePoolInfo();
+      } else if (action === 'choose-opt') {
+        var q = quizState.list[quizState.idx];
+        if (!q || quizState.finished) return;
+        quizState.answers[q.id] = btn.getAttribute('data-opt');
+        renderQuizQuestion();
+      } else if (action === 'prev-q') {
+        if (quizState.idx > 0) { quizState.idx--; renderQuizQuestion(); }
+      } else if (action === 'next-q') {
+        if (quizState.idx < quizState.list.length - 1) { quizState.idx++; renderQuizQuestion(); }
+      } else if (action === 'finish-quiz') {
+        finishQuiz();
+      } else if (action === 'speak-q') {
+        var cq = quizState.list[quizState.idx];
+        if (cq) speakZh(cq.question + '。選項 A：' + cq.optionA + '。選項 B：' + cq.optionB + '。選項 C：' + cq.optionC + '。選項 D：' + cq.optionD);
+      } else if (action === 'speak-exp') {
+        var eq = quizState.list[quizState.idx];
+        if (eq) speakZh(eq.explanation);
+      }
+    });
+
+    document.addEventListener('input', function (ev) {
+      var lab = ev.target.getAttribute('data-lab');
+      if (lab === '1') updateLab1(ev.target.id);
+      else if (lab === '2') updateLab2(ev.target.id);
+      else if (lab === '3') updateLab3(ev.target.id);
+      else if (lab === '4') updateLab4();
+      else if (lab === '5') updateLab5();
+      else if (lab === '6') updateLab6();
+    });
+
+    document.addEventListener('change', function (ev) {
+      if (ev.target.id === 'f-unit' || ev.target.id === 'f-qtype') {
+        updatePoolInfo();
+      }
+      var lab = ev.target.getAttribute('data-lab');
+      if (lab === '5') updateLab5();
+      else if (lab === '6') updateLab6();
+    });
+
+    // ==================== 9. 系統啟動初始化 ====================
+    document.getElementById('header-q-count').textContent = '題庫共 ' + QUESTIONS.length + ' 題';
+    renderInfographics();
+    renderWarmup();
+    updateLab1();
+    updateLab2();
+    updateLab3();
+    updateLab4();
+    updateLab5();
+    updateLab6();
+    updatePoolInfo();
+    tryRefreshFromRemote();
+  })();
+  </script>
+</body>
+</html>
