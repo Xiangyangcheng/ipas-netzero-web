@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPMVP 九大課程・九大實驗室・575題旗艦實戰平台</title>
+  <title>IPMVP 九大課程・九大實驗室・595題旗艦實戰平台</title>
   <style>
     :root {
       --green-dark: #14532D;
@@ -1066,7 +1066,7 @@
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・575 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・595 題實戰</span>
         </h1>
         <div class="header-stats">
           <span class="stat-chip">九大課程大綱</span>
@@ -1079,7 +1079,7 @@
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（65 詞條）</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">575 題雙模式測驗與弱點診斷</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">595 題雙模式測驗與弱點診斷</button>
         <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
         <a class="nav-btn" href="calculator.html" style="text-decoration:none;">基準線檢定計算機</a>
       </nav>
@@ -1087,8 +1087,61 @@
   </header>
 
   <main class="main-container">
-    <!-- ==================== 分頁 1：首頁核心價值引擎 ＋ 三層治理閉環 ＋ 六大主題一頁式圖解看板 ==================== -->
+    <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
     <section id="tab-infographics" class="tab-panel active">
+      <!-- 核心概念與考點拆解：四大核心模組（六大原則・雙重調整・選項決策樹・統計門檻） -->
+      <article class="infographic-board" style="--header-accent:#0F172A; border-color:#1D4ED8;">
+        <div class="info-banner-top" style="background:linear-gradient(90deg, #EFF6FF 0%, #F0FDF4 100%);">
+          <div class="info-banner-text">
+            <span class="red-pill">核心概念與考點拆解・四大必考模組</span>
+            <h2 class="info-banner-title">IPMVP 核心概念總覽：六大原則 × 雙重調整 × 選項決策樹 × 統計門檻</h2>
+            <p style="margin:4px 0 0; color:var(--slate-700); font-size:0.94rem;">一頁掌握反事實節能量邏輯、<strong>準完保一相透</strong>六大原則、例行與非例行調整分工、Option A–D 選型樹與 ASHRAE 14 月度及格紅線。</p>
+          </div>
+        </div>
+        <div class="matrix-wrapper">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width:20%;">核心模組</th>
+                <th style="width:28%;">核心邏輯與白話定義</th>
+                <th style="width:30%;">必考判準、對照與公式門檻</th>
+                <th style="width:22%;">考場防雷與高頻指標</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 反事實邏輯與六大原則</strong></td>
+                <td>節能量是「未被消耗的能源」，無法用電表直接讀取，須在一致條件下比對基準線與實測值</td>
+                <td><strong>準（精確・兼顧成本）｜完（完整・含互動效應）｜保（保守・寧低估不高估）｜一（一致）｜相（相關）｜透（透明）</strong></td>
+                <td>M&amp;V 預算通常小於節能收益 <strong>10%</strong>；遇不確定性採保守假設</td>
+              </tr>
+              <tr>
+                <td><strong>② 雙重調整機制（例行 vs. 非例行 NRA）</strong></td>
+                <td><strong>例行調整</strong>處理天天變動的獨立變數；<strong>非例行調整（NRA）</strong>處理原假設固定的靜態因子突變</td>
+                <td>例行：氣溫 CDD/HDD、產量（迴歸自動算）<br/>非例行：擴建、班次變更、退租空置、新增機台、調溫（工程獨立修補）</td>
+                <td>報告期<strong>新增負載加回節電</strong>；<strong>空置拆除從節電扣減</strong></td>
+              </tr>
+              <tr>
+                <td><strong>③ 四大選項決策樹（Option A–D）</strong></td>
+                <td>依「設備負載是否變動、佔全廠比例、有無歷史帳單」四步鎖定最佳選項</td>
+                <td><strong>A</strong> 定載定時點測關鍵參數 → <strong>B</strong> 變頻動態隔離全測 → <strong>C</strong> 多措施全廠總表且<strong>節電率 ≥ 10%</strong> → <strong>D</strong> 新建無基線模擬校準</td>
+                <td>全廠節電 <strong>&lt; 10%</strong> 禁硬套 Option C；Option D 必以 12 個月實測校準</td>
+              </tr>
+              <tr>
+                <td><strong>④ 統計及格門檻看板（ASHRAE 14）</strong></td>
+                <td>迴歸模型與統計抽樣必須通過離散度、偏誤度、顯著性與樣本數四重檢核</td>
+                <td>月度 <strong>CV(RMSE) ≤ 15%</strong>｜樣本外 <strong>NMBE ≤ ±5%</strong>｜自變數 <strong>|t| ≥ 2.0</strong>（截距小於 2 免踢）｜<strong>R² ≥ 0.75</strong>｜90/10 抽樣基準數 <strong>n₀ = 68</strong></td>
+                <td>小母體套用 FPC：<strong>n = n₀N / (n₀ + N)</strong> 無條件進位；114 年電力排碳係數 <strong>0.466</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bottom-warning" style="background:#EFF6FF; border-top:2px solid #2563EB; color:#1E3A8A; padding:12px 18px; font-size:0.92rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span><strong>🎯 高鑑別度實戰檢核：</strong>涵蓋照明互動效應、冰機低溫差 RSS、抽樣 FPC、多元迴歸、114 年 0.466 排碳係數、IEQ 照度／室溫防偷工減料與 Option D 未校準陷阱！</span>
+          <button class="btn-primary" style="background:#1D4ED8; padding:7px 14px; font-size:0.86rem;" data-action="start-core20">🎯 挑戰高鑑別度 20 題（10 計算＋10 陷阱）</button>
+        </div>
+      </article>
+
       <!-- 三層能源治理閉環看板：能源管理法 × ISO 50001 × IPMVP -->
       <article class="infographic-board" style="--header-accent:#14532D; border-color:#14532D;">
         <div class="info-banner-top" style="background:linear-gradient(90deg, #ECFDF5 0%, #EFF6FF 100%);">
@@ -1750,10 +1803,10 @@
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：575 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 5：595 題雙模式測驗與弱點診斷 ==================== -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>575 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
+        <h2>595 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
         <p>完整收錄基礎計算題 92 題、基礎觀念題 198 題、多重考量綜合題 175 題（涵蓋第一輪 30 題五關連測、第二輪 30 題進階實戰連測、50 題考前衝刺、50 題計畫書 14 要素與儀表校準總檢核、10 題台灣深度節能與 NRA、7 題 CMVP 高階統計與 Option D 及 8 題高難度易混淆陷阱專題）。畫面完全隱藏後端稽核出處。</p>
       </div>
 
@@ -1777,7 +1830,8 @@
           <div class="control-field">
             <label for="f-unit">主題領域篩選</label>
             <select id="f-unit">
-              <option value="ALL">全部領域（575 題）</option>
+              <option value="ALL">全部領域（595 題）</option>
+              <option value="核心概念與高鑑別度考點20題">核心概念四大模組與高鑑別度實戰（20 題・10 計算＋10 陷阱）</option>
               <option value="ESG永續報告M&V查驗實戰">ESG 永續報告 M&V 六大查驗與 CAR 破解（5 題精選）</option>
               <option value="法規深水條文×ISO50001×IPMVP進階50題">法規深水條文×ISO50001×IPMVP進階跨界（50 題・滿分 100）</option>
               <option value="能源管理法×ISO50001×IPMVP三層治理50題">能源管理法×ISO50001×IPMVP三層治理情境（50 題・滿分 100）</option>
@@ -1797,10 +1851,10 @@
           <div class="control-field">
             <label for="f-qtype">題型篩選</label>
             <select id="f-qtype">
-              <option value="ALL">全部題型（575 題）</option>
-              <option value="基礎計算題">基礎計算題（112 題）</option>
-              <option value="基礎觀念題">基礎觀念題（259 題）</option>
-              <option value="綜合題">綜合題（204 題）</option>
+              <option value="ALL">全部題型（595 題）</option>
+              <option value="基礎計算題">基礎計算題（122 題）</option>
+              <option value="基礎觀念題">基礎觀念題（264 題）</option>
+              <option value="綜合題">綜合題（209 題）</option>
             </select>
           </div>
           <div class="control-field">
@@ -1833,7 +1887,7 @@
             <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
             <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
           </div>
-          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：575 題</div>
+          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：595 題</div>
         </div>
       </div>
 
@@ -2450,7 +2504,7 @@
       if (!chip) return;
       if (activeQuizKeyword) {
         chip.style.display = 'inline-block';
-        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 575 題）';
+        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 595 題）';
       } else {
         chip.style.display = 'none';
       }
@@ -2903,6 +2957,16 @@
         document.getElementById('f-qtype').value = 'ALL';
         document.getElementById('f-mode').value = 'practice';
         document.getElementById('f-count').value = '10';
+        updatePoolInfo();
+        startQuiz();
+      } else if (action === 'start-core20') {
+        switchTab('tab-quiz');
+        activeQuizKeyword = '';
+        updateKwChip();
+        document.getElementById('f-unit').value = '核心概念與高鑑別度考點20題';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'practice';
+        document.getElementById('f-count').value = '20';
         updatePoolInfo();
         startQuiz();
       } else if (action === 'speak-golden-rules') {
