@@ -876,6 +876,102 @@
       padding-top: 18px;
       border-top: 1px solid #E2E8F0;
     }
+
+    /* 專有名詞深度百科樣式（亮色護眼・無截斷） */
+    .glossary-toolbar {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .glossary-search {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+      border: 2px solid #94A3B8;
+      border-radius: 10px;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    .glossary-search:focus {
+      outline: none;
+      border-color: var(--blue-dark);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cat-pill {
+      appearance: none;
+      border: 1px solid #94A3B8;
+      background: #F8FAFC;
+      color: var(--slate-700);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .cat-pill.active {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      border-color: var(--blue-dark);
+    }
+
+    .glossary-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 5px solid var(--green-dark);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .glossary-details {
+      display: none;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 12px;
+      margin-top: 6px;
+    }
+
+    .glossary-card.expanded .glossary-details {
+      display: block;
+    }
+
+    .glossary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .star-badge {
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
   </style>
 </head>
 <body>
@@ -896,6 +992,7 @@
         <button class="nav-btn active" data-action="switch-tab" data-tab="tab-infographics">九大課程與六大主題圖解</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（28 詞條）</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">275 題雙模式測驗與弱點診斷</button>
       </nav>
     </div>
@@ -1427,7 +1524,27 @@
       </div>
     </section>
 
-    <!-- ==================== 分頁 4：140 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 4：專有名詞深度百科（Glossary & Concept Lab） ==================== -->
+    <section id="tab-glossary" class="tab-panel">
+      <div class="section-intro">
+        <h2>IPMVP 專有名詞深度百科（28 大核心詞條・雙向串聯題庫與實驗室）</h2>
+        <p>支援中英文即時搜尋與四大分類膠囊篩選。點擊卡片即可展開完整中文公式與考官陷阱解析，並可直接跳轉至對應互動公式實驗室或立即演練相關實戰考題！</p>
+      </div>
+      <div class="glossary-toolbar">
+        <input type="search" id="glossary-search" class="glossary-search" placeholder="輸入中英文關鍵字即時搜尋（例如：CV(RMSE)、Option B、靜態因子、CUSUM、功率因數...）" aria-label="搜尋專有名詞">
+        <div class="pill-row" id="glossary-cats">
+          <button class="cat-pill active" data-action="filter-glossary" data-cat="ALL">全部詞條（28）</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="基礎框架">基礎框架</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="統計調整">統計調整</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="四大選項">四大選項</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="儀表與契約">儀表與契約</button>
+          <span style="margin-left:auto; font-size:0.86rem; color:var(--slate-500);" id="glossary-count-lbl">顯示 28 筆詞條</span>
+        </div>
+      </div>
+      <div id="glossary-mount" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== 分頁 5：275 題雙模式測驗與弱點診斷 ==================== -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
         <h2>275 題雙模式測驗系統與四大領域弱點雷達圖</h2>
@@ -1473,9 +1590,10 @@
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
             <button class="btn-primary" data-action="start-quiz">開始測驗</button>
             <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
+            <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
           </div>
           <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：275 題</div>
         </div>
@@ -1498,6 +1616,9 @@
     // ==================== 1. 安全資料載入與防崩潰保護 ====================
     var KNOWLEDGE = (window.IPMVP_KNOWLEDGE && typeof window.IPMVP_KNOWLEDGE === 'object') ? window.IPMVP_KNOWLEDGE : { metaphors: [], warmup_cards: [], infographics: [] };
     var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : [];
+    var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+    var glossaryState = { cat: 'ALL', query: '' };
+    var activeQuizKeyword = '';
 
     // 嘗試於 HTTP/HTTPS 環境下動態讀取最新 ipmvp_knowledge.json（含 try/catch 降級）
     function tryRefreshFromRemote() {
@@ -1998,11 +2119,89 @@
     function getFilteredQuestions() {
       var unit = document.getElementById('f-unit').value;
       var qtype = document.getElementById('f-qtype').value;
+      var kw = (activeQuizKeyword || '').trim().toLowerCase();
       return QUESTIONS.filter(function (q) {
         if (unit !== 'ALL' && q.unit !== unit) return false;
         if (qtype !== 'ALL' && q.qtype !== qtype) return false;
+        if (kw) {
+          var hay = (q.question + ' ' + q.explanation + ' ' + q.note + ' ' + q.optionA + ' ' + q.optionB + ' ' + q.optionC + ' ' + q.optionD).toLowerCase();
+          if (hay.indexOf(kw) === -1) return false;
+        }
         return true;
       });
+    }
+
+    function countKeywordQuestions(kw) {
+      var low = String(kw || '').toLowerCase();
+      if (!low) return QUESTIONS.length;
+      var c = 0;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var hay = (q.question + ' ' + q.explanation + ' ' + q.note).toLowerCase();
+        if (hay.indexOf(low) !== -1) c++;
+      }
+      return c;
+    }
+
+    function renderGlossary() {
+      var mount = document.getElementById('glossary-mount');
+      if (!mount) return;
+      var q = (glossaryState.query || '').trim().toLowerCase();
+      var list = GLOSSARY.filter(function (g) {
+        if (glossaryState.cat !== 'ALL' && g.category !== glossaryState.cat) return false;
+        if (q) {
+          var hay = (g.term_zh + ' ' + g.term_en + ' ' + g.analogy_definition + ' ' + g.formula_and_unit + ' ' + g.exam_trap_and_stars).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var lbl = document.getElementById('glossary-count-lbl');
+      if (lbl) lbl.textContent = '顯示 ' + list.length + ' / ' + GLOSSARY.length + ' 筆詞條';
+
+      if (list.length === 0) {
+        mount.innerHTML = '<div class="card">查無符合條件的專有名詞，請嘗試其他關鍵字或切換全部分類。</div>';
+        return;
+      }
+
+      mount.innerHTML = list.map(function (g, idx) {
+        var hitCount = countKeywordQuestions(g.quiz_keyword);
+        var starsTxt = '考點熱度 ' + (g.stars || 5) + ' 顆星';
+        return '<article class="glossary-card" data-gcard="' + idx + '">' +
+          '<div>' +
+            '<div class="card-header-flex">' +
+              '<div>' +
+                '<span class="tag-blue">' + escHtml(g.category) + '</span> ' +
+                '<span class="star-badge">' + starsTxt + '</span>' +
+                '<h3 style="margin:8px 0 2px; font-size:1.15rem; color:var(--slate-900);">' + escHtml(g.term_zh) + '</h3>' +
+                '<div style="font-size:0.84rem; color:var(--slate-500); font-weight:700;">' + escHtml(g.term_en) + '</div>' +
+              '</div>' +
+              '<button class="tts-btn" data-action="speak-glossary" data-term="' + escHtml(g.term_zh) + '">朗讀</button>' +
+            '</div>' +
+            '<p style="margin:8px 0 0; font-size:0.93rem; color:var(--slate-700);">' + escHtml(g.analogy_definition) + '</p>' +
+            '<div class="glossary-details">' +
+              '<div class="formula-box" style="margin-top:0;"><strong>公式與單位：</strong>' + escHtml(g.formula_and_unit) + '</div>' +
+              '<div class="key-kpi-highlight" style="margin-top:10px;">' + escHtml(g.exam_trap_and_stars) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="glossary-actions">' +
+            '<button class="tts-btn" data-action="toggle-glossary">展開公式與考官陷阱</button>' +
+            '<button class="btn-primary" style="padding:6px 12px; font-size:0.84rem;" data-action="jump-quiz-kw" data-kw="' + escHtml(g.quiz_keyword) + '">練習相關考題（' + hitCount + ' 題）</button>' +
+            (g.lab_id ? '<button class="btn-secondary" style="padding:6px 12px; font-size:0.84rem;" data-action="jump-lab" data-target="' + escHtml(g.lab_id) + '">前往對應實驗室</button>' : '') +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function updateKwChip() {
+      var chip = document.getElementById('quiz-kw-chip');
+      if (!chip) return;
+      if (activeQuizKeyword) {
+        chip.style.display = 'inline-block';
+        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 275 題）';
+      } else {
+        chip.style.display = 'none';
+      }
     }
 
     function updatePoolInfo() {
@@ -2259,11 +2458,58 @@
       } else if (action === 'start-quiz') {
         startQuiz();
       } else if (action === 'reset-quiz') {
+        activeQuizKeyword = '';
+        updateKwChip();
         document.getElementById('f-unit').value = 'ALL';
         document.getElementById('f-qtype').value = 'ALL';
         document.getElementById('f-mode').value = 'practice';
         document.getElementById('f-count').value = '20';
         updatePoolInfo();
+      } else if (action === 'filter-glossary') {
+        glossaryState.cat = btn.getAttribute('data-cat') || 'ALL';
+        document.querySelectorAll('#glossary-cats .cat-pill').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        renderGlossary();
+      } else if (action === 'toggle-glossary') {
+        var card = btn.closest('.glossary-card');
+        if (card) {
+          var open = card.classList.toggle('expanded');
+          btn.textContent = open ? '收合公式與陷阱' : '展開公式與考官陷阱';
+        }
+      } else if (action === 'speak-glossary') {
+        var termName = btn.getAttribute('data-term');
+        var found = GLOSSARY.find(function (x) { return x.term_zh === termName; });
+        if (found) speakZh(found.term_zh + '。' + found.analogy_definition + '。公式與單位：' + found.formula_and_unit);
+      } else if (action === 'jump-quiz-kw') {
+        activeQuizKeyword = btn.getAttribute('data-kw') || '';
+        document.getElementById('f-unit').value = 'ALL';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'practice';
+        updateKwChip();
+        updatePoolInfo();
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        var qBtn = document.querySelector('[data-tab="tab-quiz"]');
+        if (qBtn) qBtn.classList.add('active');
+        var qPanel = document.getElementById('tab-quiz');
+        if (qPanel) qPanel.classList.add('active');
+        startQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (action === 'jump-lab') {
+        var target = btn.getAttribute('data-target') || 'tab-lab';
+        var tabId = (target === 'tab-warmup') ? 'tab-warmup' : 'tab-lab';
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        var lBtn = document.querySelector('[data-tab="' + tabId + '"]');
+        if (lBtn) lBtn.classList.add('active');
+        var lPanel = document.getElementById(tabId);
+        if (lPanel) lPanel.classList.add('active');
+        var el = document.getElementById(target);
+        if (el && target !== 'tab-lab' && target !== 'tab-warmup') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       } else if (action === 'choose-opt') {
         var q = quizState.list[quizState.idx];
         if (!q || quizState.finished) return;
@@ -2285,6 +2531,11 @@
     });
 
     document.addEventListener('input', function (ev) {
+      if (ev.target.id === 'glossary-search') {
+        glossaryState.query = ev.target.value;
+        renderGlossary();
+        return;
+      }
       var lab = ev.target.getAttribute('data-lab');
       if (lab === '1') updateLab1(ev.target.id);
       else if (lab === '2') updateLab2(ev.target.id);
@@ -2315,6 +2566,7 @@
     document.getElementById('header-q-count').textContent = '題庫共 ' + QUESTIONS.length + ' 題';
     renderInfographics();
     renderWarmup();
+    renderGlossary();
     updateLab1();
     updateLab2();
     updateLab3();
