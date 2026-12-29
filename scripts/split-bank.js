@@ -93,6 +93,32 @@ function inferModuleId(q) {
   return String(q.subject || '').indexOf('考科二') >= 0 ? 'M07' : 'M01';
 }
 
+function parseAnswerTokens(rawInput) {
+  if (rawInput === null || rawInput === undefined) return [];
+  var halfWidthUpper = String(rawInput)
+    .replace(/[\uFF01-\uFF5E]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    })
+    .replace(/\u3000/g, ' ')
+    .trim()
+    .toUpperCase();
+  if (!halfWidthUpper) return [];
+  var segments = halfWidthUpper.split(/[^A-D]+/).filter(Boolean);
+  var seen = Object.create(null);
+  var out = [];
+  for (var i = 0; i < segments.length; i++) {
+    var seg = segments[i];
+    for (var j = 0; j < seg.length; j++) {
+      var letter = seg.charAt(j);
+      if ((letter === 'A' || letter === 'B' || letter === 'C' || letter === 'D') && !seen[letter]) {
+        seen[letter] = true;
+        out.push(letter);
+      }
+    }
+  }
+  return out.sort();
+}
+
 function normalizeQuestion(raw, idx) {
   if (!raw || typeof raw !== 'object') return null;
   var status = trimCell(raw.status || raw['狀態'] || raw['題型_停用']);
@@ -114,7 +140,7 @@ function normalizeQuestion(raw, idx) {
   var ansRaw = Array.isArray(raw.answers) && raw.answers.length
     ? raw.answers.join(',')
     : trimCell(raw.answer || raw['正確答案'] || raw['正解']);
-  var ansList = ansRaw.toUpperCase().split(/[^A-D]+/).filter(Boolean).sort();
+  var ansList = parseAnswerTokens(ansRaw);
   var explanation = trimCell(raw.explanation || raw['解析'] || raw['詳解']);
   var unit = trimCell(raw.unit || raw['單元'] || raw['模組']);
   var subject = trimCell(raw.subject || raw['考科'] || raw['科目']);
