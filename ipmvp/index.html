@@ -1061,7 +1061,7 @@
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・288 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・318 題實戰</span>
         </h1>
         <div class="header-stats">
           <span class="stat-chip">九大課程大綱</span>
@@ -1074,7 +1074,7 @@
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（61 詞條）</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">288 題雙模式測驗與弱點診斷</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">318 題雙模式測驗與弱點診斷</button>
         <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
         <a class="nav-btn" href="calculator.html" style="text-decoration:none;">基準線檢定計算機</a>
       </nav>
@@ -1633,11 +1633,11 @@
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：288 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 5：318 題雙模式測驗與弱點診斷 ==================== -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>288 題雙模式測驗系統與四大領域弱點雷達圖</h2>
-        <p>完整收錄基礎計算題 61 題、基礎觀念題 109 題、多重考量綜合題 118 題（含 8 題高難度 IPMVP 易混淆考官陷阱專題與六大原則、回溯預測、邊際電價、有效位數全真考題）。畫面完全隱藏後端稽核出處。</p>
+        <h2>318 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
+        <p>完整收錄基礎計算題 61 題、基礎觀念題 109 題、多重考量綜合題 148 題（含 30 題「六大實務案例五關連測全真模考」與自動五關卡弱點診斷報告、8 題高難度易混淆考官陷阱專題）。畫面完全隱藏後端稽核出處。</p>
       </div>
 
       <div class="quiz-controls">
@@ -1645,7 +1645,8 @@
           <div class="control-field">
             <label for="f-unit">主題領域篩選</label>
             <select id="f-unit">
-              <option value="ALL">全部領域（288 題）</option>
+              <option value="ALL">全部領域（318 題）</option>
+              <option value="IPMVP六大案例五關連測">IPMVP六大案例五關連測（30 題・及格 21 題）</option>
               <option value="IPMVP易混淆專題">IPMVP易混淆專題（8 題・考官陷阱）</option>
               <option value="冷凍空調與熱力系統">冷凍空調與熱力系統（53 題）</option>
               <option value="流體機械與馬達變頻">流體機械與馬達變頻（48 題）</option>
@@ -1656,17 +1657,17 @@
           <div class="control-field">
             <label for="f-qtype">題型篩選</label>
             <select id="f-qtype">
-              <option value="ALL">全部題型（288 題）</option>
+              <option value="ALL">全部題型（318 題）</option>
               <option value="基礎計算題">基礎計算題（61 題）</option>
               <option value="基礎觀念題">基礎觀念題（109 題）</option>
-              <option value="綜合題">綜合題（118 題）</option>
+              <option value="綜合題">綜合題（148 題）</option>
             </select>
           </div>
           <div class="control-field">
             <label for="f-mode">測驗模式</label>
             <select id="f-mode">
               <option value="practice">逐題練習模式（即時看詳解）</option>
-              <option value="exam">計時模擬考模式（交卷出雷達圖）</option>
+              <option value="exam">計時模擬考模式（交卷出雷達圖與五關診斷）</option>
             </select>
           </div>
           <div class="control-field">
@@ -1674,18 +1675,20 @@
             <select id="f-count">
               <option value="10">10 題（快速演練）</option>
               <option value="20" selected>20 題（標準模擬）</option>
+              <option value="30">30 題（六大案例五關連測全真模考）</option>
               <option value="40">40 題（高強度）</option>
-              <option value="275">全部符合條件題目</option>
+              <option value="999">全部符合條件題目</option>
             </select>
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
             <button class="btn-primary" data-action="start-quiz">開始測驗</button>
+            <button class="btn-primary" style="background:#DC2626;" data-action="start-case30">⚡ 一鍵開考：30 題六大案例五關連測</button>
             <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
             <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
           </div>
-          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：275 題</div>
+          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：318 題</div>
         </div>
       </div>
 
@@ -2585,19 +2588,71 @@
 
       var score = total > 0 ? Math.round((correct / total) * 100) : 0;
       var elapsed = Math.floor((Date.now() - quizState.startTime) / 1000);
+
+      // 若本次測驗包含「六大案例五關連測」題目，自動產出五大關卡弱點診斷報告
+      var stageMeta = {
+        1: { name: '第一關：量測邊界與獨立變數', tip: '冰水系統須含附屬泵塔、空壓系統須含乾燥機與產氣量、工業產量優先用實體重量（公噸）而非批次數。', link: 'glossary.html?q=' + encodeURIComponent('量測邊界'), linkLbl: '複習量測邊界與互動效應' },
+        2: { name: '第二關：Options A–D 選型判斷', tip: '佔全廠比例低或變頻劇烈波動必選 Option B；多項措施且節能率大於 10% 選 Option C；新建無歷史帳單必選 Option D。', link: 'glossary.html?q=' + encodeURIComponent('Option'), linkLbl: '複習 Options A–D 選型' },
+        3: { name: '第三關：例行與非常態調整', tip: '氣候與產量屬例行調整；無塵室擴建、樓層退租空置、防疫延長點燈、管線破裂停產均屬非常態調整（NRA）。', link: 'calculator.html?tab=nra', linkLbl: '開啟非例行調整精算器' },
+        4: { name: '第四關：節能量與統計不確定度計算', tip: '特別注意 NRA 加減方向（新增負載自報告期扣除、空置少用電自節電量扣除）、3P 截斷、有限母體抽樣、SRSS 與自相關有效樣本數修正。', link: 'calculator.html?tab=stats', linkLbl: '開啟基準線統計與節電計算機' },
+        5: { name: '第五關：M&V 結論、有效位數與合規撰寫', tip: '財務換算必用邊際電價、有效位數不可假精準、高 R 平方仍須做殘差獨立性診斷、加裝變頻器前須檢核電力諧波。', link: 'glossary.html?q=' + encodeURIComponent('邊際電價'), linkLbl: '複習合規與邊際電價考點' }
+      };
+      var stageStats = { 1: { t: 0, c: 0 }, 2: { t: 0, c: 0 }, 3: { t: 0, c: 0 }, 4: { t: 0, c: 0 }, 5: { t: 0, c: 0 } };
+      var hasStageQs = false;
+      for (var si = 0; si < total; si++) {
+        var sq = quizState.list[si];
+        var st = Number(sq.stage) || 0;
+        if (st >= 1 && st <= 5) {
+          hasStageQs = true;
+          stageStats[st].t++;
+          if ((quizState.answers[sq.id] || '') === sq.answer) stageStats[st].c++;
+        }
+      }
+
+      var stageDiagHtml = '';
+      if (hasStageQs) {
+        var tierMsg = correct >= 26
+          ? '具備高分通過實力（87% 以上）：已能熟練整合邊界、選項、兩類調整與不確定度計算！'
+          : (correct >= 21
+            ? '達及格標準（70%～83%）：建議針對下方標記紅燈的關卡（答對少於 4 題）進行重點補強。'
+            : '屬高風險區間（低於 70%）：建議優先穩固非常態加減方向、Options A–D 邊界與核心統計公式後再重測。');
+        var rowsHtml = [1, 2, 3, 4, 5].map(function (k) {
+          var stObj = stageStats[k];
+          if (!stObj.t) return '';
+          var pct = Math.round((stObj.c / stObj.t) * 100);
+          var isWeak = (stObj.t >= 6 && stObj.c < 4) || pct < 67;
+          var meta = stageMeta[k];
+          return '<div style="padding:12px 14px; border-radius:10px; margin-bottom:10px; background:' + (isWeak ? '#FEF2F2' : '#F0FDF4') + '; border:1px solid ' + (isWeak ? '#FECACA' : '#BBF7D0') + ';">' +
+            '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">' +
+              '<strong>' + escHtml(meta.name) + '</strong>' +
+              '<span class="' + (isWeak ? 'status-fail' : 'status-pass') + '">' + stObj.c + ' / ' + stObj.t + ' 題（' + pct + '%）' + (isWeak ? ' ⚠ 弱點補強' : ' ✓ 穩定過關') + '</span>' +
+            '</div>' +
+            '<div style="font-size:0.88rem; color:var(--slate-700); margin-bottom:6px;">高風險考點提示：' + escHtml(meta.tip) + '</div>' +
+            '<a class="btn-secondary" style="padding:4px 10px; font-size:0.8rem; text-decoration:none;" href="' + meta.link + '">' + escHtml(meta.linkLbl) + ' ➔</a>' +
+          '</div>';
+        }).join('');
+
+        stageDiagHtml = '<div class="card" style="margin-bottom:22px; border-top:5px solid #1E3A8A;">' +
+          '<h3 style="margin:0 0 8px; font-size:1.25rem;">五大關卡自動弱點診斷報告（滿分 30 題・及格門檻 21 題）</h3>' +
+          '<div class="key-kpi-highlight" style="margin-bottom:12px; background:' + (correct >= 21 ? '#DCFCE7' : '#FEF2F2') + '; border-color:' + (correct >= 21 ? '#16A34A' : '#DC2626') + '; color:' + (correct >= 21 ? '#14532D' : '#991B1B') + ';">' + escHtml(tierMsg) + '</div>' +
+          rowsHtml +
+        '</div>';
+      }
+
       var stage = document.getElementById('quiz-stage');
       stage.innerHTML = '<div class="card" style="margin-bottom:22px;">' +
         '<h3 style="margin:0 0 12px; font-size:1.35rem;">測驗結算與四大領域弱點雷達圖</h3>' +
         '<div class="radar-wrap">' +
           buildRadarSvg(domainStats) +
           '<div style="flex:1; min-width:220px;">' +
-            '<div style="font-size:2.4rem; font-weight:900; color:' + (score >= 80 ? '#15803D' : '#DC2626') + ';">' + score + ' 分</div>' +
+            '<div style="font-size:2.4rem; font-weight:900; color:' + (score >= 70 ? '#15803D' : '#DC2626') + ';">' + score + ' 分</div>' +
             '<p style="margin:4px 0;">答對題數：<strong>' + correct + ' / ' + total + ' 題</strong>｜作答耗時：<strong>' + elapsed + ' 秒</strong></p>' +
-            '<p style="margin:4px 0; color:var(--slate-700);">' + (score >= 80 ? '表現優異！已達高標準驗證熟練度。' : '建議針對雷達圖得分較低的領域，回頭檢視一頁式圖解並重做錯題。') + '</p>' +
+            '<p style="margin:4px 0; color:var(--slate-700);">' + (score >= 80 ? '表現優異！已達高標準驗證熟練度。' : '建議針對弱點較低的領域或關卡，回頭檢視圖解並重做錯題。') + '</p>' +
             '<button class="btn-primary" style="margin-top:10px;" data-action="start-quiz">重新抽題再測一次</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
+      stageDiagHtml +
       '<h3 style="margin:0 0 12px;">逐題 ONE BY ONE 逐步驟詳解清單</h3>' +
       reviewHtml;
     }
@@ -2638,6 +2693,15 @@
         var m = (KNOWLEDGE.metaphors || [])[Number(btn.getAttribute('data-idx'))];
         if (m) speakZh(m.title + '。' + m.concept + m.analogy + '公式：' + m.formula_zh);
       } else if (action === 'start-quiz') {
+        startQuiz();
+      } else if (action === 'start-case30') {
+        activeQuizKeyword = '';
+        updateKwChip();
+        document.getElementById('f-unit').value = 'IPMVP六大案例五關連測';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'exam';
+        document.getElementById('f-count').value = '30';
+        updatePoolInfo();
         startQuiz();
       } else if (action === 'reset-quiz') {
         activeQuizKeyword = '';
