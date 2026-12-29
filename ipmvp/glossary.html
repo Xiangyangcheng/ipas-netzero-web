@@ -476,6 +476,272 @@
       padding-top: 16px;
       border-top: 1px solid var(--slate-200);
     }
+
+    /* ⚡ 考前必看：8 大高頻易混淆名詞終極對照表 */
+    .confused-panel {
+      background: #FFFFFF;
+      border: 2px solid #1E3A8A;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+
+    .confused-header {
+      background: linear-gradient(90deg, #1E3A8A 0%, #14532D 100%);
+      color: #FFFFFF;
+      padding: 15px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .confused-header h2 {
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      font-weight: 900;
+    }
+
+    .confused-toggle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .confused-toggle-btn:hover {
+      background: #FFFFFF;
+      color: var(--blue-dark);
+    }
+
+    .confused-body {
+      padding: 16px;
+      background: #F8FAFC;
+    }
+
+    .confused-panel.collapsed .confused-body {
+      display: none;
+    }
+
+    .pair-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .pair-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .pair-topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pair-topic-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .pair-vs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 767px) {
+      .pair-vs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pair-col-a {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 5px solid #1E3A8A;
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .pair-col-b {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 5px solid #B45309;
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .pair-col-title-a {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #1E3A8A;
+      margin: 0 0 2px;
+    }
+
+    .pair-col-title-b {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #92400E;
+      margin: 0 0 2px;
+    }
+
+    .pair-col-en {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    .pair-col-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+    }
+
+    .pair-footer-banner {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pair-key-text {
+      flex: 1 1 260px;
+      min-width: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #991B1B;
+    }
+
+    .btn-trap {
+      appearance: none;
+      border: none;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn-trap:hover {
+      background: #B91C1C;
+    }
+
+    /* 互動陷阱題測驗彈窗 */
+    .trap-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .trap-modal-backdrop.open {
+      display: flex;
+    }
+
+    .trap-modal {
+      background: #FFFFFF;
+      border-radius: 16px;
+      width: min(760px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    }
+
+    .trap-modal-head {
+      background: linear-gradient(135deg, #991B1B 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trap-modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .trap-opt-btn {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--slate-900);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 9px;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    .trap-opt-btn:hover {
+      border-color: var(--blue-dark);
+      background: #EFF6FF;
+    }
+
+    .trap-opt-btn.correct {
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .trap-opt-btn.wrong {
+      border-color: #DC2626;
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .trap-exp-box {
+      margin-top: 12px;
+      background: #F8FAFC;
+      border-left: 5px solid var(--green-dark);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.92rem;
+      color: var(--slate-900);
+    }
   </style>
 </head>
 <body>
@@ -490,7 +756,7 @@
       <nav class="nav-bar" aria-label="主導覽列">
         <a class="nav-link" href="index.html">返回主學習平台（九大課程與圖解）</a>
         <a class="nav-link" href="index.html?lab=tab-lab">九大互動公式實驗室</a>
-        <a class="nav-link" href="index.html?quiz_kw=">275 題雙模式實戰測驗</a>
+        <a class="nav-link" href="index.html?quiz_kw=">283 題雙模式實戰測驗</a>
         <a class="nav-link active" href="glossary.html">專有名詞互動百科（獨立全頁）</a>
       </nav>
     </div>
@@ -532,7 +798,30 @@
       </div>
     </section>
 
+    <!-- ⚡ 置頂考前必看：8 大高頻易混淆名詞終極對照表 -->
+    <section id="confused-panel" class="confused-panel" aria-label="8 大高頻易混淆名詞終極對照表">
+      <div class="confused-header">
+        <h2>⚡ 考前必看：8 大高頻易混淆名詞終極對照表（附考官陷阱即時挑戰）</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="confused-toggle-btn" data-action="speak-all-pairs">朗讀全部辨識口訣</button>
+          <button type="button" class="confused-toggle-btn" id="confused-toggle-btn" data-action="toggle-confused">收合對照表 ▲</button>
+        </div>
+      </div>
+      <div class="confused-body" id="confused-mount"></div>
+    </section>
+
     <section id="cards-mount" class="grid-2" aria-live="polite"></section>
+
+    <!-- 互動考官陷阱題測驗彈窗 -->
+    <div id="trap-modal-backdrop" class="trap-modal-backdrop" data-action="close-trap-backdrop">
+      <div class="trap-modal" role="dialog" aria-modal="true" aria-labelledby="trap-modal-title">
+        <div class="trap-modal-head">
+          <strong id="trap-modal-title" style="font-size:1.02rem;">考官陷阱實戰挑戰</strong>
+          <button type="button" class="confused-toggle-btn" data-action="close-trap-modal">關閉 ✕</button>
+        </div>
+        <div class="trap-modal-body" id="trap-modal-body"></div>
+      </div>
+    </div>
 
     <footer class="footer-note">
       IPMVP ＆ 能源管理全領域專有名詞互動百科｜全語音朗讀中文公式友善排版｜平板橫直向自適應無截斷
@@ -545,6 +834,9 @@
     'use strict';
     var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
     var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : [];
+    var CONFUSED_PAIRS = Array.isArray(window.IPMVP_CONFUSED_PAIRS) ? window.IPMVP_CONFUSED_PAIRS : [];
+    var activeTrapQid = '';
+    var trapSelectedOpt = '';
 
     var state = {
       query: '',
@@ -590,6 +882,99 @@
         if (hay.indexOf(low) !== -1) c++;
       }
       return c;
+    }
+
+    function renderConfusedPairs() {
+      var mount = document.getElementById('confused-mount');
+      if (!mount) return;
+      if (!CONFUSED_PAIRS.length) {
+        mount.innerHTML = '<div class="pair-card">尚無易混淆對照資料。</div>';
+        return;
+      }
+      mount.innerHTML = CONFUSED_PAIRS.map(function (p) {
+        return '<article class="pair-card" id="' + escHtml(p.pair_id) + '">' +
+          '<div class="pair-topic-row">' +
+            '<span class="pair-topic-title">' + escHtml(p.topic) + '</span>' +
+            '<span class="tag-id">' + escHtml(p.pair_id) + '｜連動 ' + escHtml(p.related_question_id) + '</span>' +
+          '</div>' +
+          '<div class="pair-vs-grid">' +
+            '<div class="pair-col-a">' +
+              '<div class="pair-col-title-a">名詞 A：' + escHtml(p.term_a.name) + '</div>' +
+              '<div class="pair-col-en">' + escHtml(p.term_a.en) + '</div>' +
+              '<p class="pair-col-desc">' + escHtml(p.term_a.summary) + '</p>' +
+            '</div>' +
+            '<div class="pair-col-b">' +
+              '<div class="pair-col-title-b">名詞 B：' + escHtml(p.term_b.name) + '</div>' +
+              '<div class="pair-col-en">' + escHtml(p.term_b.en) + '</div>' +
+              '<p class="pair-col-desc">' + escHtml(p.term_b.summary) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pair-footer-banner">' +
+            '<div class="pair-key-text">一秒辨識關鍵：' + escHtml(p.key_distinction) + '</div>' +
+            '<button type="button" class="btn-trap" data-action="open-trap-quiz" data-qid="' + escHtml(p.related_question_id) + '">挑戰此觀念陷阱題</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function openTrapQuiz(qid) {
+      var q = QUESTIONS.find(function (x) { return x.id === qid; });
+      if (!q) return;
+      activeTrapQid = qid;
+      trapSelectedOpt = '';
+      renderTrapModal(q);
+      document.getElementById('trap-modal-backdrop').classList.add('open');
+    }
+
+    function renderTrapModal(q) {
+      var pairIdx = CONFUSED_PAIRS.findIndex(function (p) { return p.related_question_id === q.id; });
+      var pairTitle = pairIdx >= 0 ? CONFUSED_PAIRS[pairIdx].topic : '考官陷阱挑戰';
+      document.getElementById('trap-modal-title').textContent = q.id + '｜' + pairTitle + '（' + q.difficulty + '）';
+
+      var opts = [
+        { k: 'A', t: q.optionA },
+        { k: 'B', t: q.optionB },
+        { k: 'C', t: q.optionC },
+        { k: 'D', t: q.optionD }
+      ];
+
+      var optsHtml = opts.map(function (o) {
+        var cls = 'trap-opt-btn';
+        if (trapSelectedOpt) {
+          if (o.k === q.answer) cls += ' correct';
+          else if (o.k === trapSelectedOpt && o.k !== q.answer) cls += ' wrong';
+        }
+        return '<button type="button" class="' + cls + '" data-action="answer-trap" data-opt="' + o.k + '">(' + o.k + ') ' + escHtml(o.t) + '</button>';
+      }).join('');
+
+      var expHtml = '';
+      if (trapSelectedOpt) {
+        var ok = trapSelectedOpt === q.answer;
+        var nextPair = (pairIdx >= 0 && pairIdx + 1 < CONFUSED_PAIRS.length) ? CONFUSED_PAIRS[pairIdx + 1] : null;
+        expHtml = '<div class="trap-exp-box">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+            '<strong style="color:' + (ok ? '#15803D' : '#DC2626') + '; font-size:1rem;">' + (ok ? '答對了！成功識破考官陷阱！' : '答錯了，正確答案為 (' + q.answer + ')') + '</strong>' +
+            '<button type="button" class="btn-tts" data-action="speak-trap-exp">語音朗讀詳解</button>' +
+          '</div>' +
+          '<p style="margin:0; line-height:1.7;">' + escHtml(q.explanation) + '</p>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">' +
+            (nextPair ? '<button type="button" class="btn-trap" data-action="open-trap-quiz" data-qid="' + escHtml(nextPair.related_question_id) + '">挑戰下一組陷阱題（' + escHtml(nextPair.pair_id) + '）</button>' : '') +
+            '<a class="btn-primary" href="index.html?quiz_kw=' + encodeURIComponent('易混淆對照') + '">前往主站練習全部 8 題陷阱專題</a>' +
+          '</div>' +
+        '</div>';
+      }
+
+      document.getElementById('trap-modal-body').innerHTML =
+        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<span class="tag-blue">' + escHtml(q.unit) + '</span>' +
+            '<span class="star-badge">' + escHtml(q.difficulty) + '</span>' +
+          '</div>' +
+          '<button type="button" class="btn-tts" data-action="speak-trap-q">朗讀題目</button>' +
+        '</div>' +
+        '<div style="font-size:1.02rem; font-weight:800; color:var(--slate-900); margin-bottom:14px;">' + escHtml(q.question) + '</div>' +
+        optsHtml +
+        expHtml;
     }
 
     function render() {
@@ -696,6 +1081,37 @@
         if (item) {
           speakZh(item.term_zh + '。' + item.analogy_definition + '。核心公式與單位：' + item.formula_and_unit + '。' + item.exam_trap_and_stars);
         }
+      } else if (action === 'toggle-confused') {
+        var panel = document.getElementById('confused-panel');
+        if (panel) {
+          var collapsed = panel.classList.toggle('collapsed');
+          btn.textContent = collapsed ? '展開對照表 ▼' : '收合對照表 ▲';
+        }
+      } else if (action === 'speak-all-pairs') {
+        var speech = CONFUSED_PAIRS.map(function (p) {
+          return p.topic + '，' + p.term_a.name + '對比' + p.term_b.name + '。一秒辨識關鍵：' + p.key_distinction;
+        }).join('。');
+        speakZh(speech);
+      } else if (action === 'open-trap-quiz') {
+        openTrapQuiz(btn.getAttribute('data-qid'));
+      } else if (action === 'answer-trap') {
+        var q = QUESTIONS.find(function (x) { return x.id === activeTrapQid; });
+        if (q) {
+          trapSelectedOpt = btn.getAttribute('data-opt') || '';
+          renderTrapModal(q);
+        }
+      } else if (action === 'speak-trap-q') {
+        var tq = QUESTIONS.find(function (x) { return x.id === activeTrapQid; });
+        if (tq) speakZh(tq.question + '。選項 A：' + tq.optionA + '。選項 B：' + tq.optionB + '。選項 C：' + tq.optionC + '。選項 D：' + tq.optionD);
+      } else if (action === 'speak-trap-exp') {
+        var eq = QUESTIONS.find(function (x) { return x.id === activeTrapQid; });
+        if (eq) speakZh(eq.explanation);
+      } else if (action === 'close-trap-modal') {
+        document.getElementById('trap-modal-backdrop').classList.remove('open');
+      } else if (action === 'close-trap-backdrop') {
+        if (ev.target.id === 'trap-modal-backdrop') {
+          document.getElementById('trap-modal-backdrop').classList.remove('open');
+        }
       } else if (action === 'search-rel') {
         var term = btn.getAttribute('data-term') || '';
         state.query = term;
@@ -731,7 +1147,8 @@
     } catch (e) { /* ignore */ }
 
     var headerCount = document.getElementById('header-term-count');
-    if (headerCount) headerCount.textContent = GLOSSARY.length + ' 核心詞條・五大分類';
+    if (headerCount) headerCount.textContent = GLOSSARY.length + ' 核心詞條・8 大易混淆對照';
+    renderConfusedPairs();
     render();
 
     if (state.highlightId) {
