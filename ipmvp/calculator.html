@@ -609,6 +609,25 @@
           </div>
         </div>
 
+        <!-- 第二列 KPI：Durbin-Watson、一階自相關係數 ρ 與有效獨立樣本數 n' -->
+        <div class="kpi-grid-3">
+          <div class="kpi-box" id="box-dw">
+            <div class="kpi-label">Durbin–Watson 統計量（d）</div>
+            <div class="kpi-val" id="val-dw">2.00</div>
+            <span class="light-badge light-pass" id="badge-dw">無顯著正自相關（大於等於 1.33）</span>
+          </div>
+          <div class="kpi-box" id="box-rho">
+            <div class="kpi-label">殘差一階自相關係數（ρ）</div>
+            <div class="kpi-val" id="val-rho">0.00</div>
+            <span class="light-badge light-pass" id="badge-rho">低於 0.50 警戒線</span>
+          </div>
+          <div class="kpi-box" id="box-neff">
+            <div class="kpi-label">修正後有效獨立樣本數（n'）</div>
+            <div class="kpi-val" id="val-neff">12.0 筆</div>
+            <span class="light-badge light-info" id="badge-neff">原始樣本數 n = 12</span>
+          </div>
+        </div>
+
         <div class="diag-banner pass" id="stats-diag-banner">
           <span id="stats-diag-text">載入計算中...</span>
           <button type="button" class="btn-secondary" data-action="speak-stats">語音朗讀診斷結果</button>
@@ -631,6 +650,34 @@
 
         <div class="formula-note" style="margin-top:16px;" id="stats-formula-zh">
           中文公式說明：自由度採 十二 減 二 等於 十；均方根誤差 等於 開根號 括號 殘差平方和 除以 自由度 括號；均方根誤差變異係數 等於 均方根誤差 除以 月平均用電量 乘以 百分之百。
+        </div>
+
+        <!-- 殘差四大假設圖形診斷速查卡 ＋ 90%/95% Student t 值對照表 -->
+        <div style="margin-top:16px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:14px 16px;">
+          <strong style="display:block; color:#1E3A8A; font-size:0.98rem; margin-bottom:8px;">⚡ 殘差四大假設圖形診斷速查卡與秒殺口訣</strong>
+          <div class="kpi-grid-3" style="margin-bottom:10px;">
+            <div style="background:#FFFFFF; border-left:4px solid #15803D; border-radius:8px; padding:10px 12px; font-size:0.85rem;">
+              <strong style="color:#14532D;">U 型拋物線（曲線型殘差）</strong><br/>違反線性函數形式假設 ➔ 納入高次項或改採 3P／5P 分段變動點模型。
+            </div>
+            <div style="background:#FFFFFF; border-left:4px solid #B45309; border-radius:8px; padding:10px 12px; font-size:0.85rem;">
+              <strong style="color:#92400E;">漏斗狀發散（異變異數性）</strong><br/>違反變異數齊性假設 ➔ 改採加權最小平方法（WLS）、穩健標準誤差或開根號轉換。
+            </div>
+            <div style="background:#FFFFFF; border-left:4px solid #DC2626; border-radius:8px; padding:10px 12px; font-size:0.85rem;">
+              <strong style="color:#991B1B;">滯後圖正斜率／DW 遠低於 2</strong><br/>存在正自相關 ➔ 當一階自相關大於等於 0.50 時，必以「原始樣本乘以括號一減係數除以一加係數」折算有效樣本數 n'。
+            </div>
+          </div>
+          <div style="font-size:0.86rem; font-weight:800; color:#1E3A8A; background:#FFFFFF; border:1px solid #93C5FD; border-radius:8px; padding:8px 12px; margin-bottom:12px;">
+            四句秒殺口訣：一看零均二看彎，U 型拋物轉變動；三看漏斗異變異，加權穩健來收攏；四看滯後與 DW，遠低於二正相關；自相關過零點五樣本折，一減除一加求有效樣本數。
+          </div>
+          <strong style="display:block; color:#1E3A8A; font-size:0.94rem; margin-bottom:6px;">90% 與 95% 信賴水準常用自由度 Student t 值速查（小樣本禁直接套 z = 1.645）</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.84rem; font-weight:800; color:#0F172A;">
+            <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=5：t90=2.02 / t95=2.57</span>
+            <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=10（12月）：t90=1.81 / t95=2.23</span>
+            <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=15：t90=1.75 / t95=2.13</span>
+            <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=20：t90=1.73 / t95=2.09</span>
+            <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=22（24月）：t90=1.72 / t95=2.07</span>
+            <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">大樣本 ∞：z90=1.645 / z95=1.96</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1024,8 +1071,10 @@
       var sse = 0;
       var sst = 0;
       var sumErr = 0;
+      var errs = [];
       for (var j = 0; j < n; j++) {
         var diff = rowsData[j].act - rowsData[j].pred;
+        errs.push(diff);
         sse += diff * diff;
         sst += Math.pow(rowsData[j].act - meanAct, 2);
         sumErr += diff;
@@ -1036,6 +1085,23 @@
         }
       }
 
+      // 計算 Durbin-Watson 統計量 d、一階自相關係數 rho 與有效樣本數 n'
+      var dwNum = 0;
+      var rhoNum = 0;
+      var rhoDenA = 0;
+      var rhoDenB = 0;
+      for (var k = 1; k < n; k++) {
+        dwNum += Math.pow(errs[k] - errs[k - 1], 2);
+        rhoNum += errs[k] * errs[k - 1];
+        rhoDenA += errs[k] * errs[k];
+        rhoDenB += errs[k - 1] * errs[k - 1];
+      }
+      var dw = sse > 0 ? (dwNum / sse) : 2.0;
+      var rho = (rhoDenA > 0 && rhoDenB > 0) ? (rhoNum / Math.sqrt(rhoDenA * rhoDenB)) : 0;
+      var nEff = rho >= 0.5 ? (n * (1 - rho) / (1 + rho)) : n;
+      var dwPass = dw >= 1.33;
+      var rhoPass = rho < 0.5;
+
       var rmse = Math.sqrt(sse / df);
       var cvRmse = meanAct > 0 ? (rmse / meanAct) * 100 : 0;
       var nmbe = meanAct > 0 ? (sumErr / (df * meanAct)) * 100 : 0;
@@ -1044,11 +1110,25 @@
       var cvPass = cvRmse <= 15.0;
       var nmbePass = Math.abs(nmbe) <= 5.0;
       var r2Pass = r2 >= 0.75;
-      var allPass = cvPass && nmbePass;
+      var allPass = cvPass && nmbePass && dwPass && rhoPass;
 
       document.getElementById('val-r2').textContent = r2.toFixed(3);
       document.getElementById('val-cv').textContent = cvRmse.toFixed(2) + '%';
       document.getElementById('val-nmbe').textContent = (nmbe >= 0 ? '+' : '') + nmbe.toFixed(2) + '%';
+      document.getElementById('val-dw').textContent = dw.toFixed(2);
+      document.getElementById('val-rho').textContent = rho.toFixed(2);
+      document.getElementById('val-neff').textContent = nEff.toFixed(1) + ' 筆';
+
+      document.getElementById('box-dw').className = 'kpi-box ' + (dwPass ? 'pass' : 'fail');
+      document.getElementById('badge-dw').className = 'light-badge ' + (dwPass ? 'light-pass' : 'light-fail');
+      document.getElementById('badge-dw').textContent = dwPass ? '綠燈（無顯著正自相關）' : '紅燈（正自相關警戒 d < 1.33）';
+
+      document.getElementById('box-rho').className = 'kpi-box ' + (rhoPass ? 'pass' : 'fail');
+      document.getElementById('badge-rho').className = 'light-badge ' + (rhoPass ? 'light-pass' : 'light-fail');
+      document.getElementById('badge-rho').textContent = rhoPass ? '低於 0.50（免折減）' : '達 0.50 以上（須折算 n\'）';
+
+      document.getElementById('box-neff').className = 'kpi-box ' + (rhoPass ? '' : 'fail');
+      document.getElementById('badge-neff').textContent = rhoPass ? '原始樣本數 n = ' + n : '已自 ' + n + ' 筆折減為 ' + nEff.toFixed(1) + ' 筆';
 
       var boxR2 = document.getElementById('box-r2');
       var badgeR2 = document.getElementById('badge-r2');
