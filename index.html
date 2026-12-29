@@ -104,6 +104,7 @@
         <button type="button" data-nav="labs" onclick="switchView('labs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">計算實驗室</button>
         <button type="button" data-nav="exam" onclick="switchView('exam')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">全庫考點測驗</button>
         <button type="button" data-nav="refs" onclick="switchView('refs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">官方與趨勢參考</button>
+        <a href="ipmvp/" class="px-3 py-2 rounded-lg text-xs font-bold bg-amber-500/90 hover:bg-amber-400 text-slate-950 transition inline-flex items-center gap-1 whitespace-nowrap">IPMVP 465題旗艦館</a>
       </nav>
 
       <!-- Right Actions -->
@@ -140,6 +141,9 @@
         <button type="button" onclick="exportObsidianMarkdown(); toggleMobileMenu(false)" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
           <i data-lucide="download" class="w-4 h-4 text-purple-300" aria-hidden="true"></i> 匯出 Obsidian 筆記
         </button>
+        <a href="ipmvp/" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold text-left flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-slate-950" aria-hidden="true"></i> 進入 IPMVP 465 題旗艦專區
+        </a>
       </div>
     </div>
   </header>
@@ -209,6 +213,33 @@
           <span class="block mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-800 tabular-nums"><span class="js-ref-count">18</span> <span class="text-base font-bold">筆</span></span>
           <span class="block mt-1 text-[11px] sm:text-xs text-slate-400">含法規、國際準則與 2026 趨勢</span>
         </button>
+      </div>
+
+      <!-- IPMVP Flagship Portal Banner -->
+      <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#14532D] text-white shadow-lg border border-white/10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-extrabold tracking-wide">
+              <span>獨立旗艦專區</span>
+              <span>CMVP / PMVA / 深度節能必備</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">IPMVP 國際節能績效量測與驗證全端實戰平台</h2>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              完整收錄 465 題七段式詳解題庫、65 大專有名詞深度百科、8 組高頻易混淆陷阱對照、四大全功能互動計算機與 Excel 活公式驗算範本。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="ipmvp/" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow transition whitespace-nowrap">
+              <span>主學習與 465 題測驗</span>
+            </a>
+            <a href="ipmvp/glossary.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+              <span>65 專有名詞百科</span>
+            </a>
+            <a href="ipmvp/calculator.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+              <span>四大互動計算機</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- 6-Session 12-Module Curriculum -->
