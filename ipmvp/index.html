@@ -1085,6 +1085,223 @@ strong, b, th, h1, h2, h3, h4 {
   font-weight: 800;
 }
 
+
+/* === 三階樹狀心智圖導覽列與數據鏈總覽（4 主枝 × 3 子分頁） === */
+.tree-nav-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tree-l1-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tree-l1-btn {
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 900;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+.tree-l1-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.tree-l1-btn.active {
+  background: #FFFFFF;
+  color: #14532D;
+  border-color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+.tree-l1-count {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.28);
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.tree-l1-btn.active .tree-l1-count {
+  background: #DCFCE7;
+  color: #14532D;
+}
+.tree-l2-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.28);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tree-l2-btn {
+  cursor: pointer;
+  text-decoration: none !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.tree-l2-btn:hover, .tree-l2-btn.active {
+  background: #FEF3C7;
+  color: #0F172A !important;
+  border-color: #F59E0B;
+}
+.tree-l2-tag {
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+  white-space: nowrap;
+}
+.tree-l2-btn.active .tree-l2-tag, .tree-l2-btn:hover .tree-l2-tag {
+  background: #14532D;
+  color: #FFFFFF;
+}
+.mindmap-section {
+  background: #FFFFFF;
+  border: 2px solid #1E3A8A;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+.mindmap-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mindmap-hdr h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.48rem);
+  font-weight: 900;
+  color: #1E3A8A;
+}
+.mindmap-root-pill {
+  background: linear-gradient(135deg, #14532D, #1E3A8A);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.mm-branch {
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #F8FAFC;
+}
+.mm-branch-hdr {
+  color: #FFFFFF;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 0.98rem;
+}
+.mm-leaves {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mm-leaf {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.mm-leaf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.mm-leaf-title {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.mm-leaf-cnt {
+  background: #DBEAFE;
+  color: #1E3A8A;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.mm-leaf-desc {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+.mm-leaf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mm-act-btn {
+  cursor: pointer;
+  text-decoration: none !important;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-family: inherit;
+  background: #14532D;
+  color: #FFFFFF !important;
+}
+.mm-act-btn.sec {
+  background: #EFF6FF;
+  color: #1E3A8A !important;
+  border: 1.5px solid #1E3A8A;
+}
+@media (max-width: 960px) {
+  .tree-l1-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tree-l2-row { grid-template-columns: 1fr; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .tree-l1-row { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1096,32 +1313,44 @@ strong, b, th, h1, h2, h3, h4 {
           <span class="red-pill">九大課程地圖・九大實驗室・694 題實戰</span>
         </h1>
         <div class="header-stats">
-          <span class="stat-chip">九大課程大綱</span>
-          <span class="stat-chip">九大互動實驗室</span>
+          <span class="stat-chip">四主枝心智圖</span>
+          <span class="stat-chip">十二子分頁</span>
           <span class="stat-chip" id="header-q-count">題庫載入中</span>
         </div>
       </div>
-      <nav class="nav-tabs" id="main-nav" aria-label="主功能分頁">
-        <button class="nav-btn active" data-action="switch-tab" data-tab="tab-infographics">九大課程與六大主題圖解</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（70 詞條）</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">694 題雙模式測驗與弱點診斷</button>
-        <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
-        <a href="ipas_new_topics_cheatsheet.html" class="nav-pill">⚡ 四大新考點速背</a>
-        <a href="ipas_30day_sprint.html" class="nav-pill">🎯 30天衝刺戰情室</a>
-        <a href="utilities_onepage_review.html" class="nav-pill">📱 平板總複習</a>
-        <a href="utilities_onepage_cheat_sheet.html" class="nav-pill">🗺️ 一頁式工程總覽</a>
-        <a href="five_utilities_mv.html" class="nav-pill">⚙️ 五大公用系統</a>
-        <a href="iso50001_energy_review.html" class="nav-pill">📋 能源審查 SOP</a>
-        <a href="baseline_verifier.html" class="nav-pill">📐 基準線驗證器</a>
-        <a class="nav-btn" href="formula-lab.html" style="text-decoration:none;">數學公式實驗室</a>
-        <a class="nav-btn" href="calculator.html" style="text-decoration:none;">基準線檢定計算機</a>
+      <nav class="tree-nav-wrap" id="main-nav" aria-label="三階樹狀主導覽列">
+        <div class="tree-l1-row" id="tree-l1-row" role="tablist">
+          <button type="button" class="tree-l1-btn active" data-branch="branch-1" onclick="selectTreeBranch('branch-1')">
+            <span>📘 1. 核心知識與法規</span>
+            <span class="tree-l1-count" id="cnt-branch-1">3 分頁</span>
+          </button>
+          <button type="button" class="tree-l1-btn" data-branch="branch-2" onclick="selectTreeBranch('branch-2')">
+            <span>🧮 2. 工程公式與計算</span>
+            <span class="tree-l1-count" id="cnt-branch-2">3 分頁</span>
+          </button>
+          <button type="button" class="tree-l1-btn" data-branch="branch-3" onclick="selectTreeBranch('branch-3')">
+            <span>🗺️ 3. 平板總複習與新考點</span>
+            <span class="tree-l1-count" id="cnt-branch-3">3 分頁</span>
+          </button>
+          <button type="button" class="tree-l1-btn" data-branch="branch-4" onclick="selectTreeBranch('branch-4')">
+            <span>🎯 4. 694 題測驗與衝刺</span>
+            <span class="tree-l1-count" id="cnt-branch-4">3 分頁</span>
+          </button>
+        </div>
+        <div class="tree-l2-row" id="tree-l2-row" aria-label="第二階子分頁"></div>
       </nav>
     </div>
   </header>
 
   <main class="main-container">
+    <section class="mindmap-section" id="mindmap-overview">
+      <div class="mindmap-hdr">
+        <h2>🧠 三階樹狀心智圖數據鏈總覽（4 大主枝 × 12 核心議題 × 694 題即時連動）</h2>
+        <span class="mindmap-root-pill" id="mindmap-root-badge">根節點：694 題・70 詞條・11 模組</span>
+      </div>
+      <div class="mindmap-grid" id="mindmap-grid"></div>
+    </section>
+
     <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
     <section id="tab-infographics" class="tab-panel active">
       <!-- 核心概念與考點拆解：四大核心模組（六大原則・雙重調整・選項決策樹・統計門檻） -->
@@ -2007,7 +2236,7 @@ strong, b, th, h1, h2, h3, h4 {
 
     // ==================== 1. 安全資料載入與防崩潰保護 ====================
     var KNOWLEDGE = (window.IPMVP_KNOWLEDGE && typeof window.IPMVP_KNOWLEDGE === 'object') ? window.IPMVP_KNOWLEDGE : { metaphors: [], warmup_cards: [], infographics: [] };
-    var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : [];
+    var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : (Array.isArray(window.IPMVP_QUESTIONS_DATA) ? window.IPMVP_QUESTIONS_DATA : []);
     var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
     var glossaryState = { cat: 'ALL', query: '', minStars: 0 };
     var activeQuizKeyword = '';
@@ -3266,6 +3495,109 @@ strong, b, th, h1, h2, h3, h4 {
 
     // ==================== 9. 系統啟動初始化 ====================
     document.getElementById('header-q-count').textContent = '題庫共 ' + QUESTIONS.length + ' 題';
+
+    // ==================== 三階樹狀心智圖導覽與數據鏈渲染 ====================
+    var TREE_ACTIVE_BRANCH = 'branch-1';
+    var TREE_ACTIVE_LEAF = 'b1-1';
+
+    function getTreeBranches() {
+      if (window.IPMVP_MINDMAP_TREE && window.IPMVP_MINDMAP_TREE.root && Array.isArray(window.IPMVP_MINDMAP_TREE.root.branches)) {
+        return window.IPMVP_MINDMAP_TREE.root.branches;
+      }
+      return [];
+    }
+
+    function selectTreeBranch(branchId) {
+      TREE_ACTIVE_BRANCH = branchId;
+      document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-branch') === branchId);
+      });
+      var branches = getTreeBranches();
+      var found = branches.find(function (b) { return b.id === branchId; }) || branches[0];
+      if (!found) return;
+
+      var row = document.getElementById('tree-l2-row');
+      if (!row) return;
+      row.innerHTML = found.children.map(function (c) {
+        var isAct = (c.id === TREE_ACTIVE_LEAF);
+        if (c.targetType === 'tab') {
+          return '<button type="button" class="tree-l2-btn' + (isAct ? ' active' : '') + '" data-action="switch-tab" data-tab="' + c.target + '" onclick="markTreeLeaf(\'' + c.id + '\')">' +
+            '<span>' + c.code + ' ' + c.title + '</span>' +
+            '<span class="tree-l2-tag">' + c.questionCount + ' 題</span>' +
+          '</button>';
+        }
+        return '<a class="tree-l2-btn' + (isAct ? ' active' : '') + '" href="' + c.target + '">' +
+          '<span>' + c.code + ' ' + c.title + '</span>' +
+          '<span class="tree-l2-tag">' + c.questionCount + ' 題 ↗</span>' +
+        '</a>';
+      }).join('');
+    }
+
+    function markTreeLeaf(leafId) {
+      TREE_ACTIVE_LEAF = leafId;
+      selectTreeBranch(TREE_ACTIVE_BRANCH);
+    }
+
+    function jumpLeafQuiz(keyword) {
+      if (typeof switchTab === 'function') switchTab('tab-quiz');
+      var fUnit = document.getElementById('f-unit');
+      var fQtype = document.getElementById('f-qtype');
+      if (fUnit) fUnit.value = 'ALL';
+      if (fQtype) fQtype.value = 'ALL';
+      if (typeof activeQuizKeyword !== 'undefined') {
+        activeQuizKeyword = (keyword === 'ALL') ? '' : keyword;
+        if (typeof updateKwChip === 'function') updateKwChip();
+      }
+      if (typeof updatePoolInfo === 'function') updatePoolInfo();
+      var quizSec = document.getElementById('tab-quiz');
+      if (quizSec && quizSec.scrollIntoView) quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderMindMapOverview() {
+      var branches = getTreeBranches();
+      if (!branches.length) return;
+      var root = window.IPMVP_MINDMAP_TREE.root;
+      var badge = document.getElementById('mindmap-root-badge');
+      if (badge) badge.textContent = '根節點：' + root.totalQuestions + ' 題・' + root.totalGlossary + ' 詞條・' + root.totalModules + ' 模組';
+
+      branches.forEach(function (b) {
+        var el = document.getElementById('cnt-' + b.id);
+        if (el) el.textContent = b.questionCount + ' 題';
+      });
+
+      var grid = document.getElementById('mindmap-grid');
+      if (!grid) return;
+      grid.innerHTML = branches.map(function (b) {
+        var leavesHtml = b.children.map(function (c) {
+          var openBtn = (c.targetType === 'tab')
+            ? '<button type="button" class="mm-act-btn" data-action="switch-tab" data-tab="' + c.target + '">開啟分頁</button>'
+            : '<a class="mm-act-btn" href="' + c.target + '">進入專屬模組 ↗</a>';
+          var quizBtn = '<button type="button" class="mm-act-btn sec" onclick="jumpLeafQuiz(\'' + c.quizFilter + '\')">刷本區考題（' + c.questionCount + '）</button>';
+          return '<div class="mm-leaf">' +
+            '<div class="mm-leaf-top">' +
+              '<span class="mm-leaf-title">' + c.code + '｜' + c.title + '</span>' +
+              '<span class="mm-leaf-cnt">' + c.questionCount + ' 題</span>' +
+            '</div>' +
+            '<div class="mm-leaf-desc">' + c.desc + '</div>' +
+            '<div class="mm-leaf-actions">' + openBtn + quizBtn + '</div>' +
+          '</div>';
+        }).join('');
+        return '<div class="mm-branch">' +
+          '<div class="mm-branch-hdr" style="background:' + b.color + ';">' +
+            '<span>' + b.icon + ' ' + b.code + '. ' + b.title + '（' + b.subtitle + '）</span>' +
+            '<span>' + b.questionCount + ' 題</span>' +
+          '</div>' +
+          '<div class="mm-leaves">' + leavesHtml + '</div>' +
+        '</div>';
+      }).join('');
+
+      selectTreeBranch(TREE_ACTIVE_BRANCH);
+    }
+    window.selectTreeBranch = selectTreeBranch;
+    window.markTreeLeaf = markTreeLeaf;
+    window.jumpLeafQuiz = jumpLeafQuiz;
+    renderMindMapOverview();
+
     renderInfographics();
     renderWarmup();
     renderGlossary();
