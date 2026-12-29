@@ -1303,14 +1303,15 @@
             <div class="input-group"><label><span>新系統能效（kW/RT）</span></label><div class="input-row"><input type="number" id="l7-new" value="0.60" min="0.3" max="2.0" step="0.05" style="width:100%;" data-lab="7"></div></div>
             <div class="input-group"><label><span>邊際電價（元/度）</span></label><div class="input-row"><input type="number" id="l7-price" value="4.0" min="0.5" step="0.1" style="width:100%;" data-lab="7"></div></div>
             <div class="input-group"><label><span>總投資成本（萬元）</span></label><div class="input-row"><input type="number" id="l7-capex" value="600" min="1" style="width:100%;" data-lab="7"></div></div>
+            <div class="input-group"><label><span>政府補助款（萬元）</span></label><div class="input-row"><input type="number" id="l7-sub" value="0" min="0" style="width:100%;" data-lab="7"></div></div>
             <div class="input-group"><label><span>折現率（%）</span></label><div class="input-row"><input type="number" id="l7-r" value="10" min="1" max="30" step="0.5" style="width:100%;" data-lab="7"></div></div>
             <div class="input-group"><label><span>評估壽命年限（年）</span></label><div class="input-row"><input type="number" id="l7-n" value="5" min="1" max="25" style="width:100%;" data-lab="7"></div></div>
           </div>
           <div class="lab-result-box">
             <div class="lab-result-grid">
               <div class="res-metric"><div class="res-metric-label">年節電量 / 年省電費</div><div class="res-metric-val" id="l7-out-sav">600,000 度 / 240 萬</div></div>
-              <div class="res-metric"><div class="res-metric-label">基準回收期 PP / NPV</div><div class="res-metric-val" id="l7-out-npv">2.50 年 / +309.8 萬</div></div>
-              <div class="res-metric"><div class="res-metric-label">保守 -10% 情境 NPV</div><div class="res-metric-val" id="l7-out-low">+218.9 萬元</div></div>
+              <div class="res-metric"><div class="res-metric-label">回收期 PP / 碳費回收期 CPP</div><div class="res-metric-val" id="l7-out-npv">2.50 年 / 2.41 年</div></div>
+              <div class="res-metric"><div class="res-metric-label">基準 NPV / 保守 -10% NPV</div><div class="res-metric-val" id="l7-out-low">+309.8 / +218.9 萬</div></div>
               <div class="res-metric"><div class="res-metric-label">樂觀 +10% 情境 NPV</div><div class="res-metric-val" id="l7-out-high">+400.8 萬元</div></div>
             </div>
             <div class="lab-zh-formula" id="l7-zh"></div>
@@ -1784,24 +1785,28 @@
       var newK = clamp(document.getElementById('l7-new').value, 0.2, 3.0, 0.6);
       var price = clamp(document.getElementById('l7-price').value, 0.1, 50, 4.0);
       var capex = clamp(document.getElementById('l7-capex').value, 1, 1e6, 600);
+      var sub = clamp(document.getElementById('l7-sub').value, 0, capex - 1, 0);
+      var netCapex = Math.max(1, capex - sub);
       var r = clamp(document.getElementById('l7-r').value, 0.5, 50, 10) / 100;
       var n = clamp(document.getElementById('l7-n').value, 1, 30, 5);
 
       var savKw = Math.max(0, rt * (oldK - newK));
       var savKwh = savKw * hr;
       var savWan = (savKwh * price) / 10000;
+      var co2Wan = ((savKwh * 0.494 / 1000) * 300) / 10000;
       var pvifa = (1 - Math.pow(1 + r, -n)) / r;
-      var pp = savWan > 0 ? capex / savWan : 99.9;
-      var npv = savWan * pvifa - capex;
-      var npvLow = (savWan * 0.9) * pvifa - capex;
-      var npvHigh = (savWan * 1.1) * pvifa - capex;
+      var pp = savWan > 0 ? netCapex / savWan : 99.9;
+      var cpp = (savWan + co2Wan) > 0 ? netCapex / (savWan + co2Wan) : 99.9;
+      var npv = savWan * pvifa - netCapex;
+      var npvLow = (savWan * 0.9) * pvifa - netCapex;
+      var npvHigh = (savWan * 1.1) * pvifa - netCapex;
 
       document.getElementById('l7-out-sav').textContent = Math.round(savKwh).toLocaleString() + ' 度 / ' + savWan.toFixed(1) + ' 萬';
-      document.getElementById('l7-out-npv').textContent = pp.toFixed(2) + ' 年 / ' + (npv >= 0 ? '+' : '') + npv.toFixed(1) + ' 萬';
-      document.getElementById('l7-out-low').textContent = (npvLow >= 0 ? '+' : '') + npvLow.toFixed(1) + ' 萬元';
+      document.getElementById('l7-out-npv').textContent = pp.toFixed(2) + ' 年 / ' + cpp.toFixed(2) + ' 年';
+      document.getElementById('l7-out-low').textContent = (npv >= 0 ? '+' : '') + npv.toFixed(1) + ' / ' + (npvLow >= 0 ? '+' : '') + npvLow.toFixed(1) + ' 萬';
       document.getElementById('l7-out-high').textContent = (npvHigh >= 0 ? '+' : '') + npvHigh.toFixed(1) + ' 萬元';
       document.getElementById('l7-zh').textContent =
-        '中文推演：年金現值因子為 ' + pvifa.toFixed(3) + '；基準淨現值 等於 年省電費 ' + savWan.toFixed(1) + ' 萬元 乘以 ' + pvifa.toFixed(3) + ' 減 投資 ' + capex + ' 萬元 等於 ' + npv.toFixed(2) + ' 萬元。';
+        '中文推演：淨投資 ' + netCapex + ' 萬元，年金現值因子 ' + pvifa.toFixed(3) + '；年避碳費 ' + co2Wan.toFixed(2) + ' 萬元使碳費回收期縮短至 ' + cpp.toFixed(2) + ' 年，基準淨現值為 ' + npv.toFixed(2) + ' 萬元。';
     }
 
     function updateLab8() {
