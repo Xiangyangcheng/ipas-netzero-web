@@ -417,8 +417,9 @@ strong, b, th, h1, h2, h3, h4 {
       </div>
       <nav class="nav-bar" aria-label="主導覽列">
         <a class="nav-link" href="index.html">返回主學習平台</a>
-        <a class="nav-link" href="index.html?quiz_kw=">672 題雙模式實戰測驗</a>
+        <a class="nav-link" href="index.html?quiz_kw=">682 題雙模式實戰測驗</a>
         <a class="nav-link" href="glossary.html">70 大專有名詞百科</a>
+        <a href="utilities_onepage_review.html" class="nav-pill">📱 平板總複習</a>
         <a href="utilities_onepage_cheat_sheet.html" class="nav-pill">🗺️ 一頁式工程總覽</a>
         <a href="five_utilities_mv.html" class="nav-pill">⚙️ 五大公用系統</a>
         <a href="iso50001_energy_review.html" class="nav-pill">📋 能源審查 SOP</a>
@@ -521,7 +522,7 @@ strong, b, th, h1, h2, h3, h4 {
             <div class="field">
               <label for="c2-conf">信賴水準（對應 z 值）</label>
               <select id="c2-conf" data-calc="c2">
-                <option value="1.672" selected>90% 信賴水準（z = 1.672）</option>
+                <option value="1.682" selected>90% 信賴水準（z = 1.682）</option>
                 <option value="1.96">95% 信賴水準（z = 1.960）</option>
               </select>
             </div>
@@ -700,7 +701,7 @@ strong, b, th, h1, h2, h3, h4 {
         title: '10. 無限母體抽樣數 n₀ 與有限母體修正 FPC',
         math: 'n₀ ＝（z 乘以 CV 除以 p）的平方；有限母體修正 n ＝（n₀ 乘以 N）除以（n₀ ＋ N），結果無條件進位',
         analogy: '一鍋湯攪勻舀一匙就能試鹹淡；母體很大時 90/10 保守預設抽 68 台，但若全廠只有百台以內，套用 FPC 可大幅省下電表費。',
-        vars: 'z：90% 取 1.672、95% 取 1.96；CV：無先驗保守預設 0.50；p：相對精度（預設 0.10）；N：母體總數。',
+        vars: 'z：90% 取 1.682、95% 取 1.96；CV：無先驗保守預設 0.50；p：相對精度（預設 0.10）；N：母體總數。',
         threshold: '門檻：90/10 準則無先驗預設 n₀ = 67.65（取 68 台）；FPC 結果一律無條件進位取整數。'
       },
       {
@@ -783,7 +784,7 @@ strong, b, th, h1, h2, h3, h4 {
     function calcC2() {
       var N = Math.max(1, Number(document.getElementById('c2-N').value) || 1);
       var cv = Math.max(0.01, Number(document.getElementById('c2-cv').value) || 0.5);
-      var z = Number(document.getElementById('c2-conf').value) || 1.672;
+      var z = Number(document.getElementById('c2-conf').value) || 1.682;
       var p = Math.max(0.01, (Number(document.getElementById('c2-p').value) || 10) / 100);
 
       var n0 = Math.pow((z * cv) / p, 2);
@@ -898,7 +899,7 @@ strong, b, th, h1, h2, h3, h4 {
       } else if (act === 'reset-c2') {
         document.getElementById('c2-N').value = 1200;
         document.getElementById('c2-cv').value = 0.50;
-        document.getElementById('c2-conf').value = '1.672';
+        document.getElementById('c2-conf').value = '1.682';
         document.getElementById('c2-p').value = 10;
         calcC2();
       } else if (act === 'c3-low') {
