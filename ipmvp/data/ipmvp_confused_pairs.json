@@ -1,0 +1,146 @@
+[
+  {
+    "pair_id": "PAIR-01",
+    "topic": "1. 節能量計算基準",
+    "term_a": {
+      "name": "規避能源使用",
+      "en": "Avoided Energy Use",
+      "summary": "把「基線期模型」套用到報告期的真實天氣與產量上，算出「在今年的實際條件下，若未裝設節能設備原本會多花多少電」。"
+    },
+    "term_b": {
+      "name": "標準化節能量",
+      "en": "Normalized Savings",
+      "summary": "把基線期模型與報告期模型同時拉到同一套「固定標準年條件」（如典型氣象年或標準設計產能）下計算純技術節能量。"
+    },
+    "key_distinction": "節能績效保證契約結算多用「規避能源使用」（直接反映當月真實天氣下的帳單減免）；跨年度政策申報或排除異常暖冬酷夏影響才用「標準化節能量」。",
+    "related_question_id": "IPMVP-276",
+    "wiki_a": "規避能源使用",
+    "wiki_b": "標準化節能量"
+  },
+  {
+    "pair_id": "PAIR-02",
+    "topic": "2. 基準線調整方式",
+    "term_a": {
+      "name": "例行調整",
+      "en": "Routine Adjustments",
+      "summary": "針對「天天都在變、且可預期」的獨立變數（如外氣溫度、冷房度日、工廠產量），以統計迴歸公式自動校正基準線。"
+    },
+    "term_b": {
+      "name": "非例行調整",
+      "en": "Non-Routine Adjustments",
+      "summary": "針對「原本假設不變、卻突然改變」的靜態因子（如廠房擴建、班次增加、室內設定溫度改變），透過個別工程計算或子表手動修正。"
+    },
+    "key_distinction": "看到天氣變熱、產量增加選「例行調整」；看到新增機台、樓層搬空、改變輪班或修改設定溫度，立刻選「非例行調整」。",
+    "related_question_id": "IPMVP-277",
+    "wiki_a": "例行調整",
+    "wiki_b": "非例行調整"
+  },
+  {
+    "pair_id": "PAIR-03",
+    "topic": "3. 模型誤差檢定指標",
+    "term_a": {
+      "name": "均方根誤差變異係數 CV(RMSE)",
+      "en": "Coefficient of Variation of RMSE",
+      "summary": "衡量預測點與實際點之間的「離散波動程度」，誤差先平方再開根號，正負誤差絕不會互相抵銷。"
+    },
+    "term_b": {
+      "name": "淨平均偏差誤差 NMBE",
+      "en": "Normalized Mean Bias Error",
+      "summary": "衡量模型整體是「系統性高估還是低估」，各期正負誤差會直接相加而互相抵銷。"
+    },
+    "key_distinction": "誤差一正一負互相抵銷後，淨平均偏差誤差可能接近百分之零（假象很準），但均方根誤差變異係數依然超標；月度模型門檻為均方根誤差變異係數小於等於百分之十五、淨平均偏差誤差介於正負百分之五以內。",
+    "related_question_id": "IPMVP-278",
+    "wiki_a": "均方根誤差變異係數 CV(RMSE)",
+    "wiki_b": "淨平均偏差誤差 NMBE"
+  },
+  {
+    "pair_id": "PAIR-04",
+    "topic": "4. 改造隔離量測選項",
+    "term_a": {
+      "name": "Option A（關鍵參數量測）",
+      "en": "Key Parameter Measurement",
+      "summary": "在設備邊界內「只實測關鍵參數、估算次要穩定參數」，例如只抽測 LED 燈具功率，開燈時數依排程約定估算。"
+    },
+    "term_b": {
+      "name": "Option B（全參數量測）",
+      "en": "All Parameter Measurement",
+      "summary": "在設備邊界內「所有參數全部實測、不使用約定值」，例如變頻水泵的電功率、流量與壓差全部裝表連續監測。"
+    },
+    "key_distinction": "負載與運轉時數高度固定（如定時照明、定載馬達）選 Option A；負載隨氣候或製程劇烈變動（如加裝變頻器之冰機、水泵、空壓機）必選 Option B。",
+    "related_question_id": "IPMVP-279",
+    "wiki_a": "Option A（關鍵參數量測）",
+    "wiki_b": "Option B（全參數量測）"
+  },
+  {
+    "pair_id": "PAIR-05",
+    "topic": "5. 全廠與模擬選項",
+    "term_a": {
+      "name": "Option C（全設施量測）",
+      "en": "Whole Facility Measurement",
+      "summary": "直接採用公用事業總電表（電費帳單）搭配氣溫與產量迴歸分析，自動納入全廠多項節能措施之互動效應。"
+    },
+    "term_b": {
+      "name": "Option D（校正模擬）",
+      "en": "Calibrated Simulation",
+      "summary": "運用建築或系統動態模擬軟體建立數位模型，並以實際電表數據進行誤差校準來推估節能量。"
+    },
+    "key_distinction": "多項措施同時施作且預期總節能率大於全廠總用電百分之十以上選 Option C；新建建築（沒有改善前歷史基線數據）或系統缺乏分表必選 Option D。",
+    "related_question_id": "IPMVP-280",
+    "wiki_a": "Option C（全設施量測）",
+    "wiki_b": "Option D（校正模擬）"
+  },
+  {
+    "pair_id": "PAIR-06",
+    "topic": "6. 統計解釋力與顯著性",
+    "term_a": {
+      "name": "判定係數 R 平方",
+      "en": "Coefficient of Determination (R²)",
+      "summary": "衡量獨立變數（如氣溫）能解釋多少比例的總耗能變化，數值介於零到一之間，月度迴歸通常要求大於等於零點七五。"
+    },
+    "term_b": {
+      "name": "t-統計量",
+      "en": "t-Statistic",
+      "summary": "檢定單一迴歸係數（斜率）是否具備統計顯著性，通常要求絕對值大於等於二，代表該變數確實顯著影響耗能。"
+    },
+    "key_distinction": "若工廠耗能原本就極度穩定（接近水平線），判定係數會很低，此時絕不可直接判模型無效，應改看均方根誤差變異係數與各變數的 t-統計量。",
+    "related_question_id": "IPMVP-281",
+    "wiki_a": "判定係數 R²",
+    "wiki_b": "t-統計量"
+  },
+  {
+    "pair_id": "PAIR-07",
+    "topic": "7. 能源管理系統核心指標",
+    "term_a": {
+      "name": "能源基線 EnB",
+      "en": "Energy Baseline",
+      "summary": "作為比較組織能源績效改善前後的量化「起跑線參考數值」，例如前年全廠單位產量耗電為一點二度每件。"
+    },
+    "term_b": {
+      "name": "能源績效指標 EnPI",
+      "en": "Energy Performance Indicator",
+      "summary": "用來量化衡量能源績效的「量尺與比率公式」，例如單位產量耗電量（度每件）或冰水主機效率（千瓦每冷凍噸）。"
+    },
+    "key_distinction": "能源績效指標是「量尺與計算公式」，能源基線則是「某段基準期在該量尺上量出的起跑刻度」，兩者必須成對對應才能驗證持續改善。",
+    "related_question_id": "IPMVP-282",
+    "wiki_a": "能源基線",
+    "wiki_b": "能源績效指標"
+  },
+  {
+    "pair_id": "PAIR-08",
+    "topic": "8. 冰水主機效率指標",
+    "term_a": {
+      "name": "性能係數 COP",
+      "en": "Coefficient of Performance",
+      "summary": "製冷熱能力（千瓦）除以消耗電功率（千瓦）之無因次比值；數值越大代表效率越高、越省電。"
+    },
+    "term_b": {
+      "name": "每冷凍噸耗電 kW/RT",
+      "en": "Kilowatts per Refrigeration Ton",
+      "summary": "消耗電功率（千瓦）除以實測冷凍能力（冷凍噸）；數值越小代表製造每噸冷氣所花電力越少、越省電。"
+    },
+    "key_distinction": "一美國冷凍噸等於三點五一七千瓦，換算公式為性能係數 等於 三點五一七 除以 每冷凍噸耗電；兩者呈反比，考題最常在大小比較方向設下陷阱。",
+    "related_question_id": "IPMVP-283",
+    "wiki_a": "性能係數 COP",
+    "wiki_b": "每冷凍噸耗電 kW/RT"
+  }
+]
