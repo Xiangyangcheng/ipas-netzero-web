@@ -758,6 +758,7 @@
         <a class="nav-link" href="index.html?lab=tab-lab">九大互動公式實驗室</a>
         <a class="nav-link" href="index.html?quiz_kw=">283 題雙模式實戰測驗</a>
         <a class="nav-link active" href="glossary.html">專有名詞互動百科（獨立全頁）</a>
+        <a class="nav-link" href="calculator.html">基準線檢定與節電計算機</a>
       </nav>
     </div>
   </header>
@@ -892,6 +893,12 @@
         return;
       }
       mount.innerHTML = CONFUSED_PAIRS.map(function (p) {
+        var calcBtn = '';
+        if (p.pair_id === 'PAIR-01') {
+          calcBtn = '<a class="btn-secondary" href="calculator.html?tab=avoided">開啟規避能源使用精算器</a>';
+        } else if (p.pair_id === 'PAIR-03') {
+          calcBtn = '<a class="btn-secondary" href="calculator.html?tab=stats&preset=trap">開啟 CV(RMSE) 檢定計算機</a>';
+        }
         return '<article class="pair-card" id="' + escHtml(p.pair_id) + '">' +
           '<div class="pair-topic-row">' +
             '<span class="pair-topic-title">' + escHtml(p.topic) + '</span>' +
@@ -911,7 +918,10 @@
           '</div>' +
           '<div class="pair-footer-banner">' +
             '<div class="pair-key-text">一秒辨識關鍵：' + escHtml(p.key_distinction) + '</div>' +
-            '<button type="button" class="btn-trap" data-action="open-trap-quiz" data-qid="' + escHtml(p.related_question_id) + '">挑戰此觀念陷阱題</button>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              calcBtn +
+              '<button type="button" class="btn-trap" data-action="open-trap-quiz" data-qid="' + escHtml(p.related_question_id) + '">挑戰此觀念陷阱題</button>' +
+            '</div>' +
           '</div>' +
         '</article>';
       }).join('');
