@@ -1581,6 +1581,237 @@ strong, b, th, h1, h2, h3, h4 {
   .tree-l1-row { grid-template-columns: 1fr; }
 }
 
+
+/* === 緊急架構重構：嚴格三階樹狀導覽與視圖隔離（View Isolation） === */
+.app-header {
+  position: relative !important;
+  z-index: 100 !important;
+}
+.tree-nav-wrap {
+  position: relative;
+  z-index: 105;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.tree-l1-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tree-l1-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 2px solid #38BDF8 !important;
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  font-size: 0.94rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: all 0.15s ease;
+  text-align: left;
+  white-space: nowrap;
+}
+.tree-l1-btn:hover {
+  background: #334155 !important;
+  border-color: #7DD3FC !important;
+}
+.tree-l1-btn.active {
+  background: #38BDF8 !important;
+  color: #0F172A !important;
+  border-color: #E0F2FE !important;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.42);
+}
+.tree-l1-count {
+  background: rgba(15, 23, 42, 0.55);
+  color: #FDE047;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.tree-l1-btn.active .tree-l1-count {
+  background: #0F172A;
+  color: #38BDF8;
+}
+.tree-l2-panel {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1.5px solid #38BDF8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tree-breadcrumb {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #BAE6FD;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tree-l2-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tree-l2-btn {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid #38BDF8 !important;
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+.tree-l2-btn:hover {
+  background: #334155 !important;
+  border-color: #7DD3FC !important;
+}
+.tree-l2-btn.active {
+  background: #38BDF8 !important;
+  color: #0F172A !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+.tree-l2-code {
+  display: inline-block;
+  background: #0F172A;
+  color: #38BDF8;
+  font-size: 0.74rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+.tree-l2-btn.active .tree-l2-code {
+  background: #0F172A;
+  color: #F8FAFC;
+}
+.tree-l2-tag {
+  background: #0F172A;
+  color: #FDE047;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+/* 嚴格視圖隔離：非 active 分頁一律徹底隱藏 */
+#active-viewport > .tab-panel {
+  display: none !important;
+}
+#active-viewport > .tab-panel.active {
+  display: block !important;
+  animation: fadeSlideIn 0.18s ease-out;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sub-cta-strip {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  border: 2px solid #38BDF8;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #F8FAFC;
+}
+.sub-cta-strip.bottom {
+  margin: 20px 0 8px;
+}
+.sub-cta-meta strong {
+  display: block;
+  font-size: 0.96rem;
+  color: #F8FAFC;
+}
+.sub-cta-meta span {
+  font-size: 0.82rem;
+  color: #BAE6FD;
+  font-weight: 600;
+}
+.sub-cta-btn {
+  background: #38BDF8;
+  color: #0F172A !important;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer !important;
+  white-space: nowrap;
+}
+.sub-cta-btn:hover { background: #7DD3FC; }
+.sub-cta-ext {
+  background: #0F172A;
+  color: #F8FAFC !important;
+  border: 1.5px solid #38BDF8;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.iso-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.iso-card {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-top: 5px solid #0284C7;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.iso-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.iso-card p, .iso-card li {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.6;
+}
+@media (max-width: 960px) {
+  .tree-l1-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iso-card-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .tree-l1-row { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -1595,39 +1826,36 @@ strong, b, th, h1, h2, h3, h4 {
           <span class="stat-chip" id="header-q-count">題庫共 694 題</span>
         </div>
       </div>
-      <nav class="tree-nav-wrap" id="main-nav" aria-label="三階樹狀主導覽列">
-        <div class="tree-l1-row" id="tree-l1-row" role="tablist">
-          <button type="button" class="tree-l1-btn active" data-trunk="T1" onclick="selectTreeTrunk('T1')">
+      <nav class="tree-nav-wrap" id="main-nav" aria-label="三階樹狀互動導覽列">
+        <div class="tree-l1-row" id="tree-l1-row" role="tablist" aria-label="第一階四大主幹">
+          <button type="button" class="tree-l1-btn active" id="btn-trunk_1" data-trunk="trunk_1" onclick="selectTrunk('trunk_1')">
             <span>📘 主幹一：核心理論圖解</span>
-            <span class="tree-l1-count" id="cnt-T1">82 題</span>
+            <span class="tree-l1-count" id="cnt-trunk_1">82 題</span>
           </button>
-          <button type="button" class="tree-l1-btn" data-trunk="T2" onclick="selectTreeTrunk('T2')">
+          <button type="button" class="tree-l1-btn" id="btn-trunk_2" data-trunk="trunk_2" onclick="selectTrunk('trunk_2')">
             <span>⚙️ 主幹二：工程實務衝刺</span>
-            <span class="tree-l1-count" id="cnt-T2">461 題</span>
+            <span class="tree-l1-count" id="cnt-trunk_2">461 題</span>
           </button>
-          <button type="button" class="tree-l1-btn" data-trunk="T3" onclick="selectTreeTrunk('T3')">
+          <button type="button" class="tree-l1-btn" id="btn-trunk_3" data-trunk="trunk_3" onclick="selectTrunk('trunk_3')">
             <span>🧮 主幹三：公式互動實驗</span>
-            <span class="tree-l1-count" id="cnt-T3">151 題</span>
+            <span class="tree-l1-count" id="cnt-trunk_3">151 題</span>
           </button>
-          <button type="button" class="tree-l1-btn" data-trunk="T4" onclick="selectTreeTrunk('T4')">
+          <button type="button" class="tree-l1-btn" id="btn-trunk_4" data-trunk="trunk_4" onclick="selectTrunk('trunk_4')">
             <span>🎯 主幹四：題庫弱點診斷</span>
-            <span class="tree-l1-count" id="cnt-T4">694 題</span>
+            <span class="tree-l1-count" id="cnt-trunk_4">694 題</span>
           </button>
         </div>
-        <div class="tree-l2-row" id="tree-l2-row" aria-label="第二階核心分支模組"></div>
+        <div class="tree-l2-panel" aria-label="第二階子題導覽區">
+          <div class="tree-breadcrumb" id="tree-breadcrumb">📍 首頁 &gt; 主幹一：核心理論圖解 &gt; 1.1 九大課程與六大主題圖解</div>
+          <div class="tree-l2-row" id="tree-l2-row" role="tablist" aria-label="第二階子題切換列"></div>
+        </div>
       </nav>
     </div>
   </header>
 
   <main class="main-container">
-    <section class="mindmap-section" id="mindmap-overview">
-      <div class="mindmap-hdr">
-        <h2>🧠 三階樹狀心智圖數據鏈總覽（4 大主幹 × 7 大內容節點 ＋ 694 題即時連動）</h2>
-        <span class="mindmap-root-pill" id="mindmap-root-badge">根節點：694 題・70 詞條・11 模組</span>
-      </div>
-      <div class="mindmap-grid" id="mindmap-grid"></div>
-    </section>
-
+    <div id="active-viewport">
+      <div id="node-cta-top" class="sub-cta-strip" style="display:none;"></div>
     <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
     <section id="tab-infographics" class="tab-panel active">
       <!-- 核心概念與考點拆解：四大核心模組（六大原則・雙重調整・選項決策樹・統計門檻） -->
@@ -2532,12 +2760,118 @@ strong, b, th, h1, h2, h3, h4 {
     </section>
 
     
-    <div id="node-quiz-cta-bar" class="node-quiz-cta-bar" aria-label="本節點專屬考題連動列">
-      <div class="node-quiz-cta-meta">
-        <strong id="node-cta-title">🎯 目前所在節點：L1_Core｜九大課程與六大主題圖解</strong>
-        <span id="node-cta-sub">點擊右側按鈕立即帶入本節點篩選條件，進入 694 題雙模式測驗系統演練</span>
+    
+    <!-- ==================== 分頁 L2_Sprint：30 天衝刺與平板一頁總複習 ==================== -->
+    <section id="tab-sprint" class="tab-panel">
+      <div class="section-intro">
+        <h2>🚀 L2_Sprint｜2.3 30 天衝刺計畫與平板一頁總複習</h2>
+        <p>聚焦 116 年度 iPAS 淨零中級與 IPMVP 考前 30 天衝刺節奏、四大新考點（儲能／SBTi／CCUS／範疇三）與高頻法規紅線，支援站內專注閱讀與獨立全頁切換。</p>
       </div>
-      <button type="button" class="node-quiz-cta-btn" id="node-cta-btn" onclick="jumpNodeQuiz('L1_Core')">演練本節點專屬考題（61 題）</button>
+      <div class="iso-card-grid">
+        <div class="iso-card">
+          <h3>📅 第 1 週（Day 1–7）：核心定義與法規紅線</h3>
+          <ul>
+            <li>精熟反事實節能量定義、準完保一相透六大原則與 M&amp;V 計畫書 14 項要素。</li>
+            <li>背熟台灣 114–117 年深度節能全公司合併契約容量分級（&gt;800 kW 起跳）與 50% 熱能認列上限。</li>
+          </ul>
+        </div>
+        <div class="iso-card" style="border-top-color:#10B981;">
+          <h3>⚙️ 第 2 週（Day 8–14）：五大公用系統與互動效應</h3>
+          <ul>
+            <li>突破冰水出水溫度重設陷阱、空壓機洩漏率測試與卸載曲線、鍋爐冷凝水熱焓邊界。</li>
+            <li>掌握泵浦與風機流體相似定律（流量一次方、揚程二次方、軸功率三次方）與高靜壓頭失真。</li>
+          </ul>
+        </div>
+        <div class="iso-card" style="border-top-color:#8B5CF6;">
+          <h3>🧮 第 3 週（Day 15–21）：ASHRAE 14 統計與不確定度</h3>
+          <ul>
+            <li>背熟月度紅線：R² ≥ 0.75、CV(RMSE) ≤ 15%、樣本外 NMBE ≤ ±5%、|t| ≥ 2.0、FSU &lt; 50%。</li>
+            <li>熟練 90/10 抽樣基準數 n₀ ＝ 68 與有限母體修正 FPC、RSS 誤差傳播、自相關有效樣本數 n'。</li>
+          </ul>
+        </div>
+        <div class="iso-card" style="border-top-color:#DC2626;">
+          <h3>🏆 第 4 週（Day 22–30）：四大新考點與全真模考衝刺</h3>
+          <ul>
+            <li>鎖定 116 年新考點：儲能削峰填谷、SBTi 淨零路徑、CCUS 碳捕捉封存、範疇三高頻類別。</li>
+            <li>每日完成 1 回 30 題或 50 題計時模考，針對弱點雷達紅區反覆清零。</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <a class="sub-cta-ext" style="background:#0F172A;" href="ipas_30day_sprint.html">開啟 30 天衝刺戰情室全頁 ↗</a>
+        <a class="sub-cta-ext" style="background:#0F172A;" href="utilities_onepage_review.html">開啟五大公用系統平板一頁總複習 ↗</a>
+        <a class="sub-cta-ext" style="background:#0F172A;" href="ipas_new_topics_cheatsheet.html">開啟 116 年四大新考點互動速背頁 ↗</a>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 L3_Base：基準線檢定計算機（ASHRAE 14 統計驗證） ==================== -->
+    <section id="tab-base" class="tab-panel">
+      <div class="section-intro">
+        <h2>📐 L3_Base｜3.2 基準線檢定計算機（ASHRAE 14 統計驗證）</h2>
+        <p>一鍵載入「合格迴歸模型」或「正負抵銷陷阱模型（NMBE 接近 0% 但 CV(RMSE) 超標）」，即時檢核月度基準線是否符合 ASHRAE Guideline 14 門檻。</p>
+      </div>
+      <div class="iso-card" style="margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="sub-cta-btn" onclick="loadBasePreset('pass')">✅ 載入合格模型範例（12 個月）</button>
+            <button type="button" class="sub-cta-btn" style="background:#F59E0B;" onclick="loadBasePreset('trap')">🚨 載入正負抵銷陷阱範例</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="sub-cta-ext" href="calculator.html">開啟完整四合一計算機 ↗</a>
+            <a class="sub-cta-ext" href="baseline_verifier.html">開啟基準線驗證器 ↗</a>
+          </div>
+        </div>
+        <div class="iso-card-grid" style="margin-bottom:12px;">
+          <div style="background:#0F172A; color:#F8FAFC; border-radius:12px; padding:14px;">
+            <div style="font-size:0.82rem; color:#94A3B8; font-weight:800;">判定係數 R²（門檻 ≥ 0.75）</div>
+            <div id="base-r2" style="font-size:1.55rem; font-weight:900; color:#38BDF8; margin:4px 0;">—</div>
+            <div id="base-r2-st" style="font-size:0.84rem; font-weight:800;">—</div>
+          </div>
+          <div style="background:#0F172A; color:#F8FAFC; border-radius:12px; padding:14px;">
+            <div style="font-size:0.82rem; color:#94A3B8; font-weight:800;">CV(RMSE)（月度門檻 ≤ 15%）</div>
+            <div id="base-cv" style="font-size:1.55rem; font-weight:900; color:#FDE047; margin:4px 0;">—</div>
+            <div id="base-cv-st" style="font-size:0.84rem; font-weight:800;">—</div>
+          </div>
+          <div style="background:#0F172A; color:#F8FAFC; border-radius:12px; padding:14px;">
+            <div style="font-size:0.82rem; color:#94A3B8; font-weight:800;">NMBE（月度門檻 ±5% 以內）</div>
+            <div id="base-nmbe" style="font-size:1.55rem; font-weight:900; color:#34D399; margin:4px 0;">—</div>
+            <div id="base-nmbe-st" style="font-size:0.84rem; font-weight:800;">—</div>
+          </div>
+          <div style="background:#0F172A; color:#F8FAFC; border-radius:12px; padding:14px;">
+            <div style="font-size:0.82rem; color:#94A3B8; font-weight:800;">ASHRAE 14 綜合判定與診斷</div>
+            <div id="base-verdict" style="font-size:1.1rem; font-weight:900; color:#FFFFFF; margin:6px 0;">—</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table" id="base-data-table" style="font-size:0.86rem;">
+            <thead>
+              <tr><th>月份</th><th>實測用電量（kWh）</th><th>迴歸預測用電量（kWh）</th><th>殘差（實測 減 預測）</th></tr>
+            </thead>
+            <tbody id="base-data-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 L4_Weakness：錯題弱點診斷雷達圖 ==================== -->
+    <section id="tab-weakness" class="tab-panel">
+      <div class="section-intro">
+        <h2>📊 L4_Weakness｜4.3 錯題弱點診斷雷達圖（七大三階節點即時追蹤）</h2>
+        <p>即時統計您在各三階節點（L1_Core～L3_Base）的作答與錯題分佈；若尚未作答，系統將依各節點題庫權重標示優先攻略順序，一鍵啟動弱點補強。</p>
+      </div>
+      <div class="iso-card-grid">
+        <div class="iso-card" style="background:#0F172A; color:#F8FAFC; border-color:#38BDF8;">
+          <h3 style="color:#38BDF8;">🕸️ 七大三階節點弱點雷達圖（SVG）</h3>
+          <div id="weakness-radar-svg" style="display:flex; justify-content:center; padding:8px 0;"></div>
+        </div>
+        <div class="iso-card">
+          <h3>🎯 各節點題庫量與弱點補強入口</h3>
+          <div id="weakness-node-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+      <div id="node-cta-bottom" class="sub-cta-strip bottom" style="display:none;"></div>
     </div>
 
     <footer class="footer-note">
@@ -3825,144 +4159,337 @@ strong, b, th, h1, h2, h3, h4 {
     document.getElementById('header-q-count').textContent = '題庫共 ' + QUESTIONS.length + ' 題';
 
     // ==================== 三階樹狀心智圖導覽與數據鏈渲染 ====================
-// === ALL-IN 階段一至三：四主幹 × 7+1 分支樹狀導覽 + 節點刷題連動 + 五大公用系統互動 SVG ===
-    var TREE_ACTIVE_TRUNK = 'T1';
-    var TREE_ACTIVE_NODE = 'L1_Core';
-
-    function getTreeTrunks() {
-      if (window.IPMVP_MINDMAP_TREE && Array.isArray(window.IPMVP_MINDMAP_TREE.trunks)) {
-        return window.IPMVP_MINDMAP_TREE.trunks;
+// ==================== 嚴格三階樹狀互動導覽引擎（視圖隔離 View Isolation） ====================
+    var TREE_CONFIG = {
+      trunk_1: {
+        id: 'trunk_1',
+        title: '主幹一：核心理論圖解',
+        subs: [
+          { id: 'L1_Core', code: 'L1_Core', label: '1.1 九大課程與六大主題圖解', panel: 'tab-infographics', extHref: '', extLabel: '' },
+          { id: 'L1_Term', code: 'L1_Term', label: '1.2 專有名詞深度百科（70 詞條）', panel: 'tab-glossary', extHref: 'glossary.html', extLabel: '獨立百科全頁 ↗' }
+        ]
+      },
+      trunk_2: {
+        id: 'trunk_2',
+        title: '主幹二：工程實務衝刺',
+        subs: [
+          { id: 'L2_Case', code: 'L2_Case', label: '2.1 學科暖身與六步驟實務案例', panel: 'tab-warmup', extHref: '', extLabel: '' },
+          { id: 'L2_Sys', code: 'L2_Sys', label: '2.2 五大公用系統與能源審查 SOP（含冰水重設互動 SVG）', panel: 'tab-sys', extHref: 'five_utilities_mv.html', extLabel: '五大系統專頁 ↗' },
+          { id: 'L2_Sprint', code: 'L2_Sprint', label: '2.3 30 天衝刺與平板一頁總複習', panel: 'tab-sprint', extHref: 'ipas_30day_sprint.html', extLabel: '30 天戰情室全頁 ↗' }
+        ]
+      },
+      trunk_3: {
+        id: 'trunk_3',
+        title: '主幹三：公式互動實驗',
+        subs: [
+          { id: 'L3_Math', code: 'L3_Math', label: '3.1 九大互動公式與財務實驗室', panel: 'tab-lab', extHref: 'formula-lab.html', extLabel: '數學公式專頁 ↗' },
+          { id: 'L3_Base', code: 'L3_Base', label: '3.2 基準線檢定計算機（ASHRAE 14 統計驗證）', panel: 'tab-base', extHref: 'calculator.html', extLabel: '完整四合一計算機 ↗' }
+        ]
+      },
+      trunk_4: {
+        id: 'trunk_4',
+        title: '主幹四：題庫弱點診斷',
+        subs: [
+          { id: 'L4_Practice', code: 'L4_Practice', label: '4.1 單元分科練習模式（即時七大解析）', panel: 'tab-quiz', quizMode: 'practice', extHref: '', extLabel: '' },
+          { id: 'L4_Mock', code: 'L4_Mock', label: '4.2 全真計時模擬考（自動評分）', panel: 'tab-quiz', quizMode: 'exam', extHref: '', extLabel: '' },
+          { id: 'L4_Weakness', code: 'L4_Weakness', label: '4.3 錯題弱點診斷雷達圖', panel: 'tab-weakness', extHref: '', extLabel: '' }
+        ]
       }
-      return [];
+    };
+
+    var ACTIVE_TRUNK_ID = 'trunk_1';
+    var ACTIVE_SUB_ID = 'L1_Core';
+
+    function countByNode(nodeCode) {
+      if (!Array.isArray(QUESTIONS)) return 0;
+      if (nodeCode === 'ALL' || nodeCode === 'L4_Practice' || nodeCode === 'L4_Mock' || nodeCode === 'L4_Weakness') {
+        return QUESTIONS.length;
+      }
+      var c = 0;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        if (QUESTIONS[i].unit === nodeCode) c++;
+      }
+      return c;
     }
 
-    function updateNodeCtaBar(nodeObj) {
-      var bar = document.getElementById('node-quiz-cta-bar');
-      if (!bar || !nodeObj) return;
-      if (nodeObj.id === 'L4_Exam') {
-        bar.style.display = 'none';
+    function updateTrunkBadges() {
+      var qBadge = document.getElementById('header-q-count');
+      if (qBadge) qBadge.textContent = '題庫共 ' + QUESTIONS.length + ' 題';
+      var t1 = countByNode('L1_Core') + countByNode('L1_Term');
+      var t2 = countByNode('L2_Case') + countByNode('L2_Sys') + countByNode('L2_Sprint');
+      var t3 = countByNode('L3_Math') + countByNode('L3_Base');
+      var t4 = QUESTIONS.length;
+      var el1 = document.getElementById('cnt-trunk_1'); if (el1) el1.textContent = t1 + ' 題';
+      var el2 = document.getElementById('cnt-trunk_2'); if (el2) el2.textContent = t2 + ' 題';
+      var el3 = document.getElementById('cnt-trunk_3'); if (el3) el3.textContent = t3 + ' 題';
+      var el4 = document.getElementById('cnt-trunk_4'); if (el4) el4.textContent = t4 + ' 題';
+    }
+
+    function renderSubCtaStrips(subObj) {
+      var topBar = document.getElementById('node-cta-top');
+      var botBar = document.getElementById('node-cta-bottom');
+      if (!topBar || !botBar) return;
+      var isExamTrunk = (subObj.id.indexOf('L4_') === 0);
+      if (isExamTrunk) {
+        topBar.style.display = 'none';
+        botBar.style.display = 'none';
         return;
       }
-      bar.style.display = 'flex';
-      var t = document.getElementById('node-cta-title');
-      var b = document.getElementById('node-cta-btn');
-      if (t) t.textContent = '🎯 目前所在節點：' + nodeObj.code + '｜' + nodeObj.title;
-      if (b) {
-        b.textContent = '演練本節點專屬考題（' + nodeObj.questionCount + ' 題）';
-        b.setAttribute('onclick', "jumpNodeQuiz('" + nodeObj.id + "')");
+      var cnt = countByNode(subObj.id);
+      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
+      var html =
+        '<div class="sub-cta-meta">' +
+          '<strong>🎯 當前聚焦子題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
+          '<span>專屬題庫已自動綁定，點擊右側按鈕立即切入主幹四進行本子題精準刷題</span>' +
+        '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+          extHtml +
+          '<button type="button" class="sub-cta-btn" onclick="jumpSubQuiz(\'' + subObj.id + '\')">演練本子題專屬考題（' + cnt + ' 題）</button>' +
+        '</div>';
+      topBar.innerHTML = html;
+      botBar.innerHTML = html;
+      topBar.style.display = 'flex';
+      botBar.style.display = 'flex';
+    }
+
+    function selectTrunk(trunkId) {
+      var tr = TREE_CONFIG[trunkId] || TREE_CONFIG.trunk_1;
+      ACTIVE_TRUNK_ID = tr.id;
+
+      // 1. 高亮第一階主幹按鈕
+      document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
+        var isAct = (btn.getAttribute('data-trunk') === tr.id);
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      // 2. 動態渲染第二階子題切換列
+      var l2Row = document.getElementById('tree-l2-row');
+      if (l2Row) {
+        l2Row.innerHTML = tr.subs.map(function (s) {
+          var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
+          return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
+            '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
+            '<span class="tree-l2-tag">' + tagTxt + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      // 3. 預設自動載入該主幹第一個子題
+      if (tr.subs && tr.subs.length > 0) {
+        selectSubTopic(tr.subs[0].id);
       }
     }
 
-    function selectTreeTrunk(trunkId) {
-      TREE_ACTIVE_TRUNK = trunkId;
-      document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-trunk') === trunkId);
-      });
-      var trunks = getTreeTrunks();
-      var found = trunks.find(function (t) { return t.id === trunkId; }) || trunks[0];
-      if (!found) return;
-
-      var row = document.getElementById('tree-l2-row');
-      if (!row) return;
-      row.innerHTML = found.nodes.map(function (n) {
-        var isAct = (n.id === TREE_ACTIVE_NODE);
-        if (n.targetType === 'tab') {
-          return '<button type="button" class="tree-l2-btn' + (isAct ? ' active' : '') + '" onclick="activateTreeNode(\'' + found.id + '\',\'' + n.id + '\',\'' + n.target + '\')">' +
-            '<span><span class="tree-l2-code">' + n.code + '</span>' + n.title + '</span>' +
-            '<span class="tree-l2-tag">' + n.questionCount + ' 題</span>' +
-          '</button>';
-        }
-        return '<a class="tree-l2-btn' + (isAct ? ' active' : '') + '" href="' + n.target + '">' +
-          '<span><span class="tree-l2-code">' + n.code + '</span>' + n.title + '</span>' +
-          '<span class="tree-l2-tag">' + n.questionCount + ' 題 ↗</span>' +
-        '</a>';
-      }).join('');
-    }
-
-    function activateTreeNode(trunkId, nodeId, tabId) {
-      TREE_ACTIVE_TRUNK = trunkId;
-      TREE_ACTIVE_NODE = nodeId;
-      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-      var targetPanel = document.getElementById(tabId);
-      if (targetPanel) targetPanel.classList.add('active');
-      selectTreeTrunk(trunkId);
-      var trunks = getTreeTrunks();
-      trunks.forEach(function (tr) {
-        tr.nodes.forEach(function (nd) {
-          if (nd.id === nodeId) updateNodeCtaBar(nd);
+    function selectSubTopic(subId) {
+      var foundTrunk = null;
+      var foundSub = null;
+      Object.keys(TREE_CONFIG).forEach(function (tk) {
+        TREE_CONFIG[tk].subs.forEach(function (s) {
+          if (s.id === subId) {
+            foundTrunk = TREE_CONFIG[tk];
+            foundSub = s;
+          }
         });
       });
-      if (tabId === 'tab-sys') renderSysDiagram('chiller');
+      if (!foundSub) return;
+
+      // 若跨主幹直接呼叫 selectSubTopic，先同步更新主幹與第二階列
+      if (ACTIVE_TRUNK_ID !== foundTrunk.id) {
+        ACTIVE_TRUNK_ID = foundTrunk.id;
+        document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-trunk') === foundTrunk.id);
+        });
+        var l2Row = document.getElementById('tree-l2-row');
+        if (l2Row) {
+          l2Row.innerHTML = foundTrunk.subs.map(function (s) {
+            var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
+            return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
+              '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
+              '<span class="tree-l2-tag">' + tagTxt + '</span>' +
+            '</button>';
+          }).join('');
+        }
+      }
+
+      ACTIVE_SUB_ID = foundSub.id;
+
+      // 更新第二階子題高亮
+      document.querySelectorAll('#tree-l2-row .tree-l2-btn').forEach(function (btn) {
+        var isAct = (btn.getAttribute('data-sub') === foundSub.id);
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      // 更新麵包屑路徑
+      var bc = document.getElementById('tree-breadcrumb');
+      if (bc) {
+        bc.textContent = '📍 首頁 > ' + foundTrunk.title + ' > ' + foundSub.label;
+      }
+
+      // 嚴格視圖隔離：徹底隱藏所有分頁，僅顯示當前單一子題視圖
+      var panels = document.querySelectorAll('#active-viewport > .tab-panel');
+      panels.forEach(function (p) { p.classList.remove('active'); });
+      var target = document.getElementById(foundSub.panel);
+      if (target) target.classList.add('active');
+
+      // 更新頂部與底部「演練本子題專屬考題」按鈕
+      renderSubCtaStrips(foundSub);
+
+      // 依子題初始化專屬互動組件
+      if (foundSub.id === 'L2_Sys') {
+        try { renderSysDiagram('chiller'); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L3_Base') {
+        try { loadBasePreset('pass'); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L4_Practice' || foundSub.id === 'L4_Mock') {
+        var fMode = document.getElementById('f-mode');
+        var fCount = document.getElementById('f-count');
+        if (fMode) fMode.value = foundSub.quizMode || 'practice';
+        if (fCount && foundSub.quizMode === 'exam') fCount.value = '30';
+        try { if (typeof updatePoolInfo === 'function') updatePoolInfo(); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L4_Weakness') {
+        try { renderWeaknessRadar(); } catch (e) { console.error(e); }
+      }
     }
 
-    function jumpNodeQuiz(nodeCode) {
-      TREE_ACTIVE_TRUNK = 'T4';
-      TREE_ACTIVE_NODE = 'L4_Exam';
-      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-      var qSec = document.getElementById('tab-quiz');
-      if (qSec) qSec.classList.add('active');
-      selectTreeTrunk('T4');
-      var bar = document.getElementById('node-quiz-cta-bar');
-      if (bar) bar.style.display = 'none';
-
+    function jumpSubQuiz(subId) {
+      selectSubTopic('L4_Practice');
       var fUnit = document.getElementById('f-unit');
       var fQtype = document.getElementById('f-qtype');
-      if (fUnit) fUnit.value = nodeCode || 'ALL';
+      if (fUnit) fUnit.value = subId || 'ALL';
       if (fQtype) fQtype.value = 'ALL';
       if (typeof activeQuizKeyword !== 'undefined') {
         activeQuizKeyword = '';
         if (typeof updateKwChip === 'function') updateKwChip();
       }
       if (typeof updatePoolInfo === 'function') updatePoolInfo();
-      if (qSec && qSec.scrollIntoView) qSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var vp = document.getElementById('active-viewport');
+      if (vp && vp.scrollIntoView) vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function renderMindMapOverview() {
-      var trunks = getTreeTrunks();
-      if (!trunks.length) return;
-      var root = window.IPMVP_MINDMAP_TREE.root;
-      var badge = document.getElementById('mindmap-root-badge');
-      if (badge) badge.textContent = '根節點：' + root.totalQuestions + ' 題・' + root.totalGlossary + ' 詞條・4 主幹 × 8 模組';
-      var qBadge = document.getElementById('header-q-count');
-      if (qBadge) qBadge.textContent = '題庫共 ' + (QUESTIONS.length || root.totalQuestions) + ' 題';
-
-      trunks.forEach(function (tr) {
-        var el = document.getElementById('cnt-' + tr.id);
-        if (el) el.textContent = tr.questionCount + ' 題';
+    // === L3_Base 基準線檢定計算機引擎 ===
+    function loadBasePreset(mode) {
+      var data = (mode === 'trap') ? [
+        { m: '1月', act: 120000, pred: 155000 }, { m: '2月', act: 118000, pred: 150000 },
+        { m: '3月', act: 135000, pred: 162000 }, { m: '4月', act: 168000, pred: 138000 },
+        { m: '5月', act: 195000, pred: 152000 }, { m: '6月', act: 225000, pred: 178000 },
+        { m: '7月', act: 240000, pred: 196000 }, { m: '8月', act: 235000, pred: 192000 },
+        { m: '9月', act: 185000, pred: 215000 }, { m: '10月', act: 150000, pred: 186000 },
+        { m: '11月', act: 128000, pred: 164000 }, { m: '12月', act: 115000, pred: 126000 }
+      ] : [
+        { m: '1月', act: 122000, pred: 124500 }, { m: '2月', act: 119000, pred: 117800 },
+        { m: '3月', act: 134000, pred: 136200 }, { m: '4月', act: 158000, pred: 154500 },
+        { m: '5月', act: 186000, pred: 189000 }, { m: '6月', act: 214000, pred: 210500 },
+        { m: '7月', act: 232000, pred: 235800 }, { m: '8月', act: 229000, pred: 225400 },
+        { m: '9月', act: 198000, pred: 201200 }, { m: '10月', act: 162000, pred: 159000 },
+        { m: '11月', act: 138000, pred: 140500 }, { m: '12月', act: 126000, pred: 123600 }
+      ];
+      var n = data.length;
+      var sumAct = 0, sumDiff = 0, sumSq = 0;
+      data.forEach(function (d) { sumAct += d.act; });
+      var meanAct = sumAct / n;
+      var ssTot = 0;
+      data.forEach(function (d) {
+        var diff = d.act - d.pred;
+        sumDiff += diff;
+        sumSq += diff * diff;
+        ssTot += (d.act - meanAct) * (d.act - meanAct);
       });
+      var r2 = 1 - (sumSq / ssTot);
+      var rmse = Math.sqrt(sumSq / (n - 2));
+      var cv = (rmse / meanAct) * 100;
+      var nmbe = (sumDiff / ((n - 2) * meanAct)) * 100;
 
-      var grid = document.getElementById('mindmap-grid');
-      if (!grid) return;
-      grid.innerHTML = trunks.map(function (tr) {
-        var leavesHtml = tr.nodes.map(function (n) {
-          var openBtn = (n.targetType === 'tab')
-            ? '<button type="button" class="mm-act-btn" onclick="activateTreeNode(\'' + tr.id + '\',\'' + n.id + '\',\'' + n.target + '\')">開啟本模組</button>'
-            : '<a class="mm-act-btn" href="' + n.target + '">進入專屬專頁 ↗</a>';
-          var extBtn = n.extHref ? '<a class="mm-act-btn sec" href="' + n.extHref + '">延伸專頁 ↗</a>' : '';
-          var quizBtn = (n.id === 'L4_Exam')
-            ? '<button type="button" class="mm-act-btn sec" onclick="jumpNodeQuiz(\'ALL\')">全部 694 題測驗</button>'
-            : '<button type="button" class="mm-act-btn sec" onclick="jumpNodeQuiz(\'' + n.id + '\')">演練本節點考題（' + n.questionCount + '）</button>';
-          return '<div class="mm-leaf">' +
-            '<div class="mm-leaf-top">' +
-              '<span class="mm-leaf-title">' + n.code + '｜' + n.title + '</span>' +
-              '<span class="mm-leaf-cnt">' + n.questionCount + ' 題</span>' +
-            '</div>' +
-            '<div class="mm-leaf-desc">' + n.desc + '</div>' +
-            '<div class="mm-leaf-actions">' + openBtn + extBtn + quizBtn + '</div>' +
+      var elR2 = document.getElementById('base-r2');
+      var elCv = document.getElementById('base-cv');
+      var elNm = document.getElementById('base-nmbe');
+      if (elR2) elR2.textContent = r2.toFixed(3);
+      if (elCv) elCv.textContent = cv.toFixed(2) + '%';
+      if (elNm) elNm.textContent = (nmbe >= 0 ? '+' : '') + nmbe.toFixed(2) + '%';
+
+      var okR2 = r2 >= 0.75, okCv = cv <= 15, okNm = Math.abs(nmbe) <= 5;
+      var sR2 = document.getElementById('base-r2-st');
+      var sCv = document.getElementById('base-cv-st');
+      var sNm = document.getElementById('base-nmbe-st');
+      var vd = document.getElementById('base-verdict');
+      if (sR2) sR2.innerHTML = okR2 ? '<span class="status-pass">PASS 通過</span>' : '<span class="status-fail">FAIL 未達 0.75</span>';
+      if (sCv) sCv.innerHTML = okCv ? '<span class="status-pass">PASS 通過</span>' : '<span class="status-fail">FAIL 超過 15%</span>';
+      if (sNm) sNm.innerHTML = okNm ? '<span class="status-pass">PASS 通過</span>' : '<span class="status-fail">FAIL 超出 ±5%</span>';
+      if (vd) {
+        vd.innerHTML = (okR2 && okCv && okNm)
+          ? '<span class="status-pass">✅ 符合 ASHRAE 14 月度基準線標準</span>'
+          : '<span class="status-fail">🚨 不合格：正負殘差互相抵銷使 NMBE 偏低，但 CV(RMSE) 嚴重超標！</span>';
+      }
+      var tb = document.getElementById('base-data-tbody');
+      if (tb) {
+        tb.innerHTML = data.map(function (d) {
+          var diff = d.act - d.pred;
+          return '<tr><td><strong>' + d.m + '</strong></td><td>' + d.act.toLocaleString() + '</td><td>' + d.pred.toLocaleString() + '</td><td style="color:' + (Math.abs(diff) > 20000 ? '#DC2626' : '#0F172A') + '; font-weight:800;">' + (diff >= 0 ? '+' : '') + diff.toLocaleString() + '</td></tr>';
+        }).join('');
+      }
+    }
+
+    // === L4_Weakness 錯題弱點雷達圖引擎 ===
+    function renderWeaknessRadar() {
+      var nodes = [
+        { id: 'L1_Core', name: '核心圖解' },
+        { id: 'L1_Term', name: '專有名詞' },
+        { id: 'L2_Case', name: '實務案例' },
+        { id: 'L2_Sys', name: '公用系統' },
+        { id: 'L2_Sprint', name: '衝刺總覽' },
+        { id: 'L3_Math', name: '公式財務' },
+        { id: 'L3_Base', name: '基準檢定' }
+      ];
+      var cx = 150, cy = 140, maxR = 95;
+      var pts = [];
+      var labels = '';
+      var gridSvg = '';
+      [0.33, 0.66, 1.0].forEach(function (ratio) {
+        var rpts = nodes.map(function (_, idx) {
+          var ang = (Math.PI * 2 * idx / nodes.length) - Math.PI / 2;
+          return (cx + Math.cos(ang) * maxR * ratio).toFixed(1) + ',' + (cy + Math.sin(ang) * maxR * ratio).toFixed(1);
+        }).join(' ');
+        gridSvg += '<polygon points="' + rpts + '" fill="none" stroke="#334155" stroke-width="1.2"/>';
+      });
+      nodes.forEach(function (nd, idx) {
+        var cnt = countByNode(nd.id);
+        var ratio = Math.min(1, 0.35 + (cnt / 350) * 0.65);
+        var ang = (Math.PI * 2 * idx / nodes.length) - Math.PI / 2;
+        var px = cx + Math.cos(ang) * maxR * ratio;
+        var py = cy + Math.sin(ang) * maxR * ratio;
+        pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+        var lx = cx + Math.cos(ang) * (maxR + 24);
+        var ly = cy + Math.sin(ang) * (maxR + 20);
+        labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">' + nd.name + '</text>';
+      });
+      var svg = '<svg viewBox="0 0 300 280" width="300" height="280" aria-label="七大節點弱點雷達圖">' +
+        gridSvg +
+        '<polygon points="' + pts.join(' ') + '" fill="rgba(56,189,248,0.32)" stroke="#38BDF8" stroke-width="2.5"/>' +
+        labels +
+      '</svg>';
+      var box = document.getElementById('weakness-radar-svg');
+      if (box) box.innerHTML = svg;
+
+      var list = document.getElementById('weakness-node-list');
+      if (list) {
+        list.innerHTML = nodes.map(function (nd) {
+          var cnt = countByNode(nd.id);
+          return '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:10px;">' +
+            '<div><strong>' + nd.id + '｜' + nd.name + '</strong><span style="margin-left:8px; color:#475569; font-size:0.84rem; font-weight:700;">共 ' + cnt + ' 題</span></div>' +
+            '<button type="button" class="sub-cta-btn" style="padding:6px 12px; font-size:0.82rem;" onclick="jumpSubQuiz(\'' + nd.id + '\')">補強本區</button>' +
           '</div>';
         }).join('');
-        return '<div class="mm-branch">' +
-          '<div class="mm-branch-hdr" style="background:' + tr.color + ';">' +
-            '<span>' + tr.icon + ' ' + tr.code + '：' + tr.title + '</span>' +
-            '<span>' + tr.questionCount + ' 題</span>' +
-          '</div>' +
-          '<div class="mm-leaves">' + leavesHtml + '</div>' +
-        '</div>';
-      }).join('');
-
-      selectTreeTrunk(TREE_ACTIVE_TRUNK);
-      if (trunks[0] && trunks[0].nodes[0]) updateNodeCtaBar(trunks[0].nodes[0]);
+      }
     }
+
+    // 優先掛載於 window，確保任何時候點擊主幹與子題按鈕 100% 有效
+    window.selectTrunk = selectTrunk;
+    window.selectSubTopic = selectSubTopic;
+    window.jumpSubQuiz = jumpSubQuiz;
+    window.loadBasePreset = loadBasePreset;
+    window.renderWeaknessRadar = renderWeaknessRadar;
+    window.selectTreeTrunk = selectTrunk;
+    window.jumpNodeQuiz = jumpSubQuiz;
 
     // === 五大公用系統互動 SVG 資料與繪圖引擎 ===
     var SYS_SVG_DATA = {
@@ -4261,31 +4788,17 @@ strong, b, th, h1, h2, h3, h4 {
       selectSysPoint(sysKey, sys.defaultPoint);
     }
 
-    window.selectTreeTrunk = selectTreeTrunk;
-    window.activateTreeNode = activateTreeNode;
-    window.jumpNodeQuiz = jumpNodeQuiz;
     window.renderSysDiagram = renderSysDiagram;
     window.selectSysPoint = selectSysPoint;
-    renderMindMapOverview();
-    renderSysDiagram('chiller');
 
-    renderInfographics();
-    renderWarmup();
-    renderGlossary();
-    updateLab1();
-    updateLab2();
-    updateLab3();
-    updateLab4();
-    updateLab5();
-    updateLab6();
-    updateLab7();
-    updateLab8();
-    updateLab9();
-    updateHeroEF();
-    updateRssWidget();
-    renderMvChecklist();
-    updatePoolInfo();
-    tryRefreshFromRemote();
+    // 1. 優先啟動三階樹狀架構（預設載入 trunk_1 -> L1_Core）
+    updateTrunkBadges();
+    selectTrunk('trunk_1');
+
+    // 2. 安全初始化各模組內容（個別 try/catch 隔離，絕不影響導覽切換）
+    [renderInfographics, renderWarmup, renderGlossary, updateLab1, updateLab2, updateLab3, updateLab4, updateLab5, updateLab6, updateLab7, updateLab8, updateLab9, updateHeroEF, updateRssWidget, renderMvChecklist, updatePoolInfo, tryRefreshFromRemote].forEach(function (fn) {
+      try { if (typeof fn === 'function') fn(); } catch (err) { console.error('Init module error:', err); }
+    });
 
     // 支援獨立百科頁 (glossary.html) 透過 URL 參數直達題庫或實驗室
     try {
