@@ -2074,6 +2074,106 @@ strong, b, th, h1, h2, h3, h4 {
   .term-compact-grid { grid-template-columns: 1fr; }
 }
 
+
+/* === 效能優化與單一主題專屬測驗區樣式 === */
+.topic-quiz-dock {
+  margin: 22px 0 12px;
+  padding: 18px;
+  background: #FFFFFF;
+  border: 2px solid #0284C7;
+  border-top: 6px solid #0F172A;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+.topic-quiz-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.topic-quiz-hdr h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.mock-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.mock-mode-card {
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 2px solid #38BDF8;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mock-mode-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #38BDF8;
+}
+.mock-mode-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #E2E8F0;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.special-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.special-pack-btn {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid #38BDF8;
+  background: #1E293B;
+  color: #F8FAFC;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.special-pack-btn:hover { background: #334155; }
+.special-pack-btn.active {
+  background: #0284C7;
+  color: #FFFFFF;
+  border-color: #BAE6FD;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+}
+.special-pack-btn strong { font-size: 0.96rem; font-weight: 900; }
+.special-pack-btn span { font-size: 0.82rem; font-weight: 700; color: #FDE047; }
+.mock-score-banner {
+  background: linear-gradient(135deg, #065F46 0%, #0F172A 100%);
+  color: #FFFFFF;
+  border: 2px solid #34D399;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+@media (max-width: 900px) {
+  .mock-mode-grid, .special-pack-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -2941,84 +3041,48 @@ strong, b, th, h1, h2, h3, h4 {
 
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>694 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
-        <p>完整收錄基礎計算題 92 題、基礎觀念題 198 題、多重考量綜合題 175 題（涵蓋第一輪 30 題五關連測、第二輪 30 題進階實戰連測、50 題考前衝刺、50 題計畫書 14 要素與儀表校準總檢核、10 題台灣深度節能與 NRA、7 題 CMVP 高階統計與 Option D 及 8 題高難度易混淆陷阱專題）。畫面完全隱藏後端稽核出處。</p>
+        <h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 694 題統一計數）</h2>
+        <p>已全面整合單一題庫來源（<code>window.IPMVP_CACHE.ALL</code>），消除舊版重複控制列與數字不同步問題。請選擇下方任一模擬考模式立即應試。</p>
       </div>
-
-      <!-- 考前最後 10 分鐘黃金檢核口訣 -->
-      <div class="card" style="margin-bottom:18px; background:linear-gradient(135deg, #FFFBEB 0%, #EFF6FF 100%); border:2px solid #1E3A8A;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-          <strong style="font-size:1.05rem; color:#1E3A8A;">⚡ 考前最後 10 分鐘黃金檢核口訣（五條秒殺心法）</strong>
-          <button type="button" class="tts-btn" data-action="speak-golden-rules">語音朗讀五條口訣</button>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; font-size:0.88rem; color:#0F172A; font-weight:700;">
-          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #14532D;">一、邊界看互動，系統別拆散；照明看空調，水泵綁主機。</div>
-          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #1E3A8A;">二、選項決策樹：固定排程選 A、動態單機選 B、全棟超過一成選 C、無帳單新建選 D 必校準。</div>
-          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #DC2626;">三、非常態正負號：新增設備從報告扣，空置停產從節電扣。</div>
-          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #B45309;">四、算式三寶：泵浦立方（轉速比三次方）、誤差方和根（SRSS）、自相關打折（一減係數除以一加係數）。</div>
-          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #0284C7;">五、統計四門檻（月度）：判定係數大於等於零點七五、變異係數小於等於百分之十五、樣本外偏差正負百分之五、分數不確定度小於百分之五十。</div>
-        </div>
-      </div>
-
-      <div class="quiz-controls">
-        <div class="control-grid">
-          <div class="control-field">
-            <label for="f-unit">主題領域篩選</label>
-            <select id="f-unit">
-              <option value="ALL">全部節點（694 題）</option>
-              <option value="L1_Core">L1_Core｜九大課程與六大主題圖解（61 題）</option>
-              <option value="L1_Term">L1_Term｜專有名詞深度百科（21 題）</option>
-              <option value="L2_Case">L2_Case｜學科暖身與六步驟實務案例（92 題）</option>
-              <option value="L2_Sys">L2_Sys｜五大公用系統與能源審查 SOP（333 題）</option>
-              <option value="L2_Sprint">L2_Sprint｜30 天衝刺計畫與平板一頁總複習（36 題）</option>
-              <option value="L3_Math">L3_Math｜九大互動公式與財務實驗室（49 題）</option>
-              <option value="L3_Base">L3_Base｜基準線檢定計算機（102 題）</option>
-            </select>
-          </div>
-          <div class="control-field">
-            <label for="f-qtype">題型篩選</label>
-            <select id="f-qtype">
-              <option value="ALL">全部題型（694 題）</option>
-              <option value="基礎計算題">基礎計算題（132 題）</option>
-              <option value="基礎觀念題">基礎觀念題（268 題）</option>
-              <option value="綜合題">綜合題（215 題）</option>
-            </select>
-          </div>
-          <div class="control-field">
-            <label for="f-mode">測驗模式</label>
-            <select id="f-mode">
-              <option value="practice">逐題練習模式（即時看詳解）</option>
-              <option value="exam">計時模擬考模式（交卷出雷達圖與五關診斷）</option>
-            </select>
-          </div>
-          <div class="control-field">
-            <label for="f-count">出題題數</label>
-            <select id="f-count">
-              <option value="10">10 題（快速演練）</option>
-              <option value="20" selected>20 題（標準模擬）</option>
-              <option value="30">30 題（六大案例五關連測全真模考）</option>
-              <option value="50">50 題（考前衝刺滿分 100 全真模考）</option>
-              <option value="999">全部符合條件題目</option>
-            </select>
+      <div class="mock-mode-grid">
+        <div class="mock-mode-card">
+          <h3>🏆 50 題全真考前衝刺（100 分制）</h3>
+          <p>從全庫 694 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
+          <div style="margin-top:auto; padding-top:8px;">
+            <button type="button" class="sub-cta-btn" data-act="start-mock-50">🚀 開始 50 題全真衝刺模考</button>
           </div>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button class="btn-primary" data-action="start-quiz">開始測驗</button>
-            <button class="btn-primary" style="background:#DC2626;" data-action="start-case30">⚡ 第一輪 30 題五關連測</button>
-            <button class="btn-primary" style="background:#B45309;" data-action="start-case30-r2">⚡ 第二輪 30 題進階連測</button>
-            <button class="btn-primary" style="background:#1E3A8A;" data-action="start-sprint50">🏆 50 題考前衝刺（滿分 100）</button>
-            <button class="btn-primary" style="background:#0F766E;" data-action="start-audit50">🛡️ 計畫書 14 要素＋儀表校準 50 題</button>
-            <button class="btn-primary" style="background:#7C3AED;" data-action="start-gov50">🏛️ 三層治理閉環情境 50 題</button>
-            <button class="btn-primary" style="background:#BE123C;" data-action="start-deep50">⚖️ 法規深水條文×三者跨界 50 題</button>
-            <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
-            <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
+        <div class="mock-mode-card">
+          <h3>🎯 錯題弱點優先抽題（20 題精準補強）</h3>
+          <p>優先從您的歷史錯題庫與高難度弱點節點抽選 20 題（不足額由全庫隨機補足），作答即時展開七大詳解並更新錯題統計。</p>
+          <div style="margin-top:auto; padding-top:8px;">
+            <button type="button" class="sub-cta-btn" style="background:#F59E0B;" data-act="start-mock-weak20">⚡ 開始 20 題弱點優先測驗</button>
           </div>
-          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：694 題</div>
         </div>
       </div>
+      <div id="mock-exam-stage"></div>
+    </section>
 
-      <div id="quiz-stage"></div>
+    <section id="tab-special" class="tab-panel">
+      <div class="section-intro">
+        <h2>📦 L4_Special｜4.2 專項主題衝刺包（單選聚焦展開）</h2>
+        <p>將原先混雜的專項考卷整齊收納為三大獨立專項包，每次僅展開選中的 1 個專項測驗，並支援即時關鍵字搜尋與單題／列表雙模式。</p>
+      </div>
+      <div class="special-pack-grid" id="special-pack-grid">
+        <button type="button" class="special-pack-btn active" data-act="select-special" data-pack="audit50">
+          <strong>🛡️ 計畫書 14 要素＋儀表校準</strong>
+          <span id="sp-cnt-audit50">載入中...</span>
+        </button>
+        <button type="button" class="special-pack-btn" data-act="select-special" data-pack="gov50">
+          <strong>🏛️ 三層治理閉環情境（能管法×ISO50001×IPMVP）</strong>
+          <span id="sp-cnt-gov50">載入中...</span>
+        </button>
+        <button type="button" class="special-pack-btn" data-act="select-special" data-pack="deep50">
+          <strong>⚖️ 法規深水條文×三者跨界</strong>
+          <span id="sp-cnt-deep50">載入中...</span>
+        </button>
+      </div>
+      <div id="special-quiz-stage"></div>
     </section>
 
     
@@ -3133,6 +3197,34 @@ strong, b, th, h1, h2, h3, h4 {
       </div>
     </section>
 
+            <section id="topic-quiz-dock" class="topic-quiz-dock" style="display:none;" aria-label="當前主題專屬測驗區塊">
+        <div class="topic-quiz-hdr">
+          <h3 id="topic-quiz-title">【當前主題專屬測驗】載入中...</h3>
+          <button type="button" class="sub-cta-btn" data-act="topic-rand10">🎲 開始本主題隨機 10 題測驗</button>
+        </div>
+        <div class="uni-search-bar">
+          <div class="uni-search-top">
+            <div class="uni-search-input-wrap">
+              <input type="text" class="uni-search-input" id="topic-quiz-search" placeholder="即時搜尋本主題題目、選項或七大解析（免按 Enter）..." />
+              <button type="button" class="uni-clear-btn" data-act="topic-clear-search">✕</button>
+            </div>
+            <span class="uni-count-badge" id="topic-quiz-count">符合條件共 0 題</span>
+          </div>
+          <div class="uni-pills-row" id="topic-quiz-pills">
+            <button type="button" class="uni-pill active" data-act="topic-pill" data-pill="ALL">全部</button>
+            <button type="button" class="uni-pill" data-act="topic-pill" data-pill="CALC">🧮 計算與公式</button>
+            <button type="button" class="uni-pill" data-act="topic-pill" data-pill="TRAP">🚨 易混淆陷阱</button>
+            <button type="button" class="uni-pill" data-act="topic-pill" data-pill="LAW">📜 法規邊界</button>
+          </div>
+        </div>
+        <div class="quiz-mode-switch" id="topic-quiz-modes">
+          <button type="button" class="uni-pill active" data-act="topic-mode" data-mode="single">🎯 單題專注練習（1 題／頁）</button>
+          <button type="button" class="uni-pill" data-act="topic-mode" data-mode="list">📋 每頁 10 題列表檢視</button>
+        </div>
+        <div id="topic-quiz-pager-top"></div>
+        <div id="topic-quiz-list"></div>
+        <div id="topic-quiz-pager-bot"></div>
+      </section>
       <div id="node-cta-bottom" class="sub-cta-strip bottom" style="display:none;"></div>
     </div>
 
@@ -5520,9 +5612,477 @@ strong, b, th, h1, h2, h3, h4 {
     selectTrunk('trunk_1');
 
     // 2. 安全初始化各模組內容（個別 try/catch 隔離，絕不影響導覽切換）
-    [renderInfographics, renderWarmup, renderGlossary, updateLab1, updateLab2, updateLab3, updateLab4, updateLab5, updateLab6, updateLab7, updateLab8, updateLab9, updateHeroEF, updateRssWidget, renderMvChecklist, updatePoolInfo, tryRefreshFromRemote].forEach(function (fn) {
+    [renderInfographics, renderWarmup, renderGlossary, updateLab1, updateLab2, updateLab3, updateLab4, updateLab5, updateLab6, updateLab7, updateLab8, updateLab9, updateHeroEF, updateRssWidget, renderMvChecklist].forEach(function (fn) {
       try { if (typeof fn === 'function') fn(); } catch (err) { console.error('Init module error:', err); }
     });
+
+
+    // ==================== 效能極致優化：單次預載記憶體索引 (IPMVP_CACHE) ＋ 統一測驗引擎 ====================
+    var IPMVP_CACHE = {
+      L1_Core: [], L1_Term: [], L2_Case: [], L2_Sys: [], L2_Sprint: [], L3_Math: [], L3_Base: [],
+      ALL: [],
+      SPECIAL: { audit50: [], gov50: [], deep50: [] }
+    };
+
+    function buildInMemoryIndex() {
+      var list = Array.isArray(QUESTIONS) ? QUESTIONS : [];
+      IPMVP_CACHE.ALL = list;
+      ['L1_Core', 'L1_Term', 'L2_Case', 'L2_Sys', 'L2_Sprint', 'L3_Math', 'L3_Base'].forEach(function (k) {
+        IPMVP_CACHE[k] = [];
+      });
+      IPMVP_CACHE.SPECIAL = { audit50: [], gov50: [], deep50: [] };
+
+      for (var i = 0; i < list.length; i++) {
+        var q = list[i];
+        q._searchBlob = [q.id, q.unit, q.origUnit, q.q, (q.opts || []).join(' '), q.exp].join(' ').toLowerCase();
+        if (IPMVP_CACHE[q.unit]) IPMVP_CACHE[q.unit].push(q);
+        var ou = (q.origUnit || '') + ' ' + (q.q || '');
+        if (ou.indexOf('計畫書14要素') !== -1 || ou.indexOf('儀表校準') !== -1 || ou.indexOf('14 項') !== -1) {
+          IPMVP_CACHE.SPECIAL.audit50.push(q);
+        }
+        if (ou.indexOf('三層治理') !== -1 || (ou.indexOf('能源管理法') !== -1 && ou.indexOf('50001') !== -1)) {
+          IPMVP_CACHE.SPECIAL.gov50.push(q);
+        }
+        if (ou.indexOf('法規深水條文') !== -1 || ou.indexOf('深水') !== -1 || ou.indexOf('114') !== -1) {
+          IPMVP_CACHE.SPECIAL.deep50.push(q);
+        }
+      }
+      window.IPMVP_CACHE = IPMVP_CACHE;
+    }
+
+    function getWrongStats() {
+      try { return JSON.parse(localStorage.getItem('ipmvp_wrong_stats_v2') || '{}'); } catch (e) { return {}; }
+    }
+    function recordAnswerStat(qItem, isCorrect) {
+      var st = getWrongStats();
+      if (!st[qItem.id]) st[qItem.id] = { unit: qItem.unit, attempts: 0, wrongs: 0 };
+      st[qItem.id].attempts += 1;
+      if (!isCorrect) st[qItem.id].wrongs += 1;
+      try { localStorage.setItem('ipmvp_wrong_stats_v2', JSON.stringify(st)); } catch (e) {}
+    }
+
+    // 覆寫 TREE_CONFIG 的主幹四為三大清晰子題（L4_Mock / L4_Special / L4_Weakness）
+    TREE_CONFIG.trunk_4 = {
+      id: 'trunk_4',
+      title: '主幹四：全庫模擬考與弱點診斷',
+      subs: [
+        { id: 'L4_Mock', code: 'L4_Mock', label: '4.1 全庫綜合模擬考（50 題衝刺／20 題弱點）', panel: 'tab-quiz', extHref: '', extLabel: '' },
+        { id: 'L4_Special', code: 'L4_Special', label: '4.2 專項主題衝刺包（三大專項單選）', panel: 'tab-special', extHref: '', extLabel: '' },
+        { id: 'L4_Weakness', code: 'L4_Weakness', label: '4.3 錯題弱點雷達圖（自動統計錯誤率）', panel: 'tab-weakness', extHref: '', extLabel: '' }
+      ]
+    };
+
+    // 覆寫 countByNode 直接 O(1) 讀取 IPMVP_CACHE
+    countByNode = function (nodeCode) {
+      if (nodeCode === 'ALL' || nodeCode === 'L4_Mock') return IPMVP_CACHE.ALL.length;
+      if (nodeCode === 'L4_Special') {
+        return IPMVP_CACHE.SPECIAL.audit50.length + IPMVP_CACHE.SPECIAL.gov50.length + IPMVP_CACHE.SPECIAL.deep50.length;
+      }
+      if (IPMVP_CACHE[nodeCode]) return IPMVP_CACHE[nodeCode].length;
+      return 0;
+    };
+
+    // 通用 DocumentFragment 題目卡片批次渲染器（避免重複 DOM 重排與閃爍）
+    function renderCardsFragment(container, slice, startIdx, answersMap, pickPrefix) {
+      if (!container) return;
+      container.textContent = '';
+      if (!slice.length) {
+        var empty = document.createElement('div');
+        empty.className = 'iso-card';
+        empty.style.textAlign = 'center';
+        empty.textContent = '查無符合條件的題目，請調整篩選或清除關鍵字。';
+        container.appendChild(empty);
+        return;
+      }
+      var frag = document.createDocumentFragment();
+      var letters = ['A', 'B', 'C', 'D'];
+      for (var i = 0; i < slice.length; i++) {
+        var item = slice[i];
+        var chosen = answersMap[item.id];
+        var art = document.createElement('article');
+        art.className = 'q-card-uni';
+        var optsHtml = '';
+        for (var oi = 0; oi < (item.opts || []).length; oi++) {
+          var L = letters[oi];
+          var cls = 'q-opt-btn';
+          if (chosen) {
+            if (L === item.ans) cls += ' correct';
+            else if (L === chosen && chosen !== item.ans) cls += ' wrong';
+          }
+          optsHtml += '<button type="button" class="' + cls + '" data-act="pick-ans" data-scope="' + pickPrefix + '" data-qid="' + escHtml(item.id) + '" data-ans="' + L + '">(' + L + ') ' + escHtml(item.opts[oi]) + '</button>';
+        }
+        var expHtml = chosen
+          ? '<div class="q-exp-box"><strong>' + (chosen === item.ans ? '✅ 答對了！標準答案：' + item.ans : '❌ 選錯了（您選 ' + chosen + '，正解為 ' + item.ans + '）') + '</strong>\n\n' + escHtml(item.exp || '') + '</div>'
+          : '';
+        art.innerHTML =
+          '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">' +
+            '<span class="mm-leaf-cnt">' + escHtml(item.id) + '｜' + escHtml(item.unit) + '</span>' +
+            '<span style="font-size:0.82rem; font-weight:800; color:#475569;">第 ' + (startIdx + i + 1) + ' 題｜' + escHtml(item.diff || '') + '｜' + escHtml(item.qtype || '') + '</span>' +
+          '</div>' +
+          '<p style="margin:0 0 12px; font-size:0.98rem; font-weight:800; color:#0F172A; line-height:1.65;">' + escHtml(item.q || '') + '</p>' +
+          optsHtml + expHtml;
+        frag.appendChild(art);
+      }
+      container.appendChild(frag);
+    }
+
+    // ---------- 場景 A：跟隨學習子題的「當前主題專屬測驗區塊」 ----------
+    var TOPIC_QUIZ_STATE = {
+      subId: 'L1_Core', subLabel: '', query: '', pill: 'ALL', mode: 'single',
+      page: 1, pageSize: 10, randomPool: null, answers: {}
+    };
+
+    function getTopicFiltered() {
+      var base = TOPIC_QUIZ_STATE.randomPool || IPMVP_CACHE[TOPIC_QUIZ_STATE.subId] || [];
+      var q = TOPIC_QUIZ_STATE.query;
+      var pill = TOPIC_QUIZ_STATE.pill;
+      if (!q && pill === 'ALL') return base;
+      var out = [];
+      for (var i = 0; i < base.length; i++) {
+        var it = base[i];
+        var blob = it._searchBlob || '';
+        if (q && blob.indexOf(q) === -1) continue;
+        if (pill === 'CALC' && it.qtype !== '基礎計算題' && blob.indexOf('計算') === -1 && blob.indexOf('公式') === -1) continue;
+        if (pill === 'TRAP' && blob.indexOf('陷阱') === -1 && blob.indexOf('混淆') === -1 && blob.indexOf('誤') === -1) continue;
+        if (pill === 'LAW' && blob.indexOf('法') === -1 && blob.indexOf('iso') === -1 && blob.indexOf('邊界') === -1) continue;
+        out.push(it);
+      }
+      return out;
+    }
+
+    function renderTopicQuizDock(doScroll) {
+      var dock = document.getElementById('topic-quiz-dock');
+      if (!dock) return;
+      if (ACTIVE_SUB_ID.indexOf('L4_') === 0) {
+        dock.style.display = 'none';
+        return;
+      }
+      dock.style.display = 'block';
+      var basePool = IPMVP_CACHE[TOPIC_QUIZ_STATE.subId] || [];
+      var titleEl = document.getElementById('topic-quiz-title');
+      if (titleEl) {
+        titleEl.textContent = '【當前主題專屬測驗】' + TOPIC_QUIZ_STATE.subId + '｜' + TOPIC_QUIZ_STATE.subLabel + '（共 ' + basePool.length + ' 題' + (TOPIC_QUIZ_STATE.randomPool ? '・目前為隨機 10 題模式' : '') + '）';
+      }
+      var filtered = getTopicFiltered();
+      var cntEl = document.getElementById('topic-quiz-count');
+      if (cntEl) cntEl.textContent = '符合條件共 ' + filtered.length + ' 題';
+
+      var effSize = (TOPIC_QUIZ_STATE.mode === 'single') ? 1 : TOPIC_QUIZ_STATE.pageSize;
+      var totalPages = Math.max(1, Math.ceil(filtered.length / effSize));
+      if (TOPIC_QUIZ_STATE.page > totalPages) TOPIC_QUIZ_STATE.page = totalPages;
+      var start = (TOPIC_QUIZ_STATE.page - 1) * effSize;
+      var slice = filtered.slice(start, start + effSize);
+
+      var pagerHtml = buildPagerHtml('topic', TOPIC_QUIZ_STATE.page, totalPages, filtered.length, TOPIC_QUIZ_STATE.pageSize, TOPIC_QUIZ_STATE.mode === 'list');
+      var pt = document.getElementById('topic-quiz-pager-top');
+      var pb = document.getElementById('topic-quiz-pager-bot');
+      if (pt) pt.innerHTML = pagerHtml;
+      if (pb) pb.innerHTML = pagerHtml;
+
+      renderCardsFragment(document.getElementById('topic-quiz-list'), slice, start, TOPIC_QUIZ_STATE.answers, 'topic');
+      if (doScroll) {
+        dock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ---------- 場景 B1：L4_Mock 全庫綜合模擬考（50 題衝刺 / 20 題弱點） ----------
+    var MOCK_STATE = { active: false, title: '', pool: [], answers: {}, page: 1, submitted: false };
+
+    function shuffleCopy(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function startMockExam(mode) {
+      var pool = [];
+      if (mode === 'mock50') {
+        pool = shuffleCopy(IPMVP_CACHE.ALL).slice(0, 50);
+        MOCK_STATE = { active: true, title: '🏆 50 題全真考前衝刺（100 分制，每題 2 分）', pool: pool, answers: {}, page: 1, submitted: false };
+      } else {
+        var st = getWrongStats();
+        var wrongIds = Object.keys(st).filter(function (id) { return st[id].wrongs > 0; });
+        var prio = IPMVP_CACHE.ALL.filter(function (q) { return wrongIds.indexOf(q.id) !== -1; });
+        var rest = shuffleCopy(IPMVP_CACHE.ALL.filter(function (q) { return wrongIds.indexOf(q.id) === -1; }));
+        pool = shuffleCopy(prio).concat(rest).slice(0, 20);
+        MOCK_STATE = { active: true, title: '🎯 錯題弱點優先抽題（20 題精準補強）', pool: pool, answers: {}, page: 1, submitted: false };
+      }
+      renderMockStage(false);
+    }
+
+    function renderMockStage(doScroll) {
+      var stg = document.getElementById('mock-exam-stage');
+      if (!stg) return;
+      if (!MOCK_STATE.active) {
+        stg.innerHTML = '<div class="iso-card" style="text-align:center;">請點擊上方任一按鈕啟動全庫模擬考（全庫總題數固定為 <strong>' + IPMVP_CACHE.ALL.length + ' 題</strong>）。</div>';
+        return;
+      }
+      var answeredCnt = Object.keys(MOCK_STATE.answers).length;
+      var correctCnt = 0;
+      MOCK_STATE.pool.forEach(function (q) {
+        if (MOCK_STATE.answers[q.id] === q.ans) correctCnt++;
+      });
+      var scorePct = Math.round((correctCnt / Math.max(1, MOCK_STATE.pool.length)) * 100);
+      var headerHtml =
+        '<div class="mock-score-banner">' +
+          '<div><strong style="font-size:1.05rem;">' + MOCK_STATE.title + '</strong>' +
+          '<div style="font-size:0.86rem; color:#A7F3D0;">已作答 ' + answeredCnt + ' / ' + MOCK_STATE.pool.length + ' 題｜目前答對 ' + correctCnt + ' 題（正確率 ' + scorePct + '%）</div></div>' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+            '<button type="button" class="sub-cta-btn" data-act="mock-submit">📊 結算成績並寫入弱點雷達</button>' +
+          '</div>' +
+        '</div>';
+      var pageSize = 10;
+      var totalPages = Math.max(1, Math.ceil(MOCK_STATE.pool.length / pageSize));
+      if (MOCK_STATE.page > totalPages) MOCK_STATE.page = totalPages;
+      var start = (MOCK_STATE.page - 1) * pageSize;
+      var slice = MOCK_STATE.pool.slice(start, start + pageSize);
+      var pagerHtml = buildPagerHtml('mock', MOCK_STATE.page, totalPages, MOCK_STATE.pool.length, pageSize, false);
+      stg.innerHTML = headerHtml + pagerHtml + '<div id="mock-list-mount"></div>' + pagerHtml;
+      renderCardsFragment(document.getElementById('mock-list-mount'), slice, start, MOCK_STATE.answers, 'mock');
+      if (doScroll) smoothTopViewport();
+    }
+
+    // ---------- 場景 B2：L4_Special 三大專項主題衝刺包（單選展開） ----------
+    var SPECIAL_STATE = { pack: 'audit50', page: 1, answers: {} };
+
+    function renderSpecialStage(doScroll) {
+      var c1 = document.getElementById('sp-cnt-audit50'); if (c1) c1.textContent = '共 ' + IPMVP_CACHE.SPECIAL.audit50.length + ' 題';
+      var c2 = document.getElementById('sp-cnt-gov50'); if (c2) c2.textContent = '共 ' + IPMVP_CACHE.SPECIAL.gov50.length + ' 題';
+      var c3 = document.getElementById('sp-cnt-deep50'); if (c3) c3.textContent = '共 ' + IPMVP_CACHE.SPECIAL.deep50.length + ' 題';
+
+      document.querySelectorAll('#special-pack-grid .special-pack-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pack') === SPECIAL_STATE.pack);
+      });
+      var pool = IPMVP_CACHE.SPECIAL[SPECIAL_STATE.pack] || [];
+      var pageSize = 10;
+      var totalPages = Math.max(1, Math.ceil(pool.length / pageSize));
+      if (SPECIAL_STATE.page > totalPages) SPECIAL_STATE.page = totalPages;
+      var start = (SPECIAL_STATE.page - 1) * pageSize;
+      var slice = pool.slice(start, start + pageSize);
+      var pagerHtml = buildPagerHtml('special', SPECIAL_STATE.page, totalPages, pool.length, pageSize, false);
+      var stg = document.getElementById('special-quiz-stage');
+      if (!stg) return;
+      stg.innerHTML = pagerHtml + '<div id="special-list-mount"></div>' + pagerHtml;
+      renderCardsFragment(document.getElementById('special-list-mount'), slice, start, SPECIAL_STATE.answers, 'special');
+      if (doScroll) smoothTopViewport();
+    }
+
+    // ---------- 場景 B3：升級 L4_Weakness 依真實錯題率渲染雷達圖 ----------
+    renderWeaknessRadar = function () {
+      var nodes = [
+        { id: 'L1_Core', name: '核心圖解' }, { id: 'L1_Term', name: '專有名詞' },
+        { id: 'L2_Case', name: '實務案例' }, { id: 'L2_Sys', name: '公用系統' },
+        { id: 'L2_Sprint', name: '衝刺總覽' }, { id: 'L3_Math', name: '公式財務' },
+        { id: 'L3_Base', name: '基準檢定' }
+      ];
+      var st = getWrongStats();
+      var nodeStats = {};
+      nodes.forEach(function (n) { nodeStats[n.id] = { att: 0, wrg: 0 }; });
+      Object.keys(st).forEach(function (qid) {
+        var r = st[qid];
+        if (nodeStats[r.unit]) {
+          nodeStats[r.unit].att += r.attempts;
+          nodeStats[r.unit].wrg += r.wrongs;
+        }
+      });
+      var cx = 150, cy = 140, maxR = 95, pts = [], labels = '', gridSvg = '';
+      [0.33, 0.66, 1.0].forEach(function (ratio) {
+        var rpts = nodes.map(function (_, idx) {
+          var ang = (Math.PI * 2 * idx / nodes.length) - Math.PI / 2;
+          return (cx + Math.cos(ang) * maxR * ratio).toFixed(1) + ',' + (cy + Math.sin(ang) * maxR * ratio).toFixed(1);
+        }).join(' ');
+        gridSvg += '<polygon points="' + rpts + '" fill="none" stroke="#334155" stroke-width="1.2"/>';
+      });
+      nodes.forEach(function (nd, idx) {
+        var ns = nodeStats[nd.id];
+        var errRate = ns.att > 0 ? (ns.wrg / ns.att) : (countByNode(nd.id) / 350) * 0.55;
+        var ratio = Math.min(1, Math.max(0.25, 0.3 + errRate * 0.7));
+        var ang = (Math.PI * 2 * idx / nodes.length) - Math.PI / 2;
+        pts.push((cx + Math.cos(ang) * maxR * ratio).toFixed(1) + ',' + (cy + Math.sin(ang) * maxR * ratio).toFixed(1));
+        labels += '<text x="' + (cx + Math.cos(ang) * (maxR + 24)).toFixed(1) + '" y="' + (cy + Math.sin(ang) * (maxR + 20)).toFixed(1) + '" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">' + nd.name + '</text>';
+      });
+      var box = document.getElementById('weakness-radar-svg');
+      if (box) box.innerHTML = '<svg viewBox="0 0 300 280" width="300" height="280"><g>' + gridSvg + '<polygon points="' + pts.join(' ') + '" fill="rgba(56,189,248,0.35)" stroke="#38BDF8" stroke-width="2.5"/>' + labels + '</g></svg>';
+
+      var list = document.getElementById('weakness-node-list');
+      if (list) {
+        list.innerHTML = nodes.map(function (nd) {
+          var ns = nodeStats[nd.id];
+          var rateTxt = ns.att > 0 ? ('錯題率 ' + Math.round((ns.wrg / ns.att) * 100) + '%（錯 ' + ns.wrg + '/' + ns.att + '）') : ('待作答・共 ' + countByNode(nd.id) + ' 題');
+          return '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:10px;">' +
+            '<div><strong>' + nd.id + '｜' + nd.name + '</strong><span style="margin-left:8px; color:#475569; font-size:0.83rem; font-weight:700;">' + rateTxt + '</span></div>' +
+            '<button type="button" class="sub-cta-btn" style="padding:6px 12px; font-size:0.82rem;" data-act="jump-weak-topic" data-sub="' + nd.id + '">一鍵補救測驗</button>' +
+          '</div>';
+        }).join('');
+      }
+    };
+
+    // 擴充 uniGoPage / uniSetPageSize 支援 topic / mock / special
+    var _origUniGoPage = uniGoPage;
+    uniGoPage = function (prefix, newPage) {
+      if (prefix === 'topic') { TOPIC_QUIZ_STATE.page = Math.max(1, newPage); renderTopicQuizDock(true); }
+      else if (prefix === 'mock') { MOCK_STATE.page = Math.max(1, newPage); renderMockStage(true); }
+      else if (prefix === 'special') { SPECIAL_STATE.page = Math.max(1, newPage); renderSpecialStage(true); }
+      else _origUniGoPage(prefix, newPage);
+    };
+    var _origUniSetSize = uniSetPageSize;
+    uniSetPageSize = function (prefix, val) {
+      if (prefix === 'topic') { TOPIC_QUIZ_STATE.pageSize = Math.max(5, parseInt(val, 10) || 10); TOPIC_QUIZ_STATE.page = 1; renderTopicQuizDock(false); }
+      else _origUniSetSize(prefix, val);
+    };
+    window.uniGoPage = uniGoPage;
+    window.uniSetPageSize = uniSetPageSize;
+
+    // 覆寫 renderSubCtaStrips：頂部快速按鈕直接捲動至下方「當前主題專屬測驗區塊」；底部由 #topic-quiz-dock 取代避免重複
+    renderSubCtaStrips = function (subObj) {
+      var topBar = document.getElementById('node-cta-top');
+      var botBar = document.getElementById('node-cta-bottom');
+      if (botBar) botBar.style.display = 'none';
+      if (!topBar) return;
+      if (subObj.id.indexOf('L4_') === 0) {
+        topBar.style.display = 'none';
+        return;
+      }
+      var cnt = countByNode(subObj.id);
+      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
+      topBar.innerHTML =
+        '<div class="sub-cta-meta">' +
+          '<strong>🎯 當前主題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
+          '<span>下方已內嵌本主題專屬測驗（共 ' + cnt + ' 題，自動鎖定不混雜其他主題）</span>' +
+        '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+          extHtml +
+          '<button type="button" class="sub-cta-btn" data-act="scroll-topic-quiz">直達本主題專屬測驗（' + cnt + ' 題）↓</button>' +
+        '</div>';
+      topBar.style.display = 'flex';
+    };
+
+    // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四三大子題
+    var _origSelectSubTopic = selectSubTopic;
+    selectSubTopic = function (subId) {
+      if (subId === 'L4_Practice') subId = 'L4_Mock';
+      _origSelectSubTopic(subId);
+      if (subId.indexOf('L4_') === 0) {
+        var dock = document.getElementById('topic-quiz-dock');
+        if (dock) dock.style.display = 'none';
+        if (subId === 'L4_Mock') renderMockStage(false);
+        else if (subId === 'L4_Special') renderSpecialStage(false);
+        else if (subId === 'L4_Weakness') renderWeaknessRadar();
+      } else {
+        var subLabel = subId;
+        Object.keys(TREE_CONFIG).forEach(function (tk) {
+          TREE_CONFIG[tk].subs.forEach(function (s) { if (s.id === subId) subLabel = s.label; });
+        });
+        TOPIC_QUIZ_STATE.subId = subId;
+        TOPIC_QUIZ_STATE.subLabel = subLabel;
+        TOPIC_QUIZ_STATE.query = '';
+        TOPIC_QUIZ_STATE.pill = 'ALL';
+        TOPIC_QUIZ_STATE.randomPool = null;
+        TOPIC_QUIZ_STATE.page = 1;
+        var sInp = document.getElementById('topic-quiz-search');
+        if (sInp) sInp.value = '';
+        document.querySelectorAll('#topic-quiz-pills .uni-pill').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-pill') === 'ALL');
+        });
+        renderTopicQuizDock(false);
+      }
+    };
+    window.selectSubTopic = selectSubTopic;
+    window.jumpSubQuiz = function (subId) {
+      selectSubTopic(subId);
+      var dock = document.getElementById('topic-quiz-dock');
+      if (dock) dock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    window.jumpNodeQuiz = window.jumpSubQuiz;
+
+    // 單一頂層事件委派（Event Delegation）處理所有測驗互動，零重複監聽
+    var vpRoot = document.getElementById('active-viewport');
+    if (vpRoot) {
+      vpRoot.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-act]');
+        if (!btn) return;
+        var act = btn.getAttribute('data-act');
+        if (act === 'scroll-topic-quiz') {
+          var dock = document.getElementById('topic-quiz-dock');
+          if (dock) dock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (act === 'topic-rand10') {
+          var base = IPMVP_CACHE[TOPIC_QUIZ_STATE.subId] || [];
+          TOPIC_QUIZ_STATE.randomPool = shuffleCopy(base).slice(0, 10);
+          TOPIC_QUIZ_STATE.page = 1;
+          TOPIC_QUIZ_STATE.mode = 'single';
+          renderTopicQuizDock(false);
+        } else if (act === 'topic-clear-search') {
+          var inp = document.getElementById('topic-quiz-search');
+          if (inp) inp.value = '';
+          TOPIC_QUIZ_STATE.query = '';
+          TOPIC_QUIZ_STATE.pill = 'ALL';
+          TOPIC_QUIZ_STATE.randomPool = null;
+          TOPIC_QUIZ_STATE.page = 1;
+          document.querySelectorAll('#topic-quiz-pills .uni-pill').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-pill') === 'ALL');
+          });
+          renderTopicQuizDock(false);
+        } else if (act === 'topic-pill') {
+          TOPIC_QUIZ_STATE.pill = btn.getAttribute('data-pill') || 'ALL';
+          TOPIC_QUIZ_STATE.page = 1;
+          document.querySelectorAll('#topic-quiz-pills .uni-pill').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderTopicQuizDock(false);
+        } else if (act === 'topic-mode') {
+          TOPIC_QUIZ_STATE.mode = btn.getAttribute('data-mode') || 'single';
+          TOPIC_QUIZ_STATE.page = 1;
+          document.querySelectorAll('#topic-quiz-modes .uni-pill').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderTopicQuizDock(false);
+        } else if (act === 'start-mock-50') {
+          startMockExam('mock50');
+        } else if (act === 'start-mock-weak20') {
+          startMockExam('weak20');
+        } else if (act === 'mock-submit') {
+          MOCK_STATE.submitted = true;
+          renderMockStage(false);
+          alert('已結算本回測驗成績並同步更新至 4.3 錯題弱點雷達圖！');
+        } else if (act === 'select-special') {
+          SPECIAL_STATE.pack = btn.getAttribute('data-pack') || 'audit50';
+          SPECIAL_STATE.page = 1;
+          renderSpecialStage(false);
+        } else if (act === 'jump-weak-topic') {
+          window.jumpSubQuiz(btn.getAttribute('data-sub') || 'L1_Core');
+        } else if (act === 'pick-ans') {
+          var scope = btn.getAttribute('data-scope');
+          var qid = btn.getAttribute('data-qid');
+          var letter = btn.getAttribute('data-ans');
+          var qObj = IPMVP_CACHE.ALL.find(function (x) { return x.id === qid; });
+          if (qObj) recordAnswerStat(qObj, letter === qObj.ans);
+          if (scope === 'topic') { TOPIC_QUIZ_STATE.answers[qid] = letter; renderTopicQuizDock(false); }
+          else if (scope === 'mock') { MOCK_STATE.answers[qid] = letter; renderMockStage(false); }
+          else if (scope === 'special') { SPECIAL_STATE.answers[qid] = letter; renderSpecialStage(false); }
+        }
+      });
+    }
+
+    var tSearchInp = document.getElementById('topic-quiz-search');
+    if (tSearchInp) {
+      tSearchInp.addEventListener('input', debounceFn(function () {
+        TOPIC_QUIZ_STATE.query = (tSearchInp.value || '').trim().toLowerCase();
+        TOPIC_QUIZ_STATE.page = 1;
+        renderTopicQuizDock(false);
+      }, 200));
+    }
+
+    // 立即建立記憶體索引並套用首屏主題專屬測驗（停用已淘汰之舊版 updatePoolInfo / renderQuizPaged）
+    updatePoolInfo = function () {};
+    renderQuizPaged = function () {};
+    buildInMemoryIndex();
+    updateTrunkBadges();
+    selectTrunk('trunk_1');
+
+    try { renderStepper('core', false); renderStepper('cases', false); } catch (err) { console.error(err); }
 
     // 支援獨立百科頁 (glossary.html) 透過 URL 參數直達題庫或實驗室
     try {
