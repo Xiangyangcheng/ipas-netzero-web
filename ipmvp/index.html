@@ -1061,7 +1061,7 @@
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・318 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・398 題實戰</span>
         </h1>
         <div class="header-stats">
           <span class="stat-chip">九大課程大綱</span>
@@ -1074,7 +1074,7 @@
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（61 詞條）</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">318 題雙模式測驗與弱點診斷</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">398 題雙模式測驗與弱點診斷</button>
         <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
         <a class="nav-btn" href="calculator.html" style="text-decoration:none;">基準線檢定計算機</a>
       </nav>
@@ -1633,11 +1633,26 @@
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：318 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 5：398 題雙模式測驗與弱點診斷 ==================== -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>318 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
-        <p>完整收錄基礎計算題 61 題、基礎觀念題 109 題、多重考量綜合題 148 題（含 30 題「六大實務案例五關連測全真模考」與自動五關卡弱點診斷報告、8 題高難度易混淆考官陷阱專題）。畫面完全隱藏後端稽核出處。</p>
+        <h2>398 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
+        <p>完整收錄基礎計算題 75 題、基礎觀念題 151 題、多重考量綜合題 172 題（涵蓋第一輪 30 題五關連測、第二輪 30 題進階實戰連測、50 題考前衝刺滿分 100 全真模考與 8 題高難度易混淆陷阱專題）。畫面完全隱藏後端稽核出處。</p>
+      </div>
+
+      <!-- 考前最後 10 分鐘黃金檢核口訣 -->
+      <div class="card" style="margin-bottom:18px; background:linear-gradient(135deg, #FFFBEB 0%, #EFF6FF 100%); border:2px solid #1E3A8A;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:1.05rem; color:#1E3A8A;">⚡ 考前最後 10 分鐘黃金檢核口訣（五條秒殺心法）</strong>
+          <button type="button" class="tts-btn" data-action="speak-golden-rules">語音朗讀五條口訣</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; font-size:0.88rem; color:#0F172A; font-weight:700;">
+          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #14532D;">一、邊界看互動，系統別拆散；照明看空調，水泵綁主機。</div>
+          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #1E3A8A;">二、選項決策樹：固定排程選 A、動態單機選 B、全棟超過一成選 C、無帳單新建選 D 必校準。</div>
+          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #DC2626;">三、非常態正負號：新增設備從報告扣，空置停產從節電扣。</div>
+          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #B45309;">四、算式三寶：泵浦立方（轉速比三次方）、誤差方和根（SRSS）、自相關打折（一減係數除以一加係數）。</div>
+          <div style="background:#FFFFFF; padding:8px 10px; border-radius:8px; border-left:4px solid #0284C7;">五、統計四門檻（月度）：判定係數大於等於零點七五、變異係數小於等於百分之十五、樣本外偏差正負百分之五、分數不確定度小於百分之五十。</div>
+        </div>
       </div>
 
       <div class="quiz-controls">
@@ -1645,8 +1660,10 @@
           <div class="control-field">
             <label for="f-unit">主題領域篩選</label>
             <select id="f-unit">
-              <option value="ALL">全部領域（318 題）</option>
-              <option value="IPMVP六大案例五關連測">IPMVP六大案例五關連測（30 題・及格 21 題）</option>
+              <option value="ALL">全部領域（398 題）</option>
+              <option value="IPMVP六大案例五關連測">第一輪：六大案例五關連測（30 題・及格 21 題）</option>
+              <option value="IPMVP六大案例五關連測(第二輪進階)">第二輪：進階實戰五關連測（30 題・及格 21 題）</option>
+              <option value="IPMVP考前衝刺50題(滿分100)">考前衝刺核心 50 題（滿分 100・及格 70 分）</option>
               <option value="IPMVP易混淆專題">IPMVP易混淆專題（8 題・考官陷阱）</option>
               <option value="冷凍空調與熱力系統">冷凍空調與熱力系統（53 題）</option>
               <option value="流體機械與馬達變頻">流體機械與馬達變頻（48 題）</option>
@@ -1657,10 +1674,10 @@
           <div class="control-field">
             <label for="f-qtype">題型篩選</label>
             <select id="f-qtype">
-              <option value="ALL">全部題型（318 題）</option>
-              <option value="基礎計算題">基礎計算題（61 題）</option>
-              <option value="基礎觀念題">基礎觀念題（109 題）</option>
-              <option value="綜合題">綜合題（148 題）</option>
+              <option value="ALL">全部題型（398 題）</option>
+              <option value="基礎計算題">基礎計算題（75 題）</option>
+              <option value="基礎觀念題">基礎觀念題（151 題）</option>
+              <option value="綜合題">綜合題（172 題）</option>
             </select>
           </div>
           <div class="control-field">
@@ -1676,19 +1693,21 @@
               <option value="10">10 題（快速演練）</option>
               <option value="20" selected>20 題（標準模擬）</option>
               <option value="30">30 題（六大案例五關連測全真模考）</option>
-              <option value="40">40 題（高強度）</option>
+              <option value="50">50 題（考前衝刺滿分 100 全真模考）</option>
               <option value="999">全部符合條件題目</option>
             </select>
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
-          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <button class="btn-primary" data-action="start-quiz">開始測驗</button>
-            <button class="btn-primary" style="background:#DC2626;" data-action="start-case30">⚡ 一鍵開考：30 題六大案例五關連測</button>
+            <button class="btn-primary" style="background:#DC2626;" data-action="start-case30">⚡ 第一輪 30 題五關連測</button>
+            <button class="btn-primary" style="background:#B45309;" data-action="start-case30-r2">⚡ 第二輪 30 題進階連測</button>
+            <button class="btn-primary" style="background:#1E3A8A;" data-action="start-sprint50">🏆 50 題考前衝刺（滿分 100）</button>
             <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
             <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
           </div>
-          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：318 題</div>
+          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：398 題</div>
         </div>
       </div>
 
@@ -2703,6 +2722,26 @@
         document.getElementById('f-count').value = '30';
         updatePoolInfo();
         startQuiz();
+      } else if (action === 'start-case30-r2') {
+        activeQuizKeyword = '';
+        updateKwChip();
+        document.getElementById('f-unit').value = 'IPMVP六大案例五關連測(第二輪進階)';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'exam';
+        document.getElementById('f-count').value = '30';
+        updatePoolInfo();
+        startQuiz();
+      } else if (action === 'start-sprint50') {
+        activeQuizKeyword = '';
+        updateKwChip();
+        document.getElementById('f-unit').value = 'IPMVP考前衝刺50題(滿分100)';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'exam';
+        document.getElementById('f-count').value = '50';
+        updatePoolInfo();
+        startQuiz();
+      } else if (action === 'speak-golden-rules') {
+        speakZh('考前最後十分鐘黃金檢核五條口訣。第一條，邊界看互動，系統別拆散；照明看空調，水泵綁主機。第二條，選項決策樹：固定排程選 A、動態單機選 B、全棟超過一成選 C、無帳單新建選 D 必校準。第三條，非常態正負號：新增設備從報告扣，空置停產從節電扣。第四條，算式三寶：泵浦立方轉速比三次方、誤差方和根、自相關有效樣本數打折。第五條，月度統計四門檻：判定係數大於等於零點七五、變異係數小於等於百分之十五、樣本外偏差正負百分之五、分數不確定度小於百分之五十。');
       } else if (action === 'reset-quiz') {
         activeQuizKeyword = '';
         updateKwChip();
