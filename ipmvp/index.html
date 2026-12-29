@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPMVP 九大課程・九大實驗室・595題旗艦實戰平台</title>
+  <title>IPMVP 九大課程・九大實驗室・615題旗艦實戰平台</title>
   <style>
     :root {
       --green-dark: #14532D;
@@ -1066,7 +1066,7 @@
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・595 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・615 題實戰</span>
         </h1>
         <div class="header-stats">
           <span class="stat-chip">九大課程大綱</span>
@@ -1079,7 +1079,7 @@
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（65 詞條）</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">595 題雙模式測驗與弱點診斷</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">615 題雙模式測驗與弱點診斷</button>
         <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
         <a class="nav-btn" href="calculator.html" style="text-decoration:none;">基準線檢定計算機</a>
       </nav>
@@ -1139,6 +1139,60 @@
         <div class="bottom-warning" style="background:#EFF6FF; border-top:2px solid #2563EB; color:#1E3A8A; padding:12px 18px; font-size:0.92rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <span><strong>🎯 高鑑別度實戰檢核：</strong>涵蓋照明互動效應、冰機低溫差 RSS、抽樣 FPC、多元迴歸、114 年 0.466 排碳係數、IEQ 照度／室溫防偷工減料與 Option D 未校準陷阱！</span>
           <button class="btn-primary" style="background:#1D4ED8; padding:7px 14px; font-size:0.86rem;" data-action="start-core20">🎯 挑戰高鑑別度 20 題（10 計算＋10 陷阱）</button>
+        </div>
+      </article>
+
+      <!-- 冰機低溫差 RSS 誤差警訊計算器 ＋ M&V 計畫書 13 項強制要件互動檢核表 -->
+      <article class="infographic-board" style="--header-accent:#0F766E; border-color:#0F766E;">
+        <div class="info-banner-top" style="background:linear-gradient(90deg, #FEF2F2 0%, #F0FDFA 100%);">
+          <div class="info-banner-text">
+            <span class="red-pill">實戰互動工具・冰機低溫差 RSS 警訊 × 13 項合規檢核</span>
+            <h2 class="info-banner-title">冰機低溫差誤差傳播計算器 ＆ M&amp;V 計畫書 13 項強制要件檢核表</h2>
+            <p style="margin:4px 0 0; color:var(--slate-700); font-size:0.94rem;">左欄即時演算冰水低溫差症候群如何讓熱量誤差飆升（<strong>u_rel(Q) = 平方根(流量誤差² + (溫差誤差/溫差)²)</strong>）；右欄可互動勾選 13 項計畫書強制要件並自動存檔。</p>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; padding:16px;">
+          <!-- 左欄：冰機低溫差 RSS 警訊計算器 -->
+          <div style="background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:12px; padding:14px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <strong style="color:#0F172A; font-size:0.98rem;">❄️ 冰機低溫差 RSS 誤差傳播警訊計算器</strong>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" style="background:#DC2626; padding:5px 10px; font-size:0.8rem;" data-action="rss-preset-low">低溫差 1.5°C 警訊</button>
+                <button type="button" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;" data-action="rss-preset-ok">正常滿載 5.0°C</button>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:12px;">
+              <div>
+                <label for="rss-flow" style="display:block; font-size:0.82rem; font-weight:800; color:#334155; margin-bottom:4px;">流量計相對誤差（%）</label>
+                <input type="number" id="rss-flow" data-lab="rss" value="1.5" step="0.1" min="0.1" style="width:100%; padding:8px; border:1.5px solid #94A3B8; border-radius:8px; font-weight:800;" />
+              </div>
+              <div>
+                <label for="rss-terr" style="display:block; font-size:0.82rem; font-weight:800; color:#334155; margin-bottom:4px;">溫差絕對誤差（°C）</label>
+                <input type="number" id="rss-terr" data-lab="rss" value="0.10" step="0.01" min="0.01" style="width:100%; padding:8px; border:1.5px solid #94A3B8; border-radius:8px; font-weight:800;" />
+              </div>
+              <div>
+                <label for="rss-dt" style="display:block; font-size:0.82rem; font-weight:800; color:#334155; margin-bottom:4px;">實測進出水溫差（°C）</label>
+                <input type="number" id="rss-dt" data-lab="rss" value="1.5" step="0.1" min="0.2" style="width:100%; padding:8px; border:1.5px solid #94A3B8; border-radius:8px; font-weight:800;" />
+              </div>
+            </div>
+            <div id="rss-result-box" style="background:#FEE2E2; border:1.5px solid #DC2626; border-radius:10px; padding:12px; color:#991B1B;">
+              <div style="font-size:0.82rem; font-weight:800;">冷凍能力合成相對標準不確定度 u_rel(Q)</div>
+              <div style="font-size:1.55rem; font-weight:900; margin:4px 0;" id="rss-out-total">±6.83%</div>
+              <div style="font-size:0.84rem; font-weight:700;" id="rss-out-detail">溫差相對誤差 ±6.67%｜⚠️ 低溫差警訊！熱量誤差已大幅飆升，建議檢修旁通閥或升級高精度配對 RTD。</div>
+            </div>
+          </div>
+
+          <!-- 右欄：M&V 計畫書 13 項強制要件互動檢核表 -->
+          <div style="background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:12px; padding:14px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <strong style="color:#0F172A; font-size:0.98rem;">📋 M&amp;V 計畫書 13 項強制要件互動檢核表</strong>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="mv-chk-badge" style="background:#DBEAFE; color:#1E3A8A; font-size:0.8rem; font-weight:900; padding:4px 10px; border-radius:999px;">0 / 13 項</span>
+                <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:0.78rem;" data-action="chk-reset">重設</button>
+              </div>
+            </div>
+            <div id="mv-checklist-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:6px; font-size:0.83rem; color:#1E293B;"></div>
+          </div>
         </div>
       </article>
 
@@ -1803,10 +1857,10 @@
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：595 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 5：615 題雙模式測驗與弱點診斷 ==================== -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>595 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
+        <h2>615 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
         <p>完整收錄基礎計算題 92 題、基礎觀念題 198 題、多重考量綜合題 175 題（涵蓋第一輪 30 題五關連測、第二輪 30 題進階實戰連測、50 題考前衝刺、50 題計畫書 14 要素與儀表校準總檢核、10 題台灣深度節能與 NRA、7 題 CMVP 高階統計與 Option D 及 8 題高難度易混淆陷阱專題）。畫面完全隱藏後端稽核出處。</p>
       </div>
 
@@ -1830,7 +1884,7 @@
           <div class="control-field">
             <label for="f-unit">主題領域篩選</label>
             <select id="f-unit">
-              <option value="ALL">全部領域（595 題）</option>
+              <option value="ALL">全部領域（615 題）</option>
               <option value="核心概念與高鑑別度考點20題">核心概念四大模組與高鑑別度實戰（20 題・10 計算＋10 陷阱）</option>
               <option value="ESG永續報告M&V查驗實戰">ESG 永續報告 M&V 六大查驗與 CAR 破解（5 題精選）</option>
               <option value="法規深水條文×ISO50001×IPMVP進階50題">法規深水條文×ISO50001×IPMVP進階跨界（50 題・滿分 100）</option>
@@ -1851,10 +1905,10 @@
           <div class="control-field">
             <label for="f-qtype">題型篩選</label>
             <select id="f-qtype">
-              <option value="ALL">全部題型（595 題）</option>
-              <option value="基礎計算題">基礎計算題（122 題）</option>
-              <option value="基礎觀念題">基礎觀念題（264 題）</option>
-              <option value="綜合題">綜合題（209 題）</option>
+              <option value="ALL">全部題型（615 題）</option>
+              <option value="基礎計算題">基礎計算題（132 題）</option>
+              <option value="基礎觀念題">基礎觀念題（268 題）</option>
+              <option value="綜合題">綜合題（215 題）</option>
             </select>
           </div>
           <div class="control-field">
@@ -1887,7 +1941,7 @@
             <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
             <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
           </div>
-          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：595 題</div>
+          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：615 題</div>
         </div>
       </div>
 
@@ -2504,7 +2558,7 @@
       if (!chip) return;
       if (activeQuizKeyword) {
         chip.style.display = 'inline-block';
-        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 595 題）';
+        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 615 題）';
       } else {
         chip.style.display = 'none';
       }
@@ -2969,6 +3023,19 @@
         document.getElementById('f-count').value = '20';
         updatePoolInfo();
         startQuiz();
+      } else if (action === 'rss-preset-low') {
+        document.getElementById('rss-flow').value = 1.5;
+        document.getElementById('rss-terr').value = 0.10;
+        document.getElementById('rss-dt').value = 1.5;
+        updateRssWidget();
+      } else if (action === 'rss-preset-ok') {
+        document.getElementById('rss-flow').value = 1.5;
+        document.getElementById('rss-terr').value = 0.10;
+        document.getElementById('rss-dt').value = 5.0;
+        updateRssWidget();
+      } else if (action === 'chk-reset') {
+        try { localStorage.removeItem('ipmvp_mv_chk13'); } catch (e) {}
+        renderMvChecklist();
       } else if (action === 'speak-golden-rules') {
         speakZh('考前最後十分鐘黃金檢核五條口訣。第一條，邊界看互動，系統別拆散；照明看空調，水泵綁主機。第二條，選項決策樹：固定排程選 A、動態單機選 B、全棟超過一成選 C、無帳單新建選 D 必校準。第三條，非常態正負號：新增設備從報告扣，空置停產從節電扣。第四條，算式三寶：泵浦立方轉速比三次方、誤差方和根、自相關有效樣本數打折。第五條，月度統計四門檻：判定係數大於等於零點七五、變異係數小於等於百分之十五、樣本外偏差正負百分之五、分數不確定度小於百分之五十。');
       } else if (action === 'reset-quiz') {
@@ -3071,9 +3138,85 @@
       else if (lab === '8') updateLab8();
       else if (lab === '9') updateLab9();
       else if (lab === 'ef') updateHeroEF();
+      else if (lab === 'rss') updateRssWidget();
     });
 
+    var MV_CHECKLIST_13 = [
+      '1. 設施與 ECM 節能措施概述',
+      '2. 選項（A–D）與量測邊界定義',
+      '3. 基準期與靜態因子清冊',
+      '4. 報告期起訖定義',
+      '5. 調整基礎（避免能耗 vs 常態化）',
+      '6. 分析程序與迴歸模型鎖定',
+      '7. 能源費率與單價鎖定',
+      '8. 量測儀表規格與校正追溯',
+      '9. 監測與資料管理權責分工',
+      '10. 預期準確度與不確定度評估',
+      '11. M&V 預算（建議 ≤ 年效益 10%）',
+      '12. 驗證報告格式與交付頻率',
+      '13. 品質保證與功能調適（Cx）'
+    ];
+
+    function updateRssWidget() {
+      var flowEl = document.getElementById('rss-flow');
+      var terrEl = document.getElementById('rss-terr');
+      var dtEl = document.getElementById('rss-dt');
+      if (!flowEl || !terrEl || !dtEl) return;
+      var uFlow = Math.max(0, Number(flowEl.value) || 0);
+      var uTerr = Math.max(0, Number(terrEl.value) || 0);
+      var dt = Math.max(0.1, Number(dtEl.value) || 1.5);
+      var uDtPct = (uTerr / dt) * 100;
+      var uTotal = Math.sqrt(uFlow * uFlow + uDtPct * uDtPct);
+      var box = document.getElementById('rss-result-box');
+      var outTotal = document.getElementById('rss-out-total');
+      var outDetail = document.getElementById('rss-out-detail');
+      if (outTotal) outTotal.textContent = '±' + uTotal.toFixed(2) + '%';
+      if (box && outDetail) {
+        if (uTotal >= 5.0) {
+          box.style.background = '#FEE2E2';
+          box.style.borderColor = '#DC2626';
+          box.style.color = '#991B1B';
+          outDetail.textContent = '溫差相對誤差 ±' + uDtPct.toFixed(2) + '%｜⚠️ 低溫差警訊！熱量誤差已大幅飆升（≥ 5%），建議檢修旁通閥或升級高精度配對 RTD。';
+        } else {
+          box.style.background = '#DCFCE7';
+          box.style.borderColor = '#15803D';
+          box.style.color = '#14532D';
+          outDetail.textContent = '溫差相對誤差 ±' + uDtPct.toFixed(2) + '%｜✅ 正常滿載溫差精度良好（< 5%），符合 Option B 熱量計量要求。';
+        }
+      }
+    }
+
+    function renderMvChecklist() {
+      var grid = document.getElementById('mv-checklist-grid');
+      if (!grid) return;
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem('ipmvp_mv_chk13') || '{}'); } catch (e) { saved = {}; }
+      var doneCount = 0;
+      grid.innerHTML = MV_CHECKLIST_13.map(function (label, idx) {
+        var isChecked = !!saved[idx];
+        if (isChecked) doneCount++;
+        return '<label style="display:flex; align-items:flex-start; gap:6px; background:#FFFFFF; border:1px solid ' + (isChecked ? '#16A34A' : '#CBD5E1') + '; border-radius:8px; padding:6px 8px; cursor:pointer; font-weight:' + (isChecked ? '800' : '600') + ';">' +
+          '<input type="checkbox" data-mv-chk="' + idx + '" ' + (isChecked ? 'checked' : '') + ' style="margin-top:3px; accent-color:#15803D;" />' +
+          '<span>' + label + '</span></label>';
+      }).join('');
+      var badge = document.getElementById('mv-chk-badge');
+      if (badge) {
+        badge.textContent = doneCount + ' / 13 項' + (doneCount === 13 ? ' ✅ 合規齊備' : '');
+        badge.style.background = doneCount === 13 ? '#DCFCE7' : '#DBEAFE';
+        badge.style.color = doneCount === 13 ? '#14532D' : '#1E3A8A';
+      }
+    }
+
     document.addEventListener('change', function (ev) {
+      if (ev.target && ev.target.hasAttribute('data-mv-chk')) {
+        var idx = ev.target.getAttribute('data-mv-chk');
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem('ipmvp_mv_chk13') || '{}'); } catch (e) { saved = {}; }
+        saved[idx] = ev.target.checked;
+        try { localStorage.setItem('ipmvp_mv_chk13', JSON.stringify(saved)); } catch (e) {}
+        renderMvChecklist();
+        return;
+      }
       if (ev.target.id === 'f-unit' || ev.target.id === 'f-qtype') {
         updatePoolInfo();
       }
@@ -3101,6 +3244,8 @@
     updateLab8();
     updateLab9();
     updateHeroEF();
+    updateRssWidget();
+    renderMvChecklist();
     updatePoolInfo();
     tryRefreshFromRemote();
 
