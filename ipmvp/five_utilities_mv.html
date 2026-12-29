@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五大公用系統 M&amp;V 變數矩陣與診斷器｜IPMVP 實戰</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #1E293B;
+      --green: #14532D;
+      --blue: #1E3A8A;
+      --amber: #B45309;
+      --red: #B91C1C;
+      --border: #CBD5E1;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #14532D 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: #FFFFFF;
+      color: #14532D;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      font-weight: 900;
+      color: var(--green);
+    }
+    .pill-red {
+      background: #DC2626;
+      color: #FFFFFF;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      min-width: 0;
+    }
+    .card-header {
+      background: var(--green);
+      color: #FFFFFF;
+      margin: -18px -18px 16px;
+      padding: 12px 18px;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .card-header.blue { background: var(--blue); }
+    .hdr-left { display: flex; align-items: center; gap: 10px; }
+    .num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .card-header.blue .num-badge { color: var(--blue); }
+    .util-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .util-btn {
+      cursor: pointer;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: #F8FAFC;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--ink);
+      transition: all 0.16s;
+    }
+    .util-btn:hover { border-color: var(--blue); }
+    .util-btn.active {
+      border-color: var(--green);
+      background: #DCFCE7;
+      color: var(--green);
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.14);
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .m-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .m-box.highlight {
+      background: #EFF6FF;
+      border-color: #2563EB;
+    }
+    .m-box.warn {
+      background: #FEF2F2;
+      border-color: #DC2626;
+    }
+    .m-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .m-box.warn h3 { color: var(--red); }
+    .m-box p {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .scope-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .scope-1 { background: #FEF3C7; color: #92400E; }
+    .scope-2 { background: #DBEAFE; color: #1E3A8A; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .calc-panel {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #F8FAFC;
+      min-width: 0;
+    }
+    .calc-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .calc-panel.blue-border { border-color: #2563EB; }
+    .calc-panel.blue-border h3 { color: var(--blue); }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 105px;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      height: 7px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 7px 8px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-align: right;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .res-box {
+      background: #FFFFFF;
+      border: 2px solid #16A34A;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .res-lbl { font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+    .res-val { font-size: 1.2rem; font-weight: 900; color: var(--green); margin-top: 2px; word-break: break-word; }
+    .formula-note {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--blue);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .btn-white {
+      cursor: pointer;
+      background: #FFFFFF;
+      color: var(--green);
+      border: 2px solid #FFFFFF;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      font-family: inherit;
+    }
+    .warn-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FEF3C7;
+      border: 2px solid #D97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .bang {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #D97706;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .util-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix-grid, .calc-grid, .res-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .util-tabs { grid-template-columns: 1fr; }
+      .pair { grid-template-columns: 1fr 90px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>⚙️ 五大公用系統 M&amp;V 變數矩陣與診斷器</span>
+        <span class="brand-badge">660 題連動</span>
+      </div>
+      <nav class="nav-links" aria-label="主導覽列">
+        <a href="index.html">🏠 主戰台（660 題）</a>
+        <a href="five_utilities_mv.html" class="active">⚙️ 五大公用系統</a>
+        <a href="iso50001_energy_review.html">📋 能源審查 SOP</a>
+        <a href="baseline_verifier.html">📐 基準線驗證器</a>
+        <a href="formula-lab.html">🧪 數學公式實驗室</a>
+        <a href="calculator.html">🧮 全功能計算機</a>
+        <a href="glossary.html">📚 專有名詞百科（70 詞條）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <h1>五大公用系統專屬 M&amp;V 迴歸變數矩陣 × 節能減碳試算器</h1>
+        <span class="pill-red">冰機・空壓・泵浦・鍋爐・電力</span>
+      </div>
+      <p>
+        一次掌握工廠五大耗能主力之建議量測選項（Option A vs. Option B）、核心相關變數、能源績效指標（EnPI）、感測器點位與碳盤查範疇歸屬，並即時試算轉速三次方定律與冰機 COP 提升之年節電與減碳效益。
+      </p>
+    </section>
+
+    <!-- 功能 1：五大系統 M&V 變數決策矩陣表 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="hdr-left">
+          <span class="num-badge">1</span>
+          <span>五大系統 M&amp;V 變數決策矩陣（點選系統切換詳解）</span>
+        </div>
+        <button class="btn-white" type="button" onclick="speakUtility()">🔊 語音朗讀本系統重點</button>
+      </div>
+
+      <div class="util-tabs" id="utilTabs">
+        <button class="util-btn active" type="button" onclick="selectUtil(0)">❄️ 1. 冰水主機系統</button>
+        <button class="util-btn" type="button" onclick="selectUtil(1)">💨 2. 空壓機系統</button>
+        <button class="util-btn" type="button" onclick="selectUtil(2)">🌀 3. 泵浦與風機</button>
+        <button class="util-btn" type="button" onclick="selectUtil(3)">🔥 4. 鍋爐與蒸汽</button>
+        <button class="util-btn" type="button" onclick="selectUtil(4)">⚡ 5. 電力與變壓器</button>
+      </div>
+
+      <div id="utilMatrix"></div>
+    </section>
+
+    <!-- 功能 2：五大系統變頻與效率節能試算器 -->
+    <section class="card">
+      <div class="card-header blue">
+        <div class="hdr-left">
+          <span class="num-badge">2</span>
+          <span>五大系統變頻三次方定律 × 冰機 COP 提升節電與減碳試算器（內建 114 年排碳係數 0.466）</span>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- 計算器 A：轉速三次方定律（泵浦／風機／空壓） -->
+        <div class="calc-panel">
+          <h3>🌀 轉速三次方定律試算器（泵浦／風機變頻降速）</h3>
+          <div class="field">
+            <label for="vfdBaseKw">改善前實測平均輸入功率（kW）</label>
+            <div class="pair">
+              <input type="range" id="vfdBaseKwR" min="5" max="300" step="1" value="45" oninput="syncVfd('vfdBaseKw', this.value)" />
+              <input type="number" id="vfdBaseKw" value="45" step="1" oninput="syncVfdR('vfdBaseKw', this.value)" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="vfdSpeedPct">變頻後運轉轉速比例（% ，例如 48 Hz ÷ 60 Hz ＝ 80%）</label>
+            <div class="pair">
+              <input type="range" id="vfdSpeedPctR" min="40" max="100" step="1" value="80" oninput="syncVfd('vfdSpeedPct', this.value)" />
+              <input type="number" id="vfdSpeedPct" value="80" step="1" oninput="syncVfdR('vfdSpeedPct', this.value)" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="vfdHours">全年等效運轉時數（hr/年）</label>
+            <div class="pair">
+              <input type="range" id="vfdHoursR" min="500" max="8760" step="100" value="5000" oninput="syncVfd('vfdHours', this.value)" />
+              <input type="number" id="vfdHours" value="5000" step="100" oninput="syncVfdR('vfdHours', this.value)" />
+            </div>
+          </div>
+          <div class="res-grid">
+            <div class="res-box">
+              <div class="res-lbl">降頻後理論功率（kW）</div>
+              <div class="res-val" id="vfdNewKw">23.04 kW</div>
+            </div>
+            <div class="res-box">
+              <div class="res-lbl">年節電量（kWh/年）</div>
+              <div class="res-val" id="vfdSaveKwh">109,800 kWh</div>
+            </div>
+            <div class="res-box">
+              <div class="res-lbl">範疇二減碳量（公噸 CO2e）</div>
+              <div class="res-val" id="vfdCarbon">51.17 公噸</div>
+            </div>
+            <div class="res-box">
+              <div class="res-lbl">估計年省電費（4.5 元/度）</div>
+              <div class="res-val" id="vfdMoney">494,100 元</div>
+            </div>
+          </div>
+          <div class="formula-note" id="vfdFormula"></div>
+        </div>
+
+        <!-- 計算器 B：冰水主機 COP 提升節電試算器 -->
+        <div class="calc-panel blue-border">
+          <h3>❄️ 冰水主機 COP 提升節電與減碳試算器</h3>
+          <div class="field">
+            <label for="chRt">主機平均實測冷凍負荷（RT，冷凍噸）</label>
+            <div class="pair">
+              <input type="range" id="chRtR" min="50" max="1500" step="10" value="350" oninput="syncCh('chRt', this.value)" />
+              <input type="number" id="chRt" value="350" step="10" oninput="syncChR('chRt', this.value)" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="chCopOld">改善前綜合 COP（例如 4.40 約等於 0.80 kW/RT）</label>
+            <div class="pair">
+              <input type="range" id="chCopOldR" min="2.5" max="6.5" step="0.1" value="4.4" oninput="syncCh('chCopOld', this.value)" />
+              <input type="number" id="chCopOld" value="4.4" step="0.1" oninput="syncChR('chCopOld', this.value)" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="chCopNew">改善後綜合 COP（例如 5.86 約等於 0.60 kW/RT）</label>
+            <div class="pair">
+              <input type="range" id="chCopNewR" min="3.0" max="8.0" step="0.1" value="5.9" oninput="syncCh('chCopNew', this.value)" />
+              <input type="number" id="chCopNew" value="5.9" step="0.1" oninput="syncChR('chCopNew', this.value)" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="chHours">全年空調運轉時數（hr/年）</label>
+            <div class="pair">
+              <input type="range" id="chHoursR" min="500" max="8760" step="100" value="3000" oninput="syncCh('chHours', this.value)" />
+              <input type="number" id="chHours" value="3000" step="100" oninput="syncChR('chHours', this.value)" />
+            </div>
+          </div>
+          <div class="res-grid">
+            <div class="res-box">
+              <div class="res-lbl">改善前後耗電率（kW/RT）</div>
+              <div class="res-val" id="chKwRt">0.80 → 0.60</div>
+            </div>
+            <div class="res-box">
+              <div class="res-lbl">年節電量（kWh/年）</div>
+              <div class="res-val" id="chSaveKwh">213,560 kWh</div>
+            </div>
+            <div class="res-box">
+              <div class="res-lbl">範疇二減碳量（公噸 CO2e）</div>
+              <div class="res-val" id="chCarbon">99.52 公噸</div>
+            </div>
+            <div class="res-box">
+              <div class="res-lbl">估計年省電費（4.5 元/度）</div>
+              <div class="res-val" id="chMoney">961,020 元</div>
+            </div>
+          </div>
+          <div class="formula-note" id="chFormula"></div>
+        </div>
+      </div>
+
+      <div class="warn-footer">
+        <span class="bang">!</span>
+        <div>
+          <strong>現場量測防雷警示：</strong>開式冷卻水泵具顯著靜揚程時，實際節電率會低於純三次方理論值，務必採 Option B 實測變頻器「一次側」功率；鍋爐燃料節約屬<strong>範疇一直接減碳</strong>，電力設備屬<strong>範疇二間接減碳</strong>，兩者不可混用排碳係數！
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var UTILITIES = [
+      {
+        name: '1. 冰水主機系統（Chiller Plant）',
+        scope: '範疇二（外購電力）',
+        scopeClass: 'scope-2',
+        option: '建議 Option B（全參數隔離量測）；若為整棟大樓多重空調改造則採 Option C。變頻主機與一次側變流量嚴禁以 Option A 單次點測推估。',
+        vars: '實測冷凍負荷（RT）、外氣濕球溫度（WBT，決定水塔散熱極限）、冷卻水進水溫度、冰水出水溫度設定值。',
+        enpi: '綜合耗電率（kW/RT）與性能係數（COP ＝ 3.517 ÷ kW/RT）；RT ＝ 流量（LPM） × 60 × 溫差（°C） ÷ 3,024。',
+        sensors: '主機／水泵／水塔專用電力計量表（含 0.5 級 CT）、夾式超音波流量計（預留前 10D 後 5D 直管段）、配對四線式 RTD 進出水溫度感測器、外氣溫濕度計。',
+        trap: '水冷式主機漏測「外氣濕球溫度」，或低溫差（ΔT 小於 2°C）下未配對校準溫度計導致熱量合成誤差（RSS）暴增逾 5%！'
+      },
+      {
+        name: '2. 空壓機系統（Compressed Air System）',
+        scope: '範疇二（外購電力）',
+        scopeClass: 'scope-2',
+        option: '建議 Option B（隔離全參數量測）；因產線用氣量隨製程劇烈起伏，須連續量測電度與標準產氣量。',
+        vars: '標準狀態產氣量（Nm³/min，必備溫壓補償）、吐出供氣壓力（kg/cm²，每降 1 bar 約省電 7%）、環境吸氣溫度。',
+        enpi: '空壓比能耗 SEC（kWh/Nm³）或比功率（kW/CMM）；越低代表每產出 1 立方米標準壓縮空氣越省電。',
+        sensors: '空壓機房總表（涵蓋空壓機＋冷凍式／吸附式乾燥機）、熱質式或渦流式溫壓補償氣體流量計、主幹管壓力傳送器、超音波抓漏儀。',
+        trap: '僅讀取未補償體積流量（Am³/min）導致降壓後產氣量虛增假象；或量測邊界遺漏乾燥機與再生耗氣量。'
+      },
+      {
+        name: '3. 泵浦與風機系統（Pumps & Fans）',
+        scope: '範疇二（外購電力）',
+        scopeClass: 'scope-2',
+        option: '定載換高效率馬達可採 Option A；加裝變頻器（VFD）取代閥門／風門節流者，一律建議採 Option B 連續實測一次側功率。',
+        vars: '循環流體流量（LPM 或 CMM）、系統管路壓差（ΔP）、變頻器運轉頻率（Hz）、生產線稼動率。',
+        enpi: '單位輸送能耗（kWh/m³ 水量 或 kW/CMM 風量）及水力輸送效率（%）。',
+        sensors: '電力計量表安裝於變頻器「電源輸入端（一次側）」以完整計入變頻器轉換損耗並避開 PWM 諧波干擾、超音波流量計、壓差傳送器。',
+        trap: '開式水泵存在高靜揚程卻直接套用純轉速三次方定律高估節電；或誤將電表裝在變頻器二次側漏計轉換損失。'
+      },
+      {
+        name: '4. 鍋爐與蒸汽系統（Boiler & Steam）',
+        scope: '範疇一（固定燃燒直接排放）',
+        scopeClass: 'scope-1',
+        option: '建議 Option B（燃燒效率與燃料全量測）；缺乏高精度蒸汽流量計時可搭配「間接法（熱損失法）」交叉驗證。',
+        vars: '蒸汽產量（噸/hr）、蒸汽壓力與溫度（決定焓值）、鍋爐入口飼水溫度（°C）、燃料低位熱值（LHV）。',
+        enpi: '鍋爐熱效率（%）、蒸發倍數（kg 蒸汽 ÷ kg 燃料）或單位蒸汽燃料耗量（Nm³/噸蒸汽）。',
+        sensors: '燃氣／燃油流量計、蒸汽流量計與壓力表、飼水溫度計、排煙溫度計與煙氣 O₂／CO 分析儀（控制過剩空氣）。',
+        trap: '熱效率從 80% 升至 88% 時誤把 88 － 80 ＝ 8% 當節能率（正確為 8 ÷ 88 ＝ 9.09%）；或誤將鍋爐燃料減碳歸類為範疇二。'
+      },
+      {
+        name: '5. 電力與變壓器系統（Power & Transformer）',
+        scope: '範疇二（外購電力）',
+        scopeClass: 'scope-2',
+        option: '變壓器鐵損（無載損）可採 Option A（出廠試驗值 × 8,760 hr）；動態銅損與功因改善（APFC）須採 Option B 記錄負載電流曲線。',
+        vars: '變壓器負載率（銅損與電流平方成正比）、全廠功率因數（PF）、契約最高需量（kW）與時間電價時段。',
+        enpi: '變壓器綜合轉換效率（%）、平均功率因數（PF）、受電系統線路損失率（%）。',
+        sensors: '高壓受電盤數位電表（0.5 級以上 CT／PT）、三相電力品質分析儀（同步紀錄 kW、kVAR、PF、THD 諧波）。',
+        trap: '把無載鐵損誤乘負載率（鐵損 8,760 小時固定發生）；或誤宣稱加裝 APFC 電容器組能直接降低終端馬達實功 20%。'
+      }
+    ];
+
+    var activeUtil = 0;
+
+    function selectUtil(idx) {
+      activeUtil = idx;
+      document.querySelectorAll('#utilTabs .util-btn').forEach(function (b, i) {
+        b.classList.toggle('active', i === idx);
+      });
+      var u = UTILITIES[idx];
+      document.getElementById('utilMatrix').innerHTML =
+        '<span class="scope-pill ' + u.scopeClass + '">🌍 碳盤查歸屬：' + u.scope + '</span>' +
+        '<h2 style="margin:0 0 12px; font-size:1.18rem; font-weight:900; color:var(--green);">' + u.name + '</h2>' +
+        '<div class="matrix-grid">' +
+          '<div class="m-box highlight"><h3>🎯 建議 IPMVP 量測邊界與選項</h3><p>' + u.option + '</p></div>' +
+          '<div class="m-box"><h3>📈 核心相關變數（迴歸自變數）</h3><p>' + u.vars + '</p></div>' +
+          '<div class="m-box"><h3>📊 核心能源績效指標（EnPI）</h3><p>' + u.enpi + '</p></div>' +
+          '<div class="m-box"><h3>🔧 現場感測器與儀表安裝點位</h3><p>' + u.sensors + '</p></div>' +
+          '<div class="m-box warn" style="grid-column:1 / -1;"><h3>⚠️ 考場與現場稽核高頻陷阱</h3><p>' + u.trap + '</p></div>' +
+        '</div>';
+    }
+
+    function speakUtility() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var u = UTILITIES[activeUtil];
+      var msg = new SpeechSynthesisUtterance(u.name + '。碳盤查歸屬：' + u.scope + '。建議選項：' + u.option + '。核心變數：' + u.vars + '。高頻陷阱：' + u.trap);
+      msg.lang = 'zh-TW';
+      msg.rate = 1.0;
+      window.speechSynthesis.speak(msg);
+    }
+
+    function syncVfd(id, val) { document.getElementById(id).value = val; calcVfd(); }
+    function syncVfdR(id, val) { document.getElementById(id + 'R').value = val; calcVfd(); }
+    function syncCh(id, val) { document.getElementById(id).value = val; calcCh(); }
+    function syncChR(id, val) { document.getElementById(id + 'R').value = val; calcCh(); }
+
+    function calcVfd() {
+      var kw = parseFloat(document.getElementById('vfdBaseKw').value) || 0;
+      var pct = (parseFloat(document.getElementById('vfdSpeedPct').value) || 0) / 100;
+      var hrs = parseFloat(document.getElementById('vfdHours').value) || 0;
+      var ratio3 = pct * pct * pct;
+      var newKw = kw * ratio3;
+      var saveKw = Math.max(0, kw - newKw);
+      var saveKwh = saveKw * hrs;
+      var carbon = (saveKwh * 0.466) / 1000;
+      var money = saveKwh * 4.5;
+
+      document.getElementById('vfdNewKw').textContent = newKw.toFixed(2) + ' kW';
+      document.getElementById('vfdSaveKwh').textContent = Math.round(saveKwh).toLocaleString('zh-TW') + ' kWh';
+      document.getElementById('vfdCarbon').textContent = carbon.toFixed(2) + ' 公噸';
+      document.getElementById('vfdMoney').textContent = Math.round(money).toLocaleString('zh-TW') + ' 元';
+      document.getElementById('vfdFormula').textContent =
+        '算式：降頻後功率 ＝ ' + kw + ' × (' + pct.toFixed(2) + ' 的三次方) ＝ ' + newKw.toFixed(2) +
+        ' kW；年節電 ＝ (' + kw + ' － ' + newKw.toFixed(2) + ') × ' + hrs + ' ＝ ' + Math.round(saveKwh).toLocaleString('zh-TW') + ' kWh';
+    }
+
+    function calcCh() {
+      var rt = parseFloat(document.getElementById('chRt').value) || 0;
+      var copOld = parseFloat(document.getElementById('chCopOld').value) || 1;
+      var copNew = parseFloat(document.getElementById('chCopNew').value) || 1;
+      var hrs = parseFloat(document.getElementById('chHours').value) || 0;
+      var kwRtOld = 3.517 / copOld;
+      var kwRtNew = 3.517 / copNew;
+      var saveKw = Math.max(0, rt * (kwRtOld - kwRtNew));
+      var saveKwh = saveKw * hrs;
+      var carbon = (saveKwh * 0.466) / 1000;
+      var money = saveKwh * 4.5;
+
+      document.getElementById('chKwRt').textContent = kwRtOld.toFixed(2) + ' → ' + kwRtNew.toFixed(2);
+      document.getElementById('chSaveKwh').textContent = Math.round(saveKwh).toLocaleString('zh-TW') + ' kWh';
+      document.getElementById('chCarbon').textContent = carbon.toFixed(2) + ' 公噸';
+      document.getElementById('chMoney').textContent = Math.round(money).toLocaleString('zh-TW') + ' 元';
+      document.getElementById('chFormula').textContent =
+        '算式：節省功率 ＝ ' + rt + ' RT × (' + kwRtOld.toFixed(2) + ' － ' + kwRtNew.toFixed(2) + ') ＝ ' + saveKw.toFixed(2) +
+        ' kW；年節電 ＝ ' + saveKw.toFixed(2) + ' × ' + hrs + ' ＝ ' + Math.round(saveKwh).toLocaleString('zh-TW') + ' kWh';
+    }
+
+    selectUtil(0);
+    calcVfd();
+    calcCh();
+  </script>
+</body>
+</html>
