@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPMVP 九大課程・九大實驗室・515題旗艦實戰平台</title>
+  <title>IPMVP 九大課程・九大實驗室・565題旗艦實戰平台</title>
   <style>
     :root {
       --green-dark: #14532D;
@@ -1061,7 +1061,7 @@
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・515 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・565 題實戰</span>
         </h1>
         <div class="header-stats">
           <span class="stat-chip">九大課程大綱</span>
@@ -1074,7 +1074,7 @@
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（65 詞條）</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">515 題雙模式測驗與弱點診斷</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">565 題雙模式測驗與弱點診斷</button>
         <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
         <a class="nav-btn" href="calculator.html" style="text-decoration:none;">基準線檢定計算機</a>
       </nav>
@@ -1133,7 +1133,10 @@
         </div>
         <div class="bottom-warning" style="background:#FEF3C7; border-top:2px solid #F59E0B; color:#92400E; padding:12px 18px; font-size:0.92rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <span><strong>⚠️ 考場關鍵防雷：</strong>通過 ISO 50001 不可豁免《能源管理法》查核；單純削峰填谷省電費但總度數不變，不計入物理節電率與 IPMVP 節能量！</span>
-          <button class="btn-primary" style="background:#7C3AED; padding:7px 14px; font-size:0.86rem;" data-action="start-gov50">🏛️ 立即挑戰三層治理 50 題</button>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-primary" style="background:#7C3AED; padding:7px 14px; font-size:0.86rem;" data-action="start-gov50">🏛️ 挑戰三層治理 50 題</button>
+            <button class="btn-primary" style="background:#BE123C; padding:7px 14px; font-size:0.86rem;" data-action="start-deep50">⚖️ 挑戰法規深水跨界 50 題</button>
+          </div>
         </div>
       </article>
 
@@ -1686,10 +1689,10 @@
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：515 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 5：565 題雙模式測驗與弱點診斷 ==================== -->
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>515 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
+        <h2>565 題雙模式測驗系統與五關卡／四大領域弱點診斷</h2>
         <p>完整收錄基礎計算題 92 題、基礎觀念題 198 題、多重考量綜合題 175 題（涵蓋第一輪 30 題五關連測、第二輪 30 題進階實戰連測、50 題考前衝刺、50 題計畫書 14 要素與儀表校準總檢核、10 題台灣深度節能與 NRA、7 題 CMVP 高階統計與 Option D 及 8 題高難度易混淆陷阱專題）。畫面完全隱藏後端稽核出處。</p>
       </div>
 
@@ -1713,7 +1716,8 @@
           <div class="control-field">
             <label for="f-unit">主題領域篩選</label>
             <select id="f-unit">
-              <option value="ALL">全部領域（515 題）</option>
+              <option value="ALL">全部領域（565 題）</option>
+              <option value="法規深水條文×ISO50001×IPMVP進階50題">法規深水條文×ISO50001×IPMVP進階跨界（50 題・滿分 100）</option>
               <option value="能源管理法×ISO50001×IPMVP三層治理50題">能源管理法×ISO50001×IPMVP三層治理情境（50 題・滿分 100）</option>
               <option value="M&V計畫書14要素與儀表校準50題">計畫書 14 要素與儀表校準總檢核（50 題・及格 38 題）</option>
               <option value="CMVP高階統計與OptionD專題">CMVP 高階統計與 Option D 專題（7 題頂規）</option>
@@ -1731,10 +1735,10 @@
           <div class="control-field">
             <label for="f-qtype">題型篩選</label>
             <select id="f-qtype">
-              <option value="ALL">全部題型（515 題）</option>
-              <option value="基礎計算題">基礎計算題（103 題）</option>
-              <option value="基礎觀念題">基礎觀念題（222 題）</option>
-              <option value="綜合題">綜合題（190 題）</option>
+              <option value="ALL">全部題型（565 題）</option>
+              <option value="基礎計算題">基礎計算題（110 題）</option>
+              <option value="基礎觀念題">基礎觀念題（254 題）</option>
+              <option value="綜合題">綜合題（201 題）</option>
             </select>
           </div>
           <div class="control-field">
@@ -1763,10 +1767,11 @@
             <button class="btn-primary" style="background:#1E3A8A;" data-action="start-sprint50">🏆 50 題考前衝刺（滿分 100）</button>
             <button class="btn-primary" style="background:#0F766E;" data-action="start-audit50">🛡️ 計畫書 14 要素＋儀表校準 50 題</button>
             <button class="btn-primary" style="background:#7C3AED;" data-action="start-gov50">🏛️ 三層治理閉環情境 50 題</button>
+            <button class="btn-primary" style="background:#BE123C;" data-action="start-deep50">⚖️ 法規深水條文×三者跨界 50 題</button>
             <button class="btn-secondary" data-action="reset-quiz">重設條件</button>
             <span id="quiz-kw-chip" style="display:none; background:#FEF3C7; color:#92400E; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800;"></span>
           </div>
-          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：515 題</div>
+          <div style="font-size:0.86rem; color:var(--slate-500);" id="quiz-pool-info">符合條件題數：565 題</div>
         </div>
       </div>
 
@@ -2383,7 +2388,7 @@
       if (!chip) return;
       if (activeQuizKeyword) {
         chip.style.display = 'inline-block';
-        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 515 題）';
+        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 565 題）';
       } else {
         chip.style.display = 'none';
       }
@@ -2813,6 +2818,16 @@
         activeQuizKeyword = '';
         updateKwChip();
         document.getElementById('f-unit').value = '能源管理法×ISO50001×IPMVP三層治理50題';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'exam';
+        document.getElementById('f-count').value = '50';
+        updatePoolInfo();
+        startQuiz();
+      } else if (action === 'start-deep50') {
+        switchTab('tab-quiz');
+        activeQuizKeyword = '';
+        updateKwChip();
+        document.getElementById('f-unit').value = '法規深水條文×ISO50001×IPMVP進階50題';
         document.getElementById('f-qtype').value = 'ALL';
         document.getElementById('f-mode').value = 'exam';
         document.getElementById('f-count').value = '50';
