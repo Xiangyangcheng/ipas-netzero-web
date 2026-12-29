@@ -546,7 +546,34 @@
       padding-top: 16px;
       border-top: 1px solid var(--slate-200);
     }
-  </style>
+  
+/* === 高清晰加粗易讀強化（全裝置描述文字清晰可見） === */
+:root {
+  --ink: #0F172A;
+  --text: #0F172A;
+  --muted: #1E293B;
+}
+body {
+  font-weight: 600;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+p, li, dd, td, label, blockquote,
+.desc, .sub, .subtitle, .lead, .note, .analogy, .explain, .explanation,
+.card-desc, .card-body, .vars, .trap, .meta, .summary, .step-box,
+.alert-box, .warn-banner, .opt-text, .q-text, .term-desc, .term-body,
+.formula-desc, .calc-desc, .pair-desc, .check-label, .hero-desc {
+  font-weight: 600 !important;
+  line-height: 1.72;
+  letter-spacing: 0.015em;
+}
+strong, b, th, h1, h2, h3, h4 {
+  font-weight: 800;
+}
+
+</style>
 </head>
 <body>
   <header class="app-header">
