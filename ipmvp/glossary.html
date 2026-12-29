@@ -487,13 +487,15 @@
       border-radius: 16px;
       margin-bottom: 24px;
       box-shadow: 0 8px 24px rgba(30, 58, 138, 0.12);
-      overflow: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .confused-header {
       background: linear-gradient(90deg, #1E3A8A 0%, #14532D 100%);
       color: #FFFFFF;
       padding: 15px 18px;
+      border-radius: 14px 14px 0 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -699,6 +701,8 @@
     .trap-modal-body {
       padding: 18px;
       overflow-y: auto;
+      overflow-wrap: break-word;
+      word-break: break-word;
       flex: 1;
     }
 

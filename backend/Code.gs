@@ -291,6 +291,32 @@ function clearBankCache() {
 
 // ==================== 批次讀表與分單元快取建置 ====================
 
+function parseAnswerList_(rawInput) {
+  if (rawInput === null || rawInput === undefined) return [];
+  var halfWidthUpper = String(rawInput)
+    .replace(/[\uFF01-\uFF5E]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+    })
+    .replace(/\u3000/g, ' ')
+    .trim()
+    .toUpperCase();
+  if (!halfWidthUpper) return [];
+  var segments = halfWidthUpper.split(/[^A-D]+/).filter(function (x) { return x; });
+  var seen = {};
+  var result = [];
+  for (var i = 0; i < segments.length; i++) {
+    var seg = segments[i];
+    for (var j = 0; j < seg.length; j++) {
+      var letter = seg.charAt(j);
+      if ((letter === 'A' || letter === 'B' || letter === 'C' || letter === 'D') && !seen[letter]) {
+        seen[letter] = true;
+        result.push(letter);
+      }
+    }
+  }
+  return result.sort();
+}
+
 function readSheetQuestions_(ss, sheetName, defaultTrack) {
   var sheet = ss.getSheetByName(sheetName);
   if (!sheet) return [];
@@ -310,7 +336,7 @@ function readSheetQuestions_(ss, sheetName, defaultTrack) {
     var optB = trim_(r[5]);
     var optC = trim_(r[6]);
     var optD = trim_(r[7]);
-    var ansRaw = trim_(r[8]).toUpperCase();
+    var ansRaw = trim_(r[8]);
     var expText = trim_(r[9]);
     var lawText = trim_(r[11]);
     var col13 = trim_(r[12]);
@@ -325,7 +351,7 @@ function readSheetQuestions_(ss, sheetName, defaultTrack) {
     var unitStr = trim_(r[1]) || defaultTrack;
     var diff = normalizeDifficulty_(r[2]);
     var modId = classifyModule_(qText, unitStr, lawText, expText);
-    var answers = ansRaw.split(/[^A-D]+/).filter(function (x) { return x; }).sort();
+    var answers = parseAnswerList_(ansRaw);
     if (answers.length === 0) continue;
 
     var isMulti = answers.length > 1 || /複選|multi/i.test(col13) || qText.indexOf('複選') >= 0;

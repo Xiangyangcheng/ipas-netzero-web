@@ -297,7 +297,8 @@
       background: #FFFFFF;
       border: 2px solid #CBD5E1;
       border-radius: 18px;
-      overflow: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word;
       margin-bottom: 36px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
     }
@@ -311,6 +312,7 @@
       padding: 22px 26px;
       background: linear-gradient(90deg, #F8FAFC 0%, #EEF2FF 100%);
       border-bottom: 4px solid var(--header-accent, #14532D);
+      border-radius: 16px 16px 0 0;
     }
 
     .info-banner-text {
@@ -358,7 +360,8 @@
       border-spacing: 0;
       border: 1px solid #CBD5E1;
       border-radius: 12px;
-      overflow: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word;
       table-layout: fixed;
     }
 
@@ -370,10 +373,17 @@
       padding: 13px 12px;
       text-align: left;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .matrix-table thead th:first-child {
+      border-top-left-radius: 11px;
     }
 
     .matrix-table thead th:last-child {
       border-right: none;
+      border-top-right-radius: 11px;
     }
 
     .matrix-table tbody td {
@@ -383,8 +393,8 @@
       border-right: 1px solid #E2E8F0;
       font-size: 0.92rem;
       color: var(--slate-900);
-      word-break: normal;
       overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .matrix-table tbody td:last-child {
@@ -444,12 +454,15 @@
         border: 1px solid #CBD5E1;
         border-radius: 12px;
         margin-bottom: 14px;
-        overflow: hidden;
+        overflow-wrap: break-word;
+        word-break: break-word;
         background: #FFFFFF;
       }
       .matrix-table tbody td {
         border-right: none;
         padding: 10px 14px;
+        overflow-wrap: break-word;
+        word-break: break-word;
       }
       .matrix-table tbody td::before {
         content: attr(data-label);
@@ -1047,6 +1060,8 @@
     .term-drawer-body {
       padding: 18px;
       overflow-y: auto;
+      overflow-wrap: break-word;
+      word-break: break-word;
       flex: 1;
     }
 
@@ -1219,18 +1234,22 @@ strong, b, th, h1, h2, h3, h4 {
 .mm-branch {
   border: 2px solid #CBD5E1;
   border-radius: 14px;
-  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
   background: #F8FAFC;
 }
 .mm-branch-hdr {
   color: #FFFFFF;
   padding: 10px 14px;
+  border-radius: 12px 12px 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   font-weight: 900;
   font-size: 0.98rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .mm-leaves {
   padding: 10px 12px;
@@ -2706,7 +2725,7 @@ strong, b, th, h1, h2, h3, h4 {
             </div>
           </div>
           <div class="beer-stage">
-            <svg width="110" height="125" viewBox="0 0 110 125" aria-label="生啤酒功率因數示意圖">
+            <svg viewBox="0 0 110 125" aria-label="生啤酒功率因數示意圖" style="width: 100%; max-width: 110px; height: auto; display: block; margin: 0 auto;">
               <rect x="18" y="15" width="64" height="96" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
               <path d="M82 32 C98 32, 98 78, 82 78" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
               <rect id="beer-foam" x="21" y="18" width="58" height="24" rx="4" fill="#F8FAFC"/>
@@ -3293,7 +3312,7 @@ strong, b, th, h1, h2, h3, h4 {
     // ==================== 3. 主題扁平化 SVG 向量插畫工廠 ====================
     function getTopicSvg(type) {
       if (type === 'hvac') {
-        return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+        return '<svg viewBox="0 0 150 110" aria-hidden="true" style="width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto;">' +
           '<rect x="10" y="25" width="76" height="62" rx="10" fill="#14532D"/>' +
           '<circle cx="48" cy="56" r="21" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="3"/>' +
           '<path d="M48 39 L48 73 M31 56 L65 56 M36 44 L60 68 M60 44 L36 68" stroke="#14532D" stroke-width="3" stroke-linecap="round"/>' +
@@ -3303,7 +3322,7 @@ strong, b, th, h1, h2, h3, h4 {
           '</svg>';
       }
       if (type === 'pump') {
-        return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+        return '<svg viewBox="0 0 150 110" aria-hidden="true" style="width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto;">' +
           '<circle cx="52" cy="58" r="34" fill="#1E3A8A"/>' +
           '<circle cx="52" cy="58" r="14" fill="#DBEAFE"/>' +
           '<path d="M52 24 L98 24 L98 42 L78 42" fill="#2563EB"/>' +
@@ -3314,14 +3333,14 @@ strong, b, th, h1, h2, h3, h4 {
           '</svg>';
       }
       if (type === 'power') {
-        return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+        return '<svg viewBox="0 0 150 110" aria-hidden="true" style="width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto;">' +
           '<polygon points="18,92 128,92 128,22" fill="#DCFCE7" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>' +
           '<path d="M18 92 L128 92" stroke="#D97706" stroke-width="5"/>' +
           '<path d="M128 92 L128 22" stroke="#64748B" stroke-width="5"/>' +
           '<path d="M62 20 L48 50 L62 50 L52 78 L80 42 L64 42 Z" fill="#DC2626"/>' +
           '</svg>';
       }
-      return '<svg viewBox="0 0 150 110" width="150" height="110" aria-hidden="true">' +
+      return '<svg viewBox="0 0 150 110" aria-hidden="true" style="width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto;">' +
         '<rect x="12" y="16" width="126" height="78" rx="10" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="3"/>' +
         '<path d="M24 76 L54 44 L86 58 L124 28" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-dasharray="6,4"/>' +
         '<path d="M24 76 L54 58 L86 72 L124 52" fill="none" stroke="#16A34A" stroke-width="4"/>' +
@@ -3675,7 +3694,7 @@ strong, b, th, h1, h2, h3, h4 {
           '<text x="' + x + '" y="106" text-anchor="middle" font-size="10" fill="#475569">' + (idx + 1) + '月</text>';
       }).join('');
       document.getElementById('l8-svg-wrap').innerHTML =
-        '<svg width="320" height="112" viewBox="0 0 320 112" aria-label="CUSUM 累積和趨勢圖">' +
+        '<svg viewBox="0 0 320 112" aria-label="CUSUM 累積和趨勢圖" style="width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto;">' +
           '<line x1="20" y1="55" x2="305" y2="55" stroke="#94A3B8" stroke-dasharray="4,3"/>' +
           '<polyline points="' + pts + '" fill="none" stroke="#1E3A8A" stroke-width="3"/>' +
           dots +
@@ -4083,7 +4102,7 @@ strong, b, th, h1, h2, h3, h4 {
         return '<text x="' + a.tx + '" y="' + a.ty + '" text-anchor="' + a.anchor + '" font-size="12" font-weight="800" fill="#0F172A">' + a.short + ' (' + pct + ')</text>';
       }).join('');
 
-      return '<svg width="340" height="300" viewBox="0 0 340 300" aria-label="四大主題弱點診斷雷達圖">' +
+      return '<svg viewBox="0 0 340 300" aria-label="四大主題弱點診斷雷達圖" style="width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto;">' +
         gridPolys +
         '<line x1="160" y1="50" x2="160" y2="250" stroke="#94A3B8" stroke-width="1"/>' +
         '<line x1="60" y1="150" x2="260" y2="150" stroke="#94A3B8" stroke-width="1"/>' +
@@ -4824,7 +4843,7 @@ strong, b, th, h1, h2, h3, h4 {
         var ly = cy + Math.sin(ang) * (maxR + 20);
         labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">' + nd.name + '</text>';
       });
-      var svg = '<svg viewBox="0 0 300 280" width="300" height="280" aria-label="七大節點弱點雷達圖">' +
+      var svg = '<svg viewBox="0 0 300 280" aria-label="七大節點弱點雷達圖" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto;">' +
         gridSvg +
         '<polygon points="' + pts.join(' ') + '" fill="rgba(56,189,248,0.32)" stroke="#38BDF8" stroke-width="2.5"/>' +
         labels +
@@ -5905,7 +5924,7 @@ strong, b, th, h1, h2, h3, h4 {
         labels += '<text x="' + (cx + Math.cos(ang) * (maxR + 24)).toFixed(1) + '" y="' + (cy + Math.sin(ang) * (maxR + 20)).toFixed(1) + '" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">' + nd.name + '</text>';
       });
       var box = document.getElementById('weakness-radar-svg');
-      if (box) box.innerHTML = '<svg viewBox="0 0 300 280" width="300" height="280"><g>' + gridSvg + '<polygon points="' + pts.join(' ') + '" fill="rgba(56,189,248,0.35)" stroke="#38BDF8" stroke-width="2.5"/>' + labels + '</g></svg>';
+      if (box) box.innerHTML = '<svg viewBox="0 0 300 280" aria-label="七大節點弱點診斷雷達圖" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto;"><g>' + gridSvg + '<polygon points="' + pts.join(' ') + '" fill="rgba(56,189,248,0.35)" stroke="#38BDF8" stroke-width="2.5"/>' + labels + '</g></svg>';
 
       var list = document.getElementById('weakness-node-list');
       if (list) {

@@ -951,12 +951,27 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
   const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbx0LGkPpZokHyxgpFxd0FbdWFmT-9I0yn9GhapOczYe6j5_89hjSakcX76OU9kDDtBP/exec';
   const ERROR_REASONS = ['定義不熟', '法規版本', '公式選錯', '單位換算', '題幹漏讀'];
 
+  function normalizeAnswerRawToKeys(rawInput) {
+    if (rawInput === null || rawInput === undefined) return [];
+    const halfWidthUpper = String(rawInput)
+      .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/\u3000/g, ' ')
+      .trim()
+      .toUpperCase();
+    if (!halfWidthUpper) return [];
+    const tokens = halfWidthUpper
+      .split(/[^A-D]+/)
+      .filter(Boolean)
+      .reduce((acc, seg) => acc.concat(seg.split('')), []);
+    return Array.from(new Set(tokens)).filter(a => ['A', 'B', 'C', 'D'].includes(a)).sort();
+  }
+
   function normalizeAnswersArray(q) {
+    if (!q || typeof q !== 'object') return [];
     if (Array.isArray(q.answers) && q.answers.length) {
-      return q.answers.map(a => String(a).trim().toUpperCase()).filter(a => ['A','B','C','D'].includes(a)).sort();
+      return normalizeAnswerRawToKeys(q.answers.join(','));
     }
-    const raw = String(q.answer || '').trim().toUpperCase();
-    return raw.split(/[^A-D]+/).filter(Boolean).sort();
+    return normalizeAnswerRawToKeys(q.answer);
   }
 
   function isMultiQuestion(q) {

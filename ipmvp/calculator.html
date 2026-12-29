@@ -410,7 +410,8 @@
         margin-bottom: 12px;
         border: 1px solid #CBD5E1;
         border-radius: 10px;
-        overflow: hidden;
+        overflow-wrap: break-word;
+        word-break: break-word;
       }
       .data-table td {
         display: flex;
@@ -421,6 +422,8 @@
         border: none;
         border-bottom: 1px solid #E2E8F0;
         padding: 8px 12px;
+        overflow-wrap: break-word;
+        word-break: break-word;
       }
       .data-table td::before {
         content: attr(data-label);
