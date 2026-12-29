@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPMVP ＆ 能源管理全領域專有名詞互動百科（56 核心詞條）</title>
+  <style>
+    :root {
+      --green-dark: #14532D;
+      --green-mid: #166534;
+      --green-soft: #DCFCE7;
+      --blue-dark: #1E3A8A;
+      --blue-mid: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --red-badge: #DC2626;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --bg-page: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.65;
+      overflow-x: hidden;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* 頂部導覽列 */
+    .app-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #14532D 100%);
+      color: #FFFFFF;
+      padding: 18px 20px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 900;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .red-pill {
+      background: var(--red-badge);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #FFFFFF;
+      color: var(--blue-dark);
+      border-color: #FFFFFF;
+    }
+
+    .main-container {
+      max-width: 1280px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
+    }
+
+    .section-intro {
+      background: #FFFFFF;
+      border-left: 6px solid var(--green-dark);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-intro h2 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: var(--slate-900);
+    }
+
+    .section-intro p {
+      margin: 0;
+      color: var(--slate-700);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+      border: 2px solid #94A3B8;
+      border-radius: 10px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue-dark);
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--slate-500);
+      margin: 8px 0 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid #94A3B8;
+      background: #F8FAFC;
+      color: var(--slate-700);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .pill-btn.active {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      border-color: var(--blue-dark);
+    }
+
+    .pill-btn.star-pill.active {
+      background: #B45309;
+      border-color: #B45309;
+      color: #FFFFFF;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-200);
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+
+    /* 平板橫直向雙欄防撐破鐵律 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 767px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .glossary-card {
+      background: var(--card-bg);
+      border: 1px solid #CBD5E1;
+      border-top: 5px solid var(--green-dark);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .glossary-card.highlight-card {
+      border-color: var(--blue-dark);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .tag-id {
+      background: #E2E8F0;
+      color: var(--slate-900);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .tag-blue {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .tag-green {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .star-badge {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .term-zh {
+      margin: 4px 0 2px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .term-en {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .analogy-text {
+      margin: 10px 0 0;
+      font-size: 0.94rem;
+      color: var(--slate-700);
+    }
+
+    .glossary-details {
+      display: none;
+      border-top: 1px dashed #CBD5E1;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    .glossary-card.expanded .glossary-details {
+      display: block;
+    }
+
+    .formula-box {
+      background: #F1F5F9;
+      border-left: 4px solid var(--blue-dark);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--slate-900);
+    }
+
+    .trap-box {
+      margin-top: 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .related-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+    }
+
+    .rel-chip {
+      appearance: none;
+      border: 1px solid #93C5FD;
+      background: #EFF6FF;
+      color: var(--blue-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .rel-chip:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .btn-tts {
+      appearance: none;
+      border: 1px solid var(--blue-mid);
+      background: #EFF6FF;
+      color: var(--blue-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn-tts:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      appearance: none;
+      border: none;
+      background: var(--green-dark);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      appearance: none;
+      border: 1px solid var(--blue-dark);
+      background: #FFFFFF;
+      color: var(--blue-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: #EFF6FF;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.85rem;
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-200);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">
+          <span>IPMVP ＆ 能源管理全領域專有名詞互動百科</span>
+          <span class="red-pill" id="header-term-count">56 核心詞條・五大分類</span>
+        </h1>
+      </div>
+      <nav class="nav-bar" aria-label="主導覽列">
+        <a class="nav-link" href="index.html">返回主學習平台（九大課程與圖解）</a>
+        <a class="nav-link" href="index.html?lab=tab-lab">九大互動公式實驗室</a>
+        <a class="nav-link" href="index.html?quiz_kw=">275 題雙模式實戰測驗</a>
+        <a class="nav-link active" href="glossary.html">專有名詞互動百科（獨立全頁）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="section-intro">
+      <h2>五大領域專有名詞百科・高中生秒懂類比・題庫雙向直連</h2>
+      <p>涵蓋 IPMVP 基礎與四大選項、統計模型與調整機制、ISO 50001 / 50015 國際標準、公用動力節能（空調・空壓・泵浦）與電力能源管理（電力・EMS・AMI）。支援中英文即時檢索、考點星級篩選、語音朗讀與一鍵跳轉 275 題庫實戰演練。</p>
+    </div>
+
+    <section class="toolbar" aria-label="搜尋與篩選控制列">
+      <div class="search-row">
+        <input type="search" id="g-search" class="search-input" placeholder="輸入中英文關鍵字即時搜尋（例如：CV(RMSE)、COP、相似定律、比功率、EnPI、契約容量）..." aria-label="搜尋專有名詞" />
+        <button type="button" class="btn-secondary" data-action="reset-filters">重設篩選</button>
+        <button type="button" class="btn-tts" data-action="expand-all">全部展開／收合</button>
+      </div>
+
+      <div class="filter-label">五大主題分類篩選</div>
+      <div class="pill-row" id="cat-pills">
+        <button type="button" class="pill-btn active" data-action="set-cat" data-cat="ALL">全部領域</button>
+        <button type="button" class="pill-btn" data-action="set-cat" data-cat="IPMVP 基礎與四大選項">IPMVP 基礎與四大選項</button>
+        <button type="button" class="pill-btn" data-action="set-cat" data-cat="統計模型與調整機制">統計模型與調整機制</button>
+        <button type="button" class="pill-btn" data-action="set-cat" data-cat="ISO 50001 / 50015 國際標準">ISO 50001 / 50015 國際標準</button>
+        <button type="button" class="pill-btn" data-action="set-cat" data-cat="公用動力節能（空調・空壓・泵浦）">公用動力節能（空調・空壓・泵浦）</button>
+        <button type="button" class="pill-btn" data-action="set-cat" data-cat="電力與能源管理（電力・EMS・AMI）">電力與能源管理（電力・EMS・AMI）</button>
+      </div>
+
+      <div class="filter-label">考點星級篩選</div>
+      <div class="pill-row" id="star-pills">
+        <button type="button" class="pill-btn star-pill active" data-action="set-star" data-star="0">全部星級</button>
+        <button type="button" class="pill-btn star-pill" data-action="set-star" data-star="5">★★★★★ 僅看 5 星必考詞</button>
+        <button type="button" class="pill-btn star-pill" data-action="set-star" data-star="4">★★★★☆ 4 星以上重點詞</button>
+      </div>
+
+      <div class="stats-bar">
+        <span id="result-count">載入詞條中...</span>
+        <span>點擊卡片可展開中文公式與考官陷阱</span>
+      </div>
+    </section>
+
+    <section id="cards-mount" class="grid-2" aria-live="polite"></section>
+
+    <footer class="footer-note">
+      IPMVP ＆ 能源管理全領域專有名詞互動百科｜全語音朗讀中文公式友善排版｜平板橫直向自適應無截斷
+    </footer>
+  </main>
+
+  <script src="data/ipmvp_bundle.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+    var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : [];
+
+    var state = {
+      query: '',
+      cat: 'ALL',
+      minStars: 0,
+      allExpanded: false,
+      highlightId: ''
+    };
+
+    function escHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function speakZh(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器目前不支援語音朗讀功能。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text || '').replace(/[#*_`★☆]/g, ' '));
+      u.lang = 'zh-TW';
+      u.rate = 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function starsGlyph(n) {
+      var s = Math.max(1, Math.min(5, Number(n) || 5));
+      return '★★★★★'.slice(0, s) + '☆☆☆☆☆'.slice(0, 5 - s);
+    }
+
+    function countKeywordQuestions(kw) {
+      var low = String(kw || '').trim().toLowerCase();
+      if (!low) return QUESTIONS.length;
+      var c = 0;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var hay = (q.question + ' ' + q.explanation + ' ' + q.note + ' ' + q.optionA + ' ' + q.optionB + ' ' + q.optionC + ' ' + q.optionD).toLowerCase();
+        if (hay.indexOf(low) !== -1) c++;
+      }
+      return c;
+    }
+
+    function render() {
+      var mount = document.getElementById('cards-mount');
+      var q = state.query.trim().toLowerCase();
+      var list = GLOSSARY.filter(function (g) {
+        if (state.cat !== 'ALL' && g.category !== state.cat) return false;
+        if (state.minStars > 0 && (Number(g.stars) || 0) < state.minStars) return false;
+        if (q) {
+          var hay = (g.id + ' ' + g.term_zh + ' ' + g.term_en + ' ' + g.category + ' ' + (g.subcategory || '') + ' ' + g.analogy_definition + ' ' + g.formula_and_unit + ' ' + g.exam_trap_and_stars).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var countEl = document.getElementById('result-count');
+      if (countEl) countEl.textContent = '顯示 ' + list.length + ' / ' + GLOSSARY.length + ' 筆核心詞條';
+
+      if (list.length === 0) {
+        mount.innerHTML = '<div class="glossary-card" style="grid-column:1/-1;">查無符合條件的專有名詞，請嘗試其他關鍵字或點擊「重設篩選」。</div>';
+        return;
+      }
+
+      mount.innerHTML = list.map(function (g) {
+        var hits = countKeywordQuestions(g.quiz_keyword);
+        var isExp = state.allExpanded || (state.highlightId && state.highlightId === g.id);
+        var relHtml = '';
+        if (Array.isArray(g.related_terms) && g.related_terms.length > 0) {
+          relHtml = '<div class="related-row"><span>關聯詞條：</span>' +
+            g.related_terms.map(function (r) {
+              return '<button type="button" class="rel-chip" data-action="search-rel" data-term="' + escHtml(r) + '">' + escHtml(r) + '</button>';
+            }).join('') + '</div>';
+        }
+        var quizHref = 'index.html?quiz_kw=' + encodeURIComponent(g.quiz_keyword || g.term_zh);
+        var labHref = g.lab_id ? ('index.html?lab=' + encodeURIComponent(g.lab_id)) : '';
+
+        return '<article id="' + escHtml(g.id) + '" class="glossary-card' + (isExp ? ' expanded' : '') + (state.highlightId === g.id ? ' highlight-card' : '') + '">' +
+          '<div>' +
+            '<div class="card-top">' +
+              '<div style="min-width:0; flex:1;">' +
+                '<div class="badge-row">' +
+                  '<span class="tag-id">' + escHtml(g.id) + '</span>' +
+                  '<span class="tag-blue">' + escHtml(g.category) + '</span>' +
+                  (g.subcategory ? '<span class="tag-green">' + escHtml(g.subcategory) + '</span>' : '') +
+                  '<span class="star-badge">' + starsGlyph(g.stars) + '</span>' +
+                '</div>' +
+                '<h3 class="term-zh">' + escHtml(g.term_zh) + '</h3>' +
+                '<div class="term-en">' + escHtml(g.term_en) + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn-tts" data-action="speak-term" data-id="' + escHtml(g.id) + '">朗讀</button>' +
+            '</div>' +
+            '<p class="analogy-text">' + escHtml(g.analogy_definition) + '</p>' +
+            '<div class="glossary-details">' +
+              '<div class="formula-box"><strong>核心公式、單位與判斷標準：</strong>' + escHtml(g.formula_and_unit) + '</div>' +
+              '<div class="trap-box">' + escHtml(g.exam_trap_and_stars) + '</div>' +
+              relHtml +
+            '</div>' +
+          '</div>' +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn-tts" data-action="toggle-card">' + (isExp ? '收合公式與陷阱' : '展開公式與考官陷阱') + '</button>' +
+            '<a class="btn-primary" href="' + quizHref + '">練習相關考題（' + hits + ' 題）</a>' +
+            (labHref ? '<a class="btn-secondary" href="' + labHref + '">前往對應實驗室</a>' : '') +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-action]');
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      if (action === 'set-cat') {
+        state.cat = btn.getAttribute('data-cat') || 'ALL';
+        state.highlightId = '';
+        document.querySelectorAll('#cat-pills .pill-btn').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        render();
+      } else if (action === 'set-star') {
+        state.minStars = Number(btn.getAttribute('data-star')) || 0;
+        document.querySelectorAll('#star-pills .pill-btn').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        render();
+      } else if (action === 'toggle-card') {
+        var card = btn.closest('.glossary-card');
+        if (card) {
+          var open = card.classList.toggle('expanded');
+          btn.textContent = open ? '收合公式與陷阱' : '展開公式與考官陷阱';
+        }
+      } else if (action === 'expand-all') {
+        state.allExpanded = !state.allExpanded;
+        render();
+      } else if (action === 'reset-filters') {
+        state.query = '';
+        state.cat = 'ALL';
+        state.minStars = 0;
+        state.highlightId = '';
+        document.getElementById('g-search').value = '';
+        document.querySelectorAll('#cat-pills .pill-btn').forEach(function (p, i) { p.classList.toggle('active', i === 0); });
+        document.querySelectorAll('#star-pills .pill-btn').forEach(function (p, i) { p.classList.toggle('active', i === 0); });
+        render();
+      } else if (action === 'speak-term') {
+        var tid = btn.getAttribute('data-id');
+        var item = GLOSSARY.find(function (x) { return x.id === tid; });
+        if (item) {
+          speakZh(item.term_zh + '。' + item.analogy_definition + '。核心公式與單位：' + item.formula_and_unit + '。' + item.exam_trap_and_stars);
+        }
+      } else if (action === 'search-rel') {
+        var term = btn.getAttribute('data-term') || '';
+        state.query = term;
+        state.cat = 'ALL';
+        state.minStars = 0;
+        state.highlightId = '';
+        document.getElementById('g-search').value = term;
+        document.querySelectorAll('#cat-pills .pill-btn').forEach(function (p, i) { p.classList.toggle('active', i === 0); });
+        document.querySelectorAll('#star-pills .pill-btn').forEach(function (p, i) { p.classList.toggle('active', i === 0); });
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('g-search').addEventListener('input', function (ev) {
+      state.query = ev.target.value;
+      state.highlightId = '';
+      render();
+    });
+
+    // 支援 URL 參數 (?id=TERM-001 或 ?q=關鍵字)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var pid = params.get('id');
+      var pq = params.get('q');
+      if (pid) {
+        state.highlightId = pid;
+      }
+      if (pq) {
+        state.query = pq;
+        document.getElementById('g-search').value = pq;
+      }
+    } catch (e) { /* ignore */ }
+
+    var headerCount = document.getElementById('header-term-count');
+    if (headerCount) headerCount.textContent = GLOSSARY.length + ' 核心詞條・五大分類';
+    render();
+
+    if (state.highlightId) {
+      var targetEl = document.getElementById(state.highlightId);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  })();
+  </script>
+</body>
+</html>
