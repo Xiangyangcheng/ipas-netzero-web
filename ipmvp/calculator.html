@@ -559,7 +559,7 @@
       </div>
       <nav class="nav-bar" aria-label="主導覽列">
         <a class="nav-link" href="index.html">返回主學習平台</a>
-        <a class="nav-link" href="index.html?quiz_kw=">570 題雙模式實戰測驗</a>
+        <a class="nav-link" href="index.html?quiz_kw=">575 題雙模式實戰測驗</a>
         <a class="nav-link" href="glossary.html">專有名詞互動百科（含 8 大易混淆對照）</a>
         <a class="nav-link active" href="calculator.html">四大全功能互動計算機</a>
         <a class="nav-link" style="background:#16A34A; border-color:#16A34A; color:#FFFFFF;" href="downloads/IPMVP_M&amp;V_實務驗算範本.csv" download="IPMVP_M&amp;V_實務驗算範本.csv">⬇ 下載 Excel 驗算範本 (.csv)</a>
@@ -681,6 +681,64 @@
             <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=20：t90=1.73 / t95=2.09</span>
             <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">df=22（24月）：t90=1.72 / t95=2.07</span>
             <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:5px 10px;">大樣本 ∞：z90=1.645 / z95=1.96</span>
+          </div>
+        </div>
+
+        <!-- FSU 分數節能量不確定度與 68%/90% 信賴區間即時精算器 ＋ 五步顯著性口訣卡 -->
+        <div style="margin-top:16px; background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:12px; padding:16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <strong style="color:#14532D; font-size:1rem;">📐 FSU 分數節能量不確定度與 68%／90% 信賴區間即時精算器</strong>
+            <button type="button" class="btn-primary" style="background:#0F766E; padding:6px 12px; font-size:0.84rem;" data-action="load-fsu-demo">載入經典 130,000 ± 34,389 kWh 案例</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field-card">
+              <label for="fsu-cv">基準模型 CV(RMSE)（%）</label>
+              <input type="number" id="fsu-cv" value="6.2" step="0.1" min="0.1" />
+            </div>
+            <div class="field-card">
+              <label for="fsu-f">節能比例 F（%）</label>
+              <input type="number" id="fsu-f" value="16.67" step="0.1" min="0.1" />
+            </div>
+            <div class="field-card">
+              <label for="fsu-n">基準期樣本數 n</label>
+              <input type="number" id="fsu-n" value="12" step="1" min="3" />
+            </div>
+            <div class="field-card">
+              <label for="fsu-neff">有效樣本數 n'（無自相關同 n）</label>
+              <input type="number" id="fsu-neff" value="12" step="1" min="2" />
+            </div>
+            <div class="field-card">
+              <label for="fsu-m">報告期觀測筆數 m</label>
+              <input type="number" id="fsu-m" value="12" step="1" min="1" />
+            </div>
+            <div class="field-card">
+              <label for="fsu-t90">90% 信賴水準 Student t 值</label>
+              <input type="number" id="fsu-t90" value="1.81" step="0.01" min="1.0" />
+            </div>
+            <div class="field-card" style="grid-column:1 / -1;">
+              <label for="fsu-kwh">報告期核定節電量（kWh）</label>
+              <input type="number" id="fsu-kwh" value="130000" step="1000" min="1" />
+            </div>
+          </div>
+          <div class="kpi-grid-3" style="margin-bottom:10px;">
+            <div class="kpi-box pass" id="box-fsu68">
+              <div class="kpi-label">68% 信賴水準 FSU（門檻 &lt; 50%）</div>
+              <div class="kpi-val" id="out-fsu68" style="color:#14532D;">14.61%</div>
+              <span class="light-badge light-pass" id="light-fsu68">通過 Guideline 14</span>
+            </div>
+            <div class="kpi-box" style="background:#EFF6FF; border-color:#1E3A8A;">
+              <div class="kpi-label">90% 信賴水準 FSU</div>
+              <div class="kpi-val" id="out-fsu90" style="color:#1E3A8A;">26.45%</div>
+              <span class="light-badge light-info">t90 倍數換算</span>
+            </div>
+            <div class="kpi-box" style="background:#FFFFFF; border-color:#0F766E;">
+              <div class="kpi-label">90% 信賴區間（核定節電量 ± 誤差）</div>
+              <div class="kpi-val" id="out-fsu-band" style="color:#0F766E; font-size:1.1rem;">±34,389 度</div>
+              <span class="light-badge light-info" id="out-fsu-range">95,611 ～ 164,389 度</span>
+            </div>
+          </div>
+          <div style="font-size:0.85rem; font-weight:800; color:#14532D; background:#FFFFFF; border:1px solid #86EFAC; border-radius:8px; padding:10px 12px; line-height:1.6;">
+            <strong>🏆 五步顯著性檢定秒殺口訣：</strong>整體先看 <strong>Significance F &lt; 0.05</strong>，越大 F 值越有力；個體再盯自變數 <strong>|t| &gt; 2.0</strong>，<strong>截距項小於 2 沒關係</strong>；多元必查 <strong>VIF ≤ 5</strong>，雙胞胎變數快踢開；<strong>R² ≥ 0.75（多元看 Adjusted R²）</strong>只是入場券，CV、殘差、<strong>FSU &lt; 50%</strong> 一起來把關！
           </div>
         </div>
       </div>
@@ -1414,6 +1472,15 @@
         fitOlsRegression();
       } else if (action === 'speak-stats') {
         speakZh(document.getElementById('stats-diag-text').textContent);
+      } else if (action === 'load-fsu-demo') {
+        document.getElementById('fsu-cv').value = 6.2;
+        document.getElementById('fsu-f').value = 16.67;
+        document.getElementById('fsu-n').value = 12;
+        document.getElementById('fsu-neff').value = 12;
+        document.getElementById('fsu-m').value = 12;
+        document.getElementById('fsu-t90').value = 1.81;
+        document.getElementById('fsu-kwh').value = 130000;
+        computeFsu();
       } else if (action === 'load-avoided-default') {
         document.getElementById('av-intercept').value = 100000;
         document.getElementById('av-slope').value = 800;
@@ -1472,6 +1539,45 @@
       }
     });
 
+    function computeFsu() {
+      var cv = (Number(document.getElementById('fsu-cv').value) || 0) / 100;
+      var f = (Number(document.getElementById('fsu-f').value) || 0) / 100;
+      var n = Math.max(2, Number(document.getElementById('fsu-n').value) || 12);
+      var neff = Math.max(2, Number(document.getElementById('fsu-neff').value) || n);
+      var m = Math.max(1, Number(document.getElementById('fsu-m').value) || 12);
+      var t90 = Math.max(1, Number(document.getElementById('fsu-t90').value) || 1.81);
+      var kwh = Math.max(0, Number(document.getElementById('fsu-kwh').value) || 0);
+
+      var fsu68 = f > 0 ? 1.26 * (cv / (f * Math.sqrt(m))) * Math.sqrt((n / neff) * (1 + 2 / neff)) * 100 : 0;
+      var fsu90 = fsu68 * t90;
+      var absErr = Math.round(kwh * (fsu90 / 100));
+      var low = Math.round(kwh - absErr);
+      var high = Math.round(kwh + absErr);
+
+      var el68 = document.getElementById('out-fsu68');
+      if (el68) el68.textContent = fsu68.toFixed(2) + '%';
+      var el90 = document.getElementById('out-fsu90');
+      if (el90) el90.textContent = fsu90.toFixed(2) + '%';
+      var elBand = document.getElementById('out-fsu-band');
+      if (elBand) elBand.textContent = '±' + absErr.toLocaleString() + ' 度';
+      var elRange = document.getElementById('out-fsu-range');
+      if (elRange) elRange.textContent = low.toLocaleString() + ' ～ ' + high.toLocaleString() + ' 度';
+
+      var box68 = document.getElementById('box-fsu68');
+      var light68 = document.getElementById('light-fsu68');
+      if (box68 && light68) {
+        if (fsu68 < 50 && fsu68 > 0) {
+          box68.className = 'kpi-box pass';
+          light68.className = 'light-badge light-pass';
+          light68.textContent = '通過 Guideline 14 (<50%)';
+        } else {
+          box68.className = 'kpi-box fail';
+          light68.className = 'light-badge light-fail';
+          light68.textContent = '超標 (>=50%) 建議延長 m 或改 Option B';
+        }
+      }
+    }
+
     document.addEventListener('change', function (ev) {
       if (ev.target.id === 'nra-dir') computeNra();
     });
@@ -1489,6 +1595,8 @@
       }
       if (t.id && t.id.indexOf('av-') === 0) {
         computeAvoided();
+      } else if (t.id && t.id.indexOf('fsu-') === 0) {
+        computeFsu();
       } else if (t.id && t.id.indexOf('nra-') === 0) {
         computeNra();
       } else if (t.id && t.id.indexOf('hv-') === 0) {
@@ -1512,6 +1620,7 @@
 
     renderStatsTable();
     computeStats();
+    computeFsu();
     computeAvoided();
     computeNra();
     computeHvac();
