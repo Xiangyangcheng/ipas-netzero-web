@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPMVP 基準線統計檢定與規避能源使用互動計算機</title>
+  <style>
+    :root {
+      --green-dark: #14532D;
+      --green-mid: #166534;
+      --green-soft: #DCFCE7;
+      --blue-dark: #1E3A8A;
+      --blue-mid: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --red-badge: #DC2626;
+      --red-soft: #FEE2E2;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --bg-page: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.65;
+      overflow-x: hidden;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #14532D 100%);
+      color: #FFFFFF;
+      padding: 18px 20px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 900;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .red-pill {
+      background: var(--red-badge);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #FFFFFF;
+      color: var(--blue-dark);
+      border-color: #FFFFFF;
+    }
+
+    .main-container {
+      max-width: 1280px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
+    }
+
+    /* 分頁切換列 */
+    .calc-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .calc-tab-btn {
+      appearance: none;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--slate-700);
+      font-size: 0.96rem;
+      font-weight: 900;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      flex: 1 1 260px;
+      text-align: center;
+    }
+
+    .calc-tab-btn.active {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      border-color: var(--blue-dark);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.22);
+    }
+
+    .calc-panel {
+      display: none;
+    }
+
+    .calc-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .section-desc {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--slate-700);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--green-dark);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-mid);
+    }
+
+    .btn-danger {
+      appearance: none;
+      border: none;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-danger:hover {
+      background: #B91C1C;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--blue-dark);
+      background: #EFF6FF;
+      color: var(--blue-dark);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    /* KPI 儀表板網格 */
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .kpi-grid-3, .kpi-grid-5 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .kpi-box.pass {
+      background: #F0FDF4;
+      border-color: #16A34A;
+    }
+
+    .kpi-box.fail {
+      background: #FEF2F2;
+      border-color: #DC2626;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--slate-700);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .light-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .light-pass {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .light-fail {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .light-info {
+      background: #1E3A8A;
+      color: #FFFFFF;
+    }
+
+    .diag-banner {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .diag-banner.pass {
+      background: #DCFCE7;
+      border: 2px solid #16A34A;
+      color: #14532D;
+    }
+
+    .diag-banner.fail {
+      background: #FEE2E2;
+      border: 2px solid #DC2626;
+      color: #991B1B;
+    }
+
+    /* 12 個月數據表格（平板橫向完整顯示、手機轉堆疊卡片無水平捲動） */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .data-table th {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid #1E40AF;
+    }
+
+    .data-table td {
+      padding: 7px 8px;
+      border: 1px solid #CBD5E1;
+      text-align: center;
+      font-size: 0.9rem;
+      background: #FFFFFF;
+    }
+
+    .data-table input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #94A3B8;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: right;
+      font-family: inherit;
+    }
+
+    .data-table input[type="number"]:focus {
+      outline: none;
+      border-color: var(--blue-dark);
+      background: #EFF6FF;
+    }
+
+    @media (max-width: 720px) {
+      .data-table thead {
+        display: none;
+      }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table tr {
+        margin-bottom: 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 8px 12px;
+      }
+      .data-table td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        color: var(--slate-700);
+        text-align: left;
+        flex: 0 0 46%;
+      }
+      .data-table td input[type="number"] {
+        flex: 1 1 50%;
+      }
+    }
+
+    /* 規避能源使用表單網格 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 767px) {
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .field-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .field-card label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+    }
+
+    .field-card input[type="number"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid #94A3B8;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
+    .field-card input[type="number"]:focus {
+      outline: none;
+      border-color: var(--green-dark);
+      background: #FFFFFF;
+    }
+
+    .bar-track {
+      height: 30px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0;
+    }
+
+    .bar-actual {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: width 0.25s ease;
+    }
+
+    .bar-saved {
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: width 0.25s ease;
+    }
+
+    .formula-note {
+      background: #F1F5F9;
+      border-left: 5px solid var(--blue-dark);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .svg-chart-wrap {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.85rem;
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-200);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <h1 class="brand-title">
+          <span>IPMVP 基準線檢定與規避能源使用互動計算機</span>
+          <span class="red-pill">純前端即時精算・紅綠燈合規診斷</span>
+        </h1>
+      </div>
+      <nav class="nav-bar" aria-label="主導覽列">
+        <a class="nav-link" href="index.html">返回主學習平台</a>
+        <a class="nav-link" href="glossary.html">專有名詞互動百科（含 8 大易混淆對照）</a>
+        <a class="nav-link active" href="calculator.html">基準線檢定與節電計算機</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="calc-tabs" role="tablist">
+      <button type="button" class="calc-tab-btn active" id="btn-tab-stats" data-action="switch-calc" data-tab="panel-stats">
+        分頁一：基準線統計模型檢定器（CV(RMSE) ＆ NMBE）
+      </button>
+      <button type="button" class="calc-tab-btn" id="btn-tab-avoided" data-action="switch-calc" data-tab="panel-avoided">
+        分頁二：規避能源使用與碳效益精算器（Avoided Energy Use）
+      </button>
+    </div>
+
+    <!-- ==================== 分頁一：基準線統計模型檢定器 ==================== -->
+    <section id="panel-stats" class="calc-panel active">
+      <div class="card">
+        <h2 class="section-title">12 個月基準線模型統計檢定器（月數據紅綠燈合規判定）</h2>
+        <p class="section-desc">直接修改下方十二個月的獨立變數（冷房度日或產量）、實際用電量與模型預測用電量，系統將即時核算判定係數 R 平方、均方根誤差變異係數與淨平均偏差誤差，並自動比對月度合規門檻（均方根誤差變異係數小於等於百分之十五、淨平均偏差誤差介於正負百分之五以內）。</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-action="load-pass-sample">一鍵載入：合格模型範例（綠燈）</button>
+          <button type="button" class="btn-danger" data-action="load-trap-sample">一鍵載入：正負抵銷陷阱模型（NMBE 零但 CV 超標）</button>
+          <button type="button" class="btn-secondary" data-action="fit-ols">依目前數據自動執行最小平方法線性迴歸</button>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-box" id="box-r2">
+            <div class="kpi-label">判定係數（R 平方）</div>
+            <div class="kpi-val" id="val-r2">0.000</div>
+            <span class="light-badge light-info" id="badge-r2">參考門檻：大於等於 0.75</span>
+          </div>
+          <div class="kpi-box" id="box-cv">
+            <div class="kpi-label">均方根誤差變異係數 CV(RMSE)</div>
+            <div class="kpi-val" id="val-cv">0.00%</div>
+            <span class="light-badge light-pass" id="badge-cv">綠燈通過（小於等於 15%）</span>
+          </div>
+          <div class="kpi-box" id="box-nmbe">
+            <div class="kpi-label">淨平均偏差誤差 NMBE</div>
+            <div class="kpi-val" id="val-nmbe">0.00%</div>
+            <span class="light-badge light-pass" id="badge-nmbe">綠燈通過（正負 5% 內）</span>
+          </div>
+        </div>
+
+        <div class="diag-banner pass" id="stats-diag-banner">
+          <span id="stats-diag-text">載入計算中...</span>
+          <button type="button" class="btn-secondary" data-action="speak-stats">語音朗讀診斷結果</button>
+        </div>
+
+        <div class="svg-chart-wrap" id="stats-svg-wrap" aria-label="12 個月實際用電與預測用電對比圖"></div>
+
+        <table class="data-table" aria-label="12 個月基準線數據輸入表">
+          <thead>
+            <tr>
+              <th style="width:12%;">月份</th>
+              <th style="width:22%;">獨立變數（冷房度日／產量）</th>
+              <th style="width:24%;">實際用電量（kWh）</th>
+              <th style="width:24%;">迴歸模型預測用電量（kWh）</th>
+              <th style="width:18%;">單月殘差（實際減預測）</th>
+            </tr>
+          </thead>
+          <tbody id="stats-tbody"></tbody>
+        </table>
+
+        <div class="formula-note" style="margin-top:16px;" id="stats-formula-zh">
+          中文公式說明：自由度採 十二 減 二 等於 十；均方根誤差 等於 開根號 括號 殘差平方和 除以 自由度 括號；均方根誤差變異係數 等於 均方根誤差 除以 月平均用電量 乘以 百分之百。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二：規避能源使用與碳效益精算器 ==================== -->
+    <section id="panel-avoided" class="calc-panel">
+      <div class="card">
+        <h2 class="section-title">規避能源使用（Avoided Energy Use）與節費減碳精算器</h2>
+        <p class="section-desc">輸入基準線迴歸方程式（截距與斜率）、報告期實際天氣／產量、實測電表度數與非例行調整量，並套用台灣電力單價與電力排碳係數，即時算出工程與財務部門共同認可的真實節電度數、節能率、節省電費與減碳公噸數。</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-action="load-avoided-default">載入經典電子廠擴建機房案例</button>
+          <button type="button" class="btn-secondary" data-action="speak-avoided">語音朗讀精算結果</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-card">
+            <label for="av-intercept">1. 基線迴歸截距（基礎負載 kWh）</label>
+            <div class="field-hint">不受天氣或產量影響之固定基本耗電量</div>
+            <input type="number" id="av-intercept" value="100000" step="1000" />
+          </div>
+          <div class="field-card">
+            <label for="av-slope">2. 基線迴歸斜率（kWh 每單位變數）</label>
+            <div class="field-hint">每增加一單位冷房度日或產量所增加之耗電量</div>
+            <input type="number" id="av-slope" value="800" step="10" />
+          </div>
+          <div class="field-card">
+            <label for="av-x">3. 報告期實際獨立變數（天氣冷房度日或產量）</label>
+            <div class="field-hint">報告期當期實測之氣溫冷房度日或實體產量</div>
+            <input type="number" id="av-x" value="100" step="5" />
+          </div>
+          <div class="field-card">
+            <label for="av-actual">4. 報告期實際電表抄表度數（kWh）</label>
+            <div class="field-hint">節能改善後報告期台電總表或分表實測耗電</div>
+            <input type="number" id="av-actual" value="150000" step="1000" />
+          </div>
+          <div class="field-card">
+            <label for="av-nra">5. 非例行調整量（kWh，新增負載填正、拆除填負）</label>
+            <div class="field-hint">靜態因子變動修正（例如新增伺服器機房耗電兩萬五千度填 +25000）</div>
+            <input type="number" id="av-nra" value="25000" step="1000" />
+          </div>
+          <div class="field-card">
+            <label for="av-price">6. 邊際電價單價（新台幣元每度）</label>
+            <div class="field-hint">台灣高壓／商辦預設 4.5 元每度（可依實際時間電價微調）</div>
+            <input type="number" id="av-price" value="4.5" step="0.1" min="0.1" />
+          </div>
+          <div class="field-card" style="grid-column: 1 / -1;">
+            <label for="av-ef">7. 電力排碳係數（公斤二氧化碳當量每度）</label>
+            <div class="field-hint">台灣電力排放係數預設 0.494 公斤二氧化碳當量每度</div>
+            <input type="number" id="av-ef" value="0.494" step="0.001" min="0.001" />
+          </div>
+        </div>
+
+        <div class="kpi-grid-5">
+          <div class="kpi-box">
+            <div class="kpi-label">調整後基線耗電量</div>
+            <div class="kpi-val" id="out-adj-base">205,000 度</div>
+            <span class="light-badge light-info">含例行與非例行調整</span>
+          </div>
+          <div class="kpi-box pass">
+            <div class="kpi-label">規避能源使用量（節電）</div>
+            <div class="kpi-val" id="out-saved-kwh" style="color:#14532D;">55,000 度</div>
+            <span class="light-badge light-pass">真實核定節電量</span>
+          </div>
+          <div class="kpi-box pass">
+            <div class="kpi-label">驗證節能率</div>
+            <div class="kpi-val" id="out-save-pct" style="color:#14532D;">26.8%</div>
+            <span class="light-badge light-pass" id="out-optc-hint">大於 10% 適用全廠驗證</span>
+          </div>
+          <div class="kpi-box" style="background:#EFF6FF; border-color:#1E3A8A;">
+            <div class="kpi-label">節省電費金額</div>
+            <div class="kpi-val" id="out-ntd" style="color:#1E3A8A;">247,500 元</div>
+            <span class="light-badge light-info">新台幣元</span>
+          </div>
+          <div class="kpi-box" style="background:#F0FDF4; border-color:#15803D;">
+            <div class="kpi-label">減碳效益</div>
+            <div class="kpi-val" id="out-co2" style="color:#15803D;">27.17 公噸</div>
+            <span class="light-badge light-pass">二氧化碳當量</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800; color:var(--slate-700);">
+            <span id="bar-lbl-left">報告期實測用電占比</span>
+            <span id="bar-lbl-right">規避能源使用（節省）占比</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-actual" id="bar-actual" style="width:73%;">73.2%</div>
+            <div class="bar-saved" id="bar-saved" style="width:27%;">26.8%</div>
+          </div>
+        </div>
+
+        <div class="formula-note" id="av-formula-zh">載入推演中...</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      IPMVP 基準線統計檢定與規避能源使用互動計算機｜純前端即時運算｜平板與手機無截斷自適應排版
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // 12 個月合格模型範例數據（R² > 0.96, CV(RMSE) ≈ 3.8%, NMBE ≈ 0%）
+    var SAMPLE_PASS = [
+      { m: '1 月', x: 20,  act: 115200, pred: 116000 },
+      { m: '2 月', x: 25,  act: 121400, pred: 120000 },
+      { m: '3 月', x: 45,  act: 134500, pred: 136000 },
+      { m: '4 月', x: 75,  act: 162800, pred: 160000 },
+      { m: '5 月', x: 120, act: 193500, pred: 196000 },
+      { m: '6 月', x: 165, act: 235400, pred: 232000 },
+      { m: '7 月', x: 195, act: 259200, pred: 256000 },
+      { m: '8 月', x: 190, act: 249100, pred: 252000 },
+      { m: '9 月', x: 150, act: 217800, pred: 220000 },
+      { m: '10 月', x: 105, act: 187200, pred: 184000 },
+      { m: '11 月', x: 60,  act: 145600, pred: 148000 },
+      { m: '12 月', x: 30,  act: 125500, pred: 124000 }
+    ];
+
+    // 12 個月「正負抵銷陷阱模型」範例（前 6 月實際低於預測 20,000，後 6 月實際高於預測 20,000 -> NMBE = 0.00%，但 CV(RMSE) = 21.91% 超標！）
+    var SAMPLE_TRAP = [
+      { m: '1 月', x: 20,  act: 80000,  pred: 100000 },
+      { m: '2 月', x: 25,  act: 80000,  pred: 100000 },
+      { m: '3 月', x: 45,  act: 80000,  pred: 100000 },
+      { m: '4 月', x: 75,  act: 80000,  pred: 100000 },
+      { m: '5 月', x: 120, act: 80000,  pred: 100000 },
+      { m: '6 月', x: 165, act: 80000,  pred: 100000 },
+      { m: '7 月', x: 195, act: 120000, pred: 100000 },
+      { m: '8 月', x: 190, act: 120000, pred: 100000 },
+      { m: '9 月', x: 150, act: 120000, pred: 100000 },
+      { m: '10 月', x: 105, act: 120000, pred: 100000 },
+      { m: '11 月', x: 60,  act: 120000, pred: 100000 },
+      { m: '12 月', x: 30,  act: 120000, pred: 100000 }
+    ];
+
+    var rowsData = SAMPLE_PASS.map(function (r) { return Object.assign({}, r); });
+
+    function speakZh(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器目前不支援語音朗讀功能。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text || ''));
+      u.lang = 'zh-TW';
+      u.rate = 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderStatsTable() {
+      var tbody = document.getElementById('stats-tbody');
+      tbody.innerHTML = rowsData.map(function (r, idx) {
+        var diff = r.act - r.pred;
+        return '<tr>' +
+          '<td data-label="月份"><strong>' + r.m + '</strong></td>' +
+          '<td data-label="獨立變數（冷房度日／產量）"><input type="number" data-row="' + idx + '" data-col="x" value="' + r.x + '" step="1" /></td>' +
+          '<td data-label="實際用電量（kWh）"><input type="number" data-row="' + idx + '" data-col="act" value="' + r.act + '" step="100" /></td>' +
+          '<td data-label="迴歸預測用電量（kWh）"><input type="number" data-row="' + idx + '" data-col="pred" value="' + r.pred + '" step="100" /></td>' +
+          '<td data-label="單月殘差（實際減預測）" id="res-cell-' + idx + '" style="font-weight:800; color:' + (diff >= 0 ? '#1E3A8A' : '#B45309') + ';">' + (diff >= 0 ? '+' : '') + Math.round(diff).toLocaleString() + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function computeStats() {
+      var n = rowsData.length;
+      var p = 2; // 單一自變數線性迴歸：截距與斜率共 2 個參數
+      var df = Math.max(1, n - p);
+
+      var sumAct = 0;
+      for (var i = 0; i < n; i++) sumAct += rowsData[i].act;
+      var meanAct = sumAct / n;
+
+      var sse = 0;
+      var sst = 0;
+      var sumErr = 0;
+      for (var j = 0; j < n; j++) {
+        var diff = rowsData[j].act - rowsData[j].pred;
+        sse += diff * diff;
+        sst += Math.pow(rowsData[j].act - meanAct, 2);
+        sumErr += diff;
+        var cell = document.getElementById('res-cell-' + j);
+        if (cell) {
+          cell.textContent = (diff >= 0 ? '+' : '') + Math.round(diff).toLocaleString();
+          cell.style.color = diff >= 0 ? '#1E3A8A' : '#B45309';
+        }
+      }
+
+      var rmse = Math.sqrt(sse / df);
+      var cvRmse = meanAct > 0 ? (rmse / meanAct) * 100 : 0;
+      var nmbe = meanAct > 0 ? (sumErr / (df * meanAct)) * 100 : 0;
+      var r2 = sst > 0 ? (1 - sse / sst) : 0;
+
+      var cvPass = cvRmse <= 15.0;
+      var nmbePass = Math.abs(nmbe) <= 5.0;
+      var r2Pass = r2 >= 0.75;
+      var allPass = cvPass && nmbePass;
+
+      document.getElementById('val-r2').textContent = r2.toFixed(3);
+      document.getElementById('val-cv').textContent = cvRmse.toFixed(2) + '%';
+      document.getElementById('val-nmbe').textContent = (nmbe >= 0 ? '+' : '') + nmbe.toFixed(2) + '%';
+
+      var boxR2 = document.getElementById('box-r2');
+      var badgeR2 = document.getElementById('badge-r2');
+      boxR2.className = 'kpi-box ' + (r2Pass ? 'pass' : '');
+      badgeR2.className = 'light-badge ' + (r2Pass ? 'light-pass' : 'light-info');
+      badgeR2.textContent = r2Pass ? '達標（大於等於 0.75）' : '低於 0.75（請同步檢視 CV）';
+
+      var boxCv = document.getElementById('box-cv');
+      var badgeCv = document.getElementById('badge-cv');
+      boxCv.className = 'kpi-box ' + (cvPass ? 'pass' : 'fail');
+      badgeCv.className = 'light-badge ' + (cvPass ? 'light-pass' : 'light-fail');
+      badgeCv.textContent = cvPass ? '綠燈通過（小於等於 15%）' : '紅燈不合格（超過 15%）';
+
+      var boxNmbe = document.getElementById('box-nmbe');
+      var badgeNmbe = document.getElementById('badge-nmbe');
+      boxNmbe.className = 'kpi-box ' + (nmbePass ? 'pass' : 'fail');
+      badgeNmbe.className = 'light-badge ' + (nmbePass ? 'light-pass' : 'light-fail');
+      badgeNmbe.textContent = nmbePass ? '綠燈通過（正負 5% 內）' : '紅燈不合格（超出正負 5%）';
+
+      var diagBanner = document.getElementById('stats-diag-banner');
+      var diagText = document.getElementById('stats-diag-text');
+      diagBanner.className = 'diag-banner ' + (allPass ? 'pass' : 'fail');
+      if (allPass) {
+        diagText.textContent = '綠燈合規通過！均方根誤差變異係數為百分之 ' + cvRmse.toFixed(2) + '（小於等於百分之十五），淨平均偏差誤差為百分之 ' + nmbe.toFixed(2) + '（介於正負百分之五內），模型穩定且無系統性偏誤。';
+      } else if (!cvPass && nmbePass) {
+        diagText.textContent = '紅燈警報（正負抵銷陷阱）！雖然淨平均偏差誤差僅百分之 ' + nmbe.toFixed(2) + ' 看似準確，但那是因為高估與低估殘差互相抵銷；均方根誤差變異係數高達百分之 ' + cvRmse.toFixed(2) + '（超過百分之十五門檻），模型波動過大不合格！';
+      } else {
+        diagText.textContent = '紅燈不合格！均方根誤差變異係數為百分之 ' + cvRmse.toFixed(2) + '，淨平均偏差誤差為百分之 ' + nmbe.toFixed(2) + '，請檢查是否遺漏關鍵自變數或存在異常離群月份。';
+      }
+
+      document.getElementById('stats-formula-zh').textContent =
+        '中文驗算摘要：月平均實際用電量為 ' + Math.round(meanAct).toLocaleString() + ' 度；自由度等於 十二 減 二 等於 十；均方根誤差約 ' + Math.round(rmse).toLocaleString() + ' 度；均方根誤差變異係數 等於 ' + Math.round(rmse).toLocaleString() + ' 除以 ' + Math.round(meanAct).toLocaleString() + ' 乘以 百分之百 等於 百分之 ' + cvRmse.toFixed(2) + '。';
+
+      renderStatsSvg();
+    }
+
+    function renderStatsSvg() {
+      var wrap = document.getElementById('stats-svg-wrap');
+      var vals = [];
+      for (var i = 0; i < rowsData.length; i++) {
+        vals.push(rowsData[i].act, rowsData[i].pred);
+      }
+      var minV = Math.min.apply(null, vals) * 0.9;
+      var maxV = Math.max.apply(null, vals) * 1.08;
+      if (maxV <= minV) maxV = minV + 1000;
+
+      var W = 680, H = 190, padL = 44, padR = 20, padT = 20, padB = 30;
+      function xPos(idx) { return padL + (idx / 11) * (W - padL - padR); }
+      function yPos(v) { return H - padB - ((v - minV) / (maxV - minV)) * (H - padT - padB); }
+
+      var actPts = rowsData.map(function (r, idx) { return xPos(idx).toFixed(1) + ',' + yPos(r.act).toFixed(1); }).join(' ');
+      var predPts = rowsData.map(function (r, idx) { return xPos(idx).toFixed(1) + ',' + yPos(r.pred).toFixed(1); }).join(' ');
+      var labels = rowsData.map(function (r, idx) {
+        return '<circle cx="' + xPos(idx).toFixed(1) + '" cy="' + yPos(r.act).toFixed(1) + '" r="4" fill="#1E3A8A"/>' +
+          '<circle cx="' + xPos(idx).toFixed(1) + '" cy="' + yPos(r.pred).toFixed(1) + '" r="3.5" fill="#DC2626"/>' +
+          '<text x="' + xPos(idx).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="#475569">' + (idx + 1) + '月</text>';
+      }).join('');
+
+      wrap.innerHTML =
+        '<div style="font-size:0.84rem; font-weight:800; color:#334155; margin-bottom:6px;">' +
+          '<span style="color:#1E3A8A;">● 藍線：實際用電量 (kWh)</span>　｜　<span style="color:#DC2626;">● 紅虛線：模型預測用電量 (kWh)</span>' +
+        '</div>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; max-width:680px; height:auto;">' +
+          '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
+          '<polyline points="' + actPts + '" fill="none" stroke="#1E3A8A" stroke-width="3"/>' +
+          '<polyline points="' + predPts + '" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6,4"/>' +
+          labels +
+        '</svg>';
+    }
+
+    function fitOlsRegression() {
+      var n = rowsData.length;
+      var sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (var i = 0; i < n; i++) {
+        sx += rowsData[i].x;
+        sy += rowsData[i].act;
+        sxx += rowsData[i].x * rowsData[i].x;
+        sxy += rowsData[i].x * rowsData[i].act;
+      }
+      var denom = n * sxx - sx * sx;
+      var slope = denom !== 0 ? (n * sxy - sx * sy) / denom : 0;
+      var intercept = (sy - slope * sx) / n;
+      for (var j = 0; j < n; j++) {
+        rowsData[j].pred = Math.round(intercept + slope * rowsData[j].x);
+      }
+      renderStatsTable();
+      computeStats();
+    }
+
+    function computeAvoided() {
+      var intercept = Number(document.getElementById('av-intercept').value) || 0;
+      var slope = Number(document.getElementById('av-slope').value) || 0;
+      var xVal = Number(document.getElementById('av-x').value) || 0;
+      var actual = Number(document.getElementById('av-actual').value) || 0;
+      var nra = Number(document.getElementById('av-nra').value) || 0;
+      var price = Math.max(0, Number(document.getElementById('av-price').value) || 0);
+      var ef = Math.max(0, Number(document.getElementById('av-ef').value) || 0);
+
+      var routineBase = intercept + slope * xVal;
+      var adjBase = routineBase + nra;
+      var savedKwh = adjBase - actual;
+      var savePct = adjBase > 0 ? (savedKwh / adjBase) * 100 : 0;
+      var savedNtd = savedKwh * price;
+      var savedCo2Ton = (savedKwh * ef) / 1000;
+
+      document.getElementById('out-adj-base').textContent = Math.round(adjBase).toLocaleString() + ' 度';
+      document.getElementById('out-saved-kwh').textContent = Math.round(savedKwh).toLocaleString() + ' 度';
+      document.getElementById('out-save-pct').textContent = savePct.toFixed(1) + '%';
+      document.getElementById('out-ntd').textContent = Math.round(savedNtd).toLocaleString() + ' 元';
+      document.getElementById('out-co2').textContent = savedCo2Ton.toFixed(2) + ' 公噸';
+
+      var optcEl = document.getElementById('out-optc-hint');
+      if (savePct >= 10) {
+        optcEl.className = 'light-badge light-pass';
+        optcEl.textContent = '大於 10% 適用全廠 Option C';
+      } else {
+        optcEl.className = 'light-badge light-fail';
+        optcEl.textContent = '小於 10% 建議改採 Option B';
+      }
+
+      var actRatio = adjBase > 0 ? Math.max(5, Math.min(95, (actual / adjBase) * 100)) : 50;
+      var savRatio = 100 - actRatio;
+      document.getElementById('bar-actual').style.width = actRatio.toFixed(1) + '%';
+      document.getElementById('bar-actual').textContent = '實測 ' + actRatio.toFixed(1) + '%';
+      document.getElementById('bar-saved').style.width = savRatio.toFixed(1) + '%';
+      document.getElementById('bar-saved').textContent = '節省 ' + savRatio.toFixed(1) + '%';
+
+      document.getElementById('av-formula-zh').textContent =
+        '中文精算步驟：步驟一，例行調整基線 等於 ' + Math.round(intercept).toLocaleString() + ' 加 括號 ' + slope + ' 乘以 ' + xVal + ' 括號 等於 ' + Math.round(routineBase).toLocaleString() + ' 度。' +
+        '步驟二，計入非例行調整量 ' + Math.round(nra).toLocaleString() + ' 度，最終調整後基線為 ' + Math.round(adjBase).toLocaleString() + ' 度。' +
+        '步驟三，規避能源使用量 等於 ' + Math.round(adjBase).toLocaleString() + ' 減去 報告期實測 ' + Math.round(actual).toLocaleString() + ' 等於 ' + Math.round(savedKwh).toLocaleString() + ' 度（節能率百分之 ' + savePct.toFixed(1) + '）。' +
+        '步驟四，節省電費 等於 ' + Math.round(savedKwh).toLocaleString() + ' 乘以 每度 ' + price + ' 元 等於 新台幣 ' + Math.round(savedNtd).toLocaleString() + ' 元；減碳量 等於 節電度數 乘以 ' + ef + ' 除以 一千 等於 ' + savedCo2Ton.toFixed(2) + ' 公噸二氧化碳當量。';
+    }
+
+    function switchCalcTab(panelId) {
+      document.querySelectorAll('.calc-tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === panelId);
+      });
+      document.querySelectorAll('.calc-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === panelId);
+      });
+    }
+
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-action]');
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      if (action === 'switch-calc') {
+        switchCalcTab(btn.getAttribute('data-tab'));
+      } else if (action === 'load-pass-sample') {
+        rowsData = SAMPLE_PASS.map(function (r) { return Object.assign({}, r); });
+        renderStatsTable();
+        computeStats();
+      } else if (action === 'load-trap-sample') {
+        rowsData = SAMPLE_TRAP.map(function (r) { return Object.assign({}, r); });
+        renderStatsTable();
+        computeStats();
+      } else if (action === 'fit-ols') {
+        fitOlsRegression();
+      } else if (action === 'speak-stats') {
+        speakZh(document.getElementById('stats-diag-text').textContent);
+      } else if (action === 'load-avoided-default') {
+        document.getElementById('av-intercept').value = 100000;
+        document.getElementById('av-slope').value = 800;
+        document.getElementById('av-x').value = 100;
+        document.getElementById('av-actual').value = 150000;
+        document.getElementById('av-nra').value = 25000;
+        document.getElementById('av-price').value = 4.5;
+        document.getElementById('av-ef').value = 0.494;
+        computeAvoided();
+      } else if (action === 'speak-avoided') {
+        speakZh(document.getElementById('av-formula-zh').textContent);
+      }
+    });
+
+    document.addEventListener('input', function (ev) {
+      var t = ev.target;
+      if (t.hasAttribute('data-row')) {
+        var rIdx = Number(t.getAttribute('data-row'));
+        var col = t.getAttribute('data-col');
+        if (rowsData[rIdx] && col) {
+          rowsData[rIdx][col] = Number(t.value) || 0;
+          computeStats();
+        }
+        return;
+      }
+      if (t.id && t.id.indexOf('av-') === 0) {
+        computeAvoided();
+      }
+    });
+
+    // 支援 URL 參數直達對應分頁與範例 (?tab=avoided 或 ?tab=stats&preset=trap)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('tab') === 'avoided') {
+        switchCalcTab('panel-avoided');
+      } else if (params.get('preset') === 'trap') {
+        rowsData = SAMPLE_TRAP.map(function (r) { return Object.assign({}, r); });
+      }
+    } catch (e) { /* ignore */ }
+
+    renderStatsTable();
+    computeStats();
+    computeAvoided();
+  })();
+  </script>
+</body>
+</html>
