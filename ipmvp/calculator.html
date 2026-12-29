@@ -557,7 +557,8 @@
       <nav class="nav-bar" aria-label="主導覽列">
         <a class="nav-link" href="index.html">返回主學習平台</a>
         <a class="nav-link" href="glossary.html">專有名詞互動百科（含 8 大易混淆對照）</a>
-        <a class="nav-link active" href="calculator.html">基準線檢定與節電計算機</a>
+        <a class="nav-link active" href="calculator.html">四大全功能互動計算機</a>
+        <a class="nav-link" style="background:#16A34A; border-color:#16A34A; color:#FFFFFF;" href="downloads/IPMVP_M&amp;V_實務驗算範本.csv" download="IPMVP_M&amp;V_實務驗算範本.csv">⬇ 下載 Excel 驗算範本 (.csv)</a>
       </nav>
     </div>
   </header>
@@ -565,10 +566,16 @@
   <main class="main-container">
     <div class="calc-tabs" role="tablist">
       <button type="button" class="calc-tab-btn active" id="btn-tab-stats" data-action="switch-calc" data-tab="panel-stats">
-        分頁一：基準線統計模型檢定器（CV(RMSE) ＆ NMBE）
+        分頁一：基準線統計檢定器（CV(RMSE) ＆ NMBE）
       </button>
       <button type="button" class="calc-tab-btn" id="btn-tab-avoided" data-action="switch-calc" data-tab="panel-avoided">
-        分頁二：規避能源使用與碳效益精算器（Avoided Energy Use）
+        分頁二：規避能源使用與碳效益精算器
+      </button>
+      <button type="button" class="calc-tab-btn" id="btn-tab-nra" data-action="switch-calc" data-tab="panel-nra">
+        分頁三：非例行調整（NRA）工程精算器
+      </button>
+      <button type="button" class="calc-tab-btn" id="btn-tab-utility" data-action="switch-calc" data-tab="panel-utility">
+        分頁四：空調效率與泵浦相似定律計算器
       </button>
     </div>
 
@@ -717,6 +724,203 @@
         </div>
 
         <div class="formula-note" id="av-formula-zh">載入推演中...</div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁三：非例行調整 (NRA) 工程精算器 ==================== -->
+    <section id="panel-nra" class="calc-panel">
+      <div class="card">
+        <h2 class="section-title">非例行調整（Non-Routine Adjustments）工程精算器</h2>
+        <p class="section-desc">當量測邊界內的靜態因子發生非預期異動（例如新增機台、調降空調設定溫度或兩班制改三班制）時，可透過本精算器快速計算「月度非例行調整度數」，並一鍵帶入分頁二進行全廠規避能源使用連動驗算。</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-action="nra-preset" data-preset="machine">預設模板一：新增／移除製程機台</button>
+          <button type="button" class="btn-secondary" data-action="nra-preset" data-preset="temp">預設模板二：空調設定溫度調整（24°C 改 22°C）</button>
+          <button type="button" class="btn-secondary" data-action="nra-preset" data-preset="shift">預設模板三：工廠班次變更（兩班制改三班制）</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-card">
+            <label for="nra-dir">1. 靜態因子異動方向</label>
+            <div class="field-hint">新增耗電負載使調整後基線上升（正值）；移除設備使基線下降（負值）</div>
+            <select id="nra-dir" style="width:100%; padding:9px 12px; border:2px solid #94A3B8; border-radius:8px; font-size:0.96rem; font-weight:800; font-family:inherit;">
+              <option value="1">新增負載／耗能增加（正向非例行調整 +kWh）</option>
+              <option value="-1">移除設備／縮減負載（負向非例行調整 -kWh）</option>
+            </select>
+          </div>
+          <div class="field-card">
+            <label for="nra-kw">2. 異動設備額定功率（kW）</label>
+            <div class="field-hint">新增機台、受影響空調主機或第三班產線之額定功率</div>
+            <input type="number" id="nra-kw" value="60" step="5" min="0" />
+          </div>
+          <div class="field-card">
+            <label for="nra-load">3. 實測負載率或增耗比例（%）</label>
+            <div class="field-hint">一般機台可填 70% 至 85%；空調降溫兩度約填 12% 增耗比</div>
+            <input type="number" id="nra-load" value="80" step="1" min="0" max="150" />
+          </div>
+          <div class="field-card">
+            <label for="nra-hr">4. 每月變動運轉時數（小時／月）</label>
+            <div class="field-hint">該靜態因子異動每月影響之累計運轉時數</div>
+            <input type="number" id="nra-hr" value="520" step="10" min="0" max="744" />
+          </div>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-box pass">
+            <div class="kpi-label">月度非例行調整量（NRA）</div>
+            <div class="kpi-val" id="nra-out-month" style="color:#14532D;">+24,960 度</div>
+            <span class="light-badge light-pass">可直接帶入分頁二驗算</span>
+          </div>
+          <div class="kpi-box" style="background:#EFF6FF; border-color:#1E3A8A;">
+            <div class="kpi-label">等效年度調整量</div>
+            <div class="kpi-val" id="nra-out-year" style="color:#1E3A8A;">+299,520 度</div>
+            <span class="light-badge light-info">乘以十二個月估算</span>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">月度電費影響（4.5 元/度）</div>
+            <div class="kpi-val" id="nra-out-ntd">112,320 元</div>
+            <span class="light-badge light-info" id="nra-out-co2">碳排影響 12.33 公噸</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-danger" data-action="sync-nra-to-avoided">➔ 一鍵帶入分頁二「非例行調整量」並立即連動驗算</button>
+          <button type="button" class="btn-secondary" data-action="speak-nra">語音朗讀計算步驟</button>
+        </div>
+
+        <div class="formula-note" id="nra-formula-zh">載入推演中...</div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁四：空調效率與泵浦變頻相似定律計算器 ==================== -->
+    <section id="panel-utility" class="calc-panel">
+      <!-- 模組 A：冰水主機效率雙向換算與節電精算 -->
+      <div class="card">
+        <h2 class="section-title">模組 A｜冰水主機效率雙向換算（COP ↔ kW/RT）與年節電精算</h2>
+        <p class="section-desc">修改任一欄位的性能係數（COP）或每冷凍噸耗電（kW/RT），系統將依「性能係數 等於 三點五一七 除以 每冷凍噸耗電」即時雙向自動換算，並輸出全年節電度數、年省電費與減碳量。</p>
+
+        <div class="form-grid">
+          <div class="field-card">
+            <label for="hv-rt">1. 冰水主機額定冷凍能力（美國冷凍噸 RT）</label>
+            <div class="field-hint">1 美國冷凍噸等於 3.517 千瓦製冷熱能力</div>
+            <input type="number" id="hv-rt" value="500" step="10" min="1" />
+          </div>
+          <div class="field-card">
+            <label for="hv-hr">2. 全年運轉時數（小時／年）</label>
+            <div class="field-hint">台灣商辦約 2,500～3,500 小時；製程廠房約 6,000～8,000 小時</div>
+            <input type="number" id="hv-hr" value="3000" step="100" min="1" max="8760" />
+          </div>
+          <div class="field-card" style="background:#FFFBEB; border-color:#FDE68A;">
+            <label for="hv-old-kwrt">3A. 改善前（舊機）每冷凍噸耗電（kW/RT）</label>
+            <div class="field-hint">數值越小越省電（與下方舊機 COP 自動雙向連動）</div>
+            <input type="number" id="hv-old-kwrt" value="1.000" step="0.01" min="0.2" max="3.0" />
+          </div>
+          <div class="field-card" style="background:#FFFBEB; border-color:#FDE68A;">
+            <label for="hv-old-cop">3B. 改善前（舊機）性能係數（COP）</label>
+            <div class="field-hint">數值越大越省電（自動等於 3.517 除以 舊機 kW/RT）</div>
+            <input type="number" id="hv-old-cop" value="3.52" step="0.05" min="1.2" max="15.0" />
+          </div>
+          <div class="field-card" style="background:#F0FDF4; border-color:#86EFAC;">
+            <label for="hv-new-kwrt">4A. 改善後（新機）每冷凍噸耗電（kW/RT）</label>
+            <div class="field-hint">例如高效變頻磁浮主機 0.600 kW/RT</div>
+            <input type="number" id="hv-new-kwrt" value="0.600" step="0.01" min="0.2" max="3.0" />
+          </div>
+          <div class="field-card" style="background:#F0FDF4; border-color:#86EFAC;">
+            <label for="hv-new-cop">4B. 改善後（新機）性能係數（COP）</label>
+            <div class="field-hint">自動等於 3.517 除以 新機 kW/RT</div>
+            <input type="number" id="hv-new-cop" value="5.86" step="0.05" min="1.2" max="15.0" />
+          </div>
+        </div>
+
+        <div class="kpi-grid-5">
+          <div class="kpi-box">
+            <div class="kpi-label">改善前／後輸入功率</div>
+            <div class="kpi-val" id="hv-out-kw" style="font-size:1.25rem;">500 / 300 kW</div>
+            <span class="light-badge light-info">功率降幅 <span id="hv-out-dkw">200</span> kW</span>
+          </div>
+          <div class="kpi-box pass">
+            <div class="kpi-label">年節電度數</div>
+            <div class="kpi-val" id="hv-out-kwh" style="color:#14532D;">600,000 度</div>
+            <span class="light-badge light-pass">節電率 <span id="hv-out-pct">40.0%</span></span>
+          </div>
+          <div class="kpi-box" style="background:#EFF6FF; border-color:#1E3A8A;">
+            <div class="kpi-label">年省電費（4.5 元/度）</div>
+            <div class="kpi-val" id="hv-out-ntd" style="color:#1E3A8A;">2,700,000 元</div>
+            <span class="light-badge light-info">新台幣元／年</span>
+          </div>
+          <div class="kpi-box pass">
+            <div class="kpi-label">年減碳量（0.494）</div>
+            <div class="kpi-val" id="hv-out-co2" style="color:#15803D;">296.40 公噸</div>
+            <span class="light-badge light-pass">二氧化碳當量／年</span>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">語音輔助</div>
+            <div style="margin-top:10px;"><button type="button" class="btn-secondary" data-action="speak-hvac">朗讀空調精算</button></div>
+          </div>
+        </div>
+
+        <div class="formula-note" id="hv-formula-zh">載入推演中...</div>
+      </div>
+
+      <!-- 模組 B：泵浦／風機相似定律 (Affinity Laws) -->
+      <div class="card">
+        <h2 class="section-title">模組 B｜泵浦與風機相似定律（Affinity Laws）變頻節電精算器</h2>
+        <p class="section-desc">在純摩擦阻力密閉系統中，離心式泵浦與風機遵循「流量與轉速一次方正比、揚程與轉速二次方正比、軸功率與轉速三次方正比」定律。拖曳下方轉速滑桿，立即體驗轉速降至百分之八十時，功率大降近一半的物理威力！</p>
+
+        <div class="form-grid">
+          <div class="field-card">
+            <label for="pm-kw">1. 泵浦／風機額定輸入功率（kW）</label>
+            <div class="field-hint">滿載 100% 轉速（60 Hz）下之實測功率</div>
+            <input type="number" id="pm-kw" value="75" step="1" min="1" />
+          </div>
+          <div class="field-card">
+            <label for="pm-hr">2. 全年運轉時數（小時／年）</label>
+            <div class="field-hint">全年累計運轉時數</div>
+            <input type="number" id="pm-hr" value="6000" step="100" min="1" max="8760" />
+          </div>
+          <div class="field-card" style="grid-column: 1 / -1; background:#EFF6FF; border-color:#93C5FD;">
+            <label for="pm-speed-num">3. 變頻降速後轉速百分比（%）：<strong id="pm-speed-lbl" style="color:#1E3A8A; font-size:1.1rem;">80%</strong>（相當於 <span id="pm-hz-lbl">48.0</span> Hz）</label>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:6px;">
+              <input type="range" id="pm-speed-range" min="30" max="100" value="80" step="1" style="flex:1 1 220px; accent-color:#1E3A8A;" />
+              <input type="number" id="pm-speed-num" min="30" max="100" value="80" step="1" style="width:110px;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid-5">
+          <div class="kpi-box">
+            <div class="kpi-label">流量比（一次方）</div>
+            <div class="kpi-val" id="pm-out-q">80.0%</div>
+            <span class="light-badge light-info">線性比例</span>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">揚程比（二次方）</div>
+            <div class="kpi-val" id="pm-out-h">64.0%</div>
+            <span class="light-badge light-info">轉速比平方</span>
+          </div>
+          <div class="kpi-box pass">
+            <div class="kpi-label">變頻後功耗（三次方）</div>
+            <div class="kpi-val" id="pm-out-p" style="color:#14532D;">38.4 kW</div>
+            <span class="light-badge light-pass">功率占比 <span id="pm-out-pratio">51.2%</span></span>
+          </div>
+          <div class="kpi-box pass">
+            <div class="kpi-label">年節電度數</div>
+            <div class="kpi-val" id="pm-out-kwh" style="color:#14532D;">219,600 度</div>
+            <span class="light-badge light-pass">減碳 <span id="pm-out-co2">108.48</span> 公噸</span>
+          </div>
+          <div class="kpi-box" style="background:#EFF6FF; border-color:#1E3A8A;">
+            <div class="kpi-label">年省電費（4.5 元/度）</div>
+            <div class="kpi-val" id="pm-out-ntd" style="color:#1E3A8A;">988,200 元</div>
+            <span class="light-badge light-info">新台幣元／年</span>
+          </div>
+        </div>
+
+        <div class="diag-banner" style="background:#FEF3C7; border:2px solid #D97706; color:#92400E; margin-bottom:12px;">
+          <span>實務警示：三次方定律僅完全適用於「靜揚程趨近於零」的密閉循環管路（如冰水循環泵）；若屬抽水至高樓水塔之高靜揚程開放系統，實際節電率會低於理論三次方數值，建議採 Option B 實測驗證。</span>
+          <button type="button" class="btn-secondary" data-action="speak-pump">朗讀相似定律結果</button>
+        </div>
+
+        <div class="formula-note" id="pm-formula-zh">載入推演中...</div>
       </div>
     </section>
 
@@ -960,6 +1164,107 @@
         '步驟四，節省電費 等於 ' + Math.round(savedKwh).toLocaleString() + ' 乘以 每度 ' + price + ' 元 等於 新台幣 ' + Math.round(savedNtd).toLocaleString() + ' 元；減碳量 等於 節電度數 乘以 ' + ef + ' 除以 一千 等於 ' + savedCo2Ton.toFixed(2) + ' 公噸二氧化碳當量。';
     }
 
+    function computeNra() {
+      var dir = Number(document.getElementById('nra-dir').value) || 1;
+      var kw = Math.max(0, Number(document.getElementById('nra-kw').value) || 0);
+      var loadPct = Math.max(0, Number(document.getElementById('nra-load').value) || 0);
+      var hr = Math.max(0, Number(document.getElementById('nra-hr').value) || 0);
+      var kwhMonth = Math.round(dir * kw * (loadPct / 100) * hr);
+      var kwhYear = kwhMonth * 12;
+      var ntd = Math.round(Math.abs(kwhMonth) * 4.5);
+      var co2 = (Math.abs(kwhMonth) * 0.494) / 1000;
+      var sign = kwhMonth >= 0 ? '+' : '';
+
+      document.getElementById('nra-out-month').textContent = sign + kwhMonth.toLocaleString() + ' 度';
+      document.getElementById('nra-out-year').textContent = sign + kwhYear.toLocaleString() + ' 度';
+      document.getElementById('nra-out-ntd').textContent = ntd.toLocaleString() + ' 元';
+      document.getElementById('nra-out-co2').textContent = '碳排影響 ' + co2.toFixed(2) + ' 公噸';
+      document.getElementById('nra-formula-zh').textContent =
+        '中文推演：月度非例行調整量 等於 方向符號 乘以 額定功率 ' + kw + ' 千瓦 乘以 負載率百分之 ' + loadPct + ' 乘以 每月時數 ' + hr + ' 小時 等於 ' + sign + kwhMonth.toLocaleString() + ' 度（年等效 ' + sign + kwhYear.toLocaleString() + ' 度）。';
+      return kwhMonth;
+    }
+
+    function computeHvac(sourceId) {
+      var rt = Math.max(1, Number(document.getElementById('hv-rt').value) || 500);
+      var hr = Math.max(1, Number(document.getElementById('hv-hr').value) || 3000);
+      var oldKwrtEl = document.getElementById('hv-old-kwrt');
+      var oldCopEl = document.getElementById('hv-old-cop');
+      var newKwrtEl = document.getElementById('hv-new-kwrt');
+      var newCopEl = document.getElementById('hv-new-cop');
+
+      var oldKwrt = Math.max(0.1, Number(oldKwrtEl.value) || 1.0);
+      var oldCop = Math.max(0.5, Number(oldCopEl.value) || 3.517);
+      var newKwrt = Math.max(0.1, Number(newKwrtEl.value) || 0.6);
+      var newCop = Math.max(0.5, Number(newCopEl.value) || 5.862);
+
+      if (sourceId === 'hv-old-cop') {
+        oldKwrt = 3.517 / oldCop;
+        oldKwrtEl.value = oldKwrt.toFixed(3);
+      } else if (sourceId === 'hv-old-kwrt' || !sourceId) {
+        oldCop = 3.517 / oldKwrt;
+        oldCopEl.value = oldCop.toFixed(2);
+      }
+
+      if (sourceId === 'hv-new-cop') {
+        newKwrt = 3.517 / newCop;
+        newKwrtEl.value = newKwrt.toFixed(3);
+      } else if (sourceId === 'hv-new-kwrt' || !sourceId) {
+        newCop = 3.517 / newKwrt;
+        newCopEl.value = newCop.toFixed(2);
+      }
+
+      var oldKw = rt * oldKwrt;
+      var newKw = rt * newKwrt;
+      var diffKw = oldKw - newKw;
+      var savKwh = diffKw * hr;
+      var pct = oldKw > 0 ? (diffKw / oldKw) * 100 : 0;
+      var ntd = savKwh * 4.5;
+      var co2 = (savKwh * 0.494) / 1000;
+
+      document.getElementById('hv-out-kw').textContent = oldKw.toFixed(1) + ' / ' + newKw.toFixed(1) + ' kW';
+      document.getElementById('hv-out-dkw').textContent = diffKw.toFixed(1);
+      document.getElementById('hv-out-kwh').textContent = Math.round(savKwh).toLocaleString() + ' 度';
+      document.getElementById('hv-out-pct').textContent = pct.toFixed(1) + '%';
+      document.getElementById('hv-out-ntd').textContent = Math.round(ntd).toLocaleString() + ' 元';
+      document.getElementById('hv-out-co2').textContent = co2.toFixed(2) + ' 公噸';
+      document.getElementById('hv-formula-zh').textContent =
+        '中文推演：舊機性能係數 ' + oldCop.toFixed(2) + '（每冷凍噸耗電 ' + oldKwrt.toFixed(3) + ' 千瓦），新機性能係數 ' + newCop.toFixed(2) + '（每冷凍噸耗電 ' + newKwrt.toFixed(3) + ' 千瓦）；' +
+        rt + ' 冷凍噸每年運轉 ' + hr + ' 小時，年節電 ' + Math.round(savKwh).toLocaleString() + ' 度，年省電費新台幣 ' + Math.round(ntd).toLocaleString() + ' 元，減碳 ' + co2.toFixed(2) + ' 公噸。';
+    }
+
+    function computePump(sourceId) {
+      var kw = Math.max(0.5, Number(document.getElementById('pm-kw').value) || 75);
+      var hr = Math.max(1, Number(document.getElementById('pm-hr').value) || 6000);
+      var rangeEl = document.getElementById('pm-speed-range');
+      var numEl = document.getElementById('pm-speed-num');
+      var speed = sourceId === 'pm-speed-num' ? Number(numEl.value) : Number(rangeEl.value);
+      speed = Math.max(30, Math.min(100, isNaN(speed) ? 80 : speed));
+      rangeEl.value = speed;
+      numEl.value = speed;
+
+      var r = speed / 100;
+      var qPct = r * 100;
+      var hPct = r * r * 100;
+      var pRatio = r * r * r;
+      var pNew = kw * pRatio;
+      var savKw = kw - pNew;
+      var savKwh = savKw * hr;
+      var ntd = savKwh * 4.5;
+      var co2 = (savKwh * 0.494) / 1000;
+
+      document.getElementById('pm-speed-lbl').textContent = speed + '%';
+      document.getElementById('pm-hz-lbl').textContent = (60 * r).toFixed(1);
+      document.getElementById('pm-out-q').textContent = qPct.toFixed(1) + '%';
+      document.getElementById('pm-out-h').textContent = hPct.toFixed(1) + '%';
+      document.getElementById('pm-out-p').textContent = pNew.toFixed(2) + ' kW';
+      document.getElementById('pm-out-pratio').textContent = (pRatio * 100).toFixed(1) + '%';
+      document.getElementById('pm-out-kwh').textContent = Math.round(savKwh).toLocaleString() + ' 度';
+      document.getElementById('pm-out-co2').textContent = co2.toFixed(2);
+      document.getElementById('pm-out-ntd').textContent = Math.round(ntd).toLocaleString() + ' 元';
+      document.getElementById('pm-formula-zh').textContent =
+        '中文推演：轉速降至百分之 ' + speed + ' 時，流量比例為百分之 ' + qPct.toFixed(1) + '，揚程比例為轉速比平方即百分之 ' + hPct.toFixed(1) + '，理論軸功率為轉速比三次方即百分之 ' + (pRatio * 100).toFixed(1) + '（由 ' + kw + ' 千瓦降至 ' + pNew.toFixed(2) + ' 千瓦），年節電 ' + Math.round(savKwh).toLocaleString() + ' 度，年省新台幣 ' + Math.round(ntd).toLocaleString() + ' 元。';
+    }
+
     function switchCalcTab(panelId) {
       document.querySelectorAll('.calc-tab-btn').forEach(function (b) {
         b.classList.toggle('active', b.getAttribute('data-tab') === panelId);
@@ -998,7 +1303,46 @@
         computeAvoided();
       } else if (action === 'speak-avoided') {
         speakZh(document.getElementById('av-formula-zh').textContent);
+      } else if (action === 'nra-preset') {
+        var pr = btn.getAttribute('data-preset');
+        if (pr === 'machine') {
+          document.getElementById('nra-dir').value = '1';
+          document.getElementById('nra-kw').value = 60;
+          document.getElementById('nra-load').value = 80;
+          document.getElementById('nra-hr').value = 520;
+        } else if (pr === 'temp') {
+          document.getElementById('nra-dir').value = '1';
+          document.getElementById('nra-kw').value = 250;
+          document.getElementById('nra-load').value = 12;
+          document.getElementById('nra-hr').value = 300;
+        } else if (pr === 'shift') {
+          document.getElementById('nra-dir').value = '1';
+          document.getElementById('nra-kw').value = 120;
+          document.getElementById('nra-load').value = 75;
+          document.getElementById('nra-hr').value = 240;
+        }
+        computeNra();
+      } else if (action === 'sync-nra-to-avoided') {
+        var nraVal = computeNra();
+        document.getElementById('av-nra').value = nraVal;
+        computeAvoided();
+        switchCalcTab('panel-avoided');
+        var nraInput = document.getElementById('av-nra');
+        if (nraInput) {
+          nraInput.focus();
+          nraInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      } else if (action === 'speak-nra') {
+        speakZh(document.getElementById('nra-formula-zh').textContent);
+      } else if (action === 'speak-hvac') {
+        speakZh(document.getElementById('hv-formula-zh').textContent);
+      } else if (action === 'speak-pump') {
+        speakZh(document.getElementById('pm-formula-zh').textContent);
       }
+    });
+
+    document.addEventListener('change', function (ev) {
+      if (ev.target.id === 'nra-dir') computeNra();
     });
 
     document.addEventListener('input', function (ev) {
@@ -1014,15 +1358,23 @@
       }
       if (t.id && t.id.indexOf('av-') === 0) {
         computeAvoided();
+      } else if (t.id && t.id.indexOf('nra-') === 0) {
+        computeNra();
+      } else if (t.id && t.id.indexOf('hv-') === 0) {
+        computeHvac(t.id);
+      } else if (t.id && t.id.indexOf('pm-') === 0) {
+        computePump(t.id);
       }
     });
 
-    // 支援 URL 參數直達對應分頁與範例 (?tab=avoided 或 ?tab=stats&preset=trap)
+    // 支援 URL 參數直達對應分頁與範例 (?tab=avoided|nra|utility 或 ?tab=stats&preset=trap)
     try {
       var params = new URLSearchParams(window.location.search);
-      if (params.get('tab') === 'avoided') {
-        switchCalcTab('panel-avoided');
-      } else if (params.get('preset') === 'trap') {
+      var tb = params.get('tab');
+      if (tb === 'avoided') switchCalcTab('panel-avoided');
+      else if (tb === 'nra') switchCalcTab('panel-nra');
+      else if (tb === 'utility') switchCalcTab('panel-utility');
+      else if (params.get('preset') === 'trap') {
         rowsData = SAMPLE_TRAP.map(function (r) { return Object.assign({}, r); });
       }
     } catch (e) { /* ignore */ }
@@ -1030,6 +1382,9 @@
     renderStatsTable();
     computeStats();
     computeAvoided();
+    computeNra();
+    computeHvac();
+    computePump();
   })();
   </script>
 </body>
