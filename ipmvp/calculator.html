@@ -694,6 +694,7 @@
 
         <div class="btn-row">
           <button type="button" class="btn-primary" data-action="load-avoided-default">載入經典電子廠擴建機房案例</button>
+          <button type="button" class="btn-primary" style="background:#0F766E;" data-action="load-scope2-case">載入範疇二查驗案例（148.5 vs 148 公噸）</button>
           <button type="button" class="btn-secondary" data-action="speak-avoided">語音朗讀精算結果</button>
         </div>
 
@@ -757,9 +758,24 @@
             <span class="light-badge light-info">新台幣元</span>
           </div>
           <div class="kpi-box" style="background:#F0FDF4; border-color:#15803D;">
-            <div class="kpi-label">減碳效益</div>
-            <div class="kpi-val" id="out-co2" style="color:#15803D;">27.17 公噸</div>
-            <span class="light-badge light-pass">二氧化碳當量</span>
+            <div class="kpi-label">範疇二減碳量（ESG 盤查）</div>
+            <div class="kpi-val" id="out-co2" style="color:#15803D;">27.170 公噸</div>
+            <span class="light-badge light-pass">組織盤查取小數第三位</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:14px;">
+          <div style="background:#ECFDF5; border:1.5px solid #059669; border-radius:12px; padding:12px 14px;">
+            <div style="font-size:0.84rem; font-weight:800; color:#065F46;">🏛️ 環境部自願減量專案核定額度（無條件捨去至整數位）</div>
+            <div style="font-size:1.35rem; font-weight:900; color:#047857; margin:4px 0;" id="out-co2-credit">27 公噸 CO2e</div>
+            <div style="font-size:0.8rem; color:#334155;">依溫室氣體查驗實務：ESG 永續報告與組織盤查列至小數點第三位；自願減量專案額度須無條件捨去至整數位。</div>
+          </div>
+          <div style="background:#EFF6FF; border:1.5px solid #1D4ED8; border-radius:12px; padding:12px 14px;">
+            <div style="font-size:0.84rem; font-weight:800; color:#1E3A8A;">⚖️ 範疇二雙基準法與防重複宣告檢核</div>
+            <div style="font-size:0.82rem; color:#334155; margin-top:4px; line-height:1.55;">
+              <strong>區域基準法（預設）：</strong>套用經濟部公告電網平均排碳係數。<br/>
+              <strong>市場基準法（綠電合約）：</strong>須具電證合一 T-REC 與轉供證明，且宣告後 <strong>2 個月內登錄註銷</strong>嚴防重複宣告。
+            </div>
           </div>
         </div>
 
@@ -1237,12 +1253,15 @@
       var savePct = adjBase > 0 ? (savedKwh / adjBase) * 100 : 0;
       var savedNtd = savedKwh * price;
       var savedCo2Ton = (savedKwh * ef) / 1000;
+      var creditTon = savedCo2Ton > 0 ? Math.floor(savedCo2Ton) : 0;
 
       document.getElementById('out-adj-base').textContent = Math.round(adjBase).toLocaleString() + ' 度';
       document.getElementById('out-saved-kwh').textContent = Math.round(savedKwh).toLocaleString() + ' 度';
       document.getElementById('out-save-pct').textContent = savePct.toFixed(1) + '%';
       document.getElementById('out-ntd').textContent = Math.round(savedNtd).toLocaleString() + ' 元';
-      document.getElementById('out-co2').textContent = savedCo2Ton.toFixed(2) + ' 公噸';
+      document.getElementById('out-co2').textContent = savedCo2Ton.toFixed(3) + ' 公噸';
+      var creditEl = document.getElementById('out-co2-credit');
+      if (creditEl) creditEl.textContent = creditTon.toLocaleString() + ' 公噸 CO2e';
 
       var optcEl = document.getElementById('out-optc-hint');
       if (savePct >= 10) {
@@ -1264,7 +1283,7 @@
         '中文精算步驟：步驟一，例行調整基線 等於 ' + Math.round(intercept).toLocaleString() + ' 加 括號 ' + slope + ' 乘以 ' + xVal + ' 括號 等於 ' + Math.round(routineBase).toLocaleString() + ' 度。' +
         '步驟二，計入非例行調整量 ' + Math.round(nra).toLocaleString() + ' 度，最終調整後基線為 ' + Math.round(adjBase).toLocaleString() + ' 度。' +
         '步驟三，規避能源使用量 等於 ' + Math.round(adjBase).toLocaleString() + ' 減去 報告期實測 ' + Math.round(actual).toLocaleString() + ' 等於 ' + Math.round(savedKwh).toLocaleString() + ' 度（節能率百分之 ' + savePct.toFixed(1) + '）。' +
-        '步驟四，節省電費 等於 ' + Math.round(savedKwh).toLocaleString() + ' 乘以 每度 ' + price + ' 元 等於 新台幣 ' + Math.round(savedNtd).toLocaleString() + ' 元；減碳量 等於 節電度數 乘以 ' + ef + ' 除以 一千 等於 ' + savedCo2Ton.toFixed(2) + ' 公噸二氧化碳當量。';
+        '步驟四，節省電費 等於 ' + Math.round(savedKwh).toLocaleString() + ' 乘以 每度 ' + price + ' 元 等於 新台幣 ' + Math.round(savedNtd).toLocaleString() + ' 元；範疇二減碳量 等於 節電度數 乘以 ' + ef + ' 除以 一千 等於 ' + savedCo2Ton.toFixed(3) + ' 公噸二氧化碳當量（組織盤查取小數第三位）；若申請環境部自願減量專案額度，無條件捨去至整數位為 ' + creditTon.toLocaleString() + ' 公噸二氧化碳當量。';
     }
 
     function computeNra() {
@@ -1403,6 +1422,15 @@
         document.getElementById('av-nra').value = 25000;
         document.getElementById('av-price').value = 4.5;
         document.getElementById('av-ef').value = 0.494;
+        computeAvoided();
+      } else if (action === 'load-scope2-case') {
+        document.getElementById('av-intercept').value = 1200000;
+        document.getElementById('av-slope').value = 0;
+        document.getElementById('av-x').value = 0;
+        document.getElementById('av-actual').value = 950000;
+        document.getElementById('av-nra').value = 50000;
+        document.getElementById('av-price').value = 4.5;
+        document.getElementById('av-ef').value = 0.495;
         computeAvoided();
       } else if (action === 'speak-avoided') {
         speakZh(document.getElementById('av-formula-zh').textContent);
