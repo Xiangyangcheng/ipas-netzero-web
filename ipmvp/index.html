@@ -972,6 +972,87 @@
       white-space: nowrap;
       display: inline-block;
     }
+
+    /* 題庫解析可點擊專有名詞標籤與側邊抽屜 */
+    .glossary-term-chip {
+      appearance: none;
+      display: inline;
+      border: 1px solid #93C5FD;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 800;
+      font-size: inherit;
+      padding: 0 6px;
+      margin: 0 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.4;
+      text-decoration: underline dotted #1D4ED8;
+    }
+
+    .glossary-term-chip:hover {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .term-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+    }
+
+    .term-drawer-backdrop.open {
+      display: block;
+    }
+
+    .term-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: #FFFFFF;
+      z-index: 100;
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.22);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .term-drawer.open {
+      transform: translateX(0);
+    }
+
+    .term-drawer-head {
+      background: linear-gradient(135deg, #1E3A8A 0%, #14532D 100%);
+      color: #FFFFFF;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .term-drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .term-drawer-foot {
+      padding: 12px 18px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #F8FAFC;
+    }
   </style>
 </head>
 <body>
@@ -992,8 +1073,9 @@
         <button class="nav-btn active" data-action="switch-tab" data-tab="tab-infographics">九大課程與六大主題圖解</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-warmup">學科暖身・六步驟與實務案例</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-lab">九大互動公式與財務實驗室</button>
-        <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（28 詞條）</button>
+        <button class="nav-btn" data-action="switch-tab" data-tab="tab-glossary">專有名詞深度百科（56 詞條）</button>
         <button class="nav-btn" data-action="switch-tab" data-tab="tab-quiz">275 題雙模式測驗與弱點診斷</button>
+        <a class="nav-btn" href="glossary.html" style="text-decoration:none;">獨立百科全頁</a>
       </nav>
     </div>
   </header>
@@ -1527,18 +1609,24 @@
     <!-- ==================== 分頁 4：專有名詞深度百科（Glossary & Concept Lab） ==================== -->
     <section id="tab-glossary" class="tab-panel">
       <div class="section-intro">
-        <h2>IPMVP 專有名詞深度百科（28 大核心詞條・雙向串聯題庫與實驗室）</h2>
-        <p>支援中英文即時搜尋與四大分類膠囊篩選。點擊卡片即可展開完整中文公式與考官陷阱解析，並可直接跳轉至對應互動公式實驗室或立即演練相關實戰考題！</p>
+        <h2>IPMVP ＆ 能源管理全領域專有名詞深度百科（56 大核心詞條・雙向串聯題庫與實驗室）</h2>
+        <p>完整涵蓋 IPMVP 四大選項、統計模型與調整、ISO 50001/50015、冷凍空調、空壓、泵浦與電力管理五大領域。支援中英文即時檢索、考點星級篩選、語音朗讀與題庫雙向直連。<a href="glossary.html" style="color:var(--blue-dark); font-weight:800; margin-left:6px;">開啟獨立全頁版百科 ➔</a></p>
       </div>
       <div class="glossary-toolbar">
-        <input type="search" id="glossary-search" class="glossary-search" placeholder="輸入中英文關鍵字即時搜尋（例如：CV(RMSE)、Option B、靜態因子、CUSUM、功率因數...）" aria-label="搜尋專有名詞">
-        <div class="pill-row" id="glossary-cats">
-          <button class="cat-pill active" data-action="filter-glossary" data-cat="ALL">全部詞條（28）</button>
-          <button class="cat-pill" data-action="filter-glossary" data-cat="基礎框架">基礎框架</button>
-          <button class="cat-pill" data-action="filter-glossary" data-cat="統計調整">統計調整</button>
-          <button class="cat-pill" data-action="filter-glossary" data-cat="四大選項">四大選項</button>
-          <button class="cat-pill" data-action="filter-glossary" data-cat="儀表與契約">儀表與契約</button>
-          <span style="margin-left:auto; font-size:0.86rem; color:var(--slate-500);" id="glossary-count-lbl">顯示 28 筆詞條</span>
+        <input type="search" id="glossary-search" class="glossary-search" placeholder="輸入中英文關鍵字即時搜尋（例如：CV(RMSE)、COP、相似定律、比功率、EnPI、契約容量...）" aria-label="搜尋專有名詞">
+        <div class="pill-row" id="glossary-cats" style="margin-bottom:8px;">
+          <button class="cat-pill active" data-action="filter-glossary" data-cat="ALL">全部領域（56）</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="IPMVP 基礎與四大選項">IPMVP 基礎與四大選項</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="統計模型與調整機制">統計模型與調整機制</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="ISO 50001 / 50015 國際標準">ISO 50001 / 50015 國際標準</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="公用動力節能（空調・空壓・泵浦）">公用動力節能（空調・空壓・泵浦）</button>
+          <button class="cat-pill" data-action="filter-glossary" data-cat="電力與能源管理（電力・EMS・AMI）">電力與能源管理（電力・EMS・AMI）</button>
+        </div>
+        <div class="pill-row" id="glossary-stars">
+          <button class="cat-pill active" data-action="filter-glossary-star" data-star="0">全部星級</button>
+          <button class="cat-pill" data-action="filter-glossary-star" data-star="5">★★★★★ 僅看 5 星必考詞</button>
+          <button class="cat-pill" data-action="filter-glossary-star" data-star="4">★★★★☆ 4 星以上</button>
+          <span style="margin-left:auto; font-size:0.86rem; color:var(--slate-500); font-weight:800;" id="glossary-count-lbl">顯示 56 筆詞條</span>
         </div>
       </div>
       <div id="glossary-mount" class="grid-2"></div>
@@ -1607,6 +1695,17 @@
     </footer>
   </main>
 
+  <!-- 題庫解析專有名詞即時側邊抽屜 -->
+  <div id="term-drawer-backdrop" class="term-drawer-backdrop" data-action="close-term-drawer"></div>
+  <aside id="term-drawer" class="term-drawer" aria-label="專有名詞即時解析抽屜" aria-hidden="true">
+    <div class="term-drawer-head">
+      <strong id="drawer-title" style="font-size:1.05rem;">專有名詞即時預覽</strong>
+      <button type="button" class="tts-btn" style="background:#FFFFFF; color:#0F172A; border:none;" data-action="close-term-drawer">關閉 ✕</button>
+    </div>
+    <div class="term-drawer-body" id="drawer-body"></div>
+    <div class="term-drawer-foot" id="drawer-foot"></div>
+  </aside>
+
   <!-- 載入離線／線上雙軌安全資料包（已完全剝離後端稽核欄位） -->
   <script src="data/ipmvp_bundle.js"></script>
   <script>
@@ -1617,7 +1716,7 @@
     var KNOWLEDGE = (window.IPMVP_KNOWLEDGE && typeof window.IPMVP_KNOWLEDGE === 'object') ? window.IPMVP_KNOWLEDGE : { metaphors: [], warmup_cards: [], infographics: [] };
     var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : [];
     var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
-    var glossaryState = { cat: 'ALL', query: '' };
+    var glossaryState = { cat: 'ALL', query: '', minStars: 0 };
     var activeQuizKeyword = '';
 
     // 嘗試於 HTTP/HTTPS 環境下動態讀取最新 ipmvp_knowledge.json（含 try/catch 降級）
@@ -2149,8 +2248,9 @@
       var q = (glossaryState.query || '').trim().toLowerCase();
       var list = GLOSSARY.filter(function (g) {
         if (glossaryState.cat !== 'ALL' && g.category !== glossaryState.cat) return false;
+        if (glossaryState.minStars > 0 && (Number(g.stars) || 0) < glossaryState.minStars) return false;
         if (q) {
-          var hay = (g.term_zh + ' ' + g.term_en + ' ' + g.analogy_definition + ' ' + g.formula_and_unit + ' ' + g.exam_trap_and_stars).toLowerCase();
+          var hay = ((g.id || '') + ' ' + g.term_zh + ' ' + g.term_en + ' ' + g.category + ' ' + (g.subcategory || '') + ' ' + g.analogy_definition + ' ' + g.formula_and_unit + ' ' + g.exam_trap_and_stars).toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
         return true;
@@ -2166,11 +2266,13 @@
 
       mount.innerHTML = list.map(function (g, idx) {
         var hitCount = countKeywordQuestions(g.quiz_keyword);
-        var starsTxt = '考點熱度 ' + (g.stars || 5) + ' 顆星';
+        var stNum = Math.max(1, Math.min(5, Number(g.stars) || 5));
+        var starsTxt = '★★★★★'.slice(0, stNum) + '☆☆☆☆☆'.slice(0, 5 - stNum);
         return '<article class="glossary-card" data-gcard="' + idx + '">' +
           '<div>' +
             '<div class="card-header-flex">' +
               '<div>' +
+                (g.id ? '<span class="tag-green" style="background:#E2E8F0; color:#0F172A;">' + escHtml(g.id) + '</span> ' : '') +
                 '<span class="tag-blue">' + escHtml(g.category) + '</span> ' +
                 '<span class="star-badge">' + starsTxt + '</span>' +
                 '<h3 style="margin:8px 0 2px; font-size:1.15rem; color:var(--slate-900);">' + escHtml(g.term_zh) + '</h3>' +
@@ -2258,8 +2360,86 @@
       el.textContent = '計時 ' + mm + ':' + ss;
     }
 
+    // 建立解析中可點擊專有名詞偵測清單（長詞優先，避免短詞切斷）
+    var TERM_MATCHERS = (function () {
+      var list = [];
+      for (var i = 0; i < GLOSSARY.length; i++) {
+        var g = GLOSSARY[i];
+        var baseZh = String(g.term_zh || '').replace(/（.*?）/g, '').trim();
+        var keys = [];
+        if (baseZh.length >= 2) keys.push(baseZh);
+        if (g.quiz_keyword && g.quiz_keyword.length >= 2 && keys.indexOf(g.quiz_keyword) === -1) {
+          keys.push(g.quiz_keyword);
+        }
+        for (var k = 0; k < keys.length; k++) {
+          list.push({ key: keys[k], id: g.id, label: g.term_zh });
+        }
+      }
+      list.sort(function (a, b) { return b.key.length - a.key.length; });
+      return list;
+    })();
+
+    function linkifyGlossaryTerms(safeHtml) {
+      if (!TERM_MATCHERS.length) return safeHtml;
+      var placeholders = [];
+      var out = safeHtml;
+      for (var i = 0; i < TERM_MATCHERS.length; i++) {
+        var m = TERM_MATCHERS[i];
+        var escapedKey = escHtml(m.key);
+        if (out.indexOf(escapedKey) === -1) continue;
+        var re = new RegExp(escapedKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+        out = out.replace(re, function (matched) {
+          var idx = placeholders.length;
+          placeholders.push('<button type="button" class="glossary-term-chip" data-action="open-term-drawer" data-term-id="' + escHtml(m.id) + '" title="點擊預覽專有名詞解釋">' + matched + '</button>');
+          return '@@GTERM_' + idx + '@@';
+        });
+      }
+      for (var j = 0; j < placeholders.length; j++) {
+        out = out.replace('@@GTERM_' + j + '@@', placeholders[j]);
+      }
+      return out;
+    }
+
+    function openTermDrawer(termId) {
+      var g = GLOSSARY.find(function (x) { return x.id === termId; });
+      if (!g) return;
+      var stNum = Math.max(1, Math.min(5, Number(g.stars) || 5));
+      var starsTxt = '★★★★★'.slice(0, stNum) + '☆☆☆☆☆'.slice(0, 5 - stNum);
+      document.getElementById('drawer-title').textContent = g.id + '｜' + g.term_zh;
+      document.getElementById('drawer-body').innerHTML =
+        '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">' +
+          '<span class="tag-blue">' + escHtml(g.category) + '</span>' +
+          (g.subcategory ? '<span class="tag-green">' + escHtml(g.subcategory) + '</span>' : '') +
+          '<span class="star-badge">' + starsTxt + '</span>' +
+        '</div>' +
+        '<div style="font-size:0.88rem; color:var(--slate-500); font-weight:700; margin-bottom:12px;">' + escHtml(g.term_en) + '</div>' +
+        '<div class="card" style="padding:14px; margin-bottom:12px; background:#F8FAFC;">' +
+          '<strong style="display:block; margin-bottom:4px; color:var(--green-dark);">標準定義與白話類比</strong>' +
+          '<p style="margin:0; font-size:0.93rem;">' + escHtml(g.analogy_definition) + '</p>' +
+        '</div>' +
+        '<div class="formula-box" style="margin-top:0; margin-bottom:12px;"><strong>核心公式與單位：</strong>' + escHtml(g.formula_and_unit) + '</div>' +
+        '<div class="key-kpi-highlight" style="margin-top:0;">' + escHtml(g.exam_trap_and_stars) + '</div>';
+
+      document.getElementById('drawer-foot').innerHTML =
+        '<button type="button" class="tts-btn" data-action="speak-glossary" data-term="' + escHtml(g.term_zh) + '">語音朗讀詞條</button>' +
+        '<button type="button" class="btn-primary" style="padding:7px 12px; font-size:0.84rem;" data-action="jump-quiz-kw" data-kw="' + escHtml(g.quiz_keyword) + '">練習相關考題</button>' +
+        '<a class="btn-secondary" style="padding:6px 12px; font-size:0.84rem; text-decoration:none;" href="glossary.html?id=' + encodeURIComponent(g.id) + '">獨立百科檢視</a>';
+
+      document.getElementById('term-drawer-backdrop').classList.add('open');
+      var dr = document.getElementById('term-drawer');
+      dr.classList.add('open');
+      dr.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeTermDrawer() {
+      document.getElementById('term-drawer-backdrop').classList.remove('open');
+      var dr = document.getElementById('term-drawer');
+      dr.classList.remove('open');
+      dr.setAttribute('aria-hidden', 'true');
+    }
+
     function formatOneByOne(text) {
-      var safe = escHtml(text);
+      var safe = linkifyGlossaryTerms(escHtml(text));
       return safe
         .replace(/步驟一：/g, '<div style="margin-top:6px;"><span class="step-badge">步驟一</span>')
         .replace(/步驟二：/g, '</div><div style="margin-top:6px;"><span class="step-badge">步驟二</span>')
@@ -2470,6 +2650,15 @@
         document.querySelectorAll('#glossary-cats .cat-pill').forEach(function (p) { p.classList.remove('active'); });
         btn.classList.add('active');
         renderGlossary();
+      } else if (action === 'filter-glossary-star') {
+        glossaryState.minStars = Number(btn.getAttribute('data-star')) || 0;
+        document.querySelectorAll('#glossary-stars .cat-pill').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        renderGlossary();
+      } else if (action === 'open-term-drawer') {
+        openTermDrawer(btn.getAttribute('data-term-id'));
+      } else if (action === 'close-term-drawer') {
+        closeTermDrawer();
       } else if (action === 'toggle-glossary') {
         var card = btn.closest('.glossary-card');
         if (card) {
@@ -2481,6 +2670,7 @@
         var found = GLOSSARY.find(function (x) { return x.term_zh === termName; });
         if (found) speakZh(found.term_zh + '。' + found.analogy_definition + '。公式與單位：' + found.formula_and_unit);
       } else if (action === 'jump-quiz-kw') {
+        closeTermDrawer();
         activeQuizKeyword = btn.getAttribute('data-kw') || '';
         document.getElementById('f-unit').value = 'ALL';
         document.getElementById('f-qtype').value = 'ALL';
@@ -2579,6 +2769,39 @@
     updateHeroEF();
     updatePoolInfo();
     tryRefreshFromRemote();
+
+    // 支援獨立百科頁 (glossary.html) 透過 URL 參數直達題庫或實驗室
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('quiz_kw')) {
+        activeQuizKeyword = urlParams.get('quiz_kw') || '';
+        document.getElementById('f-unit').value = 'ALL';
+        document.getElementById('f-qtype').value = 'ALL';
+        document.getElementById('f-mode').value = 'practice';
+        updateKwChip();
+        updatePoolInfo();
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        var qNav = document.querySelector('[data-tab="tab-quiz"]');
+        if (qNav) qNav.classList.add('active');
+        var qSec = document.getElementById('tab-quiz');
+        if (qSec) qSec.classList.add('active');
+        startQuiz();
+      } else if (urlParams.has('lab')) {
+        var labTarget = urlParams.get('lab') || 'tab-lab';
+        var tabId = (labTarget === 'tab-warmup') ? 'tab-warmup' : 'tab-lab';
+        document.querySelectorAll('.nav-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        var lNav = document.querySelector('[data-tab="' + tabId + '"]');
+        if (lNav) lNav.classList.add('active');
+        var lSec = document.getElementById(tabId);
+        if (lSec) lSec.classList.add('active');
+        var elLab = document.getElementById(labTarget);
+        if (elLab && labTarget !== 'tab-lab' && labTarget !== 'tab-warmup') {
+          setTimeout(function () { elLab.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+        }
+      }
+    } catch (e) { /* ignore URL param error */ }
   })();
   </script>
 </body>
