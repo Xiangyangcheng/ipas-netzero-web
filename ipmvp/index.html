@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPMVP 九大課程・九大實驗室・714題旗艦實戰平台</title>
+  <title>IPMVP 九大課程・九大實驗室・814題旗艦實戰平台</title>
   <style>
     :root {
       --green-dark: #14532D;
@@ -2225,10 +2225,10 @@ cursor: pointer;
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・714 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・814 題實戰</span>
         </h1>
         <div class="header-stats">
-          <span class="stat-chip" id="header-q-count">題庫共 714 題</span>
+          <span class="stat-chip" id="header-q-count">題庫共 814 題</span>
         </div>
       </div>
       <nav class="tree-nav-wrap" id="main-nav" aria-label="三階樹狀互動導覽列">
@@ -2247,7 +2247,7 @@ cursor: pointer;
           </button>
           <button type="button" class="tree-l1-btn" id="btn-trunk_4" data-trunk="trunk_4" onclick="selectTrunk('trunk_4')">
             <span>🎯 主幹四：題庫弱點診斷</span>
-            <span class="tree-l1-count" id="cnt-trunk_4">714 題</span>
+            <span class="tree-l1-count" id="cnt-trunk_4">814 題</span>
           </button>
         </div>
         <div class="tree-l2-panel" aria-label="第二階子題導覽區">
@@ -3031,7 +3031,7 @@ cursor: pointer;
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：714 題雙模式測驗與弱點診斷 ==================== -->
+    <!-- ==================== 分頁 5：814 題雙模式測驗與弱點診斷 ==================== -->
     
     <!-- ==================== 分頁 L2_Sys：五大公用系統與冰水重設陷阱 互動 SVG 圖解 ==================== -->
     <section id="tab-sys" class="tab-panel">
@@ -3084,13 +3084,13 @@ cursor: pointer;
 
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 714 題統一計數）</h2>
+        <h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 814 題統一計數）</h2>
         <p>已全面整合單一題庫來源（<code>window.IPMVP_CACHE.ALL</code>），消除舊版重複控制列與數字不同步問題。請選擇下方任一模擬考模式立即應試。</p>
       </div>
       <div class="mock-mode-grid">
         <div class="mock-mode-card">
           <h3>🏆 50 題全真考前衝刺（100 分制）</h3>
-          <p>從全庫 714 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
+          <p>從全庫 814 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
           <div style="margin-top:auto; padding-top:8px;">
             <button type="button" class="sub-cta-btn" data-act="start-mock-50">🚀 開始 50 題全真衝刺模考</button>
           </div>
@@ -3881,7 +3881,7 @@ cursor: pointer;
       if (!chip) return;
       if (activeQuizKeyword) {
         chip.style.display = 'inline-block';
-        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 714 題）';
+        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 814 題）';
       } else {
         chip.style.display = 'none';
       }
@@ -4733,7 +4733,7 @@ cursor: pointer;
       // 更新頂部與底部「演練本子題專屬考題」按鈕
       renderSubCtaStrips(foundSub);
 
-      // 依子題初始化專屬互動組件（含單屏步驟分頁、70 詞條分頁與 714 題分科搜尋分頁）
+      // 依子題初始化專屬互動組件（含單屏步驟分頁、70 詞條分頁與 814 題分科搜尋分頁）
       if (foundSub.id === 'L1_Core') {
         try { if (typeof renderStepper === 'function') renderStepper('core', false); } catch (e) { console.error(e); }
       } else if (foundSub.id === 'L1_Term') {
@@ -5449,7 +5449,7 @@ cursor: pointer;
       setTermPill('ALL');
     }
 
-    // ---------- C. L4_Practice（714 題分科練習）即時搜尋框 ＋ 單題專注（1題/頁）與列表檢視（10題/頁） ----------
+    // ---------- C. L4_Practice（814 題分科練習）即時搜尋框 ＋ 單題專注（1題/頁）與列表檢視（10題/頁） ----------
     var QUIZ_UNI_STATE = { query: '', pill: 'ALL', viewMode: 'single', page: 1, pageSize: 10, answers: {} };
 
     function ensureQuizUniShell() {
@@ -5462,10 +5462,10 @@ cursor: pointer;
         '<div class="uni-search-bar">' +
           '<div class="uni-search-top">' +
             '<div class="uni-search-input-wrap">' +
-              '<input type="text" class="uni-search-input" id="quiz-live-search" placeholder="即時搜尋 714 題題目、選項、七大解析或法規依據（免按 Enter）..." />' +
+              '<input type="text" class="uni-search-input" id="quiz-live-search" placeholder="即時搜尋 814 題題目、選項、七大解析或法規依據（免按 Enter）..." />' +
               '<button type="button" class="uni-clear-btn" onclick="clearQuizLiveSearch()">✕</button>' +
             '</div>' +
-            '<span class="uni-count-badge" id="quiz-live-count">符合條件共 714 筆</span>' +
+            '<span class="uni-count-badge" id="quiz-live-count">符合條件共 814 筆</span>' +
           '</div>' +
           '<div class="uni-pills-row" id="quiz-pills-row">' +
             '<button type="button" class="uni-pill active" data-pill="ALL" onclick="setQuizPill(\'ALL\')">全部題目</button>' +

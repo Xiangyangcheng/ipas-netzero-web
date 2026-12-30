@@ -1,554 +1,6 @@
 {
-<<<<<<< HEAD
-  "generatedAt": "2026-12-18T13:16:13.715Z",
-  "targetPerModule": 150,
-  "totalPendingBatches": 60,
-  "batches": [
-    {
-      "batchId": "M05-B01",
-      "module": "M05",
-      "targetCount": 30,
-      "idRange": "M05-001~M05-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.635Z"
-    },
-    {
-      "batchId": "M05-B02",
-      "module": "M05",
-      "targetCount": 30,
-      "idRange": "M05-031~M05-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M05-B03",
-      "module": "M05",
-      "targetCount": 30,
-      "idRange": "M05-061~M05-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M05-B04",
-      "module": "M05",
-      "targetCount": 30,
-      "idRange": "M05-091~M05-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M05-B05",
-      "module": "M05",
-      "targetCount": 30,
-      "idRange": "M05-121~M05-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M10-B01",
-      "module": "M10",
-      "targetCount": 30,
-      "idRange": "M10-001~M10-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M10-B02",
-      "module": "M10",
-      "targetCount": 30,
-      "idRange": "M10-031~M10-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M10-B03",
-      "module": "M10",
-      "targetCount": 30,
-      "idRange": "M10-061~M10-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M10-B04",
-      "module": "M10",
-      "targetCount": 30,
-      "idRange": "M10-091~M10-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M10-B05",
-      "module": "M10",
-      "targetCount": 30,
-      "idRange": "M10-121~M10-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M08-B01",
-      "module": "M08",
-      "targetCount": 30,
-      "idRange": "M08-001~M08-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M08-B02",
-      "module": "M08",
-      "targetCount": 30,
-      "idRange": "M08-031~M08-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M08-B03",
-      "module": "M08",
-      "targetCount": 30,
-      "idRange": "M08-061~M08-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M08-B04",
-      "module": "M08",
-      "targetCount": 30,
-      "idRange": "M08-091~M08-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M08-B05",
-      "module": "M08",
-      "targetCount": 30,
-      "idRange": "M08-121~M08-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M04-B01",
-      "module": "M04",
-      "targetCount": 30,
-      "idRange": "M04-001~M04-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M04-B02",
-      "module": "M04",
-      "targetCount": 30,
-      "idRange": "M04-031~M04-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M04-B03",
-      "module": "M04",
-      "targetCount": 30,
-      "idRange": "M04-061~M04-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M04-B04",
-      "module": "M04",
-      "targetCount": 30,
-      "idRange": "M04-091~M04-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M04-B05",
-      "module": "M04",
-      "targetCount": 30,
-      "idRange": "M04-121~M04-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M12-B01",
-      "module": "M12",
-      "targetCount": 30,
-      "idRange": "M12-001~M12-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M12-B02",
-      "module": "M12",
-      "targetCount": 30,
-      "idRange": "M12-031~M12-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M12-B03",
-      "module": "M12",
-      "targetCount": 30,
-      "idRange": "M12-061~M12-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M12-B04",
-      "module": "M12",
-      "targetCount": 30,
-      "idRange": "M12-091~M12-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M12-B05",
-      "module": "M12",
-      "targetCount": 30,
-      "idRange": "M12-121~M12-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M11-B01",
-      "module": "M11",
-      "targetCount": 30,
-      "idRange": "M11-001~M11-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M11-B02",
-      "module": "M11",
-      "targetCount": 30,
-      "idRange": "M11-031~M11-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M11-B03",
-      "module": "M11",
-      "targetCount": 30,
-      "idRange": "M11-061~M11-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M11-B04",
-      "module": "M11",
-      "targetCount": 30,
-      "idRange": "M11-091~M11-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M11-B05",
-      "module": "M11",
-      "targetCount": 30,
-      "idRange": "M11-121~M11-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M09-B01",
-      "module": "M09",
-      "targetCount": 30,
-      "idRange": "M09-001~M09-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M09-B02",
-      "module": "M09",
-      "targetCount": 30,
-      "idRange": "M09-031~M09-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M09-B03",
-      "module": "M09",
-      "targetCount": 30,
-      "idRange": "M09-061~M09-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M09-B04",
-      "module": "M09",
-      "targetCount": 30,
-      "idRange": "M09-091~M09-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M09-B05",
-      "module": "M09",
-      "targetCount": 30,
-      "idRange": "M09-121~M09-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M06-B01",
-      "module": "M06",
-      "targetCount": 30,
-      "idRange": "M06-001~M06-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M06-B02",
-      "module": "M06",
-      "targetCount": 30,
-      "idRange": "M06-031~M06-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M06-B03",
-      "module": "M06",
-      "targetCount": 30,
-      "idRange": "M06-061~M06-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M06-B04",
-      "module": "M06",
-      "targetCount": 30,
-      "idRange": "M06-091~M06-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M06-B05",
-      "module": "M06",
-      "targetCount": 30,
-      "idRange": "M06-121~M06-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M07-B01",
-      "module": "M07",
-      "targetCount": 30,
-      "idRange": "M07-001~M07-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M07-B02",
-      "module": "M07",
-      "targetCount": 30,
-      "idRange": "M07-031~M07-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M07-B03",
-      "module": "M07",
-      "targetCount": 30,
-      "idRange": "M07-061~M07-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M07-B04",
-      "module": "M07",
-      "targetCount": 30,
-      "idRange": "M07-091~M07-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M07-B05",
-      "module": "M07",
-      "targetCount": 30,
-      "idRange": "M07-121~M07-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M01-B01",
-      "module": "M01",
-      "targetCount": 30,
-      "idRange": "M01-001~M01-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M01-B02",
-      "module": "M01",
-      "targetCount": 30,
-      "idRange": "M01-031~M01-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M01-B03",
-      "module": "M01",
-      "targetCount": 30,
-      "idRange": "M01-061~M01-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M01-B04",
-      "module": "M01",
-      "targetCount": 30,
-      "idRange": "M01-091~M01-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M01-B05",
-      "module": "M01",
-      "targetCount": 30,
-      "idRange": "M01-121~M01-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M03-B01",
-      "module": "M03",
-      "targetCount": 30,
-      "idRange": "M03-001~M03-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M03-B02",
-      "module": "M03",
-      "targetCount": 30,
-      "idRange": "M03-031~M03-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M03-B03",
-      "module": "M03",
-      "targetCount": 30,
-      "idRange": "M03-061~M03-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M03-B04",
-      "module": "M03",
-      "targetCount": 30,
-      "idRange": "M03-091~M03-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M03-B05",
-      "module": "M03",
-      "targetCount": 30,
-      "idRange": "M03-121~M03-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M02-B01",
-      "module": "M02",
-      "targetCount": 30,
-      "idRange": "M02-001~M02-030",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M02-B02",
-      "module": "M02",
-      "targetCount": 30,
-      "idRange": "M02-031~M02-060",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M02-B03",
-      "module": "M02",
-      "targetCount": 30,
-      "idRange": "M02-061~M02-090",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M02-B04",
-      "module": "M02",
-      "targetCount": 30,
-      "idRange": "M02-091~M02-120",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    },
-    {
-      "batchId": "M02-B05",
-      "module": "M02",
-      "targetCount": 30,
-      "idRange": "M02-121~M02-150",
-      "status": "pending",
-      "auditPassed": false,
-      "updatedAt": "2026-12-18T13:16:13.715Z"
-    }
-  ]
-}
-=======
-  "schemaVersion": "116.2026.12.30-v1",
-  "updatedAt": "2026-12-30T00:08:00+08:00",
+  "schemaVersion": "116.2026.12.30-v3",
+  "updatedAt": "2026-12-30T12:45:00+08:00",
   "standard": "116 年 iPAS 淨零碳規劃管理師（中級）官方新考綱",
   "csvColumns": 20,
   "headers20": [
@@ -660,18 +112,116 @@
       "frontendEnabled": true
     },
     {
+      "batchId": "ipas116_b02",
+      "title": "116 年新考綱第二批強化題庫（ISO 14064-1・ISO 14067・CBAM／台灣碳費・ISO 50001 深度減碳）",
+      "file": "data/exports/ipas_116_new_syllabus_b02.csv",
+      "format": "20col-rfc4180-utf8-bom",
+      "idRange": "IPAS116-041..IPAS116-080",
+      "questionCount": 40,
+      "breakdown": {
+        "L21": 14,
+        "L22": 26,
+        "calc": 12,
+        "law": 14,
+        "multi": 8,
+        "scenario": 6
+      },
+      "subItemCounts": {
+        "L21101": 2,
+        "L21102": 2,
+        "L21103": 2,
+        "L21104": 2,
+        "L21201": 1,
+        "L21202": 1,
+        "L21203": 1,
+        "L21301": 1,
+        "L21302": 1,
+        "L21303": 1,
+        "L22101": 3,
+        "L22102": 3,
+        "L22103": 2,
+        "L22104": 2,
+        "L22201": 3,
+        "L22202": 3,
+        "L22203": 2,
+        "L22301": 3,
+        "L22302": 3,
+        "L22303": 2
+      },
+      "sha256": "e1e2bb8a0219b69ad5071ece2e31393b86feb141448aed2e02b3be8a7a5708bf",
+      "status": "active",
+      "gasSheetTarget": "Questions",
+      "frontendEnabled": true
+    },
+    {
       "batchId": "ipmvp_core_b02",
-      "title": "IPMVP 量測與驗證核心題庫（含新增 20 題 IPMVP-695 至 IPMVP-714，共 714 題）",
+      "title": "IPMVP 量測與驗證＋116 強化合流總題庫（共 754 題，含 IPMVP-001 至 714 與 IPAS116-041 至 080）",
       "file": "ipmvp/ipmvp_bank_20col.csv",
       "jsonMirror": "ipmvp/data/ipmvp_questions.json",
       "bundleMirror": "ipmvp/data/ipmvp_bundle.js",
       "format": "20col-rfc4180-utf8-bom",
-      "questionCount": 714,
-      "addedInBatch": 20,
+      "questionCount": 754,
+      "addedInBatch": 40,
+      "status": "active",
+      "gasSheetTarget": "IPMVP題庫",
+      "frontendEnabled": true
+    },
+    {
+      "batchId": "ipas116_b03",
+      "title": "116 年新考綱第三批全 20 細目實戰題庫（計算・法規・複選・製程情境）",
+      "file": "data/exports/ipas_116_new_syllabus_b03.csv",
+      "format": "20col-rfc4180-utf8-bom",
+      "idRange": "IPAS116-081..IPAS116-120",
+      "questionCount": 40,
+      "breakdown": {
+        "L21": 20,
+        "L22": 20,
+        "calc": 13,
+        "law": 15,
+        "multi": 7,
+        "scenario": 5
+      },
+      "subItemCounts": {
+        "L21101": 2,
+        "L21102": 2,
+        "L21103": 2,
+        "L21104": 2,
+        "L21201": 2,
+        "L21202": 2,
+        "L21203": 2,
+        "L21301": 2,
+        "L21302": 2,
+        "L21303": 2,
+        "L22101": 2,
+        "L22102": 2,
+        "L22103": 2,
+        "L22104": 2,
+        "L22201": 2,
+        "L22202": 2,
+        "L22203": 2,
+        "L22301": 2,
+        "L22302": 2,
+        "L22303": 2
+      },
+      "sha256": "593536b4b6232deaa9d25db598f254dc9601c2b203732c0c8094062e2859ce98",
+      "status": "active",
+      "gasSheetTarget": "Questions",
+      "frontendEnabled": true
+    },
+    {
+      "batchId": "ipmvp_core_b03",
+      "title": "IPMVP 量測與驗證＋116 第三批合流總題庫（共 814 題，含 IPMVP-001 至 734 與 IPAS116-041 至 120）",
+      "file": "ipmvp/ipmvp_bank_20col.csv",
+      "jsonMirror": "ipmvp/data/ipmvp_questions.json",
+      "bundleMirror": "ipmvp/data/ipmvp_bundle.js",
+      "format": "20col-rfc4180-utf8-bom",
+      "questionCount": 814,
+      "addedInBatch": 60,
       "status": "active",
       "gasSheetTarget": "IPMVP題庫",
       "frontendEnabled": true
     }
-  ]
+  ],
+  "cacheVersion": "20261230.3",
+  "totalActiveQuestions": 814
 }
->>>>>>> 79823a16d8d3ff7aa40756b54ac0fcda2d469828
