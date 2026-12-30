@@ -13,3 +13,9 @@
 - [x] **38.1 題庫擴充至 814 題**：同步 `data/exports/ipas_116_new_syllabus_b03.csv`（40 題）與 20 題高階 IPMVP 題目，更新 `BATCH_SCHEDULE.json`（`cacheVersion: "20261230.3"`）、`ipmvp/ipmvp_bank_20col.csv`、`ipmvp_questions.json`、`ipmvp_mindmap_tree.json` 與 `ipmvp_bundle.js`。
 - [x] **38.2 徹底修復 16 檔 Git 衝突標記**：清除 `BATCH_SCHEDULE.json`、`ipmvp/data/*.json|js` 及 10 份 `ipmvp/*.html` 殘留之 `<<<<<<< HEAD` 衝突標記，並保留 Phase 37 修復樣式。
 - [x] **38.3 全站 12 頁標籤與快取版本齊平**：統一更新為 `814 題` 與 `?v=20261230.3`，通過連結、語法與 JS bundle 載入驗證。
+
+## Phase 40：全站終極除錯、主題對應、極速切換與滿版排版優化（2026-12-30）
+- [x] **40.1 徹底除錯與文本淨化**：確認全站 0 處 Git 衝突標記、HTML/JS/JSON 0 BOM、移除 `ipmvp/index.html` 可見區殘留 `window.IPMVP_CACHE.ALL` 變數文字與 `#warmup-mount`/`#metaphors-mount` 重複 `style` 屬性。
+- [x] **40.2 跨頁參數與主題同步修復**：修復 `ipmvp/index.html` 舊版 `?quiz_kw=` 與 `?lab=` 失效路由，改以 `selectSubTopic` 與 `IPMVP_CACHE` 即時篩選連動；修正 `.tree-l2-btn[data-sub="L4_Weakness"] .tree-l2-tag` 選擇器。
+- [x] **40.3 滿版對稱與高可讀性優化**：新增 `.grid-sym-2` 與 `.grid-sym-auto` 自適應對稱網格消除暖身艙與四大實務案例半邊空白，核心說明與條列提升至 `font-weight: 600`，`.step-dot` 維持 `min-width: 2rem; white-space: nowrap`。
+
