@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IPMVP 九大課程・九大實驗室・754題旗艦實戰平台</title>
+<title>IPMVP 九大課程・九大實驗室・754題旗艦實戰平台</title>
   <style>
     :root {
       --green-dark: #14532D;
@@ -290,9 +290,9 @@
       color: #FFFFFF;
     }
 
-    /* ============================================================
+    /* ====
        三段式標準資訊圖表（Infographic Visual Spec V2）
-       ============================================================ */
+       ==== */
     .infographic-board {
       background: #FFFFFF;
       border: 2px solid #CBD5E1;
@@ -571,9 +571,9 @@
       color: #78350F;
     }
 
-    /* ============================================================
+    /* ====
        互動數學公式實驗室
-       ============================================================ */
+       ==== */
     .lab-card {
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -702,9 +702,9 @@
       flex-wrap: wrap;
     }
 
-    /* ============================================================
+    /* ====
        140 題雙模式測驗與弱點診斷
-       ============================================================ */
+       ==== */
     .quiz-controls {
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -2206,7 +2206,7 @@ cursor: pointer;
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-          <span class="red-pill">九大課程地圖・九大實驗室・754 題實戰</span>
+<span class="red-pill">九大課程地圖・九大實驗室・754 題實戰</span>
         </h1>
         <div class="header-stats"></div>
       </div>
@@ -2214,8 +2214,7 @@ cursor: pointer;
         <div class="tree-l1-row" id="tree-l1-row" role="tablist" aria-label="第一階四大主幹">
           <button type="button" class="tree-l1-btn active" id="btn-trunk_1" data-trunk="trunk_1" onclick="selectTrunk('trunk_1')">
             <span>📘 主幹一：核心理論圖解</span>
-            
-          </button>
+</button>
           <button type="button" class="tree-l1-btn" id="btn-trunk_2" data-trunk="trunk_2" onclick="selectTrunk('trunk_2')">
             <span>⚙️ 主幹二：工程實務衝刺</span>
             
@@ -2226,7 +2225,6 @@ cursor: pointer;
           </button>
           <button type="button" class="tree-l1-btn" id="btn-trunk_4" data-trunk="trunk_4" onclick="selectTrunk('trunk_4')">
             <span>🎯 主幹四：題庫弱點診斷</span>
-            
           </button>
         </div>
         <div class="tree-l2-panel" aria-label="第二階子題導覽區">
@@ -2239,8 +2237,8 @@ cursor: pointer;
 
   <main class="main-container">
     <div id="active-viewport">
-      
-    <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
+
+    <!-- ====== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ====== -->
     <section id="tab-infographics" class="tab-panel active">
       <!-- 核心概念與考點拆解：四大核心模組（六大原則・雙重調整・選項決策樹・統計門檻） -->
       <article class="infographic-board" style="--header-accent:#0F172A; border-color:#1D4ED8;">
@@ -2508,7 +2506,7 @@ cursor: pointer;
           <div style="background:#0F172A; color:#FFFFFF; border-radius:14px; padding:18px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
               <strong style="font-size:1.05rem; color:#FDE047;">工程與財務雙視角即時轉換器（剝離天氣與產量干擾）</strong>
-              <span class="tag-green">即時連動計算</span>
+              <span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">即時連動計算</span>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:14px;">
               <div><label style="font-size:0.78rem; color:#CBD5E1; display:block;">去年基準用電（度）</label><input type="number" id="ef-base" value="1000000" min="0" style="width:100%; padding:6px; border-radius:6px; border:none; font-weight:700;" data-lab="ef"></div>
@@ -2573,10 +2571,10 @@ cursor: pointer;
               </tr>
             </thead>
             <tbody>
-              <tr><td data-label="動力系統"><strong>空調系統（HVAC）</strong></td><td data-label="節能方法">磁浮變頻主機、水力平衡（TAB）、冷卻水降溫、冰水出水重設、RCx 孤島解耦</td><td data-label="關鍵參數">整廠總電功率（主機加雙泵加水塔）、冰水流量、進出水溫差、外氣濕球溫度</td><td data-label="建議選項"><span class="tag-green">Option B（黃金標準）</span> 或全棟並行採 <span class="tag-blue">Option C</span></td></tr>
-              <tr><td data-label="動力系統"><strong>空壓系統（Air）</strong></td><td data-label="節能方法">超音波管路抓漏、調降吐氣壓力、高低壓分離、永磁變頻群控、油冷廢熱回收</td><td data-label="關鍵參數">空壓機電功率、有效排氣量（CMM）、系統吐氣壓力、加卸載運轉時數</td><td data-label="建議選項"><span class="tag-green">Option B（全參數連續量測）</span> 依用氣量調整</td></tr>
-              <tr><td data-label="動力系統"><strong>泵浦系統（Pump）</strong></td><td data-label="節能方法">加裝變頻器取代閥門節流、葉輪切削修整、高效率馬達降容、管路減阻優化</td><td data-label="關鍵參數">變頻器輸入側電功率、循環水流量、泵浦前後揚程壓差、運轉頻率</td><td data-label="建議選項"><span class="tag-green">Option B（變載系統）</span>；恆定流量改馬達可採 <span class="tag-blue">Option A</span></td></tr>
-              <tr><td data-label="動力系統"><strong>電力與照明系統</strong></td><td data-label="節能方法">APFC 功因補償、非晶質變壓器、需量自動卸載、LED 照明加晝光與感應調光</td><td data-label="關鍵參數">三相真有效值實功／虛功／諧波、15 分鐘最高需量、照明功率與作業面照度（Lux）</td><td data-label="建議選項"><span class="tag-blue">Option A（照明抽樣必測照度）</span>；需量與全廠採 <span class="tag-green">Option C</span></td></tr>
+              <tr><td data-label="動力系統"><strong>空調系統（HVAC）</strong></td><td data-label="節能方法">磁浮變頻主機、水力平衡（TAB）、冷卻水降溫、冰水出水重設、RCx 孤島解耦</td><td data-label="關鍵參數">整廠總電功率（主機加雙泵加水塔）、冰水流量、進出水溫差、外氣濕球溫度</td><td data-label="建議選項"><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option B（黃金標準）</span> 或全棟並行採 <span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">Option C</span></td></tr>
+              <tr><td data-label="動力系統"><strong>空壓系統（Air）</strong></td><td data-label="節能方法">超音波管路抓漏、調降吐氣壓力、高低壓分離、永磁變頻群控、油冷廢熱回收</td><td data-label="關鍵參數">空壓機電功率、有效排氣量（CMM）、系統吐氣壓力、加卸載運轉時數</td><td data-label="建議選項"><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option B（全參數連續量測）</span> 依用氣量調整</td></tr>
+              <tr><td data-label="動力系統"><strong>泵浦系統（Pump）</strong></td><td data-label="節能方法">加裝變頻器取代閥門節流、葉輪切削修整、高效率馬達降容、管路減阻優化</td><td data-label="關鍵參數">變頻器輸入側電功率、循環水流量、泵浦前後揚程壓差、運轉頻率</td><td data-label="建議選項"><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option B（變載系統）</span>；恆定流量改馬達可採 <span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">Option A</span></td></tr>
+              <tr><td data-label="動力系統"><strong>電力與照明系統</strong></td><td data-label="節能方法">APFC 功因補償、非晶質變壓器、需量自動卸載、LED 照明加晝光與感應調光</td><td data-label="關鍵參數">三相真有效值實功／虛功／諧波、15 分鐘最高需量、照明功率與作業面照度（Lux）</td><td data-label="建議選項"><span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">Option A（照明抽樣必測照度）</span>；需量與全廠採 <span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option C</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -2589,14 +2587,14 @@ cursor: pointer;
       <div id="infographics-mount"></div>
     </section>
 
-    <!-- ==================== 分頁 2：大學生學科基礎暖身艙 ==================== -->
+    <!-- ====== 分頁 2：大學生學科基礎暖身艙 ====== -->
     <section id="tab-warmup" class="tab-panel">
       <div class="section-intro">
         <h2>大學生學科基礎暖身艙與五大生活化比喻</h2>
         <p>零基礎也能快速建立節能驗證直覺！所有公式皆以清晰中文運算詞彙撰寫，點擊「語音朗讀」即可直接透過瀏覽器聆聽學習。</p>
       </div>
       <h3 style="margin: 0 0 12px; color: var(--blue-dark);">一、四大學科暖身核心概念</h3>
-      <div id="warmup-mount" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;" style="margin-bottom: 28px;"></div>
+<div id="warmup-mount" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;" style="margin-bottom: 28px;"></div>
 
       <h3 style="margin: 0 0 12px; color: var(--green-dark);">二、五大生活化比喻記憶錨點</h3>
       <div id="metaphors-mount" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;" style="margin-bottom: 28px;"></div>
@@ -2632,17 +2630,17 @@ cursor: pointer;
       </div>
 
       <h3 style="margin: 0 0 12px; color: var(--green-dark);">四、四大實務應用案例與考前秒殺口訣</h3>
-      <div class="grid-2"> style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;"
+<div class="grid-2"> style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;"
         <article class="card">
-          <div class="card-header-flex"><div><span class="tag-green">Option A 實務</span><h4 style="margin:6px 0 0;">商業照明汰換與照度服務品質檢核</h4></div></div>
+          <div class="card-header-flex"><div><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option A 實務</span><h4 style="margin:6px 0 0;">商業照明汰換與照度服務品質檢核</h4></div></div>
           <p style="margin:0; color:var(--slate-700);">除抽樣實測照明迴路功率、確認點燈時數與晝光調光外，必須於改裝前後現場實測作業面照度（勒克斯），確保空間服務品質不縮水，杜絕拔燈管假節能。</p>
         </article>
         <article class="card">
-          <div class="card-header-flex"><div><span class="tag-blue">Option B 實務</span><h4 style="margin:6px 0 0;">工業空壓系統四大全參數量測</h4></div></div>
+          <div class="card-header-flex"><div><span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">Option B 實務</span><h4 style="margin:6px 0 0;">工業空壓系統四大全參數量測</h4></div></div>
           <p style="margin:0; color:var(--slate-700);">同步實測空壓機輸入電功率、實際排氣量（產氣量）、運轉壓力與運轉時數，於基準期與報告期雙期蒐集，並依壓縮空氣需求量變化調整基準線。</p>
         </article>
         <article class="card">
-          <div class="card-header-flex"><div><span class="tag-green">Option C 實務</span><h4 style="margin:6px 0 0;">商辦全棟綜合改造（空調＋照明＋電力）</h4></div></div>
+          <div class="card-header-flex"><div><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option C 實務</span><h4 style="margin:6px 0 0;">商辦全棟綜合改造（空調＋照明＋電力）</h4></div></div>
           <p style="margin:0; color:var(--slate-700);">以整棟總表建立能耗對外氣溫度與人員進駐率之迴歸模型，自動捕捉多項改造間之交互作用，並檢核報告期自變數須落於基準期最低值百分之九十至最高值百分之一百一十內。</p>
         </article>
         <article class="card">
@@ -2652,7 +2650,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ==================== 分頁 3：互動數學公式實驗室 ==================== -->
+    <!-- ====== 分頁 3：互動數學公式實驗室 ====== -->
     <section id="tab-lab" class="tab-panel">
       <div class="section-intro">
         <h2>九大互動式數學公式、空壓泵浦、財務 NPV 與 CUSUM 實驗室</h2>
@@ -2984,7 +2982,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ==================== 分頁 4：專有名詞深度百科（Glossary & Concept Lab） ==================== -->
+    <!-- ====== 分頁 4：專有名詞深度百科（Glossary & Concept Lab） ====== -->
     <section id="tab-glossary" class="tab-panel">
       <div class="section-intro">
         <h2>IPMVP ＆ 能源管理全領域專有名詞深度百科（70 大核心詞條・雙向串聯題庫與實驗室）</h2>
@@ -3010,9 +3008,9 @@ cursor: pointer;
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-    <!-- ==================== 分頁 5：754 題雙模式測驗與弱點診斷 ==================== -->
+<!--
     
-    <!-- ==================== 分頁 L2_Sys：五大公用系統與冰水重設陷阱 互動 SVG 圖解 ==================== -->
+    <!-- ====== 分頁 L2_Sys：五大公用系統與冰水重設陷阱 互動 SVG 圖解 ====== -->
     <section id="tab-sys" class="tab-panel">
       <div class="section-intro">
         <h2>⚙️ L2_Sys｜五大公用系統與冰水重設陷阱 互動 SVG 架構圖</h2>
@@ -3063,13 +3061,13 @@ cursor: pointer;
 
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-        <h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 754 題統一計數）</h2>
+<h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 754 題統一計數）</h2>
         <p>已全面整合單一題庫來源（<code>window.IPMVP_CACHE.ALL</code>），消除舊版重複控制列與數字不同步問題。請選擇下方任一模擬考模式立即應試。</p>
       </div>
       <div class="mock-mode-grid">
         <div class="mock-mode-card">
           <h3>🏆 50 題全真考前衝刺（100 分制）</h3>
-          <p>從全庫 754 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
+<p>從全庫 754 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
           <div style="margin-top:auto; padding-top:8px;">
             <button type="button" class="sub-cta-btn" data-act="start-mock-50">🚀 開始 50 題全真衝刺模考</button>
           </div>
@@ -3109,7 +3107,7 @@ cursor: pointer;
 
     
     
-    <!-- ==================== 分頁 L2_Sprint：30 天衝刺與平板一頁總複習 ==================== -->
+    <!-- ====== 分頁 L2_Sprint：30 天衝刺與平板一頁總複習 ====== -->
     <section id="tab-sprint" class="tab-panel">
       <div class="section-intro">
         <h2>🚀 L2_Sprint｜2.3 30 天衝刺計畫與平板一頁總複習</h2>
@@ -3152,7 +3150,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ==================== 分頁 L3_Base：基準線檢定計算機（ASHRAE 14 統計驗證） ==================== -->
+    <!-- ====== 分頁 L3_Base：基準線檢定計算機（ASHRAE 14 統計驗證） ====== -->
     <section id="tab-base" class="tab-panel">
       <div class="section-intro">
         <h2>📐 L3_Base｜3.2 基準線檢定計算機（ASHRAE 14 統計驗證）</h2>
@@ -3201,7 +3199,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ==================== 分頁 L4_Weakness：錯題弱點診斷雷達圖 ==================== -->
+    <!-- ====== 分頁 L4_Weakness：錯題弱點診斷雷達圖 ====== -->
     <section id="tab-weakness" class="tab-panel">
       <div class="section-intro">
         <h2>📊 L4_Weakness｜4.3 錯題弱點診斷雷達圖（七大三階節點即時追蹤）</h2>
@@ -3219,7 +3217,7 @@ cursor: pointer;
       </div>
     </section>
 
-            
+
       <div id="node-cta-bottom" class="sub-cta-strip bottom" style="display:none;"></div>
     </div>
 
@@ -3240,12 +3238,12 @@ cursor: pointer;
   </aside>
 
   <!-- 載入離線／線上雙軌安全資料包（已完全剝離後端稽核欄位） -->
-  <script src="data/ipmvp_bundle.js?v=20261230.2"></script>
+<script src="data/ipmvp_bundle.js?v=20261230.2"></script>
   <script>
   (function () {
     'use strict';
 
-    // ==================== 1. 安全資料載入與防崩潰保護 ====================
+    // ====== 1. 安全資料載入與防崩潰保護 ======
     var KNOWLEDGE = (window.IPMVP_KNOWLEDGE && typeof window.IPMVP_KNOWLEDGE === 'object') ? window.IPMVP_KNOWLEDGE : { metaphors: [], warmup_cards: [], infographics: [] };
     var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : (Array.isArray(window.IPMVP_QUESTIONS_DATA) ? window.IPMVP_QUESTIONS_DATA : []);
     var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
@@ -3271,7 +3269,7 @@ cursor: pointer;
         .catch(function () { /* 靜默降級 */ });
     }
 
-    // ==================== 2. 瀏覽器中文語音朗讀 (TTS) ====================
+    // ====== 2. 瀏覽器中文語音朗讀 (TTS) ======
     function speakZh(text) {
       if (!('speechSynthesis' in window)) {
         alert('您的瀏覽器目前不支援語音朗讀功能。');
@@ -3285,7 +3283,7 @@ cursor: pointer;
       window.speechSynthesis.speak(u);
     }
 
-    // ==================== 3. 主題扁平化 SVG 向量插畫工廠 ====================
+    // ====== 3. 主題扁平化 SVG 向量插畫工廠 ======
     function getTopicSvg(type) {
       if (type === 'hvac') {
         return '<svg viewBox="0 0 150 110" aria-hidden="true" style="width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto;">' +
@@ -3325,7 +3323,7 @@ cursor: pointer;
         '</svg>';
     }
 
-    // ==================== 4. 渲染四大主題三段式標準資訊圖表 ====================
+    // ====== 4. 渲染四大主題三段式標準資訊圖表 ======
     function renderInfographics() {
       var mount = document.getElementById('infographics-mount');
       if (!mount) return;
@@ -3392,7 +3390,7 @@ cursor: pointer;
       mount.innerHTML = html;
     }
 
-    // ==================== 5. 渲染暖身艙與五大生活化比喻 ====================
+    // ====== 5. 渲染暖身艙與五大生活化比喻 ======
     function renderWarmup() {
       var wMount = document.getElementById('warmup-mount');
       var mMount = document.getElementById('metaphors-mount');
@@ -3400,7 +3398,7 @@ cursor: pointer;
         wMount.innerHTML = (KNOWLEDGE.warmup_cards || []).map(function (c, idx) {
           return '<article class="card">' +
             '<div class="card-header-flex">' +
-              '<div><span class="tag-blue">' + escHtml(c.badge) + '</span><h4 style="margin:6px 0 0; font-size:1.1rem;">' + escHtml(c.title) + '</h4></div>' +
+              '<div><span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(c.badge) + '</span><h4 style="margin:6px 0 0; font-size:1.1rem;">' + escHtml(c.title) + '</h4></div>' +
               '<button class="tts-btn" data-action="speak-warmup" data-idx="' + idx + '">朗讀</button>' +
             '</div>' +
             '<p style="margin:0; color:var(--slate-700);">' + escHtml(c.body) + '</p>' +
@@ -3412,7 +3410,7 @@ cursor: pointer;
         mMount.innerHTML = (KNOWLEDGE.metaphors || []).map(function (m, idx) {
           return '<article class="card">' +
             '<div class="card-header-flex">' +
-              '<div><span class="tag-green">' + escHtml(m.tag) + '</span> <span class="tag-blue">' + escHtml(m.domain) + '</span>' +
+              '<div><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(m.tag) + '</span> <span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(m.domain) + '</span>' +
               '<h4 style="margin:6px 0 0; font-size:1.1rem;">' + escHtml(m.title) + '</h4></div>' +
               '<button class="tts-btn" data-action="speak-metaphor" data-idx="' + idx + '">朗讀</button>' +
             '</div>' +
@@ -3425,7 +3423,7 @@ cursor: pointer;
       }
     }
 
-    // ==================== 6. 六大互動公式實驗室（含防呆機制） ====================
+    // ====== 6. 六大互動公式實驗室（含防呆機制） ======
     function clamp(val, min, max, fallback) {
       var n = Number(val);
       if (!isFinite(n)) return fallback;
@@ -3736,7 +3734,7 @@ cursor: pointer;
         '中文推演：綜合剩餘耗電比 等於 括號 1 減 百分之 ' + leakPct + ' 括號 乘以 括號 1 減 百分之 ' + (barDrop * 7).toFixed(1) + ' 括號 等於 百分之 ' + (remRatio * 100).toFixed(1) + '；年節電 ' + Math.round(savKwh).toLocaleString() + ' 度。';
     }
 
-    // ==================== 7. 140 題雙模式測驗與 SVG 弱點雷達圖 ====================
+    // ====== 7. 140 題雙模式測驗與 SVG 弱點雷達圖 ======
     var quizState = {
       active: false,
       mode: 'practice',
@@ -3805,8 +3803,8 @@ cursor: pointer;
           '<div>' +
             '<div class="card-header-flex">' +
               '<div>' +
-                (g.id ? '<span class="tag-green" style="background:#E2E8F0; color:#0F172A;">' + escHtml(g.id) + '</span> ' : '') +
-                '<span class="tag-blue">' + escHtml(g.category) + '</span> ' +
+                (g.id ? '<span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;" style="background:#E2E8F0; color:#0F172A;">' + escHtml(g.id) + '</span> ' : '') +
+                '<span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(g.category) + '</span> ' +
                 '<span class="star-badge">' + starsTxt + '</span>' +
                 '<h3 style="margin:8px 0 2px; font-size:1.15rem; color:var(--slate-900);">' + escHtml(g.term_zh) + '</h3>' +
                 '<div style="font-size:0.84rem; color:var(--slate-500); font-weight:700;">' + escHtml(g.term_en) + '</div>' +
@@ -3833,7 +3831,7 @@ cursor: pointer;
       if (!chip) return;
       if (activeQuizKeyword) {
         chip.style.display = 'inline-block';
-        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 754 題）';
+chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 754 題）';
       } else {
         chip.style.display = 'none';
       }
@@ -3941,8 +3939,8 @@ cursor: pointer;
       document.getElementById('drawer-title').textContent = g.id + '｜' + g.term_zh;
       document.getElementById('drawer-body').innerHTML =
         '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">' +
-          '<span class="tag-blue">' + escHtml(g.category) + '</span>' +
-          (g.subcategory ? '<span class="tag-green">' + escHtml(g.subcategory) + '</span>' : '') +
+          '<span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(g.category) + '</span>' +
+          (g.subcategory ? '<span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(g.subcategory) + '</span>' : '') +
           '<span class="star-badge">' + starsTxt + '</span>' +
         '</div>' +
         '<div style="font-size:0.88rem; color:var(--slate-500); font-weight:700; margin-bottom:12px;">' + escHtml(g.term_en) + '</div>' +
@@ -4015,7 +4013,7 @@ cursor: pointer;
             '<button class="tts-btn" data-action="speak-exp">語音朗讀詳解</button>' +
           '</div>' +
           '<div>' + formatOneByOne(q.explanation) + '</div>' +
-          (q.note ? '<div style="margin-top:8px;"><span class="tag-green">' + escHtml(q.note) + '</span></div>' : '') +
+          (q.note ? '<div style="margin-top:8px;"><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(q.note) + '</span></div>' : '') +
         '</div>';
       }
 
@@ -4023,13 +4021,13 @@ cursor: pointer;
       stage.innerHTML = '<div class="quiz-card">' +
         '<div class="quiz-meta-bar">' +
           '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">' +
-            '<span class="tag-blue">' + escHtml(q.id) + '</span>' +
-            '<span class="tag-green">' + escHtml(q.unit) + '</span>' +
+            '<span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(q.id) + '</span>' +
+            '<span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(q.unit) + '</span>' +
             '<span class="red-pill">' + escHtml(q.qtype) + '</span>' +
-            '<span class="tag-blue">難度：' + escHtml(q.difficulty) + '</span>' +
+            '<span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">難度：' + escHtml(q.difficulty) + '</span>' +
           '</div>' +
           '<div style="display:flex; gap:10px; align-items:center;">' +
-            (quizState.mode === 'exam' ? '<span class="tag-green" id="quiz-timer">計時 00:00</span>' : '') +
+            (quizState.mode === 'exam' ? '<span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;" id="quiz-timer">計時 00:00</span>' : '') +
             '<strong>第 ' + (quizState.idx + 1) + ' / ' + quizState.list.length + ' 題（已作答 ' + answeredCount + ' 題）</strong>' +
             '<button class="tts-btn" data-action="speak-q">朗讀題目</button>' +
           '</div>' +
@@ -4106,7 +4104,7 @@ cursor: pointer;
 
         reviewHtml += '<div class="card" style="margin-bottom:14px; border-left:5px solid ' + (ok ? '#16A34A' : '#DC2626') + ';">' +
           '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-bottom:8px;">' +
-            '<div><span class="tag-blue">' + escHtml(q.id) + '</span> <span class="tag-green">' + escHtml(q.unit) + '</span> <span class="red-pill">' + escHtml(q.qtype) + '</span></div>' +
+            '<div><span class="tag-blue" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(q.id) + '</span> <span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">' + escHtml(q.unit) + '</span> <span class="red-pill">' + escHtml(q.qtype) + '</span></div>' +
             '<strong style="color:' + (ok ? '#15803D' : '#DC2626') + ';">你的答案：' + escHtml(ua) + '｜正確答案：' + escHtml(q.answer) + '</strong>' +
           '</div>' +
           '<div style="font-weight:700; margin-bottom:8px;">' + escHtml(q.question) + '</div>' +
@@ -4194,7 +4192,7 @@ cursor: pointer;
         .replace(/'/g, '&#39;');
     }
 
-    // ==================== 8. 全域 data-* 事件委派（防崩潰鐵律） ====================
+    // ====== 8. 全域 data-* 事件委派（防崩潰鐵律） ======
     document.addEventListener('click', function (ev) {
       var btn = ev.target.closest('[data-action]');
       if (!btn) return;
@@ -4504,11 +4502,11 @@ cursor: pointer;
       else if (lab === 'ef') updateHeroEF();
     });
 
-    // ==================== 9. 系統啟動初始化 ====================
-    document.getElementById('header-q-count').textContent = '題庫共 ' + QUESTIONS.length + ' 題';
+    // ====== 9. 系統啟動初始化 ======
+    var el=document.getElementById('header-q-count'); if(el) el.textContent='';
 
-    // ==================== 三階樹狀心智圖導覽與數據鏈渲染 ====================
-// ==================== 嚴格三階樹狀互動導覽引擎（視圖隔離 View Isolation） ====================
+    // ====== 三階樹狀心智圖導覽與數據鏈渲染 ======
+// ====== 嚴格三階樹狀互動導覽引擎（視圖隔離 View Isolation） ======
     var TREE_CONFIG = {
       trunk_1: {
         id: 'trunk_1',
@@ -4562,8 +4560,1025 @@ cursor: pointer;
     }
 
     function updateTrunkBadges() {
-      
-      /* removed trunk badge updates */();
+    var qBadge = document.getElementById('header-q-count');
+    if (qBadge) qBadge.textContent = '題庫共 ' + (typeof QUESTIONS !== 'undefined' ? QUESTIONS.length : 0) + ' 題';
+    ['trunk_1', 'trunk_2', 'trunk_3', 'trunk_4'].forEach(function(k) {
+        var el = document.getElementById('cnt-' + k);
+        if (el) el.textContent = '';
+    });
+}
+
+    function renderSubCtaStrips(subObj) {
+    var topBar = document.getElementById("node-cta-top");
+    if (topBar) topBar.style.display = "none";
+    var botBar = document.getElementById("node-cta-bottom");
+    if (botBar) botBar.style.display = "none";
+}
+
+
+    function selectTrunk(trunkId) {
+      var tr = TREE_CONFIG[trunkId] || TREE_CONFIG.trunk_1;
+      ACTIVE_TRUNK_ID = tr.id;
+
+      // 1. 高亮第一階主幹按鈕
+      document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
+        var isAct = (btn.getAttribute('data-trunk') === tr.id);
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      // 2. 動態渲染第二階子題切換列
+      var l2Row = document.getElementById('tree-l2-row');
+      if (l2Row) {
+        l2Row.innerHTML = tr.subs.map(function (s) {
+          var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
+          return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
+            '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
+            '<span class="tree-l2-tag">' + tagTxt + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      // 3. 預設自動載入該主幹第一個子題
+      if (tr.subs && tr.subs.length > 0) {
+        selectSubTopic(tr.subs[0].id);
+      }
+    }
+
+    function selectSubTopic(subId) {
+      var foundTrunk = null;
+      var foundSub = null;
+      Object.keys(TREE_CONFIG).forEach(function (tk) {
+        TREE_CONFIG[tk].subs.forEach(function (s) {
+          if (s.id === subId) {
+            foundTrunk = TREE_CONFIG[tk];
+            foundSub = s;
+          }
+        });
+      });
+      if (!foundSub) return;
+
+      // 若跨主幹直接呼叫 selectSubTopic，先同步更新主幹與第二階列
+      if (ACTIVE_TRUNK_ID !== foundTrunk.id) {
+        ACTIVE_TRUNK_ID = foundTrunk.id;
+        document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-trunk') === foundTrunk.id);
+        });
+        var l2Row = document.getElementById('tree-l2-row');
+        if (l2Row) {
+          l2Row.innerHTML = foundTrunk.subs.map(function (s) {
+            var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
+            return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
+              '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
+              '<span class="tree-l2-tag">' + tagTxt + '</span>' +
+            '</button>';
+          }).join('');
+        }
+      }
+
+      ACTIVE_SUB_ID = foundSub.id;
+
+      // 更新第二階子題高亮
+      document.querySelectorAll('#tree-l2-row .tree-l2-btn').forEach(function (btn) {
+        var isAct = (btn.getAttribute('data-sub') === foundSub.id);
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      // 更新麵包屑路徑
+      var bc = document.getElementById('tree-breadcrumb');
+      if (bc) {
+        bc.textContent = '📍 首頁 > ' + foundTrunk.title + ' > ' + foundSub.label;
+      }
+
+      // 嚴格視圖隔離：徹底隱藏所有分頁，僅顯示當前單一子題視圖
+      var panels = document.querySelectorAll('#active-viewport > .tab-panel');
+      panels.forEach(function (p) { p.classList.remove('active'); });
+      var target = document.getElementById(foundSub.panel);
+      if (target) target.classList.add('active');
+
+      // 更新頂部與底部「演練本子題專屬考題」按鈕
+      renderSubCtaStrips(foundSub);
+
+      // 依子題初始化專屬互動組件（含單屏步驟分頁、70 詞條分頁與 714 題分科搜尋分頁）
+      if (foundSub.id === 'L1_Core') {
+        try { if (typeof renderStepper === 'function') renderStepper('core', false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L1_Term') {
+        try { if (typeof renderTermPaged === 'function') renderTermPaged(false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L2_Case') {
+        try { if (typeof renderStepper === 'function') renderStepper('cases', false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L2_Sys') {
+        try { renderSysDiagram('chiller'); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L3_Base') {
+        try { loadBasePreset('pass'); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L4_Practice' || foundSub.id === 'L4_Mock') {
+        var fMode = document.getElementById('f-mode');
+        var fCount = document.getElementById('f-count');
+        if (fMode) fMode.value = foundSub.quizMode || 'practice';
+        if (fCount && foundSub.quizMode === 'exam') fCount.value = '30';
+        try { if (typeof updatePoolInfo === 'function') updatePoolInfo();
+      if (typeof renderQuizPaged === 'function') { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); } } catch (e) { console.error(e); }
+        try { if (typeof renderQuizPaged === 'function') renderQuizPaged(false); } catch (e) { console.error(e); }
+      } else if (foundSub.id === 'L4_Weakness') {
+        try { renderWeaknessRadar(); } catch (e) { console.error(e); }
+      }
+    }
+
+    function jumpSubQuiz(subId) {
+      selectSubTopic('L4_Practice');
+      var fUnit = document.getElementById('f-unit');
+      var fQtype = document.getElementById('f-qtype');
+      if (fUnit) fUnit.value = subId || 'ALL';
+      if (fQtype) fQtype.value = 'ALL';
+      if (typeof activeQuizKeyword !== 'undefined') {
+        activeQuizKeyword = '';
+        if (typeof updateKwChip === 'function') updateKwChip();
+      }
+      if (typeof updatePoolInfo === 'function') updatePoolInfo();
+      var vp = document.getElementById('active-viewport');
+      if (vp && vp.scrollIntoView) vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // === L3_Base 基準線檢定計算機引擎 ===
+    function loadBasePreset(mode) {
+      var data = (mode === 'trap') ? [
+        { m: '1月', act: 120000, pred: 155000 }, { m: '2月', act: 118000, pred: 150000 },
+        { m: '3月', act: 135000, pred: 162000 }, { m: '4月', act: 168000, pred: 138000 },
+        { m: '5月', act: 195000, pred: 152000 }, { m: '6月', act: 225000, pred: 178000 },
+        { m: '7月', act: 240000, pred: 196000 }, { m: '8月', act: 235000, pred: 192000 },
+        { m: '9月', act: 185000, pred: 215000 }, { m: '10月', act: 150000, pred: 186000 },
+        { m: '11月', act: 128000, pred: 164000 }, { m: '12月', act: 115000, pred: 126000 }
+      ] : [
+        { m: '1月', act: 122000, pred: 124500 }, { m: '2月', act: 119000, pred: 117800 },
+        { m: '3月', act: 134000, pred: 136200 }, { m: '4月', act: 158000, pred: 154500 },
+        { m: '5月', act: 186000, pred: 189000 }, { m: '6月', act: 214000, pred: 210500 },
+        { m: '7月', act: 232000, pred: 235800 }, { m: '8月', act: 229000, pred: 225400 },
+        { m: '9月', act: 198000, pred: 201200 }, { m: '10月', act: 162000, pred: 159000 },
+        { m: '11月', act: 138000, pred: 140500 }, { m: '12月', act: 126000, pred: 123600 }
+      ];
+      var n = data.length;
+      var sumAct = 0, sumDiff = 0, sumSq = 0;
+      data.forEach(function (d) { sumAct += d.act; });
+      var meanAct = sumAct / n;
+      var ssTot = 0;
+      data.forEach(function (d) {
+        var diff = d.act - d.pred;
+        sumDiff += diff;
+        sumSq += diff * diff;
+        ssTot += (d.act - meanAct) * (d.act - meanAct);
+      });
+      var r2 = 1 - (sumSq / ssTot);
+      var rmse = Math.sqrt(sumSq / (n - 2));
+      var cv = (rmse / meanAct) * 100;
+      var nmbe = (sumDiff / ((n - 2) * meanAct)) * 100;
+
+      var elR2 = document.getElementById('base-r2');
+      var elCv = document.getElementById('base-cv');
+      var elNm = document.getElementById('base-nmbe');
+      if (elR2) elR2.textContent = r2.toFixed(3);
+      if (elCv) elCv.textContent = cv.toFixed(2) + '%';
+      if (elNm) elNm.textContent = (nmbe >= 0 ? '+' : '') + nmbe.toFixed(2) + '%';
+
+      var okR2 = r2 >= 0.75, okCv = cv <= 15, okNm = Math.abs(nmbe) <= 5;
+      var sR2 = document.getElementById('base-r2-st');
+      var sCv = document.getElementById('base-cv-st');
+      var sNm = document.getElementById('base-nmbe-st');
+      var vd = document.getElementById('base-verdict');
+      if (sR2) sR2.innerHTML = okR2 ? '<span class="status-pass">PASS 通過</span>' : '<span class="status-fail">FAIL 未達 0.75</span>';
+      if (sCv) sCv.innerHTML = okCv ? '<span class="status-pass">PASS 通過</span>' : '<span class="status-fail">FAIL 超過 15%</span>';
+      if (sNm) sNm.innerHTML = okNm ? '<span class="status-pass">PASS 通過</span>' : '<span class="status-fail">FAIL 超出 ±5%</span>';
+      if (vd) {
+        vd.innerHTML = (okR2 && okCv && okNm)
+          ? '<span class="status-pass">✅ 符合 ASHRAE 14 月度基準線標準</span>'
+          : '<span class="status-fail">🚨 不合格：正負殘差互相抵銷使 NMBE 偏低，但 CV(RMSE) 嚴重超標！</span>';
+      }
+      var tb = document.getElementById('base-data-tbody');
+      if (tb) {
+        tb.innerHTML = data.map(function (d) {
+          var diff = d.act - d.pred;
+          return '<tr><td><strong>' + d.m + '</strong></td><td>' + d.act.toLocaleString() + '</td><td>' + d.pred.toLocaleString() + '</td><td style="color:' + (Math.abs(diff) > 20000 ? '#DC2626' : '#0F172A') + '; font-weight:800;">' + (diff >= 0 ? '+' : '') + diff.toLocaleString() + '</td></tr>';
+        }).join('');
+      }
+    }
+
+    // === L4_Weakness 錯題弱點雷達圖引擎 ===
+    function renderWeaknessRadar() {
+      var nodes = [
+        { id: 'L1_Core', name: '核心圖解' },
+        { id: 'L1_Term', name: '專有名詞' },
+        { id: 'L2_Case', name: '實務案例' },
+        { id: 'L2_Sys', name: '公用系統' },
+        { id: 'L2_Sprint', name: '衝刺總覽' },
+        { id: 'L3_Math', name: '公式財務' },
+        { id: 'L3_Base', name: '基準檢定' }
+      ];
+      var cx = 150, cy = 140, maxR = 95;
+      var pts = [];
+      var labels = '';
+      var gridSvg = '';
+      [0.33, 0.66, 1.0].forEach(function (ratio) {
+        var rpts = nodes.map(function (_, idx) {
+          var ang = (Math.PI * 2 * idx / nodes.length) - Math.PI / 2;
+          return (cx + Math.cos(ang) * maxR * ratio).toFixed(1) + ',' + (cy + Math.sin(ang) * maxR * ratio).toFixed(1);
+        }).join(' ');
+        gridSvg += '<polygon points="' + rpts + '" fill="none" stroke="#334155" stroke-width="1.2"/>';
+      });
+      nodes.forEach(function (nd, idx) {
+        var cnt = countByNode(nd.id);
+        var ratio = Math.min(1, 0.35 + (cnt / 350) * 0.65);
+        var ang = (Math.PI * 2 * idx / nodes.length) - Math.PI / 2;
+        var px = cx + Math.cos(ang) * maxR * ratio;
+        var py = cy + Math.sin(ang) * maxR * ratio;
+        pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+        var lx = cx + Math.cos(ang) * (maxR + 24);
+        var ly = cy + Math.sin(ang) * (maxR + 20);
+        labels += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="800">' + nd.name + '</text>';
+      });
+      var svg = '<svg viewBox="0 0 300 280" aria-label="七大節點弱點雷達圖" style="width: 100%; max-width: 300px; height: auto; display: block; margin: 0 auto;">' +
+        gridSvg +
+        '<polygon points="' + pts.join(' ') + '" fill="rgba(56,189,248,0.32)" stroke="#38BDF8" stroke-width="2.5"/>' +
+        labels +
+      '</svg>';
+      var box = document.getElementById('weakness-radar-svg');
+      if (box) box.innerHTML = svg;
+
+      var list = document.getElementById('weakness-node-list');
+      if (list) {
+        list.innerHTML = nodes.map(function (nd) {
+          var cnt = countByNode(nd.id);
+          return '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:10px;">' +
+            '<div><strong>' + nd.id + '｜' + nd.name + '</strong><span style="margin-left:8px; color:#475569; font-size:0.84rem; font-weight:700;">共 ' + cnt + ' 題</span></div>' +
+            '<button type="button" class="sub-cta-btn" style="padding:6px 12px; font-size:0.82rem;" onclick="jumpSubQuiz(\'' + nd.id + '\')">補強本區</button>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    // 優先掛載於 window，確保任何時候點擊主幹與子題按鈕 100% 有效
+    window.selectTrunk = selectTrunk;
+    window.selectSubTopic = selectSubTopic;
+    window.jumpSubQuiz = jumpSubQuiz;
+    window.loadBasePreset = loadBasePreset;
+    window.renderWeaknessRadar = renderWeaknessRadar;
+    window.selectTreeTrunk = selectTrunk;
+    window.jumpNodeQuiz = jumpSubQuiz;
+
+    // === 五大公用系統互動 SVG 資料與繪圖引擎 ===
+    var SYS_SVG_DATA = {
+      chiller: {
+        title: '① 空調冰水主機系統（含冰水出水溫度重設陷阱）',
+        defaultPoint: 'trap_reset',
+        points: {
+          trap_reset: {
+            kind: 'trap',
+            title: '🚨 冰水出水溫度重設陷阱（Chilled Water Reset）',
+            acc: '配對溫度計 RTD／白金感溫棒（精度 ±0.05°C 至 ±0.1°C）＋ 全系統電表（±0.5%）＋ 室內溫濕度計（±2% RH）。',
+            opt: 'IPMVP Option B（全系統邊界連續量測：主機＋冰水泵＋冷卻水泵＋冷卻水塔總耗電 kW）。',
+            tip: '調高冰水出水溫度雖可提升主機 COP，但若溫差 ΔT 縮小會導致冰水泵流量暴增（三次方耗電）且盤管除濕能力下降；M&V 嚴禁只量主機單機，必須納入全系統總耗電與室內溫濕度邊界！'
+          },
+          s_chws: {
+            kind: 'sensor',
+            title: 'T_chws／T_chwr 冰水進出水溫度配對點',
+            acc: '配對校準 RTD（Matched Pair RTD），溫差誤差須小於 ±0.1°C，避免低溫差（ΔT 過小）引發 RSS 誤差放大。',
+            opt: 'Option B（計算冷凍能力 RT ＝ 流量 乘以 溫差 乘以 比熱 除以 3024）。',
+            tip: '溫差 ΔT 愈小，溫度計微小誤差被除數放大愈嚴重，低負載溫差小於 2°C 時須特別檢核誤差傳播。'
+          },
+          s_flow: {
+            kind: 'sensor',
+            title: 'F_chw 冰水總管超音波／電磁流量計',
+            acc: '電磁式 ±0.5% 讀值；外夾式超音波 ±1%～2%（須確保上游 10D、下游 5D 滿管直管段）。',
+            opt: 'Option B（變流量系統 VPF 必測連續流量，禁止用定速銘牌估算）。',
+            tip: '裝在彎頭或閥件旁會造成渦流失真；流量計與溫度計須同步取樣（建議 15 分鐘內）。'
+          },
+          s_kw: {
+            kind: 'sensor',
+            title: 'kW_ch＋kW_pump 主機與冰水泵真有效值電表',
+            acc: 'Class 0.5S 以上三相真有效值功率表（True RMS），含變頻器諧波量測能力。',
+            opt: 'Option B（全系統隔離邊界：主機＋冰水泵＋冷卻水泵＋冷卻水塔）。',
+            tip: '切忌只量電流乘以固定電壓與功因！變頻器低載時功率因數劇烈變化，必須直接量測實功 kW。'
+          },
+          s_ieq: {
+            kind: 'sensor',
+            title: 'RH／T 室內溫濕度邊界監控點（IEQ）',
+            acc: '數位溫濕度紀錄器（溫度 ±0.3°C、相對濕度 ±2% RH），佈設於代表性空調區域。',
+            opt: 'Option B／C 運轉驗證與服務品質檢核必備項目。',
+            tip: '冰水重設若造成室內過熱或悶濕（RH 飆高），屬於犧牲服務品質的假節能，不符 IPMVP 依從性。'
+          }
+        },
+        svg: '<svg viewBox="0 0 680 310" aria-label="空調冰水主機系統架構圖">' +
+          '<rect x="10" y="10" width="660" height="290" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+          '<text x="26" y="38" fill="#38BDF8" font-size="14" font-weight="900">① 空調冰水主機系統 M&amp;V 量測邊界（含冰水重設陷阱）</text>' +
+          '<rect x="40" y="75" width="145" height="90" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>' +
+          '<text x="112" y="114" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">冰水主機</text>' +
+          '<text x="112" y="136" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="700">Chiller (kW/RT)</text>' +
+          '<rect x="265" y="145" width="115" height="62" rx="10" fill="#065F46" stroke="#34D399" stroke-width="2"/>' +
+          '<text x="322" y="173" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">冰水泵浦</text>' +
+          '<text x="322" y="192" text-anchor="middle" fill="#A7F3D0" font-size="11" font-weight="700">VFD Pump</text>' +
+          '<rect x="475" y="75" width="165" height="105" rx="10" fill="#334155" stroke="#94A3B8" stroke-width="2"/>' +
+          '<text x="557" y="118" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">空調箱 AHU</text>' +
+          '<text x="557" y="140" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">室內冷房與除濕負載</text>' +
+          '<path d="M185 102 L475 102" stroke="#38BDF8" stroke-width="5" fill="none"/>' +
+          '<path d="M475 152 L380 152 M265 152 L185 152" stroke="#F59E0B" stroke-width="5" fill="none"/>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'chiller\',\'s_chws\')"><circle cx="245" cy="102" r="14" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="245" y="106" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">T出</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'chiller\',\'s_flow\')"><circle cx="385" cy="102" r="14" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="385" y="106" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">流量</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'chiller\',\'s_kw\')"><circle cx="112" cy="198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="112" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">kW</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'chiller\',\'s_ieq\')"><circle cx="557" cy="210" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="557" y="214" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">溫濕</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'chiller\',\'trap_reset\')"><rect x="200" y="232" width="280" height="46" rx="10" fill="#DC2626" stroke="#FCA5A5" stroke-width="2.5"/><text x="340" y="253" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">🚨 陷阱：冰水出水溫度重設（點我解鎖）</text><text x="340" y="269" text-anchor="middle" fill="#FEE2E2" font-size="10.5" font-weight="700">主機省電 vs. 水泵爆耗＋除濕不足</text></g>' +
+        '</svg>'
+      },
+      air: {
+        title: '② 空壓系統（洩漏率測試・變頻卸載曲線・壓力露點）',
+        defaultPoint: 'trap_leak',
+        points: {
+          trap_leak: {
+            kind: 'trap',
+            title: '🚨 洩漏率測試與變頻卸載曲線陷阱',
+            acc: '壓力量測精度 ±0.5% FS ＋ 三相真有效值電表（1 秒至 1 分鐘高頻取樣以捕捉加卸載循環）。',
+            opt: 'IPMVP Option B（空壓機總實功 kW ＋ 總管標準流量 Nm³/min，比能耗 kWh/Nm³）。',
+            tip: '定頻空壓機卸載空轉仍消耗滿載 20%～35% 電力；降壓 1 kg/cm² 約省電 6%～7%，但須先修復洩漏並於停機時以「壓力降法」實測洩漏率！'
+          },
+          s_comp: {
+            kind: 'sensor',
+            title: 'kW_comp 空壓機主機與乾燥機電表',
+            acc: '三相真有效值電力計（±0.5%），取樣間隔建議小於 1 分鐘以完整描繪加卸載曲線。',
+            opt: 'Option B（動態產氣負載必採連續全參數量測）。',
+            tip: '空壓機耗電須連同後冷卻器與冷凍／吸附式乾燥機一併納入量測邊界。'
+          },
+          s_airf: {
+            kind: 'sensor',
+            title: 'Flow 總管熱質式／渦流式空氣流量計',
+            acc: '精度 ±1.5%～±2% 讀值，輸出須換算為標準狀態體積流率（Nm³/min）。',
+            opt: 'Option B（用來建立用氣需求作為例行調整獨立變數）。',
+            tip: '產線用氣量隨訂單波動極大，沒量流量就無法建立基準線比能耗（kWh/Nm³）。'
+          },
+          s_dew: {
+            kind: 'sensor',
+            title: 'Dew 壓力露點計（Pressure Dew Point）',
+            acc: '露點感測器精度 ±2°C（量測範圍 -60°C 至 +20°C）。',
+            opt: 'Option B 品質邊界驗證（乾燥機節能必測）。',
+            tip: '降低乾燥機再生能耗時，必須確認壓力露點維持在製程容許標準內，避免管路積水腐蝕。'
+          }
+        },
+        svg: '<svg viewBox="0 0 680 310" aria-label="空壓系統架構圖">' +
+          '<rect x="10" y="10" width="660" height="290" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+          '<text x="26" y="38" fill="#38BDF8" font-size="14" font-weight="900">② 空壓系統 M&amp;V 量測點與洩漏／卸載曲線邊界</text>' +
+          '<rect x="35" y="88" width="135" height="80" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>' +
+          '<text x="102" y="124" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">變頻空壓機</text>' +
+          '<text x="102" y="144" text-anchor="middle" fill="#BAE6FD" font-size="11">VFD Compressor</text>' +
+          '<rect x="230" y="88" width="120" height="80" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="2"/>' +
+          '<text x="290" y="124" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">乾燥機</text>' +
+          '<text x="290" y="144" text-anchor="middle" fill="#CCFBF1" font-size="11">Air Dryer</text>' +
+          '<rect x="410" y="82" width="105" height="92" rx="18" fill="#334155" stroke="#94A3B8" stroke-width="2"/>' +
+          '<text x="462" y="126" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">儲氣桶</text>' +
+          '<text x="462" y="146" text-anchor="middle" fill="#E2E8F0" font-size="11">Receiver</text>' +
+          '<rect x="560" y="95" width="88" height="66" rx="10" fill="#475569" stroke="#CBD5E1" stroke-width="2"/>' +
+          '<text x="604" y="133" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">製程用氣</text>' +
+          '<path d="M170 128 L230 128 M350 128 L410 128 M515 128 L560 128" stroke="#38BDF8" stroke-width="5" fill="none"/>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'air\',\'s_comp\')"><circle cx="102" cy="198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="102" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">kW</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'air\',\'s_dew\')"><circle cx="380" cy="128" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="380" y="132" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">露點</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'air\',\'s_airf\')"><circle cx="538" cy="128" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="538" y="132" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">流量</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'air\',\'trap_leak\')"><rect x="195" y="232" width="295" height="46" rx="10" fill="#DC2626" stroke="#FCA5A5" stroke-width="2.5"/><text x="342" y="253" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">🚨 陷阱：洩漏率測試與變頻卸載曲線</text><text x="342" y="269" text-anchor="middle" fill="#FEE2E2" font-size="10.5" font-weight="700">假壓降＋空載耗電 20–35%（點我查看）</text></g>' +
+        '</svg>'
+      },
+      boiler: {
+        title: '③ 鍋爐與蒸氣系統（排煙溫度・過剩空氣率・冷凝水熱焓邊界）',
+        defaultPoint: 'trap_cond',
+        points: {
+          trap_cond: {
+            kind: 'trap',
+            title: '🚨 冷凝水回收熱焓計算邊界陷阱',
+            acc: '補給水／冷凝水溫度計（±0.5°C）＋ 燃料與蒸汽流量計（±1%～1.5%）＋ 壓力傳訊器。',
+            opt: 'IPMVP Option B（直接法量測燃料熱值與產汽熱焓，或間接法量測煙道熱損失）。',
+            tip: '計算鍋爐熱效率與蒸汽節能量時，必須把「冷凝水回收溫度提升帶來的進水熱焓增加」納入邊界，否則會錯估燃料節約量！'
+          },
+          s_flue: {
+            kind: 'sensor',
+            title: 'T_flue 煙道排氣溫度感測器',
+            acc: 'K-Type 熱電偶或 RTD（精度 ±1°C），裝設於省煤器前後以驗證廢熱回收效益。',
+            opt: 'Option B（排煙溫度每降低 20°C，鍋爐熱效率約提升 1%）。',
+            tip: '降排煙溫度不可低於煙氣酸露點溫度，以免硫酸凝結腐蝕煙道與省煤器。'
+          },
+          s_o2: {
+            kind: 'sensor',
+            title: 'O₂ 過剩空氣率煙氣分析儀',
+            acc: '氧化鋯（ZrO₂）線上含氧量分析儀，精度 ±0.1% O₂。',
+            opt: 'Option B（燃燒空燃比優化必測連續參數）。',
+            tip: '過剩空氣太高會帶走大量排煙熱損失，太低則產生 CO 不完全燃燒風險；天然氣鍋爐目標含氧量約 2%～3%。'
+          },
+          s_fuel: {
+            kind: 'sensor',
+            title: 'F_fuel／F_steam 燃料與蒸汽流量計',
+            acc: '燃料表 ±1.0%、渦流式蒸汽流量計（含溫壓補償）±1.5%。',
+            opt: 'Option B（產汽量作為基準線例行調整自變數）。',
+            tip: '蒸汽流量計務必加裝「溫度與壓力補償」，否則密度變動會導致產汽量嚴重失真。'
+          }
+        },
+        svg: '<svg viewBox="0 0 680 310" aria-label="鍋爐與蒸氣系統架構圖">' +
+          '<rect x="10" y="10" width="660" height="290" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+          '<text x="26" y="38" fill="#38BDF8" font-size="14" font-weight="900">③ 鍋爐與蒸氣系統 M&amp;V 能量平衡與熱焓邊界</text>' +
+          '<rect x="45" y="100" width="115" height="72" rx="10" fill="#B45309" stroke="#FCD34D" stroke-width="2"/>' +
+          '<text x="102" y="133" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">燃燒機</text>' +
+          '<text x="102" y="152" text-anchor="middle" fill="#FEF3C7" font-size="11">燃料＋空氣</text>' +
+          '<rect x="220" y="75" width="175" height="110" rx="12" fill="#7C2D12" stroke="#FB923C" stroke-width="2"/>' +
+          '<text x="307" y="126" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">蒸汽鍋爐本體</text>' +
+          '<text x="307" y="148" text-anchor="middle" fill="#FFEDD5" font-size="11">Boiler &amp; Economizer</text>' +
+          '<rect x="485" y="78" width="145" height="58" rx="10" fill="#334155" stroke="#94A3B8" stroke-width="2"/>' +
+          '<text x="557" y="112" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">製程蒸汽負載</text>' +
+          '<rect x="485" y="156" width="145" height="52" rx="10" fill="#065F46" stroke="#34D399" stroke-width="2"/>' +
+          '<text x="557" y="187" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="900">冷凝水回收桶</text>' +
+          '<path d="M160 136 L220 136 M395 107 L485 107 M485 182 L395 182 M307 75 L307 48" stroke="#38BDF8" stroke-width="4.5" fill="none"/>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'boiler\',\'s_fuel\')"><circle cx="190" cy="136" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="190" y="140" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">燃料</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'boiler\',\'s_flue\')"><circle cx="307" cy="58" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="307" y="62" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">排煙</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'boiler\',\'s_o2\')"><circle cx="362" cy="58" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="362" y="62" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">O₂</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'boiler\',\'trap_cond\')"><rect x="180" y="232" width="320" height="46" rx="10" fill="#DC2626" stroke="#FCA5A5" stroke-width="2.5"/><text x="340" y="253" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">🚨 陷阱：冷凝水回收熱焓計算邊界</text><text x="340" y="269" text-anchor="middle" fill="#FEE2E2" font-size="10.5" font-weight="700">進水熱焓與溫壓補償缺一不可（點我查看）</text></g>' +
+        '</svg>'
+      },
+      lighting: {
+        title: '④ 照明與動力系統（Option A 關鍵參數功率量測與運行時數約定）',
+        defaultPoint: 'trap_light',
+        points: {
+          trap_light: {
+            kind: 'trap',
+            title: '🚨 Option A 關鍵參數與空調互動效應陷阱',
+            acc: '單相／三相功率計（±1%）量測實功 kW ＋ 照度計（JIS Class AA，±4%）驗證工作面照度。',
+            opt: 'IPMVP Option A（關鍵參數「功率 kW」採抽樣實測；非關鍵參數「運轉時數」採雙方合約約定）。',
+            tip: '照明燈具若位於空調空間，更換 LED 減少的發熱量會同步降低冷氣耗電（正向互動效應）；另須抽測照度，嚴防拔燈管降亮度製造假節電！'
+          },
+          s_lkw: {
+            kind: 'sensor',
+            title: 'kW_panel 照明迴路抽樣功率點測',
+            acc: '攜帶式真有效值功率分析儀（±0.5%～1%），依 90/10 抽樣法則（n₀ ＝ 68 搭配 FPC）抽取代表性燈具／迴路。',
+            opt: 'Option A（實測關鍵參數：改裝前後功率差 ΔkW）。',
+            tip: '抽樣量測實功時須包含安定器／驅動器（Driver）耗電，不可只看燈管額定瓦數。'
+          },
+          s_lux: {
+            kind: 'sensor',
+            title: 'Lux 工作面照度檢核（IEQ 品質門檻）',
+            acc: '經校準數位照度計（±4%），依 CNS 室內照度標準於改裝前後同位置同條件量測。',
+            opt: 'Option A／B 運轉驗證必備紀錄。',
+            tip: '考場高頻陷阱：照度低於法定工作標準的省電方案不符服務品質一致性，不得認列全額節電。'
+          },
+          s_hr: {
+            kind: 'sensor',
+            title: 'Hr 照明開燈運轉時數（約定 vs. 記錄）',
+            acc: '若採 Option A 則於 M&V 計畫書事前約定時數；若裝設感應調光或排程控制，改以燈光開關記錄器實測（轉 Option B）。',
+            opt: '固定排程採 Option A 約定；含人感／晝光調光控制建議採 Option B。',
+            tip: '一旦導入「人感偵測或調光控制」，運轉時數變成關鍵參數，不可隨意約定，必須實測！'
+          }
+        },
+        svg: '<svg viewBox="0 0 680 310" aria-label="照明與動力系統架構圖">' +
+          '<rect x="10" y="10" width="660" height="290" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+          '<text x="26" y="38" fill="#38BDF8" font-size="14" font-weight="900">④ 照明與動力系統 Option A 抽樣量測與互動效應邊界</text>' +
+          '<rect x="45" y="90" width="130" height="82" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>' +
+          '<text x="110" y="128" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">照明分電盤</text>' +
+          '<text x="110" y="148" text-anchor="middle" fill="#BAE6FD" font-size="11">抽樣功率量測</text>' +
+          '<rect x="250" y="80" width="160" height="96" rx="10" fill="#CA8A04" stroke="#FEF08A" stroke-width="2"/>' +
+          '<text x="330" y="122" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="900">高效率 LED 燈具</text>' +
+          '<text x="330" y="144" text-anchor="middle" fill="#1E293B" font-size="11" font-weight="800">功率實測 × 時數約定</text>' +
+          '<rect x="485" y="86" width="150" height="86" rx="10" fill="#0F766E" stroke="#5EEAD4" stroke-width="2"/>' +
+          '<text x="560" y="124" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">空調辦公空間</text>' +
+          '<text x="560" y="144" text-anchor="middle" fill="#CCFBF1" font-size="11">冷房顯熱互動效應</text>' +
+          '<path d="M175 131 L250 131 M410 131 L485 131" stroke="#38BDF8" stroke-width="5" fill="none"/>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'lighting\',\'s_lkw\')"><circle cx="212" cy="131" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="212" y="135" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">kW</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'lighting\',\'s_hr\')"><circle cx="330" cy="198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="330" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">時數</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'lighting\',\'s_lux\')"><circle cx="560" cy="198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="560" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">照度</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'lighting\',\'trap_light\')"><rect x="175" y="232" width="335" height="46" rx="10" fill="#DC2626" stroke="#FCA5A5" stroke-width="2.5"/><text x="342" y="253" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">🚨 陷阱：Option A 功率量測＋空調互動效應</text><text x="342" y="269" text-anchor="middle" fill="#FEE2E2" font-size="10.5" font-weight="700">照度不可偷工減料・調光改採 Option B</text></g>' +
+        '</svg>'
+      },
+      pump: {
+        title: '⑤ 變頻泵浦與風機系統（流體相似定律：轉速・流量・揚程・軸功率三次方）',
+        defaultPoint: 'trap_aff',
+        points: {
+          trap_aff: {
+            kind: 'trap',
+            title: '🚨 流體相似定律三次方與高靜壓頭陷阱',
+            acc: '變頻器前端三相真有效值電表（±0.5%，含諧波）＋ 流量計（±1%）＋ 進出壓差計（±0.5%）。',
+            opt: 'IPMVP Option B（隔離設備全參數量測，禁止直接拿轉速比三次方當作實測節電量）。',
+            tip: '純摩擦阻力系統遵循「流量一次方、揚程二次方、軸功率三次方」（降頻至 80%，理論功耗剩 51.2%）；但若系統含高靜壓頭（Static Head），降頻節電會明顯低於三次方，必以電表實測為準！'
+          },
+          s_vfd: {
+            kind: 'sensor',
+            title: 'kW_vfd 變頻器電源輸入側實功電表',
+            acc: '須裝於變頻器「輸入端（Line Side）」且具備寬頻真有效值（True RMS）量測能力。',
+            opt: 'Option B（納入變頻器本身約 2%～4% 轉換損失，確保保守性）。',
+            tip: '嚴禁把一般鉤表夾在變頻器「輸出端（PWM 調變波形）」估算功率，會產生嚴重誤差！'
+          },
+          s_pflow: {
+            kind: 'sensor',
+            title: 'Flow／ΔP 流量與揚程壓差感測點',
+            acc: '流量計 ±1%～2%、差壓傳訊器 ±0.5% FS，用來校核系統運轉曲線與閥門開度。',
+            opt: 'Option B（以流量作為負載自變數建立基準線模型）。',
+            tip: '改裝變頻後應將原本節流用的出口閥門全開，否則管路阻力未降，變頻省電效果大打折扣。'
+          }
+        },
+        svg: '<svg viewBox="0 0 680 310" aria-label="變頻泵浦與風機系統架構圖">' +
+          '<rect x="10" y="10" width="660" height="290" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>' +
+          '<text x="26" y="38" fill="#38BDF8" font-size="14" font-weight="900">⑤ 變頻泵浦與風機系統 M&amp;V 與流體相似定律邊界</text>' +
+          '<rect x="45" y="90" width="130" height="82" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>' +
+          '<text x="110" y="126" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">變頻器 VFD</text>' +
+          '<text x="110" y="146" text-anchor="middle" fill="#BAE6FD" font-size="11">48Hz / 80% 轉速</text>' +
+          '<rect x="245" y="84" width="155" height="94" rx="12" fill="#065F46" stroke="#34D399" stroke-width="2"/>' +
+          '<text x="322" y="122" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="900">離心泵浦／風機</text>' +
+          '<text x="322" y="144" text-anchor="middle" fill="#A7F3D0" font-size="11">Q∝N・H∝N²・P∝N³</text>' +
+          '<rect x="475" y="90" width="160" height="82" rx="10" fill="#334155" stroke="#94A3B8" stroke-width="2"/>' +
+          '<text x="555" y="126" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">管網系統曲線</text>' +
+          '<text x="555" y="146" text-anchor="middle" fill="#E2E8F0" font-size="11">全開閥門・靜壓頭</text>' +
+          '<path d="M175 131 L245 131 M400 131 L475 131" stroke="#38BDF8" stroke-width="5" fill="none"/>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'pump\',\'s_vfd\')"><circle cx="110" cy="198" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="110" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">kW</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'pump\',\'s_pflow\')"><circle cx="438" cy="131" r="15" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/><text x="438" y="135" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">Q/ΔP</text></g>' +
+          '<g class="svg-node" onclick="selectSysPoint(\'pump\',\'trap_aff\')"><rect x="170" y="232" width="340" height="46" rx="10" fill="#DC2626" stroke="#FCA5A5" stroke-width="2.5"/><text x="340" y="253" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">🚨 陷阱：相似定律三次方與高靜壓頭失真</text><text x="340" y="269" text-anchor="middle" fill="#FEE2E2" font-size="10.5" font-weight="700">嚴禁僅套三次方公式・須於 VFD 輸入側實測</text></g>' +
+        '</svg>'
+      }
+    };
+
+    function selectSysPoint(sysKey, pointKey) {
+      var sys = SYS_SVG_DATA[sysKey];
+      if (!sys || !sys.points[pointKey]) return;
+      var pt = sys.points[pointKey];
+      var badge = document.getElementById('sys-info-badge');
+      var title = document.getElementById('sys-info-title');
+      var acc = document.getElementById('sys-info-acc');
+      var opt = document.getElementById('sys-info-opt');
+      var tip = document.getElementById('sys-info-tip');
+      if (badge) {
+        badge.className = 'sys-info-badge ' + (pt.kind === 'trap' ? 'trap' : 'sensor');
+        badge.textContent = (pt.kind === 'trap') ? '🚨 考場陷阱標記（Trap Badge）' : '🔵 量測感測點（Sensor Node）';
+      }
+      if (title) title.textContent = pt.title;
+      if (acc) acc.textContent = pt.acc;
+      if (opt) opt.textContent = pt.opt;
+      if (tip) tip.textContent = pt.tip;
+    }
+
+    function renderSysDiagram(sysKey) {
+      var sys = SYS_SVG_DATA[sysKey] || SYS_SVG_DATA.chiller;
+      document.querySelectorAll('#sys-svg-tabs .sys-tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-sys') === sysKey);
+      });
+      var stage = document.getElementById('sys-svg-stage');
+      if (stage) stage.innerHTML = sys.svg;
+      selectSysPoint(sysKey, sys.defaultPoint);
+    }
+
+    window.renderSysDiagram = renderSysDiagram;
+    window.selectSysPoint = selectSysPoint;
+
+    
+    // ====== 通用即時關鍵字搜尋框 ＋ 單屏智能分頁器引擎 ======
+    function debounceFn(fn, waitMs) {
+      var timer = null;
+      return function () {
+        var args = arguments;
+        clearTimeout(timer);
+        timer = setTimeout(function () { fn.apply(null, args); }, waitMs || 200);
+      };
+    }
+
+    function smoothTopViewport() {
+      var vp = document.getElementById('active-viewport');
+      if (vp && vp.scrollIntoView) vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function buildPagerHtml(prefix, curPage, totalPages, totalItems, pageSize, showSizeSelect) {
+      var safeTotal = Math.max(1, totalPages);
+      var sizeHtml = showSizeSelect
+        ? '<label style="display:flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:800;">每頁顯示 ' +
+            '<select class="uni-pg-size" onchange="uniSetPageSize(\'' + prefix + '\', this.value)">' +
+              '<option value="5"' + (pageSize === 5 ? ' selected' : '') + '>5 筆</option>' +
+              '<option value="10"' + (pageSize === 10 ? ' selected' : '') + '>10 筆</option>' +
+              '<option value="20"' + (pageSize === 20 ? ' selected' : '') + '>20 筆</option>' +
+            '</select></label>'
+        : '<span style="font-size:0.84rem; font-weight:800; color:#BAE6FD;">單題專注模式（1 題／頁）</span>';
+      return '<div class="uni-pager">' +
+        '<div class="uni-pager-btns">' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage <= 1 ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', 1)">首頁</button>' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage <= 1 ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', ' + (curPage - 1) + ')">上一頁</button>' +
+          '<span class="uni-pg-info">第 ' + curPage + ' / ' + safeTotal + ' 頁（共 ' + totalItems + ' 筆）</span>' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage >= safeTotal ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', ' + (curPage + 1) + ')">下一頁</button>' +
+          '<button type="button" class="uni-pg-btn" ' + (curPage >= safeTotal ? 'disabled' : '') + ' onclick="uniGoPage(\'' + prefix + '\', ' + safeTotal + ')">末頁</button>' +
+        '</div>' +
+        sizeHtml +
+      '</div>';
+    }
+
+    // ---------- A. L1_Core & L2_Case 單屏步驟卡片分頁器 ----------
+    var STEPPER_STATE = {
+      core: { idx: 0, query: '' },
+      cases: { idx: 0, query: '' }
+    };
+
+    function getStepCards(key) {
+      var panelId = (key === 'core') ? 'tab-infographics' : 'tab-warmup';
+      var panel = document.getElementById(panelId);
+      if (!panel) return [];
+      var allCards = Array.from(panel.querySelectorAll(':scope > article, :scope > #infographics-mount > article, :scope > #warmup-mount > article, :scope > #metaphors-mount > article, :scope > .card, :scope > .grid-2 > article'));
+      // Deduplicate and keep top-level content cards
+      var unique = [];
+      allCards.forEach(function (el) {
+        if (unique.indexOf(el) === -1 && !el.closest('.uni-search-bar') && !el.closest('.stepper-bar')) {
+          unique.push(el);
+        }
+      });
+      return unique;
+    }
+
+    function ensureStepperShell(key) {
+      var panelId = (key === 'core') ? 'tab-infographics' : 'tab-warmup';
+      var panel = document.getElementById(panelId);
+      if (!panel || document.getElementById('stepper-top-' + key)) return;
+      var titleTxt = (key === 'core') ? '核心主題單屏瀏覽（每次聚焦 1 個主題）' : '實務步驟與案例單屏瀏覽（每次聚焦 1 個步驟）';
+      var searchBar = document.createElement('div');
+      searchBar.className = 'uni-search-bar';
+      searchBar.innerHTML =
+        '<div class="uni-search-top">' +
+          '<div class="uni-search-input-wrap">' +
+            '<input type="text" class="uni-search-input" id="step-search-' + key + '" placeholder="即時搜尋' + (key === 'core' ? '主題關鍵字（如：反事實、Option C、ASHRAE 14）' : '案例步驟關鍵字（如：ESCO、14項、冰水、空調）') + '..." />' +
+            '<button type="button" class="uni-clear-btn" onclick="clearStepSearch(\'' + key + '\')">✕</button>' +
+          '</div>' +
+          '<span class="uni-count-badge" id="step-count-' + key + '">符合條件共 0 筆</span>' +
+        '</div>';
+      var topBar = document.createElement('div');
+      topBar.id = 'stepper-top-' + key;
+      topBar.className = 'stepper-bar';
+      var botBar = document.createElement('div');
+      botBar.id = 'stepper-bot-' + key;
+      botBar.className = 'stepper-bar';
+
+      panel.insertBefore(topBar, panel.firstChild);
+      panel.insertBefore(searchBar, panel.firstChild);
+      panel.appendChild(botBar);
+
+      var inp = document.getElementById('step-search-' + key);
+      if (inp) {
+        inp.addEventListener('input', debounceFn(function () {
+          STEPPER_STATE[key].query = (inp.value || '').trim().toLowerCase();
+          STEPPER_STATE[key].idx = 0;
+          renderStepper(key, false);
+        }, 200));
+      }
+    }
+
+    function renderStepper(key, doScroll) {
+      ensureStepperShell(key);
+      var cards = getStepCards(key);
+      var q = STEPPER_STATE[key].query;
+      var matched = cards.filter(function (el) {
+        if (!q) return true;
+        return (el.textContent || '').toLowerCase().indexOf(q) !== -1;
+      });
+      var cntEl = document.getElementById('step-count-' + key);
+      if (cntEl) cntEl.textContent = '符合條件共 ' + matched.length + ' 個主題';
+
+      cards.forEach(function (el) { el.style.display = 'none'; });
+      if (STEPPER_STATE[key].idx >= matched.length) STEPPER_STATE[key].idx = Math.max(0, matched.length - 1);
+      var cur = STEPPER_STATE[key].idx;
+      if (matched[cur]) matched[cur].style.display = '';
+
+      var total = Math.max(1, matched.length);
+      var dotsHtml = matched.map(function (_, i) {
+        return '<button type="button" class="step-dot' + (i === cur ? ' active' : '') + '" onclick="stepGo(\'' + key + '\',' + i + ')">' + (i + 1) + '</button>';
+      }).join('');
+      var barHtml =
+        '<button type="button" class="uni-pg-btn" ' + (cur <= 0 ? 'disabled' : '') + ' onclick="stepGo(\'' + key + '\',' + (cur - 1) + ')">◀ 上一主題</button>' +
+        '<div style="display:flex; flex-direction:column; align-items:center; gap:6px;">' +
+          '<span class="uni-pg-info">單屏聚焦：第 ' + (matched.length ? cur + 1 : 0) + ' / ' + matched.length + ' 個</span>' +
+          '<div class="stepper-dots">' + dotsHtml + '</div>' +
+        '</div>' +
+        '<button type="button" class="uni-pg-btn" ' + (cur >= total - 1 ? 'disabled' : '') + ' onclick="stepGo(\'' + key + '\',' + (cur + 1) + ')">下一主題 ▶</button>';
+
+      var tBar = document.getElementById('stepper-top-' + key);
+      var bBar = document.getElementById('stepper-bot-' + key);
+      if (tBar) tBar.innerHTML = barHtml;
+      if (bBar) bBar.innerHTML = barHtml;
+      if (doScroll) smoothTopViewport();
+    }
+
+    function stepGo(key, newIdx) {
+      STEPPER_STATE[key].idx = Math.max(0, newIdx);
+      renderStepper(key, true);
+    }
+
+    function clearStepSearch(key) {
+      var inp = document.getElementById('step-search-' + key);
+      if (inp) inp.value = '';
+      STEPPER_STATE[key].query = '';
+      STEPPER_STATE[key].idx = 0;
+      renderStepper(key, false);
+    }
+
+    // ---------- B. L1_Term（70 詞條百科）即時搜尋框 ＋ 每頁 10 筆分頁器 ----------
+    var TERM_STATE = { query: '', pill: 'ALL', page: 1, pageSize: 10 };
+
+    function ensureTermUniShell() {
+      var panel = document.getElementById('tab-glossary');
+      if (!panel || document.getElementById('term-uni-shell')) return;
+      // Hide legacy unpaginated glossary controls/list to prevent double rendering
+      Array.from(panel.children).forEach(function (ch) {
+        if (!ch.classList.contains('section-intro')) ch.style.display = 'none';
+      });
+      var shell = document.createElement('div');
+      shell.id = 'term-uni-shell';
+      shell.innerHTML =
+        '<div class="uni-search-bar">' +
+          '<div class="uni-search-top">' +
+            '<div class="uni-search-input-wrap">' +
+              '<input type="text" class="uni-search-input" id="term-live-search" placeholder="即時搜尋 70 詞條名稱、費曼白話解釋、公式或法規依據（免按 Enter）..." />' +
+              '<button type="button" class="uni-clear-btn" onclick="clearTermSearch()">✕</button>' +
+            '</div>' +
+            '<span class="uni-count-badge" id="term-live-count">符合條件共 70 筆</span>' +
+          '</div>' +
+          '<div class="uni-pills-row" id="term-pills-row">' +
+            '<button type="button" class="uni-pill active" data-pill="ALL" onclick="setTermPill(\'ALL\')">全部詞條</button>' +
+            '<button type="button" class="uni-pill" data-pill="HOT" onclick="setTermPill(\'HOT\')">⭐ 高頻考點（5★）</button>' +
+            '<button type="button" class="uni-pill" data-pill="TRAP" onclick="setTermPill(\'TRAP\')">🚨 易混淆陷阱</button>' +
+            '<button type="button" class="uni-pill" data-pill="LAW" onclick="setTermPill(\'LAW\')">📜 法規與邊界</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="term-pager-top"></div>' +
+        '<div id="term-compact-list" class="term-compact-grid"></div>' +
+        '<div id="term-pager-bot"></div>';
+      panel.appendChild(shell);
+
+      var inp = document.getElementById('term-live-search');
+      if (inp) {
+        inp.addEventListener('input', debounceFn(function () {
+          TERM_STATE.query = (inp.value || '').trim().toLowerCase();
+          TERM_STATE.page = 1;
+          renderTermPaged(false);
+        }, 200));
+      }
+    }
+
+    function renderTermPaged(doScroll) {
+      ensureTermUniShell();
+      var allTerms = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+      var q = TERM_STATE.query;
+      var pill = TERM_STATE.pill;
+      var filtered = allTerms.filter(function (t) {
+        var blob = [t.term_zh, t.term_en, t.category, t.analogy_definition, t.standard_basis, t.formula_and_unit, t.exam_trap_and_stars].join(' ').toLowerCase();
+        if (q && blob.indexOf(q) === -1) return false;
+        if (pill === 'HOT' && blob.indexOf('★★★★★') === -1 && blob.indexOf('5星') === -1) return false;
+        if (pill === 'TRAP' && blob.indexOf('陷阱') === -1 && blob.indexOf('混淆') === -1 && blob.indexOf('誤') === -1) return false;
+        if (pill === 'LAW' && blob.indexOf('iso') === -1 && blob.indexOf('ashrae') === -1 && blob.indexOf('邊界') === -1 && blob.indexOf('法') === -1) return false;
+        return true;
+      });
+
+      var cntEl = document.getElementById('term-live-count');
+      if (cntEl) cntEl.textContent = '符合條件共 ' + filtered.length + ' 筆';
+
+      var totalPages = Math.max(1, Math.ceil(filtered.length / TERM_STATE.pageSize));
+      if (TERM_STATE.page > totalPages) TERM_STATE.page = totalPages;
+      var start = (TERM_STATE.page - 1) * TERM_STATE.pageSize;
+      var slice = filtered.slice(start, start + TERM_STATE.pageSize);
+
+      var pagerHtml = buildPagerHtml('term', TERM_STATE.page, totalPages, filtered.length, TERM_STATE.pageSize, true);
+      var pt = document.getElementById('term-pager-top');
+      var pb = document.getElementById('term-pager-bot');
+      if (pt) pt.innerHTML = pagerHtml;
+      if (pb) pb.innerHTML = pagerHtml;
+
+      var list = document.getElementById('term-compact-list');
+      if (list) {
+        if (!slice.length) {
+          list.innerHTML = '<div class="iso-card" style="grid-column:1/-1; text-align:center;">查無符合關鍵字的詞條，請嘗試清除搜尋條件。</div>';
+        } else {
+          list.innerHTML = slice.map(function (t) {
+            return '<article class="term-compact-card">' +
+              '<div style="display:flex; justify-content:space-between; gap:6px; align-items:flex-start;">' +
+                '<h4>' + escHtml(t.term_zh || '') + '</h4>' +
+                '<span class="mm-leaf-cnt">' + escHtml(t.category || '核心') + '</span>' +
+              '</div>' +
+              '<div class="term-compact-en">' + escHtml(t.term_en || '') + '</div>' +
+              '<p class="term-compact-def">' + escHtml(t.analogy_definition || '') + '</p>' +
+              '<div class="term-compact-trap">🛡️ 考場防雷：' + escHtml(t.exam_trap_and_stars || '') + '</div>' +
+            '</article>';
+          }).join('');
+        }
+      }
+      if (doScroll) smoothTopViewport();
+    }
+
+    function setTermPill(p) {
+      TERM_STATE.pill = p;
+      TERM_STATE.page = 1;
+      document.querySelectorAll('#term-pills-row .uni-pill').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pill') === p);
+      });
+      renderTermPaged(false);
+    }
+
+    function clearTermSearch() {
+      var inp = document.getElementById('term-live-search');
+      if (inp) inp.value = '';
+      TERM_STATE.query = '';
+      TERM_STATE.pill = 'ALL';
+      TERM_STATE.page = 1;
+      setTermPill('ALL');
+    }
+
+    // ---------- C. L4_Practice（714 題分科練習）即時搜尋框 ＋ 單題專注（1題/頁）與列表檢視（10題/頁） ----------
+    var QUIZ_UNI_STATE = { query: '', pill: 'ALL', viewMode: 'single', page: 1, pageSize: 10, answers: {} };
+
+    function ensureQuizUniShell() {
+      var panel = document.getElementById('tab-quiz');
+      if (!panel || document.getElementById('quiz-uni-shell')) return;
+      var controls = panel.querySelector('.quiz-controls');
+      var shell = document.createElement('div');
+      shell.id = 'quiz-uni-shell';
+      shell.innerHTML =
+        '<div class="uni-search-bar">' +
+          '<div class="uni-search-top">' +
+            '<div class="uni-search-input-wrap">' +
+              '<input type="text" class="uni-search-input" id="quiz-live-search" placeholder="即時搜尋 714 題題目、選項、七大解析或法規依據（免按 Enter）..." />' +
+              '<button type="button" class="uni-clear-btn" onclick="clearQuizLiveSearch()">✕</button>' +
+            '</div>' +
+            '<span class="uni-count-badge" id="quiz-live-count">符合條件共 714 筆</span>' +
+          '</div>' +
+          '<div class="uni-pills-row" id="quiz-pills-row">' +
+            '<button type="button" class="uni-pill active" data-pill="ALL" onclick="setQuizPill(\'ALL\')">全部題目</button>' +
+            '<button type="button" class="uni-pill" data-pill="CALC" onclick="setQuizPill(\'CALC\')">🧮 計算與公式</button>' +
+            '<button type="button" class="uni-pill" data-pill="TRAP" onclick="setQuizPill(\'TRAP\')">🚨 易混淆陷阱</button>' +
+            '<button type="button" class="uni-pill" data-pill="LAW" onclick="setQuizPill(\'LAW\')">📜 法規邊界</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="quiz-mode-switch">' +
+          '<button type="button" class="uni-pill active" id="qvm-single" onclick="setQuizViewMode(\'single\')">🎯 單題專注模式（1 題／頁，作答即展開七大解析）</button>' +
+          '<button type="button" class="uni-pill" id="qvm-list" onclick="setQuizViewMode(\'list\')">📋 列表檢視模式（每頁 10 題，可切換 5／10／20 筆）</button>' +
+        '</div>' +
+        '<div id="quiz-pager-top"></div>' +
+        '<div id="quiz-uni-list"></div>' +
+        '<div id="quiz-pager-bot"></div>';
+
+      if (controls && controls.parentNode) {
+        controls.parentNode.insertBefore(shell, controls.nextSibling);
+      } else {
+        panel.appendChild(shell);
+      }
+
+      var inp = document.getElementById('quiz-live-search');
+      if (inp) {
+        inp.addEventListener('input', debounceFn(function () {
+          QUIZ_UNI_STATE.query = (inp.value || '').trim().toLowerCase();
+          QUIZ_UNI_STATE.page = 1;
+          renderQuizPaged(false);
+        }, 200));
+      }
+      var fUnit = document.getElementById('f-unit');
+      var fQtype = document.getElementById('f-qtype');
+      if (fUnit) fUnit.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); });
+      if (fQtype) fQtype.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); });
+    }
+
+    function getQuizFilteredUni() {
+      var u = document.getElementById('f-unit') ? document.getElementById('f-unit').value : 'ALL';
+      var qt = document.getElementById('f-qtype') ? document.getElementById('f-qtype').value : 'ALL';
+      var q = QUIZ_UNI_STATE.query;
+      var pill = QUIZ_UNI_STATE.pill;
+      return (QUESTIONS || []).filter(function (item) {
+        if (u !== 'ALL' && item.unit !== u && item.origUnit !== u) return false;
+        if (qt !== 'ALL' && item.qtype !== qt) return false;
+        var blob = [item.id, item.unit, item.origUnit, item.q, (item.opts || []).join(' '), item.exp].join(' ').toLowerCase();
+        if (q && blob.indexOf(q) === -1) return false;
+        if (pill === 'CALC' && item.qtype !== '基礎計算題' && blob.indexOf('計算') === -1 && blob.indexOf('公式') === -1) return false;
+        if (pill === 'TRAP' && blob.indexOf('陷阱') === -1 && blob.indexOf('混淆') === -1 && blob.indexOf('誤') === -1) return false;
+        if (pill === 'LAW' && blob.indexOf('法') === -1 && blob.indexOf('iso') === -1 && blob.indexOf('邊界') === -1) return false;
+        return true;
+      });
+    }
+
+    function renderQuizPaged(doScroll) {
+      ensureQuizUniShell();
+      var shell = document.getElementById('quiz-uni-shell');
+      if (!shell) return;
+      // Show paged practice UI in L4_Practice; keep legacy timed exam clean in L4_Mock
+      if (ACTIVE_SUB_ID === 'L4_Mock') {
+        shell.style.display = 'none';
+        return;
+      }
+      shell.style.display = 'block';
+
+      var filtered = getQuizFilteredUni();
+      var cntEl = document.getElementById('quiz-live-count');
+      if (cntEl) cntEl.textContent = '符合條件共 ' + filtered.length + ' 筆';
+
+      var effSize = (QUIZ_UNI_STATE.viewMode === 'single') ? 1 : QUIZ_UNI_STATE.pageSize;
+      var totalPages = Math.max(1, Math.ceil(filtered.length / effSize));
+      if (QUIZ_UNI_STATE.page > totalPages) QUIZ_UNI_STATE.page = totalPages;
+      var start = (QUIZ_UNI_STATE.page - 1) * effSize;
+      var slice = filtered.slice(start, start + effSize);
+
+      var pagerHtml = buildPagerHtml('quiz', QUIZ_UNI_STATE.page, totalPages, filtered.length, QUIZ_UNI_STATE.pageSize, QUIZ_UNI_STATE.viewMode === 'list');
+      var pt = document.getElementById('quiz-pager-top');
+      var pb = document.getElementById('quiz-pager-bot');
+      if (pt) pt.innerHTML = pagerHtml;
+      if (pb) pb.innerHTML = pagerHtml;
+
+      var list = document.getElementById('quiz-uni-list');
+      if (!list) return;
+      if (!slice.length) {
+        list.innerHTML = '<div class="iso-card" style="text-align:center;">查無符合條件的題目，請切換節點或清除搜尋關鍵字。</div>';
+      } else {
+        var letters = ['A', 'B', 'C', 'D'];
+        list.innerHTML = slice.map(function (item, idx) {
+          var chosen = QUIZ_UNI_STATE.answers[item.id];
+          var optsHtml = (item.opts || []).map(function (optTxt, oi) {
+            var L = letters[oi];
+            var cls = 'q-opt-btn';
+            if (chosen) {
+              if (L === item.ans) cls += ' correct';
+              else if (L === chosen && chosen !== item.ans) cls += ' wrong';
+            }
+            return '<button type="button" class="' + cls + '" onclick="pickUniAns(\'' + item.id + '\',\'' + L + '\')">(' + L + ') ' + escHtml(optTxt) + '</button>';
+          }).join('');
+          var expHtml = chosen
+            ? '<div class="q-exp-box"><strong>' + (chosen === item.ans ? '✅ 答對了！標準答案：' + item.ans : '❌ 選錯了（您選 ' + chosen + '，正解為 ' + item.ans + '）') + '</strong>\n\n' + escHtml(item.exp || '') + '</div>'
+            : '';
+          return '<article class="q-card-uni">' +
+            '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">' +
+              '<span class="mm-leaf-cnt">' + escHtml(item.id) + '｜' + escHtml(item.unit) + '</span>' +
+              '<span style="font-size:0.82rem; font-weight:800; color:#475569;">第 ' + (start + idx + 1) + ' 題｜' + escHtml(item.diff || '') + '｜' + escHtml(item.qtype || '') + '</span>' +
+            '</div>' +
+            '<p style="margin:0 0 12px; font-size:0.98rem; font-weight:800; color:#0F172A; line-height:1.65;">' + escHtml(item.q || '') + '</p>' +
+            optsHtml +
+            expHtml +
+          '</article>';
+        }).join('');
+      }
+      if (doScroll) smoothTopViewport();
+    }
+
+    function pickUniAns(qid, letter) {
+      QUIZ_UNI_STATE.answers[qid] = letter;
+      renderQuizPaged(false);
+    }
+
+    function setQuizPill(p) {
+      QUIZ_UNI_STATE.pill = p;
+      QUIZ_UNI_STATE.page = 1;
+      document.querySelectorAll('#quiz-pills-row .uni-pill').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-pill') === p);
+      });
+      renderQuizPaged(false);
+    }
+
+    function setQuizViewMode(m) {
+      QUIZ_UNI_STATE.viewMode = m;
+      QUIZ_UNI_STATE.page = 1;
+      var sBtn = document.getElementById('qvm-single');
+      var lBtn = document.getElementById('qvm-list');
+      if (sBtn) sBtn.classList.toggle('active', m === 'single');
+      if (lBtn) lBtn.classList.toggle('active', m === 'list');
+      renderQuizPaged(false);
+    }
+
+    function clearQuizLiveSearch() {
+      var inp = document.getElementById('quiz-live-search');
+      if (inp) inp.value = '';
+      QUIZ_UNI_STATE.query = '';
+      QUIZ_UNI_STATE.pill = 'ALL';
+      QUIZ_UNI_STATE.page = 1;
+      setQuizPill('ALL');
+    }
+
+    function uniGoPage(prefix, newPage) {
+      if (prefix === 'term') {
+        TERM_STATE.page = Math.max(1, newPage);
+        renderTermPaged(true);
+      } else if (prefix === 'quiz') {
+        QUIZ_UNI_STATE.page = Math.max(1, newPage);
+        renderQuizPaged(true);
+      }
+    }
+
+    function uniSetPageSize(prefix, val) {
+      var sz = Math.max(5, parseInt(val, 10) || 10);
+      if (prefix === 'term') {
+        TERM_STATE.pageSize = sz;
+        TERM_STATE.page = 1;
+        renderTermPaged(false);
+      } else if (prefix === 'quiz') {
+        QUIZ_UNI_STATE.pageSize = sz;
+        QUIZ_UNI_STATE.page = 1;
+        renderQuizPaged(false);
+      }
+    }
+
+    window.stepGo = stepGo;
+    window.clearStepSearch = clearStepSearch;
+    window.setTermPill = setTermPill;
+    window.clearTermSearch = clearTermSearch;
+    window.setQuizPill = setQuizPill;
+    window.setQuizViewMode = setQuizViewMode;
+    window.clearQuizLiveSearch = clearQuizLiveSearch;
+    window.pickUniAns = pickUniAns;
+    window.uniGoPage = uniGoPage;
+    window.uniSetPageSize = uniSetPageSize;
+    window.renderStepper = renderStepper;
+    window.renderTermPaged = renderTermPaged;
+    window.renderQuizPaged = renderQuizPaged;
+
+    // 1. 優先啟動三階樹狀架構（預設載入 trunk_1 -> L1_Core）
+    updateTrunkBadges();
     selectTrunk('trunk_1');
 
     // 2. 安全初始化各模組內容（個別 try/catch 隔離，絕不影響導覽切換）
@@ -4572,7 +5587,7 @@ cursor: pointer;
     });
 
 
-    // ==================== 效能極致優化：單次預載記憶體索引 (IPMVP_CACHE) ＋ 統一測驗引擎 ====================
+    // ====== 效能極致優化：單次預載記憶體索引 (IPMVP_CACHE) ＋ 統一測驗引擎 ======
     var IPMVP_CACHE = {
       L1_Core: [], L1_Term: [], L2_Case: [], L2_Sys: [], L2_Sprint: [], L3_Math: [], L3_Base: [],
       ALL: [],
@@ -4891,20 +5906,7 @@ cursor: pointer;
     window.uniGoPage = uniGoPage;
     window.uniSetPageSize = uniSetPageSize;
 
-    // 覆寫 renderSubCtaStrips：頂部快速按鈕直接捲動至下方「當前主題專屬測驗區塊」；底部由 #topic-quiz-dock 取代避免重複
-    renderSubCtaStrips = function() {};
-      var cnt = countByNode(subObj.id);
-      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
-      topBar.innerHTML =
-        '<div class="sub-cta-meta">' +
-          '<strong>🎯 當前主題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
-          '<span>下方已內嵌本主題專屬測驗（共 ' + cnt + ' 題，自動鎖定不混雜其他主題）</span>' +
-        '</div>' +
-        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-          extHtml +
-          '<button type="button" class="sub-cta-btn" data-act="scroll-topic-quiz">直達本主題專屬測驗（' + cnt + ' 題）↓</button>' +
-        '</div>';
-      topBar.style.display = 'flex';
+    renderSubCtaStrips = function(subObj) {};;
     };
 
     // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四三大子題

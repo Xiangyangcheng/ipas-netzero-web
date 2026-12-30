@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "generatedAt": "2026-12-18T13:16:13.715Z",
   "targetPerModule": 150,
   "totalPendingBatches": 60,
@@ -545,3 +546,132 @@
     }
   ]
 }
+=======
+  "schemaVersion": "116.2026.12.30-v1",
+  "updatedAt": "2026-12-30T00:08:00+08:00",
+  "standard": "116 年 iPAS 淨零碳規劃管理師（中級）官方新考綱",
+  "csvColumns": 20,
+  "headers20": [
+    "ID",
+    "單元",
+    "難度",
+    "題目",
+    "選項 A",
+    "選項 B",
+    "選項 C",
+    "選項 D",
+    "正確答案",
+    "解析",
+    "建立日期",
+    "法規依據",
+    "狀態",
+    "備註",
+    "題型",
+    "時效至",
+    "來源段落ID",
+    "作答次數",
+    "錯題次數",
+    "錯題率"
+  ],
+  "subjects": [
+    {
+      "code": "L21",
+      "name": "L21 淨零碳規劃管理基礎概論",
+      "themes": [
+        "L211",
+        "L212",
+        "L213"
+      ],
+      "subItems": [
+        "L21101",
+        "L21102",
+        "L21103",
+        "L21104",
+        "L21201",
+        "L21202",
+        "L21203",
+        "L21301",
+        "L21302",
+        "L21303"
+      ]
+    },
+    {
+      "code": "L22",
+      "name": "L22 淨零碳盤查規範與程序",
+      "themes": [
+        "L221",
+        "L222",
+        "L223"
+      ],
+      "subItems": [
+        "L22101",
+        "L22102",
+        "L22103",
+        "L22104",
+        "L22201",
+        "L22202",
+        "L22203",
+        "L22301",
+        "L22302",
+        "L22303"
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "batchId": "ipas116_b01",
+      "title": "116 年新考綱全 20 細目精選批次（計算・法規・複選・製程情境）",
+      "file": "data/exports/ipas_116_new_syllabus_b01.csv",
+      "format": "20col-rfc4180-utf8-bom",
+      "questionCount": 40,
+      "breakdown": {
+        "L21": 20,
+        "L22": 20,
+        "calc": 11,
+        "law": 13,
+        "multi": 8,
+        "scenario": 8
+      },
+      "subItemCounts": {
+        "L21101": 2,
+        "L21102": 2,
+        "L21103": 2,
+        "L21104": 2,
+        "L21201": 2,
+        "L21202": 2,
+        "L21203": 2,
+        "L21301": 2,
+        "L21302": 2,
+        "L21303": 2,
+        "L22101": 2,
+        "L22102": 2,
+        "L22103": 2,
+        "L22104": 2,
+        "L22201": 2,
+        "L22202": 2,
+        "L22203": 2,
+        "L22301": 2,
+        "L22302": 2,
+        "L22303": 2
+      },
+      "sha256": "3ea77c46d6d42be04498cd111b309dec90bdea1fc3a1f4a08ceb67271acbbdba",
+      "status": "active",
+      "gasSheetTarget": "Questions",
+      "frontendEnabled": true
+    },
+    {
+      "batchId": "ipmvp_core_b02",
+      "title": "IPMVP 量測與驗證核心題庫（含新增 20 題 IPMVP-695 至 IPMVP-714，共 714 題）",
+      "file": "ipmvp/ipmvp_bank_20col.csv",
+      "jsonMirror": "ipmvp/data/ipmvp_questions.json",
+      "bundleMirror": "ipmvp/data/ipmvp_bundle.js",
+      "format": "20col-rfc4180-utf8-bom",
+      "questionCount": 714,
+      "addedInBatch": 20,
+      "status": "active",
+      "gasSheetTarget": "IPMVP題庫",
+      "frontendEnabled": true
+    }
+  ]
+}
+>>>>>>> 79823a16d8d3ff7aa40756b54ac0fcda2d469828
