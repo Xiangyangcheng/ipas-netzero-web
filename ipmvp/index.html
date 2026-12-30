@@ -197,14 +197,39 @@
     }
 
     /* 平板雙欄網格鐵律：minmax(0, 1fr) 防止撐破 */
-    .grid-2 {
+    .grid-2,
+    .warmup-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .warmup-grid-3,
+    .warmup-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+    }
+
+    @media (max-width: 1023px) {
+      .warmup-grid-3,
+      .warmup-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 767px) {
-      .grid-2 {
+      .grid-2,
+      .warmup-grid-2,
+      .warmup-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 639px) {
+      .warmup-steps-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -216,6 +241,19 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card p,
+    .card li {
+      font-weight: 500;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .card h4 {
+      font-weight: 700;
     }
 
     .card-header-flex {
@@ -1987,14 +2025,19 @@ strong, b, th, h1, h2, h3, h4 {
   justify-content: center;
 }
 .step-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 9999px;
   border: 1.5px solid #38BDF8;
   background: #0F172A;
   color: #F8FAFC;
   font-size: 0.78rem;
   font-weight: 900;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 .step-dot.active {
@@ -2203,27 +2246,20 @@ strong, b, th, h1, h2, h3, h4 {
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
           <span class="red-pill">九大課程地圖・九大實驗室・714 題實戰</span>
         </h1>
-        <div class="header-stats">
-          <span class="stat-chip" id="header-q-count">題庫共 714 題</span>
-        </div>
       </div>
       <nav class="tree-nav-wrap" id="main-nav" aria-label="三階樹狀互動導覽列">
         <div class="tree-l1-row" id="tree-l1-row" role="tablist" aria-label="第一階四大主幹">
-          <button type="button" class="tree-l1-btn active" id="btn-trunk_1" data-trunk="trunk_1" onclick="selectTrunk('trunk_1')">
+          <button type="button" class="tree-l1-btn active" id="btn-trunk_1" data-trunk="trunk_1" onclick="selectTrunk('trunk_1')" style="justify-content:center; text-align:center;">
             <span>📘 主幹一：核心理論圖解</span>
-            <span class="tree-l1-count" id="cnt-trunk_1">82 題</span>
           </button>
-          <button type="button" class="tree-l1-btn" id="btn-trunk_2" data-trunk="trunk_2" onclick="selectTrunk('trunk_2')">
+          <button type="button" class="tree-l1-btn" id="btn-trunk_2" data-trunk="trunk_2" onclick="selectTrunk('trunk_2')" style="justify-content:center; text-align:center;">
             <span>⚙️ 主幹二：工程實務衝刺</span>
-            <span class="tree-l1-count" id="cnt-trunk_2">461 題</span>
           </button>
-          <button type="button" class="tree-l1-btn" id="btn-trunk_3" data-trunk="trunk_3" onclick="selectTrunk('trunk_3')">
+          <button type="button" class="tree-l1-btn" id="btn-trunk_3" data-trunk="trunk_3" onclick="selectTrunk('trunk_3')" style="justify-content:center; text-align:center;">
             <span>🧮 主幹三：公式互動實驗</span>
-            <span class="tree-l1-count" id="cnt-trunk_3">151 題</span>
           </button>
-          <button type="button" class="tree-l1-btn" id="btn-trunk_4" data-trunk="trunk_4" onclick="selectTrunk('trunk_4')">
+          <button type="button" class="tree-l1-btn" id="btn-trunk_4" data-trunk="trunk_4" onclick="selectTrunk('trunk_4')" style="justify-content:center; text-align:center;">
             <span>🎯 主幹四：題庫弱點診斷</span>
-            <span class="tree-l1-count" id="cnt-trunk_4">714 題</span>
           </button>
         </div>
         <div class="tree-l2-panel" aria-label="第二階子題導覽區">
@@ -2236,7 +2272,6 @@ strong, b, th, h1, h2, h3, h4 {
 
   <main class="main-container">
     <div id="active-viewport">
-      <div id="node-cta-top" class="sub-cta-strip" style="display:none;"></div>
     <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
     <section id="tab-infographics" class="tab-panel active">
       <!-- 核心概念與考點拆解：四大核心模組（六大原則・雙重調整・選項決策樹・統計門檻） -->
@@ -2592,60 +2627,68 @@ strong, b, th, h1, h2, h3, h4 {
         <h2>大學生學科基礎暖身艙與五大生活化比喻</h2>
         <p>零基礎也能快速建立節能驗證直覺！所有公式皆以清晰中文運算詞彙撰寫，點擊「語音朗讀」即可直接透過瀏覽器聆聽學習。</p>
       </div>
-      <h3 style="margin: 0 0 12px; color: var(--blue-dark);">一、四大學科暖身核心概念</h3>
-      <div id="warmup-mount" class="grid-2" style="margin-bottom: 28px;"></div>
+      <div class="warmup-section-block" style="margin-bottom: 28px;">
+        <h3 style="margin: 0 0 12px; color: var(--blue-dark);">一、四大學科暖身核心概念</h3>
+        <div id="warmup-mount" class="warmup-grid-2"></div>
+      </div>
 
-      <h3 style="margin: 0 0 12px; color: var(--green-dark);">二、五大生活化比喻記憶錨點</h3>
-      <div id="metaphors-mount" class="grid-2" style="margin-bottom: 28px;"></div>
+      <div class="warmup-section-block" style="margin-bottom: 28px;">
+        <h3 style="margin: 0 0 12px; color: var(--green-dark);">二、五大生活化比喻記憶錨點</h3>
+        <div id="metaphors-mount" class="warmup-grid-3"></div>
+      </div>
 
-      <h3 style="margin: 0 0 12px; color: var(--blue-dark);">三、IPMVP 六大標準執行流程</h3>
-      <div class="card" style="margin-bottom: 28px;">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:12px;">
-          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #1E3A8A; border-radius:10px; padding:12px;">
-            <span class="num-circle" style="--header-accent:#1E3A8A;">1</span><strong>定義節能措施</strong>
-            <p style="margin:6px 0 0; font-size:0.86rem; color:var(--slate-700);">明確界定改裝設備、量測邊界與服務品質目標。</p>
-          </div>
-          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #14532D; border-radius:10px; padding:12px;">
-            <span class="num-circle" style="--header-accent:#14532D;">2</span><strong>建立能源基準線</strong>
-            <p style="margin:6px 0 0; font-size:0.86rem; color:var(--slate-700);">施工前量測並留存完整季節週期之基準能耗數據。</p>
-          </div>
-          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #1E3A8A; border-radius:10px; padding:12px;">
-            <span class="num-circle" style="--header-accent:#1E3A8A;">3</span><strong>選擇驗證選項</strong>
-            <p style="margin:6px 0 0; font-size:0.86rem; color:var(--slate-700);">依邊界與成本於 Option A、B、C、D 擇定並簽署計畫書。</p>
-          </div>
-          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #14532D; border-radius:10px; padding:12px;">
-            <span class="num-circle" style="--header-accent:#14532D;">4</span><strong>蒐集與分析數據</strong>
-            <p style="margin:6px 0 0; font-size:0.86rem; color:var(--slate-700);">取得電表、熱量計與 BAS 歸檔數據並做現場實體查驗。</p>
-          </div>
-          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #1E3A8A; border-radius:10px; padding:12px;">
-            <span class="num-circle" style="--header-accent:#1E3A8A;">5</span><strong>調整運轉條件</strong>
-            <p style="margin:6px 0 0; font-size:0.86rem; color:var(--slate-700);">透過迴歸排除天氣、進駐率與產量波動，並處理靜態因子。</p>
-          </div>
-          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #14532D; border-radius:10px; padding:12px;">
-            <span class="num-circle" style="--header-accent:#14532D;">6</span><strong>核定驗證節能量</strong>
-            <p style="margin:6px 0 0; font-size:0.86rem; color:var(--slate-700);">通過統計門檻與 FSU 檢定，產出審計級節能與減碳報告。</p>
+      <div class="warmup-section-block" style="margin-bottom: 28px;">
+        <h3 style="margin: 0 0 12px; color: var(--blue-dark);">三、IPMVP 六大標準執行流程</h3>
+        <div class="card">
+          <div class="warmup-steps-grid">
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #1E3A8A; border-radius:10px; padding:12px;">
+              <span class="num-circle" style="--header-accent:#1E3A8A;">1</span><strong>定義節能措施</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--slate-700);">明確界定改裝設備、量測邊界與服務品質目標。</p>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #14532D; border-radius:10px; padding:12px;">
+              <span class="num-circle" style="--header-accent:#14532D;">2</span><strong>建立能源基準線</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--slate-700);">施工前量測並留存完整季節週期之基準能耗數據。</p>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #1E3A8A; border-radius:10px; padding:12px;">
+              <span class="num-circle" style="--header-accent:#1E3A8A;">3</span><strong>選擇驗證選項</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--slate-700);">依邊界與成本於 Option A、B、C、D 擇定並簽署計畫書。</p>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #14532D; border-radius:10px; padding:12px;">
+              <span class="num-circle" style="--header-accent:#14532D;">4</span><strong>蒐集與分析數據</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--slate-700);">取得電表、熱量計與 BAS 歸檔數據並做現場實體查驗。</p>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #1E3A8A; border-radius:10px; padding:12px;">
+              <span class="num-circle" style="--header-accent:#1E3A8A;">5</span><strong>調整運轉條件</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--slate-700);">透過迴歸排除天氣、進駐率與產量波動，並處理靜態因子。</p>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-top:4px solid #14532D; border-radius:10px; padding:12px;">
+              <span class="num-circle" style="--header-accent:#14532D;">6</span><strong>核定驗證節能量</strong>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:var(--slate-700);">通過統計門檻與 FSU 檢定，產出審計級節能與減碳報告。</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <h3 style="margin: 0 0 12px; color: var(--green-dark);">四、四大實務應用案例與考前秒殺口訣</h3>
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-header-flex"><div><span class="tag-green">Option A 實務</span><h4 style="margin:6px 0 0;">商業照明汰換與照度服務品質檢核</h4></div></div>
-          <p style="margin:0; color:var(--slate-700);">除抽樣實測照明迴路功率、確認點燈時數與晝光調光外，必須於改裝前後現場實測作業面照度（勒克斯），確保空間服務品質不縮水，杜絕拔燈管假節能。</p>
-        </article>
-        <article class="card">
-          <div class="card-header-flex"><div><span class="tag-blue">Option B 實務</span><h4 style="margin:6px 0 0;">工業空壓系統四大全參數量測</h4></div></div>
-          <p style="margin:0; color:var(--slate-700);">同步實測空壓機輸入電功率、實際排氣量（產氣量）、運轉壓力與運轉時數，於基準期與報告期雙期蒐集，並依壓縮空氣需求量變化調整基準線。</p>
-        </article>
-        <article class="card">
-          <div class="card-header-flex"><div><span class="tag-green">Option C 實務</span><h4 style="margin:6px 0 0;">商辦全棟綜合改造（空調＋照明＋電力）</h4></div></div>
-          <p style="margin:0; color:var(--slate-700);">以整棟總表建立能耗對外氣溫度與人員進駐率之迴歸模型，自動捕捉多項改造間之交互作用，並檢核報告期自變數須落於基準期最低值百分之九十至最高值百分之一百一十內。</p>
-        </article>
-        <article class="card">
-          <div class="card-header-flex"><div><span class="red-pill">加拿大 BAS 六大實務教訓</span><h4 style="margin:6px 0 0;">BAS 結合 Option B 並以 Option C 交叉對照</h4></div></div>
-          <p style="margin:0; color:var(--slate-700);">設計階段即進場簽計畫、熱量計與燃氣分表早邀原廠確認直管段與校準、事先明訂 BAS 取樣與長期歸檔防記憶體覆寫、多措施採滾動基準線先算負載端再算供給端、無論報表多完整都必須現場查驗防變頻器切旁通。</p>
-        </article>
+      <div class="warmup-section-block">
+        <h3 style="margin: 0 0 12px; color: var(--green-dark);">四、四大實務應用案例與考前秒殺口訣</h3>
+        <div class="warmup-grid-2">
+          <article class="card">
+            <div class="card-header-flex"><div><span class="tag-green">Option A 實務</span><h4 style="margin:6px 0 0;">商業照明汰換與照度服務品質檢核</h4></div></div>
+            <p style="margin:0; color:var(--slate-700);">除抽樣實測照明迴路功率、確認點燈時數與晝光調光外，必須於改裝前後現場實測作業面照度（勒克斯），確保空間服務品質不縮水，杜絕拔燈管假節能。</p>
+          </article>
+          <article class="card">
+            <div class="card-header-flex"><div><span class="tag-blue">Option B 實務</span><h4 style="margin:6px 0 0;">工業空壓系統四大全參數量測</h4></div></div>
+            <p style="margin:0; color:var(--slate-700);">同步實測空壓機輸入電功率、實際排氣量（產氣量）、運轉壓力與運轉時數，於基準期與報告期雙期蒐集，並依壓縮空氣需求量變化調整基準線。</p>
+          </article>
+          <article class="card">
+            <div class="card-header-flex"><div><span class="tag-green">Option C 實務</span><h4 style="margin:6px 0 0;">商辦全棟綜合改造（空調＋照明＋電力）</h4></div></div>
+            <p style="margin:0; color:var(--slate-700);">以整棟總表建立能耗對外氣溫度與人員進駐率之迴歸模型，自動捕捉多項改造間之交互作用，並檢核報告期自變數須落於基準期最低值百分之九十至最高值百分之一百一十內。</p>
+          </article>
+          <article class="card">
+            <div class="card-header-flex"><div><span class="tag-blue">加拿大 BAS 實務</span><h4 style="margin:6px 0 0;">BAS 結合 Option B 並以 Option C 交叉對照</h4></div></div>
+            <p style="margin:0; color:var(--slate-700);">設計階段即進場簽計畫、熱量計與燃氣分表早邀原廠確認直管段與校準、事先明訂 BAS 取樣與長期歸檔防記憶體覆寫、多措施採滾動基準線先算負載端再算供給端、無論報表多完整都必須現場查驗防變頻器切旁通。</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -3039,15 +3082,15 @@ strong, b, th, h1, h2, h3, h4 {
             <h3 class="sys-info-title" id="sys-info-title">冰水出水溫度重設陷阱（Chilled Water Reset）</h3>
             <div class="sys-info-row">
               <label>📏 量測儀器精度要求</label>
-              <p id="sys-info-acc">載入中...</p>
+              <p id="sys-info-acc">冰水進出水溫度感測器須採 4 線式 RTD（精度 ±0.1°C），確保低溫差（ΔT）下的熱量計誤差小於 ±5%。</p>
             </div>
             <div class="sys-info-row">
               <label>🧭 推薦 IPMVP 選項（Option A–D）</label>
-              <p id="sys-info-opt">載入中...</p>
+              <p id="sys-info-opt">Option B（隔離邊界內對冰水主機功率、冷凍噸、冷卻水塔與水泵全參數連續實測）。</p>
             </div>
             <div class="sys-info-row trap-row">
               <label>🛡️ 考場防雷口訣</label>
-              <p id="sys-info-tip">載入中...</p>
+              <p id="sys-info-tip">冰水出水溫度重設若提高設定點，雖主機變省電，但末端空調箱水泵與風機可能加速補償，務必將附屬設備納入邊界！</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;">
               <button type="button" class="node-quiz-cta-btn" style="flex:1;" onclick="jumpNodeQuiz('L2_Sys')">🎯 演練 L2_Sys 專屬考題（333 題）</button>
@@ -3090,15 +3133,15 @@ strong, b, th, h1, h2, h3, h4 {
       <div class="special-pack-grid" id="special-pack-grid">
         <button type="button" class="special-pack-btn active" data-act="select-special" data-pack="audit50">
           <strong>🛡️ 計畫書 14 要素＋儀表校準</strong>
-          <span id="sp-cnt-audit50">載入中...</span>
+          <span id="sp-cnt-audit50">共 50 題</span>
         </button>
         <button type="button" class="special-pack-btn" data-act="select-special" data-pack="gov50">
           <strong>🏛️ 三層治理閉環情境（能管法×ISO50001×IPMVP）</strong>
-          <span id="sp-cnt-gov50">載入中...</span>
+          <span id="sp-cnt-gov50">共 50 題</span>
         </button>
         <button type="button" class="special-pack-btn" data-act="select-special" data-pack="deep50">
           <strong>⚖️ 法規深水條文×三者跨界</strong>
-          <span id="sp-cnt-deep50">載入中...</span>
+          <span id="sp-cnt-deep50">共 50 題</span>
         </button>
       </div>
       <div id="special-quiz-stage"></div>
@@ -4601,28 +4644,8 @@ strong, b, th, h1, h2, h3, h4 {
     function renderSubCtaStrips(subObj) {
       var topBar = document.getElementById('node-cta-top');
       var botBar = document.getElementById('node-cta-bottom');
-      if (!topBar || !botBar) return;
-      var isExamTrunk = (subObj.id.indexOf('L4_') === 0);
-      if (isExamTrunk) {
-        topBar.style.display = 'none';
-        botBar.style.display = 'none';
-        return;
-      }
-      var cnt = countByNode(subObj.id);
-      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
-      var html =
-        '<div class="sub-cta-meta">' +
-          '<strong>🎯 當前聚焦子題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
-          '<span>專屬題庫已自動綁定，點擊右側按鈕立即切入主幹四進行本子題精準刷題</span>' +
-        '</div>' +
-        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-          extHtml +
-          '<button type="button" class="sub-cta-btn" onclick="jumpSubQuiz(\'' + subObj.id + '\')">演練本子題專屬考題（' + cnt + ' 題）</button>' +
-        '</div>';
-      topBar.innerHTML = html;
-      botBar.innerHTML = html;
-      topBar.style.display = 'flex';
-      botBar.style.display = 'flex';
+      if (topBar) topBar.style.display = 'none';
+      if (botBar) botBar.style.display = 'none';
     }
 
     function selectTrunk(trunkId) {
@@ -4636,14 +4659,12 @@ strong, b, th, h1, h2, h3, h4 {
         btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
       });
 
-      // 2. 動態渲染第二階子題切換列
+      // 2. 動態渲染第二階子題切換列（移除冗餘題數徽章）
       var l2Row = document.getElementById('tree-l2-row');
       if (l2Row) {
         l2Row.innerHTML = tr.subs.map(function (s) {
-          var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
           return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
             '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
-            '<span class="tree-l2-tag">' + tagTxt + '</span>' +
           '</button>';
         }).join('');
       }
@@ -5220,7 +5241,10 @@ strong, b, th, h1, h2, h3, h4 {
       var panelId = (key === 'core') ? 'tab-infographics' : 'tab-warmup';
       var panel = document.getElementById(panelId);
       if (!panel) return [];
-      var allCards = Array.from(panel.querySelectorAll(':scope > article, :scope > #infographics-mount > article, :scope > #warmup-mount > article, :scope > #metaphors-mount > article, :scope > .card, :scope > .grid-2 > article'));
+      if (key === 'cases') {
+        return Array.from(panel.querySelectorAll(':scope > .warmup-section-block'));
+      }
+      var allCards = Array.from(panel.querySelectorAll(':scope > article, :scope > #infographics-mount > article, :scope > .card'));
       // Deduplicate and keep top-level content cards
       var unique = [];
       allCards.forEach(function (el) {
@@ -5955,28 +5979,12 @@ strong, b, th, h1, h2, h3, h4 {
     window.uniGoPage = uniGoPage;
     window.uniSetPageSize = uniSetPageSize;
 
-    // 覆寫 renderSubCtaStrips：頂部快速按鈕直接捲動至下方「當前主題專屬測驗區塊」；底部由 #topic-quiz-dock 取代避免重複
-    renderSubCtaStrips = function (subObj) {
+    // 覆寫 renderSubCtaStrips：徹底移除「當前主題狀態列」冗餘橫幅，不留空隙
+    renderSubCtaStrips = function () {
       var topBar = document.getElementById('node-cta-top');
       var botBar = document.getElementById('node-cta-bottom');
+      if (topBar) topBar.style.display = 'none';
       if (botBar) botBar.style.display = 'none';
-      if (!topBar) return;
-      if (subObj.id.indexOf('L4_') === 0) {
-        topBar.style.display = 'none';
-        return;
-      }
-      var cnt = countByNode(subObj.id);
-      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
-      topBar.innerHTML =
-        '<div class="sub-cta-meta">' +
-          '<strong>🎯 當前主題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
-          '<span>下方已內嵌本主題專屬測驗（共 ' + cnt + ' 題，自動鎖定不混雜其他主題）</span>' +
-        '</div>' +
-        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
-          extHtml +
-          '<button type="button" class="sub-cta-btn" data-act="scroll-topic-quiz">直達本主題專屬測驗（' + cnt + ' 題）↓</button>' +
-        '</div>';
-      topBar.style.display = 'flex';
     };
 
     // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四三大子題
