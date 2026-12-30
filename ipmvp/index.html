@@ -1154,7 +1154,7 @@ strong, b, th, h1, h2, h3, h4 {
 }
 .tree-l2-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 8px;
   background: rgba(15, 23, 42, 0.28);
   padding: 8px;
@@ -3106,30 +3106,6 @@ cursor: pointer;
       <div id="mock-exam-stage"></div>
     </section>
 
-    <section id="tab-special" class="tab-panel">
-      <div class="section-intro">
-        <h2>📦 L4_Special｜4.2 專項主題衝刺包（單選聚焦展開）</h2>
-        <p>將原先混雜的專項考卷整齊收納為三大獨立專項包，每次僅展開選中的 1 個專項測驗，並支援即時關鍵字搜尋與單題／列表雙模式。</p>
-      </div>
-      <div class="special-pack-grid" id="special-pack-grid">
-        <button type="button" class="special-pack-btn active" data-act="select-special" data-pack="audit50">
-          <strong>🛡️ 計畫書 14 要素＋儀表校準</strong>
-          <span id="sp-cnt-audit50">載入中...</span>
-        </button>
-        <button type="button" class="special-pack-btn" data-act="select-special" data-pack="gov50">
-          <strong>🏛️ 三層治理閉環情境（能管法×ISO50001×IPMVP）</strong>
-          <span id="sp-cnt-gov50">載入中...</span>
-        </button>
-        <button type="button" class="special-pack-btn" data-act="select-special" data-pack="deep50">
-          <strong>⚖️ 法規深水條文×三者跨界</strong>
-          <span id="sp-cnt-deep50">載入中...</span>
-        </button>
-      </div>
-      <div id="special-quiz-stage"></div>
-    </section>
-
-    
-    
     <!-- ==================== 分頁 L2_Sprint：30 天衝刺與平板一頁總複習 ==================== -->
     <section id="tab-sprint" class="tab-panel">
       <div class="section-intro">
@@ -4587,9 +4563,8 @@ cursor: pointer;
         id: 'trunk_4',
         title: '主幹四：題庫弱點診斷',
         subs: [
-          { id: 'L4_Practice', code: 'L4_Practice', label: '4.1 單元分科練習模式（即時七大解析）', panel: 'tab-quiz', quizMode: 'practice', extHref: '', extLabel: '' },
-          { id: 'L4_Mock', code: 'L4_Mock', label: '4.2 全真計時模擬考（自動評分）', panel: 'tab-quiz', quizMode: 'exam', extHref: '', extLabel: '' },
-          { id: 'L4_Weakness', code: 'L4_Weakness', label: '4.3 錯題弱點診斷雷達圖', panel: 'tab-weakness', extHref: '', extLabel: '' }
+          { id: 'L4_Mock', code: 'L4_Mock', label: '4.1 全庫綜合模擬考（50 題衝刺／20 題弱點）', panel: 'tab-quiz', quizMode: 'exam', extHref: '', extLabel: '' },
+          { id: 'L4_Weakness', code: 'L4_Weakness', label: '4.2 錯題弱點雷達圖', panel: 'tab-weakness', extHref: '', extLabel: '' }
         ]
       }
     };
@@ -5704,23 +5679,19 @@ cursor: pointer;
       try { localStorage.setItem('ipmvp_wrong_stats_v2', JSON.stringify(st)); } catch (e) {}
     }
 
-    // 覆寫 TREE_CONFIG 的主幹四為三大清晰子題（L4_Mock / L4_Special / L4_Weakness）
+    // 覆寫 TREE_CONFIG 的主幹四為兩大清晰子題（L4_Mock / L4_Weakness）
     TREE_CONFIG.trunk_4 = {
       id: 'trunk_4',
       title: '主幹四：全庫模擬考與弱點診斷',
       subs: [
         { id: 'L4_Mock', code: 'L4_Mock', label: '4.1 全庫綜合模擬考（50 題衝刺／20 題弱點）', panel: 'tab-quiz', extHref: '', extLabel: '' },
-        { id: 'L4_Special', code: 'L4_Special', label: '4.2 專項主題衝刺包（三大專項單選）', panel: 'tab-special', extHref: '', extLabel: '' },
-        { id: 'L4_Weakness', code: 'L4_Weakness', label: '4.3 錯題弱點雷達圖（自動統計錯誤率）', panel: 'tab-weakness', extHref: '', extLabel: '' }
+        { id: 'L4_Weakness', code: 'L4_Weakness', label: '4.2 錯題弱點雷達圖（自動統計錯誤率）', panel: 'tab-weakness', extHref: '', extLabel: '' }
       ]
     };
 
     // 覆寫 countByNode 直接 O(1) 讀取 IPMVP_CACHE
     countByNode = function (nodeCode) {
       if (nodeCode === 'ALL' || nodeCode === 'L4_Mock') return IPMVP_CACHE.ALL.length;
-      if (nodeCode === 'L4_Special') {
-        return IPMVP_CACHE.SPECIAL.audit50.length + IPMVP_CACHE.SPECIAL.gov50.length + IPMVP_CACHE.SPECIAL.deep50.length;
-      }
       if (IPMVP_CACHE[nodeCode]) return IPMVP_CACHE[nodeCode].length;
       return 0;
     };
@@ -5888,31 +5859,6 @@ cursor: pointer;
       if (doScroll) smoothTopViewport();
     }
 
-    // ---------- 場景 B2：L4_Special 三大專項主題衝刺包（單選展開） ----------
-    var SPECIAL_STATE = { pack: 'audit50', page: 1, answers: {} };
-
-    function renderSpecialStage(doScroll) {
-      var c1 = document.getElementById('sp-cnt-audit50'); if (c1) c1.textContent = '共 ' + IPMVP_CACHE.SPECIAL.audit50.length + ' 題';
-      var c2 = document.getElementById('sp-cnt-gov50'); if (c2) c2.textContent = '共 ' + IPMVP_CACHE.SPECIAL.gov50.length + ' 題';
-      var c3 = document.getElementById('sp-cnt-deep50'); if (c3) c3.textContent = '共 ' + IPMVP_CACHE.SPECIAL.deep50.length + ' 題';
-
-      document.querySelectorAll('#special-pack-grid .special-pack-btn').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-pack') === SPECIAL_STATE.pack);
-      });
-      var pool = IPMVP_CACHE.SPECIAL[SPECIAL_STATE.pack] || [];
-      var pageSize = 10;
-      var totalPages = Math.max(1, Math.ceil(pool.length / pageSize));
-      if (SPECIAL_STATE.page > totalPages) SPECIAL_STATE.page = totalPages;
-      var start = (SPECIAL_STATE.page - 1) * pageSize;
-      var slice = pool.slice(start, start + pageSize);
-      var pagerHtml = buildPagerHtml('special', SPECIAL_STATE.page, totalPages, pool.length, pageSize, false);
-      var stg = document.getElementById('special-quiz-stage');
-      if (!stg) return;
-      stg.innerHTML = pagerHtml + '<div id="special-list-mount"></div>' + pagerHtml;
-      renderCardsFragment(document.getElementById('special-list-mount'), slice, start, SPECIAL_STATE.answers, 'special');
-      if (doScroll) smoothTopViewport();
-    }
-
     // ---------- 場景 B3：升級 L4_Weakness 依真實錯題率渲染雷達圖 ----------
     renderWeaknessRadar = function () {
       var nodes = [
@@ -5963,12 +5909,11 @@ cursor: pointer;
       }
     };
 
-    // 擴充 uniGoPage / uniSetPageSize 支援 topic / mock / special
+    // 擴充 uniGoPage / uniSetPageSize 支援 topic / mock
     var _origUniGoPage = uniGoPage;
     uniGoPage = function (prefix, newPage) {
       if (prefix === 'topic') { TOPIC_QUIZ_STATE.page = Math.max(1, newPage); renderTopicQuizDock(true); }
       else if (prefix === 'mock') { MOCK_STATE.page = Math.max(1, newPage); renderMockStage(true); }
-      else if (prefix === 'special') { SPECIAL_STATE.page = Math.max(1, newPage); renderSpecialStage(true); }
       else _origUniGoPage(prefix, newPage);
     };
     var _origUniSetSize = uniSetPageSize;
@@ -6003,7 +5948,7 @@ cursor: pointer;
       topBar.style.display = 'flex';
     };
 
-    // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四三大子題
+    // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四兩大子題
     var _origSelectSubTopic = selectSubTopic;
     selectSubTopic = function (subId) {
       if (subId === 'L4_Practice') subId = 'L4_Mock';
@@ -6012,7 +5957,6 @@ cursor: pointer;
         var dock = document.getElementById('topic-quiz-dock');
         if (dock) dock.style.display = 'none';
         if (subId === 'L4_Mock') renderMockStage(false);
-        else if (subId === 'L4_Special') renderSpecialStage(false);
         else if (subId === 'L4_Weakness') renderWeaknessRadar();
       } else {
         var subLabel = subId;
@@ -6089,11 +6033,7 @@ cursor: pointer;
         } else if (act === 'mock-submit') {
           MOCK_STATE.submitted = true;
           renderMockStage(false);
-          alert('已結算本回測驗成績並同步更新至 4.3 錯題弱點雷達圖！');
-        } else if (act === 'select-special') {
-          SPECIAL_STATE.pack = btn.getAttribute('data-pack') || 'audit50';
-          SPECIAL_STATE.page = 1;
-          renderSpecialStage(false);
+          alert('已結算本回測驗成績並同步更新至 4.2 錯題弱點雷達圖！');
         } else if (act === 'jump-weak-topic') {
           window.jumpSubQuiz(btn.getAttribute('data-sub') || 'L1_Core');
         } else if (act === 'pick-ans') {
@@ -6104,7 +6044,6 @@ cursor: pointer;
           if (qObj) recordAnswerStat(qObj, letter === qObj.ans);
           if (scope === 'topic') { TOPIC_QUIZ_STATE.answers[qid] = letter; renderTopicQuizDock(false); }
           else if (scope === 'mock') { MOCK_STATE.answers[qid] = letter; renderMockStage(false); }
-          else if (scope === 'special') { SPECIAL_STATE.answers[qid] = letter; renderSpecialStage(false); }
         }
       });
     }
