@@ -3,8 +3,8 @@
   "root": {
     "id": "root",
     "title": "IPMVP × iPAS 淨零能源管理三階樹狀數據鏈",
-    "subtitle": "4 大主幹與 7 大內容節點 ＋ 714 題雙模式弱點診斷",
-    "totalQuestions": 714,
+    "subtitle": "4 大主幹與 7 大內容節點 ＋ 754 題雙模式弱點診斷",
+    "totalQuestions": 754,
     "totalGlossary": 70,
     "totalTrunks": 4,
     "totalNodes": 8
@@ -17,7 +17,7 @@
       "title": "核心理論圖解",
       "subtitle": "IPMVP 原則・邊界調整・70 詞條百科",
       "color": "#0EA5E9",
-      "questionCount": 83,
+      "questionCount": 96,
       "nodes": [
         {
           "id": "L1_Core",
@@ -27,7 +27,7 @@
           "targetType": "tab",
           "target": "tab-infographics",
           "extHref": "",
-          "questionCount": 61
+          "questionCount": 73
         },
         {
           "id": "L1_Term",
@@ -37,7 +37,7 @@
           "targetType": "tab",
           "target": "tab-glossary",
           "extHref": "glossary.html",
-          "questionCount": 22
+          "questionCount": 23
         }
       ]
     },
@@ -48,7 +48,7 @@
       "title": "工程實務衝刺",
       "subtitle": "ESCO 六步驟・五大公用系統・30 天衝刺",
       "color": "#10B981",
-      "questionCount": 475,
+      "questionCount": 490,
       "nodes": [
         {
           "id": "L2_Case",
@@ -68,7 +68,7 @@
           "targetType": "tab",
           "target": "tab-sys",
           "extHref": "five_utilities_mv.html",
-          "questionCount": 344
+          "questionCount": 356
         },
         {
           "id": "L2_Sprint",
@@ -78,7 +78,7 @@
           "targetType": "link",
           "target": "ipas_30day_sprint.html",
           "extHref": "utilities_onepage_review.html",
-          "questionCount": 36
+          "questionCount": 39
         }
       ]
     },
@@ -89,7 +89,7 @@
       "title": "公式互動實驗",
       "subtitle": "九大公式財務實驗室・基準線統計檢定",
       "color": "#8B5CF6",
-      "questionCount": 156,
+      "questionCount": 168,
       "nodes": [
         {
           "id": "L3_Math",
@@ -99,7 +99,7 @@
           "targetType": "tab",
           "target": "tab-lab",
           "extHref": "formula-lab.html",
-          "questionCount": 50
+          "questionCount": 61
         },
         {
           "id": "L3_Base",
@@ -109,7 +109,7 @@
           "targetType": "link",
           "target": "calculator.html",
           "extHref": "baseline_verifier.html",
-          "questionCount": 106
+          "questionCount": 107
         }
       ]
     },
@@ -118,19 +118,19 @@
       "code": "主幹四",
       "icon": "🎯",
       "title": "題庫弱點診斷",
-      "subtitle": "714 題雙模式測驗・節點精準刷題・弱點雷達",
+      "subtitle": "754 題雙模式測驗・節點精準刷題・弱點雷達",
       "color": "#F59E0B",
-      "questionCount": 714,
+      "questionCount": 754,
       "nodes": [
         {
           "id": "L4_Exam",
           "code": "L4_Exam",
-          "title": "714 題雙模式測驗與錯題弱點雷達圖",
+          "title": "754 題雙模式測驗與錯題弱點雷達圖",
           "desc": "支援練習模式／計時模考、七大三階節點精準篩選、ONE BY ONE 七段式詳解與弱點雷達診斷。",
           "targetType": "tab",
           "target": "tab-quiz",
           "extHref": "",
-          "questionCount": 714
+          "questionCount": 754
         }
       ]
     }

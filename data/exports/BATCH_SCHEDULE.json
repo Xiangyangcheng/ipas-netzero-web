@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "116.2026.12.30-v1",
-  "updatedAt": "2026-12-30T00:08:00+08:00",
+  "schemaVersion": "116.2026.12.30-v2",
+  "updatedAt": "2026-12-30T00:50:00+08:00",
   "standard": "116 年 iPAS 淨零碳規劃管理師（中級）官方新考綱",
   "csvColumns": 20,
   "headers20": [
@@ -112,17 +112,61 @@
       "frontendEnabled": true
     },
     {
+      "batchId": "ipas116_b02",
+      "title": "116 年新考綱第二批強化題庫（ISO 14064-1・ISO 14067・CBAM／台灣碳費・ISO 50001 深度減碳）",
+      "file": "data/exports/ipas_116_new_syllabus_b02.csv",
+      "format": "20col-rfc4180-utf8-bom",
+      "idRange": "IPAS116-041..IPAS116-080",
+      "questionCount": 40,
+      "breakdown": {
+        "L21": 14,
+        "L22": 26,
+        "calc": 12,
+        "law": 14,
+        "multi": 8,
+        "scenario": 6
+      },
+      "subItemCounts": {
+        "L21101": 2,
+        "L21102": 2,
+        "L21103": 2,
+        "L21104": 2,
+        "L21201": 1,
+        "L21202": 1,
+        "L21203": 1,
+        "L21301": 1,
+        "L21302": 1,
+        "L21303": 1,
+        "L22101": 3,
+        "L22102": 3,
+        "L22103": 2,
+        "L22104": 2,
+        "L22201": 3,
+        "L22202": 3,
+        "L22203": 2,
+        "L22301": 3,
+        "L22302": 3,
+        "L22303": 2
+      },
+      "sha256": "e1e2bb8a0219b69ad5071ece2e31393b86feb141448aed2e02b3be8a7a5708bf",
+      "status": "active",
+      "gasSheetTarget": "Questions",
+      "frontendEnabled": true
+    },
+    {
       "batchId": "ipmvp_core_b02",
-      "title": "IPMVP 量測與驗證核心題庫（含新增 20 題 IPMVP-695 至 IPMVP-714，共 714 題）",
+      "title": "IPMVP 量測與驗證＋116 強化合流總題庫（共 754 題，含 IPMVP-001 至 714 與 IPAS116-041 至 080）",
       "file": "ipmvp/ipmvp_bank_20col.csv",
       "jsonMirror": "ipmvp/data/ipmvp_questions.json",
       "bundleMirror": "ipmvp/data/ipmvp_bundle.js",
       "format": "20col-rfc4180-utf8-bom",
-      "questionCount": 714,
-      "addedInBatch": 20,
+      "questionCount": 754,
+      "addedInBatch": 40,
       "status": "active",
       "gasSheetTarget": "IPMVP題庫",
       "frontendEnabled": true
     }
-  ]
+  ],
+  "cacheVersion": "20261230.2",
+  "totalActiveQuestions": 754
 }
