@@ -4650,49 +4650,33 @@ cursor: pointer;
     }
 
     function selectTrunk(trunkId) {
-    try {
-    var tr = TREE_CONFIG[trunkId] || TREE_CONFIG.trunk_1;
-    ACTIVE_TRUNK_ID = tr.id;
-    // 1. 即時視覺回饋（第一行立即高亮主幹按鈕）
-    document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
+      var tr = TREE_CONFIG[trunkId] || TREE_CONFIG.trunk_1;
+      ACTIVE_TRUNK_ID = tr.id;
+
+      // 1. 高亮第一階主幹按鈕
+      document.querySelectorAll('#tree-l1-row .tree-l1-btn').forEach(function (btn) {
         var isAct = (btn.getAttribute('data-trunk') === tr.id);
         btn.classList.toggle('active', isAct);
         btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
-    // 2. 切換對應的預渲染二級子分頁容器（0 延遲瞬切，無空白）
-    var l2Row = document.getElementById('tree-l2-row');
-    if (l2Row) {
-        var subContainers = l2Row.querySelectorAll('.l2-trunk-group');
-        if (subContainers.length === 0) {
-            // 若尚未預渲染，進行一次性初始化預渲染所有主幹子分頁群組
-            var allGroupsHtml = '';
-            ['trunk_1', 'trunk_2', 'trunk_3', 'trunk_4'].forEach(function(tk) {
-                var tObj = TREE_CONFIG[tk];
-                var displayStyle = (tObj.id === tr.id) ? 'flex' : 'none';
-                var subsHtml = tObj.subs.map(function (s) {
-                    var cnt = countByNode(s.id);
-                    var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (cnt > 0 ? cnt + ' 題' : '');
-                    return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic('' + s.id + '')">' +
-                        '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
-                        '<span class="tree-l2-tag">' + tagTxt + '</span>' +
-                        '</button>';
-                }).join('');
-                allGroupsHtml += '<div class="l2-trunk-group" id="l2group-' + tk + '" style="display:' + displayStyle + '; gap:8px; flex-wrap:wrap; width:100%;">' + subsHtml + '</div>';
-            });
-            l2Row.innerHTML = allGroupsHtml;
-        } else {
-            subContainers.forEach(function(grp) {
-                var tkId = grp.id.replace('l2group-', '');
-                grp.style.display = (tkId === tr.id) ? 'flex' : 'none';
-            });
-        }
-    }
-    // 3. 預設自動載入該主幹第一個子題
-    if (tr.subs && tr.subs.length > 0) {
+      });
+
+      // 2. 動態渲染第二階子題切換列
+      var l2Row = document.getElementById('tree-l2-row');
+      if (l2Row) {
+        l2Row.innerHTML = tr.subs.map(function (s) {
+          var cnt = countByNode(s.id); var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (cnt > 0 ? cnt + ' 題' : '');
+          return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
+            '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
+            '<span class="tree-l2-tag">' + tagTxt + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      // 3. 預設自動載入該主幹第一個子題
+      if (tr.subs && tr.subs.length > 0) {
         selectSubTopic(tr.subs[0].id);
+      }
     }
-    } catch(e) { console.error("selectTrunk error:", e); }
-}
 
     function selectSubTopic(subId) {
       var foundTrunk = null;
