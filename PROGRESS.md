@@ -1,7 +1,6 @@
 ﻿# ipas-netzero-web 專案進度紀錄
 
-## Phase 36：Git 歷史還原與純 CSS 隱藏策略（2026-12-30）
-- [x] **36.1 歷史還原**：從正常運作之 Git commit (79823a1) 完整還原 ipmvp/index.html 的所有核心 JavaScript 互動腳本與 DOM 結構（含 selectTrunk、selectSubTopic 與子分頁渲染引擎）。
-- [x] **36.2 純 CSS 隱藏冗餘元素**：採用 #header-q-count, .tree-l1-count, #topic-quiz-dock, #node-cta-top { display: none !important; }，在保持 100% 原始 DOM 與事件完整繫結的同時，完美達到畫面清爽、無題數徽章與無冗餘橫幅的效果。
-- [x] **36.3 排版與分頁優化**：完成暖身艙網格滿寬鋪滿、分頁兩位數圓點不折行與表格標籤行距優化。
-- [x] **36.4 正式網站同步與部署**：更新 PROGRESS.md，並執行 git commit 與 git push origin HEAD:main 推送至 Xiangyangcheng/ipas-netzero-web。
+## Phase 37：四大實務案例標籤修復、隱藏搜尋列與 0 題徽章（2026-12-30）
+- [x] **37.1 實務應用案例標籤修復**：修正「四、四大實務應用案例」處損壞的 <div style="..."> 標籤，確保四張卡片完美渲染。
+- [x] **37.2 隱藏冗餘搜尋列與 0 題徽章**：透過 CSS 隱藏 .uni-search-bar 搜尋列與二級子分頁的題數徽章（同時精準保留 L4_Weakness 右側的「雷達診斷」標籤）。
+- [x] **37.3 正式網站同步與部署**：更新 PROGRESS.md，並執行 git commit 與 git push origin HEAD:main 推送至 Xiangyangcheng/ipas-netzero-web 正式倉庫。

@@ -2204,6 +2204,19 @@ cursor: pointer;
     display: none !important;
 }
 
+
+/* === 最終修復：隱藏搜尋列與 0 題徽章（保留雷達診斷） === */
+.uni-search-bar {
+    display: none !important;
+}
+.tree-l2-tag {
+    display: none !important;
+}
+.tree-l2-btn [data-sub="L4_Weakness"] .tree-l2-tag,
+#btn-sub-L4_Weakness .tree-l2-tag {
+    display: inline-block !important;
+}
+
 </style>
 </head>
 <body>
@@ -2640,7 +2653,7 @@ cursor: pointer;
       </div>
 
       <h3 style="margin: 0 0 12px; color: var(--green-dark);">四、四大實務應用案例與考前秒殺口訣</h3>
-      <div class="grid-2"> style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;"
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;">
         <article class="card">
           <div class="card-header-flex"><div><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option A 實務</span><h4 style="margin:6px 0 0;">商業照明汰換與照度服務品質檢核</h4></div></div>
           <p style="margin:0; color:var(--slate-700);">除抽樣實測照明迴路功率、確認點燈時數與晝光調光外，必須於改裝前後現場實測作業面照度（勒克斯），確保空間服務品質不縮水，杜絕拔燈管假節能。</p>
@@ -4651,7 +4664,7 @@ cursor: pointer;
       var l2Row = document.getElementById('tree-l2-row');
       if (l2Row) {
         l2Row.innerHTML = tr.subs.map(function (s) {
-          var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
+          var cnt = countByNode(s.id); var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (cnt > 0 ? cnt + ' 題' : '');
           return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
             '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
             '<span class="tree-l2-tag">' + tagTxt + '</span>' +
@@ -4687,7 +4700,7 @@ cursor: pointer;
         var l2Row = document.getElementById('tree-l2-row');
         if (l2Row) {
           l2Row.innerHTML = foundTrunk.subs.map(function (s) {
-            var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (countByNode(s.id) + ' 題');
+            var cnt = countByNode(s.id); var tagTxt = (s.id === 'L4_Weakness') ? '雷達診斷' : (cnt > 0 ? cnt + ' 題' : '');
             return '<button type="button" class="tree-l2-btn" id="btn-sub-' + s.id + '" data-sub="' + s.id + '" onclick="selectSubTopic(\'' + s.id + '\')">' +
               '<span><span class="tree-l2-code">' + s.code + '</span>' + s.label + '</span>' +
               '<span class="tree-l2-tag">' + tagTxt + '</span>' +
