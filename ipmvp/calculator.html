@@ -313,7 +313,9 @@
       font-weight: 900;
       padding: 3px 10px;
       border-radius: 999px;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .light-pass {
@@ -488,36 +490,106 @@
       background: #FFFFFF;
     }
 
-    .bar-track {
-      height: 30px;
+    .preset-five-box {
+      background: #F0FDF4;
+      border: 2px solid #86EFAC;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .preset-five-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .preset-five-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .preset-util-btn {
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--slate-900);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-align: left;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      transition: all 0.15s ease;
+    }
+
+    .preset-util-btn:hover,
+    .preset-util-btn.active {
+      border-color: var(--blue-dark);
+      background: #EFF6FF;
+      color: var(--blue-dark);
+    }
+
+    .preset-context-box {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border-left: 4px solid var(--blue-dark);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .compare-bar-panel {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .cmp-row {
+      margin-bottom: 10px;
+    }
+
+    .cmp-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cmp-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .cmp-track {
+      width: 100%;
+      height: 18px;
       background: #E2E8F0;
       border-radius: 999px;
       overflow: hidden;
-      display: flex;
-      margin: 10px 0;
     }
 
-    .bar-actual {
-      background: #1E3A8A;
-      color: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-      transition: width 0.25s ease;
-    }
-
-    .bar-saved {
-      background: #16A34A;
-      color: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
+    .cmp-fill {
+      height: 100%;
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
@@ -529,6 +601,8 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--slate-900);
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .svg-chart-wrap {
@@ -588,7 +662,7 @@ strong, b, th, h1, h2, h3, h4 {
         </h1>
       </div>
       <nav class="nav-bar" aria-label="主導覽列">
-        <a href="index.html">🏠 心智圖主戰台（694 題）</a>
+        <a href="index.html">🏠 心智圖主戰台（714 題）</a>
         <a href="glossary.html">📘 1. 知識與百科</a>
         <a href="five_utilities_mv.html" class="active">🧮 2. 公式與計算室</a>
         <a href="utilities_onepage_review.html">🗺️ 3. 平板總複習</a>
@@ -780,9 +854,23 @@ strong, b, th, h1, h2, h3, h4 {
         <h2 class="section-title">規避能源使用（Avoided Energy Use）與節費減碳精算器</h2>
         <p class="section-desc">輸入基準線迴歸方程式（截距與斜率）、報告期實際天氣／產量、實測電表度數與非例行調整量，並套用台灣電力單價與電力排碳係數，即時算出工程與財務部門共同認可的真實節電度數、節能率、節省電費與減碳公噸數。</p>
 
+        <div class="preset-five-box" aria-label="五大公用系統快速預設參數">
+          <div class="preset-five-title">⚡ 五大公用系統快速預設參數（一鍵帶入典型工廠基準線與非例行調整 NRA 情境）</div>
+          <div class="preset-five-grid" id="five-util-presets">
+            <button type="button" class="preset-util-btn" data-action="load-util-preset" data-util="chiller">❄️ 1. 冰水主機空調系統<br/><span style="font-size:0.78rem; color:#475569;">外氣冷房度日＋新增潔淨室 NRA</span></button>
+            <button type="button" class="preset-util-btn" data-action="load-util-preset" data-util="air">💨 2. 空壓機系統<br/><span style="font-size:0.78rem; color:#475569;">標準產氣量＋新增氣動產線 NRA</span></button>
+            <button type="button" class="preset-util-btn" data-action="load-util-preset" data-util="pump">🌀 3. 泵浦流體系統<br/><span style="font-size:0.78rem; color:#475569;">循環水量＋產線歲修停機負向 NRA</span></button>
+            <button type="button" class="preset-util-btn" data-action="load-util-preset" data-util="power">⚡ 4. 電力變壓與馬達系統<br/><span style="font-size:0.78rem; color:#475569;">廠區產量＋新增伺服器機房 NRA</span></button>
+            <button type="button" class="preset-util-btn" data-action="load-util-preset" data-util="boiler">🔥 5. 鍋爐與廢熱回收系統<br/><span style="font-size:0.78rem; color:#475569;">蒸汽產量等效熱能＋擴建烘乾 NRA</span></button>
+          </div>
+          <div class="preset-context-box" id="preset-context-box">
+            目前情境：經典電子廠擴建機房案例（基準線含例行冷房度日與正向非例行調整 25,000 度；點選上方任一公用系統可一鍵切換完整參數並連動分頁三 NRA）。
+          </div>
+        </div>
+
         <div class="btn-row">
           <button type="button" class="btn-primary" data-action="load-avoided-default">載入經典電子廠擴建機房案例</button>
-          <button type="button" class="btn-primary" style="background:#0F766E;" data-action="load-scope2-case">載入範疇二查驗案例（148.5 vs 148 公噸）</button>
+          <button type="button" class="btn-primary" style="background:#0F766E;" data-action="load-scope2-case">載入範疇二查驗案例（148.5 對比 148 公噸）</button>
           <button type="button" class="btn-secondary" data-action="speak-avoided">語音朗讀精算結果</button>
         </div>
 
@@ -855,7 +943,7 @@ strong, b, th, h1, h2, h3, h4 {
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:14px;">
           <div style="background:#ECFDF5; border:1.5px solid #059669; border-radius:12px; padding:12px 14px;">
             <div style="font-size:0.84rem; font-weight:800; color:#065F46;">🏛️ 環境部自願減量專案核定額度（無條件捨去至整數位）</div>
-            <div style="font-size:1.35rem; font-weight:900; color:#047857; margin:4px 0;" id="out-co2-credit">27 公噸 CO2e</div>
+            <div style="font-size:1.35rem; font-weight:900; color:#047857; margin:4px 0;" id="out-co2-credit">27 公噸二氧化碳當量</div>
             <div style="font-size:0.8rem; color:#334155;">依溫室氣體查驗實務：ESG 永續報告與組織盤查列至小數點第三位；自願減量專案額度須無條件捨去至整數位。</div>
           </div>
           <div style="background:#EFF6FF; border:1.5px solid #1D4ED8; border-radius:12px; padding:12px 14px;">
@@ -867,14 +955,33 @@ strong, b, th, h1, h2, h3, h4 {
           </div>
         </div>
 
-        <div style="margin-bottom:14px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:800; color:var(--slate-700);">
-            <span id="bar-lbl-left">報告期實測用電占比</span>
-            <span id="bar-lbl-right">規避能源使用（節省）占比</span>
+        <div class="compare-bar-panel" aria-label="調整後基線與報告期實測響應式對比長條圖">
+          <div class="cmp-row">
+            <div class="cmp-row-head">
+              <span>調整後基準線能耗（含例行與非例行調整）</span>
+              <span id="cmp-lbl-base" style="color:#1E3A8A;">205,000 度（100.0%）</span>
+            </div>
+            <div class="cmp-track">
+              <div class="cmp-fill" id="cmp-bar-base" style="width:100%; background:#1E3A8A;"></div>
+            </div>
           </div>
-          <div class="bar-track">
-            <div class="bar-actual" id="bar-actual" style="width:73%;">73.2%</div>
-            <div class="bar-saved" id="bar-saved" style="width:27%;">26.8%</div>
+          <div class="cmp-row">
+            <div class="cmp-row-head">
+              <span>報告期電表實測能耗</span>
+              <span id="cmp-lbl-actual" style="color:#0284C7;">150,000 度（73.2%）</span>
+            </div>
+            <div class="cmp-track">
+              <div class="cmp-fill" id="cmp-bar-actual" style="width:73.2%; background:#0284C7;"></div>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-row-head">
+              <span id="cmp-title-saved">調整後核定節能量（規避能源使用）</span>
+              <span id="cmp-lbl-saved" style="color:#15803D;">55,000 度（節能率 26.8%）</span>
+            </div>
+            <div class="cmp-track">
+              <div class="cmp-fill" id="cmp-bar-saved" style="width:26.8%; background:#16A34A;"></div>
+            </div>
           </div>
         </div>
 
@@ -1156,12 +1263,15 @@ strong, b, th, h1, h2, h3, h4 {
     function renderStatsTable() {
       var tbody = document.getElementById('stats-tbody');
       tbody.innerHTML = rowsData.map(function (r, idx) {
-        var diff = r.act - r.pred;
+        var xVal = safeFinite(r.x, 0);
+        var actVal = safeFinite(r.act, 0);
+        var predVal = safeFinite(r.pred, 0);
+        var diff = actVal - predVal;
         return '<tr>' +
           '<td data-label="月份"><strong>' + r.m + '</strong></td>' +
-          '<td data-label="獨立變數（冷房度日／產量）"><input type="number" data-row="' + idx + '" data-col="x" value="' + r.x + '" step="1" /></td>' +
-          '<td data-label="實際用電量（kWh）"><input type="number" data-row="' + idx + '" data-col="act" value="' + r.act + '" step="100" /></td>' +
-          '<td data-label="迴歸預測用電量（kWh）"><input type="number" data-row="' + idx + '" data-col="pred" value="' + r.pred + '" step="100" /></td>' +
+          '<td data-label="獨立變數（冷房度日／產量）"><input type="number" data-row="' + idx + '" data-col="x" value="' + xVal + '" step="1" /></td>' +
+          '<td data-label="實際用電量（kWh）"><input type="number" data-row="' + idx + '" data-col="act" value="' + actVal + '" step="100" /></td>' +
+          '<td data-label="迴歸預測用電量（kWh）"><input type="number" data-row="' + idx + '" data-col="pred" value="' + predVal + '" step="100" /></td>' +
           '<td data-label="單月殘差（實際減預測）" id="res-cell-' + idx + '" style="font-weight:800; color:' + (diff >= 0 ? '#1E3A8A' : '#B45309') + ';">' + (diff >= 0 ? '+' : '') + Math.round(diff).toLocaleString() + '</td>' +
         '</tr>';
       }).join('');
@@ -1169,11 +1279,12 @@ strong, b, th, h1, h2, h3, h4 {
 
     function computeStats() {
       var n = rowsData.length;
+      if (n === 0) return;
       var p = 2; // 單一自變數線性迴歸：截距與斜率共 2 個參數
       var df = Math.max(1, n - p);
 
       var sumAct = 0;
-      for (var i = 0; i < n; i++) sumAct += rowsData[i].act;
+      for (var i = 0; i < n; i++) sumAct += safeFinite(rowsData[i].act, 0);
       var meanAct = sumAct / n;
 
       var sse = 0;
@@ -1181,10 +1292,12 @@ strong, b, th, h1, h2, h3, h4 {
       var sumErr = 0;
       var errs = [];
       for (var j = 0; j < n; j++) {
-        var diff = rowsData[j].act - rowsData[j].pred;
+        var actVal = safeFinite(rowsData[j].act, 0);
+        var predVal = safeFinite(rowsData[j].pred, 0);
+        var diff = actVal - predVal;
         errs.push(diff);
         sse += diff * diff;
-        sst += Math.pow(rowsData[j].act - meanAct, 2);
+        sst += Math.pow(actVal - meanAct, 2);
         sumErr += diff;
         var cell = document.getElementById('res-cell-' + j);
         if (cell) {
@@ -1206,7 +1319,9 @@ strong, b, th, h1, h2, h3, h4 {
       }
       var dw = sse > 0 ? (dwNum / sse) : 2.0;
       var rho = (rhoDenA > 0 && rhoDenB > 0) ? (rhoNum / Math.sqrt(rhoDenA * rhoDenB)) : 0;
-      var nEff = rho >= 0.5 ? (n * (1 - rho) / (1 + rho)) : n;
+      if (!Number.isFinite(dw)) dw = 2.0;
+      if (!Number.isFinite(rho)) rho = 0;
+      var nEff = (rho >= 0.5 && (1 + rho) > 0) ? Math.max(1, n * (1 - rho) / (1 + rho)) : n;
       var dwPass = dw >= 1.33;
       var rhoPass = rho < 0.5;
 
@@ -1214,6 +1329,9 @@ strong, b, th, h1, h2, h3, h4 {
       var cvRmse = meanAct > 0 ? (rmse / meanAct) * 100 : 0;
       var nmbe = meanAct > 0 ? (sumErr / (df * meanAct)) * 100 : 0;
       var r2 = sst > 0 ? (1 - sse / sst) : 0;
+      if (!Number.isFinite(cvRmse)) cvRmse = 0;
+      if (!Number.isFinite(nmbe)) nmbe = 0;
+      if (!Number.isFinite(r2)) r2 = 0;
 
       var cvPass = cvRmse <= 15.0;
       var nmbePass = Math.abs(nmbe) <= 5.0;
@@ -1229,32 +1347,32 @@ strong, b, th, h1, h2, h3, h4 {
 
       document.getElementById('box-dw').className = 'kpi-box ' + (dwPass ? 'pass' : 'fail');
       document.getElementById('badge-dw').className = 'light-badge ' + (dwPass ? 'light-pass' : 'light-fail');
-      document.getElementById('badge-dw').textContent = dwPass ? '綠燈（無顯著正自相關）' : '紅燈（正自相關警戒 d < 1.33）';
+      document.getElementById('badge-dw').textContent = dwPass ? '綠燈（無顯著正自相關）' : '紅燈（正自相關警戒 d 小於 1.33）';
 
       document.getElementById('box-rho').className = 'kpi-box ' + (rhoPass ? 'pass' : 'fail');
       document.getElementById('badge-rho').className = 'light-badge ' + (rhoPass ? 'light-pass' : 'light-fail');
-      document.getElementById('badge-rho').textContent = rhoPass ? '低於 0.50（免折減）' : '達 0.50 以上（須折算 n\'）';
+      document.getElementById('badge-rho').textContent = rhoPass ? '低於 0.50（免折減）' : '達 0.50 以上（須折算有效樣本）';
 
       document.getElementById('box-neff').className = 'kpi-box ' + (rhoPass ? '' : 'fail');
-      document.getElementById('badge-neff').textContent = rhoPass ? '原始樣本數 n = ' + n : '已自 ' + n + ' 筆折減為 ' + nEff.toFixed(1) + ' 筆';
+      document.getElementById('badge-neff').textContent = rhoPass ? '原始樣本數為 ' + n + ' 筆' : '已自 ' + n + ' 筆折減為 ' + nEff.toFixed(1) + ' 筆';
 
       var boxR2 = document.getElementById('box-r2');
       var badgeR2 = document.getElementById('badge-r2');
       boxR2.className = 'kpi-box ' + (r2Pass ? 'pass' : '');
       badgeR2.className = 'light-badge ' + (r2Pass ? 'light-pass' : 'light-info');
-      badgeR2.textContent = r2Pass ? '達標（大於等於 0.75）' : '低於 0.75（請同步檢視 CV）';
+      badgeR2.textContent = r2Pass ? '達標（大於等於 0.75）' : '低於 0.75（請同步檢視變異係數）';
 
       var boxCv = document.getElementById('box-cv');
       var badgeCv = document.getElementById('badge-cv');
       boxCv.className = 'kpi-box ' + (cvPass ? 'pass' : 'fail');
       badgeCv.className = 'light-badge ' + (cvPass ? 'light-pass' : 'light-fail');
-      badgeCv.textContent = cvPass ? '綠燈通過（小於等於 15%）' : '紅燈不合格（超過 15%）';
+      badgeCv.textContent = cvPass ? '綠燈通過（小於等於百分之十五）' : '紅燈不合格（超過百分之十五）';
 
       var boxNmbe = document.getElementById('box-nmbe');
       var badgeNmbe = document.getElementById('badge-nmbe');
       boxNmbe.className = 'kpi-box ' + (nmbePass ? 'pass' : 'fail');
       badgeNmbe.className = 'light-badge ' + (nmbePass ? 'light-pass' : 'light-fail');
-      badgeNmbe.textContent = nmbePass ? '綠燈通過（正負 5% 內）' : '紅燈不合格（超出正負 5%）';
+      badgeNmbe.textContent = nmbePass ? '綠燈通過（正負百分之五以內）' : '紅燈不合格（超出正負百分之五）';
 
       var diagBanner = document.getElementById('stats-diag-banner');
       var diagText = document.getElementById('stats-diag-text');
@@ -1275,17 +1393,20 @@ strong, b, th, h1, h2, h3, h4 {
 
     function renderStatsSvg() {
       var wrap = document.getElementById('stats-svg-wrap');
+      if (!wrap || rowsData.length === 0) return;
       var vals = [];
       for (var i = 0; i < rowsData.length; i++) {
-        vals.push(rowsData[i].act, rowsData[i].pred);
+        vals.push(safeFinite(rowsData[i].act, 0), safeFinite(rowsData[i].pred, 0));
       }
       var minV = Math.min.apply(null, vals) * 0.9;
       var maxV = Math.max.apply(null, vals) * 1.08;
-      if (maxV <= minV) maxV = minV + 1000;
+      if (!Number.isFinite(minV)) minV = 0;
+      if (!Number.isFinite(maxV) || maxV <= minV) maxV = minV + 1000;
 
       var W = 680, H = 190, padL = 44, padR = 20, padT = 20, padB = 30;
-      function xPos(idx) { return padL + (idx / 11) * (W - padL - padR); }
-      function yPos(v) { return H - padB - ((v - minV) / (maxV - minV)) * (H - padT - padB); }
+      var denomIdx = Math.max(1, rowsData.length - 1);
+      function xPos(idx) { return padL + (idx / denomIdx) * (W - padL - padR); }
+      function yPos(v) { return H - padB - ((safeFinite(v, 0) - minV) / (maxV - minV)) * (H - padT - padB); }
 
       var actPts = rowsData.map(function (r, idx) { return xPos(idx).toFixed(1) + ',' + yPos(r.act).toFixed(1); }).join(' ');
       var predPts = rowsData.map(function (r, idx) { return xPos(idx).toFixed(1) + ',' + yPos(r.pred).toFixed(1); }).join(' ');
@@ -1299,7 +1420,7 @@ strong, b, th, h1, h2, h3, h4 {
         '<div style="font-size:0.84rem; font-weight:800; color:#334155; margin-bottom:6px;">' +
           '<span style="color:#1E3A8A;">● 藍線：實際用電量 (kWh)</span>　｜　<span style="color:#DC2626;">● 紅虛線：模型預測用電量 (kWh)</span>' +
         '</div>' +
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; max-width:680px; height:auto;">' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="十二個月實際用電量與迴歸模型預測值對照趨勢圖" style="width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto;">' +
           '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="#CBD5E1" stroke-width="1"/>' +
           '<polyline points="' + actPts + '" fill="none" stroke="#1E3A8A" stroke-width="3"/>' +
           '<polyline points="' + predPts + '" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6,4"/>' +
@@ -1309,36 +1430,166 @@ strong, b, th, h1, h2, h3, h4 {
 
     function fitOlsRegression() {
       var n = rowsData.length;
+      if (n === 0) return;
       var sx = 0, sy = 0, sxx = 0, sxy = 0;
       for (var i = 0; i < n; i++) {
-        sx += rowsData[i].x;
-        sy += rowsData[i].act;
-        sxx += rowsData[i].x * rowsData[i].x;
-        sxy += rowsData[i].x * rowsData[i].act;
+        var xv = safeFinite(rowsData[i].x, 0);
+        var yv = safeFinite(rowsData[i].act, 0);
+        sx += xv;
+        sy += yv;
+        sxx += xv * xv;
+        sxy += xv * yv;
       }
       var denom = n * sxx - sx * sx;
       var slope = denom !== 0 ? (n * sxy - sx * sy) / denom : 0;
+      if (!Number.isFinite(slope)) slope = 0;
       var intercept = (sy - slope * sx) / n;
+      if (!Number.isFinite(intercept)) intercept = 0;
       for (var j = 0; j < n; j++) {
-        rowsData[j].pred = Math.round(intercept + slope * rowsData[j].x);
+        rowsData[j].pred = Math.round(intercept + slope * safeFinite(rowsData[j].x, 0));
       }
       renderStatsTable();
       computeStats();
     }
 
+    function safeFinite(val, fallback, minVal) {
+      if (val === null || val === undefined || String(val).trim() === '') return fallback;
+      var num = Number(val);
+      if (!Number.isFinite(num)) return fallback;
+      if (typeof minVal === 'number' && num < minVal) return minVal;
+      return num;
+    }
+
+    function safeInput(id, fallback, minVal) {
+      var el = document.getElementById(id);
+      if (!el) return fallback;
+      return safeFinite(el.value, fallback, minVal);
+    }
+
+    var FIVE_UTILITY_PRESETS = {
+      chiller: {
+        label: '❄️ 冰水主機空調系統（外氣冷房度日＋新增潔淨室冷卻負載正向 NRA）',
+        intercept: 120000,
+        slope: 950,
+        x: 140,
+        actual: 215000,
+        nra: 28000,
+        price: 4.5,
+        ef: 0.466,
+        nraDir: '1',
+        nraKw: 70,
+        nraLoad: 80,
+        nraHr: 500,
+        desc: '典型電子廠冰水主機汰換為變頻磁浮機組（Option B）：例行變數為月冷房度日 140，報告期新增潔淨室空調負載帶來正向非例行調整 28,000 度，採用民國 114 年電力排碳係數 0.466。'
+      },
+      air: {
+        label: '💨 空壓機系統（標準產氣量＋新增第三條氣動產線正向 NRA）',
+        intercept: 42000,
+        slope: 180,
+        x: 320,
+        actual: 96000,
+        nra: 18500,
+        price: 4.5,
+        ef: 0.466,
+        nraDir: '1',
+        nraKw: 50,
+        nraLoad: 74,
+        nraHr: 500,
+        desc: '典型工廠空壓機房降壓 2 巴並搭配管網超音波抓漏（Option B）：例行變數為溫壓補償標準產氣量 320 千立方公尺，新增氣動產線帶來正向非例行調整 18,500 度。'
+      },
+      pump: {
+        label: '🌀 泵浦流體系統（循環水量＋備用產線歲修停機負向 NRA）',
+        intercept: 36000,
+        slope: 110,
+        x: 400,
+        actual: 46000,
+        nra: -12000,
+        price: 4.5,
+        ef: 0.466,
+        nraDir: '-1',
+        nraKw: 40,
+        nraLoad: 75,
+        nraHr: 400,
+        desc: '典型密閉循環冷卻水泵浦加裝變頻器（Option B 一次側量測）：報告期一條產線歲修停機，須依保守原則扣除負向非例行調整 12,000 度，避免把停機少用的電誤算成節能功勞。'
+      },
+      power: {
+        label: '⚡ 電力變壓與馬達系統（廠區產量＋新增伺服器機房正向 NRA）',
+        intercept: 100000,
+        slope: 800,
+        x: 110,
+        actual: 168000,
+        nra: 25000,
+        price: 4.5,
+        ef: 0.466,
+        nraDir: '1',
+        nraKw: 60,
+        nraLoad: 80,
+        nraHr: 520,
+        desc: '典型全廠非晶質變壓器汰換＋APFC 功因改善＋IE4 馬達專案（Option C）：例行變數為月產量指數 110，新增機房負載產生正向非例行調整 25,000 度。'
+      },
+      boiler: {
+        label: '🔥 鍋爐與廢熱回收系統（蒸汽產量等效熱能＋擴建烘乾產線正向 NRA）',
+        intercept: 55000,
+        slope: 620,
+        x: 150,
+        actual: 136000,
+        nra: 15000,
+        price: 3.2,
+        ef: 0.202,
+        nraDir: '1',
+        nraKw: 45,
+        nraLoad: 74,
+        nraHr: 450,
+        desc: '典型鍋爐加裝煙道省煤器與凝結水回收專案（以等效熱能度數換算，屬範疇一天然氣固定燃燒排放係數約 0.202 公斤二氧化碳當量每等效度）：報告期擴建烘乾產線帶來正向非例行調整 15,000 等效度。'
+      }
+    };
+
+    function applyUtilityPreset(key) {
+      var p = FIVE_UTILITY_PRESETS[key];
+      if (!p) return;
+      document.getElementById('av-intercept').value = p.intercept;
+      document.getElementById('av-slope').value = p.slope;
+      document.getElementById('av-x').value = p.x;
+      document.getElementById('av-actual').value = p.actual;
+      document.getElementById('av-nra').value = p.nra;
+      document.getElementById('av-price').value = p.price;
+      document.getElementById('av-ef').value = p.ef;
+
+      // 同步帶入分頁三 NRA 工程參數，確保跨分頁數據一致
+      var nraDirEl = document.getElementById('nra-dir');
+      var nraKwEl = document.getElementById('nra-kw');
+      var nraLoadEl = document.getElementById('nra-load');
+      var nraHrEl = document.getElementById('nra-hr');
+      if (nraDirEl) nraDirEl.value = p.nraDir;
+      if (nraKwEl) nraKwEl.value = p.nraKw;
+      if (nraLoadEl) nraLoadEl.value = p.nraLoad;
+      if (nraHrEl) nraHrEl.value = p.nraHr;
+
+      document.querySelectorAll('#five-util-presets .preset-util-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-util') === key);
+      });
+      var ctxBox = document.getElementById('preset-context-box');
+      if (ctxBox) {
+        ctxBox.textContent = '目前情境：' + p.label + ' — ' + p.desc;
+      }
+      computeNra();
+      computeAvoided();
+    }
+
     function computeAvoided() {
-      var intercept = Number(document.getElementById('av-intercept').value) || 0;
-      var slope = Number(document.getElementById('av-slope').value) || 0;
-      var xVal = Number(document.getElementById('av-x').value) || 0;
-      var actual = Number(document.getElementById('av-actual').value) || 0;
-      var nra = Number(document.getElementById('av-nra').value) || 0;
-      var price = Math.max(0, Number(document.getElementById('av-price').value) || 0);
-      var ef = Math.max(0, Number(document.getElementById('av-ef').value) || 0);
+      var intercept = safeInput('av-intercept', 0);
+      var slope = safeInput('av-slope', 0);
+      var xVal = safeInput('av-x', 0);
+      var actual = safeInput('av-actual', 0, 0);
+      var nra = safeInput('av-nra', 0);
+      var price = safeInput('av-price', 0, 0);
+      var ef = safeInput('av-ef', 0, 0);
 
       var routineBase = intercept + slope * xVal;
       var adjBase = routineBase + nra;
       var savedKwh = adjBase - actual;
       var savePct = adjBase > 0 ? (savedKwh / adjBase) * 100 : 0;
+      if (!Number.isFinite(savePct)) savePct = 0;
       var savedNtd = savedKwh * price;
       var savedCo2Ton = (savedKwh * ef) / 1000;
       var creditTon = savedCo2Ton > 0 ? Math.floor(savedCo2Ton) : 0;
@@ -1349,78 +1600,107 @@ strong, b, th, h1, h2, h3, h4 {
       document.getElementById('out-ntd').textContent = Math.round(savedNtd).toLocaleString() + ' 元';
       document.getElementById('out-co2').textContent = savedCo2Ton.toFixed(3) + ' 公噸';
       var creditEl = document.getElementById('out-co2-credit');
-      if (creditEl) creditEl.textContent = creditTon.toLocaleString() + ' 公噸 CO2e';
+      if (creditEl) creditEl.textContent = creditTon.toLocaleString() + ' 公噸二氧化碳當量';
 
       var optcEl = document.getElementById('out-optc-hint');
-      if (savePct >= 10) {
+      if (adjBase <= 0) {
+        optcEl.className = 'light-badge light-fail';
+        optcEl.textContent = '請輸入大於零之基準線參數';
+      } else if (savedKwh < 0) {
+        optcEl.className = 'light-badge light-fail';
+        optcEl.textContent = '實測高於調整基線（負節能警戒）';
+      } else if (savePct >= 10) {
         optcEl.className = 'light-badge light-pass';
-        optcEl.textContent = '大於 10% 適用全廠 Option C';
+        optcEl.textContent = '大於等於百分之十，適用全廠 Option C';
       } else {
         optcEl.className = 'light-badge light-fail';
-        optcEl.textContent = '小於 10% 建議改採 Option B';
+        optcEl.textContent = '小於百分之十，建議改採 Option B';
       }
 
-      var actRatio = adjBase > 0 ? Math.max(5, Math.min(95, (actual / adjBase) * 100)) : 50;
-      var savRatio = 100 - actRatio;
-      document.getElementById('bar-actual').style.width = actRatio.toFixed(1) + '%';
-      document.getElementById('bar-actual').textContent = '實測 ' + actRatio.toFixed(1) + '%';
-      document.getElementById('bar-saved').style.width = savRatio.toFixed(1) + '%';
-      document.getElementById('bar-saved').textContent = '節省 ' + savRatio.toFixed(1) + '%';
+      // 更新響應式對比長條圖（文字全部位於長條上方，零裁切、零 NaN）
+      var maxScale = Math.max(1, Math.abs(adjBase), Math.abs(actual), Math.abs(savedKwh));
+      var baseW = adjBase > 0 ? Math.min(100, (adjBase / maxScale) * 100) : 0;
+      var actW = actual > 0 ? Math.min(100, (actual / maxScale) * 100) : 0;
+      var savW = Math.min(100, (Math.abs(savedKwh) / maxScale) * 100);
+      var actPctOfBase = adjBase > 0 ? (actual / adjBase) * 100 : 0;
+
+      var elBarBase = document.getElementById('cmp-bar-base');
+      var elBarAct = document.getElementById('cmp-bar-actual');
+      var elBarSav = document.getElementById('cmp-bar-saved');
+      var elLblBase = document.getElementById('cmp-lbl-base');
+      var elLblAct = document.getElementById('cmp-lbl-actual');
+      var elLblSav = document.getElementById('cmp-lbl-saved');
+      var elTitleSav = document.getElementById('cmp-title-saved');
+
+      if (elBarBase) elBarBase.style.width = baseW.toFixed(1) + '%';
+      if (elBarAct) elBarAct.style.width = actW.toFixed(1) + '%';
+      if (elBarSav) {
+        elBarSav.style.width = savW.toFixed(1) + '%';
+        elBarSav.style.background = savedKwh >= 0 ? '#16A34A' : '#DC2626';
+      }
+      if (elLblBase) elLblBase.textContent = Math.round(adjBase).toLocaleString() + ' 度（基準 100.0%）';
+      if (elLblAct) elLblAct.textContent = Math.round(actual).toLocaleString() + ' 度（占基準百分之 ' + actPctOfBase.toFixed(1) + '）';
+      if (elTitleSav) elTitleSav.textContent = savedKwh >= 0 ? '調整後核定節能量（規避能源使用）' : '調整後超耗電量（負節能警示）';
+      if (elLblSav) {
+        elLblSav.style.color = savedKwh >= 0 ? '#15803D' : '#DC2626';
+        elLblSav.textContent = Math.round(savedKwh).toLocaleString() + ' 度（節能率百分之 ' + savePct.toFixed(1) + '）';
+      }
 
       document.getElementById('av-formula-zh').textContent =
-        '中文精算步驟：步驟一，例行調整基線 等於 ' + Math.round(intercept).toLocaleString() + ' 加 括號 ' + slope + ' 乘以 ' + xVal + ' 括號 等於 ' + Math.round(routineBase).toLocaleString() + ' 度。' +
+        '中文精算步驟：步驟一，例行調整基線等於 ' + Math.round(intercept).toLocaleString() + ' 加上括號 ' + slope + ' 乘以 ' + xVal + ' 等於 ' + Math.round(routineBase).toLocaleString() + ' 度。' +
         '步驟二，計入非例行調整量 ' + Math.round(nra).toLocaleString() + ' 度，最終調整後基線為 ' + Math.round(adjBase).toLocaleString() + ' 度。' +
-        '步驟三，規避能源使用量 等於 ' + Math.round(adjBase).toLocaleString() + ' 減去 報告期實測 ' + Math.round(actual).toLocaleString() + ' 等於 ' + Math.round(savedKwh).toLocaleString() + ' 度（節能率百分之 ' + savePct.toFixed(1) + '）。' +
-        '步驟四，節省電費 等於 ' + Math.round(savedKwh).toLocaleString() + ' 乘以 每度 ' + price + ' 元 等於 新台幣 ' + Math.round(savedNtd).toLocaleString() + ' 元；範疇二減碳量 等於 節電度數 乘以 ' + ef + ' 除以 一千 等於 ' + savedCo2Ton.toFixed(3) + ' 公噸二氧化碳當量（組織盤查取小數第三位）；若申請環境部自願減量專案額度，無條件捨去至整數位為 ' + creditTon.toLocaleString() + ' 公噸二氧化碳當量。';
+        '步驟三，調整後節能量等於 ' + Math.round(adjBase).toLocaleString() + ' 減去報告期實測 ' + Math.round(actual).toLocaleString() + ' 等於 ' + Math.round(savedKwh).toLocaleString() + ' 度，節能率為百分之 ' + savePct.toFixed(1) + '。' +
+        '步驟四，節省電費等於 ' + Math.round(savedKwh).toLocaleString() + ' 乘以每度 ' + price + ' 元等於新台幣 ' + Math.round(savedNtd).toLocaleString() + ' 元；減碳量等於節電度數乘以 ' + ef + ' 除以一千等於 ' + savedCo2Ton.toFixed(3) + ' 公噸二氧化碳當量（組織盤查取小數第三位）；若申請環境部自願減量專案額度，無條件捨去至整數位為 ' + creditTon.toLocaleString() + ' 公噸二氧化碳當量。';
     }
 
     function computeNra() {
-      var dir = Number(document.getElementById('nra-dir').value) || 1;
-      var kw = Math.max(0, Number(document.getElementById('nra-kw').value) || 0);
-      var loadPct = Math.max(0, Number(document.getElementById('nra-load').value) || 0);
-      var hr = Math.max(0, Number(document.getElementById('nra-hr').value) || 0);
+      var dir = safeInput('nra-dir', 1);
+      if (dir !== 1 && dir !== -1) dir = 1;
+      var kw = safeInput('nra-kw', 0, 0);
+      var loadPct = safeInput('nra-load', 0, 0);
+      var hr = safeInput('nra-hr', 0, 0);
       var kwhMonth = Math.round(dir * kw * (loadPct / 100) * hr);
       var kwhYear = kwhMonth * 12;
       var ntd = Math.round(Math.abs(kwhMonth) * 4.5);
-      var co2 = (Math.abs(kwhMonth) * 0.494) / 1000;
+      var co2 = (Math.abs(kwhMonth) * 0.466) / 1000;
       var sign = kwhMonth >= 0 ? '+' : '';
 
       document.getElementById('nra-out-month').textContent = sign + kwhMonth.toLocaleString() + ' 度';
       document.getElementById('nra-out-year').textContent = sign + kwhYear.toLocaleString() + ' 度';
       document.getElementById('nra-out-ntd').textContent = ntd.toLocaleString() + ' 元';
-      document.getElementById('nra-out-co2').textContent = '碳排影響 ' + co2.toFixed(2) + ' 公噸';
+      document.getElementById('nra-out-co2').textContent = '碳排影響 ' + co2.toFixed(2) + ' 公噸二氧化碳當量';
       document.getElementById('nra-formula-zh').textContent =
-        '中文推演：月度非例行調整量 等於 方向符號 乘以 額定功率 ' + kw + ' 千瓦 乘以 負載率百分之 ' + loadPct + ' 乘以 每月時數 ' + hr + ' 小時 等於 ' + sign + kwhMonth.toLocaleString() + ' 度（年等效 ' + sign + kwhYear.toLocaleString() + ' 度）。';
+        '中文推演：月度非例行調整量等於方向係數乘以額定功率 ' + kw + ' 千瓦乘以負載率百分之 ' + loadPct + ' 乘以每月時數 ' + hr + ' 小時等於 ' + sign + kwhMonth.toLocaleString() + ' 度，年等效 ' + sign + kwhYear.toLocaleString() + ' 度。';
       return kwhMonth;
     }
 
     function computeHvac(sourceId) {
-      var rt = Math.max(1, Number(document.getElementById('hv-rt').value) || 500);
-      var hr = Math.max(1, Number(document.getElementById('hv-hr').value) || 3000);
+      var rt = safeInput('hv-rt', 0, 0);
+      var hr = safeInput('hv-hr', 0, 0);
       var oldKwrtEl = document.getElementById('hv-old-kwrt');
       var oldCopEl = document.getElementById('hv-old-cop');
       var newKwrtEl = document.getElementById('hv-new-kwrt');
       var newCopEl = document.getElementById('hv-new-cop');
 
-      var oldKwrt = Math.max(0.1, Number(oldKwrtEl.value) || 1.0);
-      var oldCop = Math.max(0.5, Number(oldCopEl.value) || 3.517);
-      var newKwrt = Math.max(0.1, Number(newKwrtEl.value) || 0.6);
-      var newCop = Math.max(0.5, Number(newCopEl.value) || 5.862);
+      var oldKwrt = safeFinite(oldKwrtEl ? oldKwrtEl.value : '', 1.0, 0.1);
+      var oldCop = safeFinite(oldCopEl ? oldCopEl.value : '', 3.517, 0.5);
+      var newKwrt = safeFinite(newKwrtEl ? newKwrtEl.value : '', 0.6, 0.1);
+      var newCop = safeFinite(newCopEl ? newCopEl.value : '', 5.862, 0.5);
 
       if (sourceId === 'hv-old-cop') {
         oldKwrt = 3.517 / oldCop;
-        oldKwrtEl.value = oldKwrt.toFixed(3);
+        if (oldKwrtEl) oldKwrtEl.value = oldKwrt.toFixed(3);
       } else if (sourceId === 'hv-old-kwrt' || !sourceId) {
         oldCop = 3.517 / oldKwrt;
-        oldCopEl.value = oldCop.toFixed(2);
+        if (oldCopEl) oldCopEl.value = oldCop.toFixed(2);
       }
 
       if (sourceId === 'hv-new-cop') {
         newKwrt = 3.517 / newCop;
-        newKwrtEl.value = newKwrt.toFixed(3);
+        if (newKwrtEl) newKwrtEl.value = newKwrt.toFixed(3);
       } else if (sourceId === 'hv-new-kwrt' || !sourceId) {
         newCop = 3.517 / newKwrt;
-        newCopEl.value = newCop.toFixed(2);
+        if (newCopEl) newCopEl.value = newCop.toFixed(2);
       }
 
       var oldKw = rt * oldKwrt;
@@ -1429,9 +1709,9 @@ strong, b, th, h1, h2, h3, h4 {
       var savKwh = diffKw * hr;
       var pct = oldKw > 0 ? (diffKw / oldKw) * 100 : 0;
       var ntd = savKwh * 4.5;
-      var co2 = (savKwh * 0.494) / 1000;
+      var co2 = (savKwh * 0.466) / 1000;
 
-      document.getElementById('hv-out-kw').textContent = oldKw.toFixed(1) + ' / ' + newKw.toFixed(1) + ' kW';
+      document.getElementById('hv-out-kw').textContent = oldKw.toFixed(1) + ' 降至 ' + newKw.toFixed(1) + ' 千瓦';
       document.getElementById('hv-out-dkw').textContent = diffKw.toFixed(1);
       document.getElementById('hv-out-kwh').textContent = Math.round(savKwh).toLocaleString() + ' 度';
       document.getElementById('hv-out-pct').textContent = pct.toFixed(1) + '%';
@@ -1439,18 +1719,18 @@ strong, b, th, h1, h2, h3, h4 {
       document.getElementById('hv-out-co2').textContent = co2.toFixed(2) + ' 公噸';
       document.getElementById('hv-formula-zh').textContent =
         '中文推演：舊機性能係數 ' + oldCop.toFixed(2) + '（每冷凍噸耗電 ' + oldKwrt.toFixed(3) + ' 千瓦），新機性能係數 ' + newCop.toFixed(2) + '（每冷凍噸耗電 ' + newKwrt.toFixed(3) + ' 千瓦）；' +
-        rt + ' 冷凍噸每年運轉 ' + hr + ' 小時，年節電 ' + Math.round(savKwh).toLocaleString() + ' 度，年省電費新台幣 ' + Math.round(ntd).toLocaleString() + ' 元，減碳 ' + co2.toFixed(2) + ' 公噸。';
+        rt + ' 冷凍噸每年運轉 ' + hr + ' 小時，全年節電 ' + Math.round(savKwh).toLocaleString() + ' 度，年省電費新台幣 ' + Math.round(ntd).toLocaleString() + ' 元，減碳 ' + co2.toFixed(2) + ' 公噸二氧化碳當量。';
     }
 
     function computePump(sourceId) {
-      var kw = Math.max(0.5, Number(document.getElementById('pm-kw').value) || 75);
-      var hr = Math.max(1, Number(document.getElementById('pm-hr').value) || 6000);
+      var kw = safeInput('pm-kw', 0, 0);
+      var hr = safeInput('pm-hr', 0, 0);
       var rangeEl = document.getElementById('pm-speed-range');
       var numEl = document.getElementById('pm-speed-num');
-      var speed = sourceId === 'pm-speed-num' ? Number(numEl.value) : Number(rangeEl.value);
-      speed = Math.max(30, Math.min(100, isNaN(speed) ? 80 : speed));
-      rangeEl.value = speed;
-      numEl.value = speed;
+      var speedRaw = sourceId === 'pm-speed-num' ? (numEl ? numEl.value : '') : (rangeEl ? rangeEl.value : '');
+      var speed = Math.max(30, Math.min(100, safeFinite(speedRaw, 80, 30)));
+      if (rangeEl) rangeEl.value = speed;
+      if (numEl && sourceId !== 'pm-speed-num') numEl.value = speed;
 
       var r = speed / 100;
       var qPct = r * 100;
@@ -1460,19 +1740,19 @@ strong, b, th, h1, h2, h3, h4 {
       var savKw = kw - pNew;
       var savKwh = savKw * hr;
       var ntd = savKwh * 4.5;
-      var co2 = (savKwh * 0.494) / 1000;
+      var co2 = (savKwh * 0.466) / 1000;
 
       document.getElementById('pm-speed-lbl').textContent = speed + '%';
       document.getElementById('pm-hz-lbl').textContent = (60 * r).toFixed(1);
       document.getElementById('pm-out-q').textContent = qPct.toFixed(1) + '%';
       document.getElementById('pm-out-h').textContent = hPct.toFixed(1) + '%';
-      document.getElementById('pm-out-p').textContent = pNew.toFixed(2) + ' kW';
+      document.getElementById('pm-out-p').textContent = pNew.toFixed(2) + ' 千瓦';
       document.getElementById('pm-out-pratio').textContent = (pRatio * 100).toFixed(1) + '%';
       document.getElementById('pm-out-kwh').textContent = Math.round(savKwh).toLocaleString() + ' 度';
       document.getElementById('pm-out-co2').textContent = co2.toFixed(2);
       document.getElementById('pm-out-ntd').textContent = Math.round(ntd).toLocaleString() + ' 元';
       document.getElementById('pm-formula-zh').textContent =
-        '中文推演：轉速降至百分之 ' + speed + ' 時，流量比例為百分之 ' + qPct.toFixed(1) + '，揚程比例為轉速比平方即百分之 ' + hPct.toFixed(1) + '，理論軸功率為轉速比三次方即百分之 ' + (pRatio * 100).toFixed(1) + '（由 ' + kw + ' 千瓦降至 ' + pNew.toFixed(2) + ' 千瓦），年節電 ' + Math.round(savKwh).toLocaleString() + ' 度，年省新台幣 ' + Math.round(ntd).toLocaleString() + ' 元。';
+        '中文推演：轉速降至百分之 ' + speed + ' 時，流量比例為百分之 ' + qPct.toFixed(1) + '，揚程比例為轉速比平方即百分之 ' + hPct.toFixed(1) + '，理論軸功率為轉速比三次方即百分之 ' + (pRatio * 100).toFixed(1) + '（由 ' + kw + ' 千瓦降至 ' + pNew.toFixed(2) + ' 千瓦），全年節電 ' + Math.round(savKwh).toLocaleString() + ' 度，年省新台幣 ' + Math.round(ntd).toLocaleString() + ' 元，減碳 ' + co2.toFixed(2) + ' 公噸二氧化碳當量。';
     }
 
     function switchCalcTab(panelId) {
@@ -1490,6 +1770,8 @@ strong, b, th, h1, h2, h3, h4 {
       var action = btn.getAttribute('data-action');
       if (action === 'switch-calc') {
         switchCalcTab(btn.getAttribute('data-tab'));
+      } else if (action === 'load-util-preset') {
+        applyUtilityPreset(btn.getAttribute('data-util'));
       } else if (action === 'load-pass-sample') {
         rowsData = SAMPLE_PASS.map(function (r) { return Object.assign({}, r); });
         renderStatsTable();
@@ -1519,6 +1801,9 @@ strong, b, th, h1, h2, h3, h4 {
         document.getElementById('av-nra').value = 25000;
         document.getElementById('av-price').value = 4.5;
         document.getElementById('av-ef').value = 0.494;
+        document.querySelectorAll('#five-util-presets .preset-util-btn').forEach(function (b) { b.classList.remove('active'); });
+        var ctxBox = document.getElementById('preset-context-box');
+        if (ctxBox) ctxBox.textContent = '目前情境：經典電子廠擴建機房案例（正向非例行調整 25,000 度，核定節電 55,000 度）。';
         computeAvoided();
       } else if (action === 'load-scope2-case') {
         document.getElementById('av-intercept').value = 1200000;
@@ -1528,6 +1813,9 @@ strong, b, th, h1, h2, h3, h4 {
         document.getElementById('av-nra').value = 50000;
         document.getElementById('av-price').value = 4.5;
         document.getElementById('av-ef').value = 0.495;
+        document.querySelectorAll('#five-util-presets .preset-util-btn').forEach(function (b) { b.classList.remove('active'); });
+        var ctxBox2 = document.getElementById('preset-context-box');
+        if (ctxBox2) ctxBox2.textContent = '目前情境：範疇二減碳雙口徑查驗案例（ESG 組織盤查 148.500 公噸對比環境部自願減量無條件捨去 148 公噸）。';
         computeAvoided();
       } else if (action === 'speak-avoided') {
         speakZh(document.getElementById('av-formula-zh').textContent);
@@ -1570,15 +1858,16 @@ strong, b, th, h1, h2, h3, h4 {
     });
 
     function computeFsu() {
-      var cv = (Number(document.getElementById('fsu-cv').value) || 0) / 100;
-      var f = (Number(document.getElementById('fsu-f').value) || 0) / 100;
-      var n = Math.max(2, Number(document.getElementById('fsu-n').value) || 12);
-      var neff = Math.max(2, Number(document.getElementById('fsu-neff').value) || n);
-      var m = Math.max(1, Number(document.getElementById('fsu-m').value) || 12);
-      var t90 = Math.max(1, Number(document.getElementById('fsu-t90').value) || 1.81);
-      var kwh = Math.max(0, Number(document.getElementById('fsu-kwh').value) || 0);
+      var cv = safeInput('fsu-cv', 0, 0) / 100;
+      var f = safeInput('fsu-f', 0, 0) / 100;
+      var n = safeInput('fsu-n', 12, 2);
+      var neff = safeInput('fsu-neff', n, 2);
+      var m = safeInput('fsu-m', 12, 1);
+      var t90 = safeInput('fsu-t90', 1.81, 1);
+      var kwh = safeInput('fsu-kwh', 0, 0);
 
       var fsu68 = f > 0 ? 1.26 * (cv / (f * Math.sqrt(m))) * Math.sqrt((n / neff) * (1 + 2 / neff)) * 100 : 0;
+      if (!Number.isFinite(fsu68)) fsu68 = 0;
       var fsu90 = fsu68 * t90;
       var absErr = Math.round(kwh * (fsu90 / 100));
       var low = Math.round(kwh - absErr);
@@ -1589,21 +1878,25 @@ strong, b, th, h1, h2, h3, h4 {
       var el90 = document.getElementById('out-fsu90');
       if (el90) el90.textContent = fsu90.toFixed(2) + '%';
       var elBand = document.getElementById('out-fsu-band');
-      if (elBand) elBand.textContent = '±' + absErr.toLocaleString() + ' 度';
+      if (elBand) elBand.textContent = '正負 ' + absErr.toLocaleString() + ' 度';
       var elRange = document.getElementById('out-fsu-range');
-      if (elRange) elRange.textContent = low.toLocaleString() + ' ～ ' + high.toLocaleString() + ' 度';
+      if (elRange) elRange.textContent = low.toLocaleString() + ' 至 ' + high.toLocaleString() + ' 度';
 
       var box68 = document.getElementById('box-fsu68');
       var light68 = document.getElementById('light-fsu68');
       if (box68 && light68) {
-        if (fsu68 < 50 && fsu68 > 0) {
+        if (f <= 0) {
+          box68.className = 'kpi-box fail';
+          light68.className = 'light-badge light-fail';
+          light68.textContent = '請輸入大於零之節能率百分比';
+        } else if (fsu68 < 50) {
           box68.className = 'kpi-box pass';
           light68.className = 'light-badge light-pass';
-          light68.textContent = '通過 Guideline 14 (<50%)';
+          light68.textContent = '通過 Guideline 14（小於百分之五十）';
         } else {
           box68.className = 'kpi-box fail';
           light68.className = 'light-badge light-fail';
-          light68.textContent = '超標 (>=50%) 建議延長 m 或改 Option B';
+          light68.textContent = '超標（大於等於百分之五十）建議延長觀察期或改採 Option B';
         }
       }
     }
@@ -1618,7 +1911,7 @@ strong, b, th, h1, h2, h3, h4 {
         var rIdx = Number(t.getAttribute('data-row'));
         var col = t.getAttribute('data-col');
         if (rowsData[rIdx] && col) {
-          rowsData[rIdx][col] = Number(t.value) || 0;
+          rowsData[rIdx][col] = safeFinite(t.value, 0);
           computeStats();
         }
         return;
@@ -1645,6 +1938,11 @@ strong, b, th, h1, h2, h3, h4 {
       else if (tb === 'utility') switchCalcTab('panel-utility');
       else if (params.get('preset') === 'trap') {
         rowsData = SAMPLE_TRAP.map(function (r) { return Object.assign({}, r); });
+      }
+      var utilParam = params.get('util');
+      if (utilParam && FIVE_UTILITY_PRESETS[utilParam]) {
+        applyUtilityPreset(utilParam);
+        switchCalcTab('panel-avoided');
       }
     } catch (e) { /* ignore */ }
 
