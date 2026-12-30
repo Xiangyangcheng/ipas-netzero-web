@@ -935,6 +935,7 @@
         <div class="brand-tools">
           <button type="button" id="sfxToggleBtn" class="sfx-toggle-btn" aria-pressed="true" title="切換介面與答題微音效">🔊 音效：開</button>
           <button type="button" id="globalTtsStopBtn" class="tts-global-btn" hidden>⏹ 停止語音朗讀</button>
+          <button type="button" id="toolsGearBtn" class="sfx-toggle-btn" title="全域搜尋與 Gemini 設定" aria-label="全域搜尋與 Gemini 設定">⚙️</button>
         </div>
       </div>
 
@@ -975,25 +976,8 @@
     </div>
   </header>
 
-  <main class="app-main">
-    <section class="global-search-bar" aria-label="全局關鍵字即時搜尋與 AI 學習橋接">
-      <div class="global-search-input-wrap">
-        <span aria-hidden="true">🔍</span>
-        <input
-          type="search"
-          id="globalSearchInput"
-          class="global-search-input"
-          placeholder="全局搜尋關鍵字（如 CV(RMSE)、800 kW、影子價格、碳費、綠氫、Option C）..."
-          autocomplete="off"
-        >
-        <button type="button" id="globalSearchClearBtn" class="global-search-clear" hidden>清除</button>
-      </div>
-      <div class="global-search-tools">
-        <span id="globalSearchStats" class="global-search-stats" hidden></span>
-        <button type="button" id="notebookBridgeBtn" class="btn-notebook" title="複製當前主題重點與追問 Prompt 並開啟 NotebookLM">📓 串接 Gemini Notebook 深度追問</button>
-        <button type="button" id="geminiKeyBtn" class="btn-gemini-key" title="設定本機 Gemini API Key（localStorage）">🔑 Gemini API Key 設定</button>
-      </div>
-    </section>
+  <main class="app-main" style="padding-top: 12px;">
+    <section class="global-search-bar" style="display:none !important; height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;" aria-hidden="true"></section>
 
     <div class="tree-breadcrumb" id="treeBreadcrumb" aria-label="目前樹狀學習路徑">
       <span class="crumb-pill">一階主題</span>
@@ -1013,6 +997,31 @@
     <section id="tier3Container" class="tier-section tier3-wrapper" aria-live="polite" hidden></section>
   </main>
 
+  <div id="toolsDrawerModal" class="gemini-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="toolsDrawerTitle">
+    <div class="gemini-modal" style="max-width: 560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="toolsDrawerTitle" style="margin:0;">⚙️ 全域搜尋與 Gemini 工具設定</h3>
+        <button type="button" id="toolsDrawerCloseBtn" class="btn-outline" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="global-search-input-wrap" style="margin: 12px 0;">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="global-search-input"
+          placeholder="全局搜尋關鍵字（如 CV(RMSE)、800 kW、影子價格、碳費、綠氫、Option C）..."
+          autocomplete="off"
+        >
+        <button type="button" id="globalSearchClearBtn" class="global-search-clear" hidden>清除</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span id="globalSearchStats" class="global-search-stats" hidden></span>
+        <button type="button" id="notebookBridgeBtn" class="btn-notebook" title="複製當前主題重點與追問 Prompt 並開啟 NotebookLM">📓 串接 Gemini Notebook 深度追問</button>
+        <button type="button" id="geminiKeyBtn" class="btn-gemini-key" title="設定本機 Gemini API Key（localStorage）">🔑 Gemini API Key 設定</button>
+      </div>
+    </div>
+  </div>
+
   <div id="geminiKeyModal" class="gemini-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="geminiKeyModalTitle">
     <div class="gemini-modal">
       <h3 id="geminiKeyModalTitle">🔑 Gemini API Key 設定（僅存於本機瀏覽器）</h3>
@@ -1027,9 +1036,9 @@
   </div>
 
   <!-- 載入順序嚴格規定（UTF-8 無 BOM） -->
-  <script src="data/ipmvp_bundle.js?v=20261230.8"></script>
-  <script src="data/ipmvp_study_guides.js?v=20261230.8"></script>
-  <script src="js/ipmvp_quiz_engine.js?v=20261230.8"></script>
+  <script src="data/ipmvp_bundle.js?v=20261230.9"></script>
+  <script src="data/ipmvp_study_guides.js?v=20261230.9"></script>
+  <script src="js/ipmvp_quiz_engine.js?v=20261230.9"></script>
 
   <script>
     (function () {
@@ -1186,9 +1195,30 @@
 
       syncGeminiKeyBtn();
 
+      var toolsGearBtn = document.getElementById('toolsGearBtn');
+      var toolsDrawerModal = document.getElementById('toolsDrawerModal');
+      var toolsDrawerCloseBtn = document.getElementById('toolsDrawerCloseBtn');
+      if (toolsGearBtn && toolsDrawerModal) {
+        toolsGearBtn.addEventListener('click', function () {
+          window.IPMVP_SFX.play('click');
+          toolsDrawerModal.hidden = false;
+          setTimeout(function () { if (globalSearchInput) globalSearchInput.focus(); }, 30);
+        });
+        if (toolsDrawerCloseBtn) {
+          toolsDrawerCloseBtn.addEventListener('click', function () {
+            window.IPMVP_SFX.play('click');
+            toolsDrawerModal.hidden = true;
+          });
+        }
+        toolsDrawerModal.addEventListener('click', function (e) {
+          if (e.target === toolsDrawerModal) toolsDrawerModal.hidden = true;
+        });
+      }
+
       if (geminiKeyBtn && geminiKeyModal) {
         geminiKeyBtn.addEventListener('click', function () {
           window.IPMVP_SFX.play('click');
+          if (toolsDrawerModal) toolsDrawerModal.hidden = true;
           try {
             geminiKeyInput.value = localStorage.getItem('gemini_api_key') || '';
           } catch (e) {}

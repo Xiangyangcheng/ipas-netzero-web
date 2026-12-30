@@ -675,7 +675,6 @@
             '<div class="sg-wrap">',
             '  <div class="sg-nb-bar">',
             '    <span class="sg-badge">T1 核心知識卡</span>',
-            '    <button type="button" class="sg-nb-btn" data-sg-notebook="T1">📓 串接 Gemini Notebook 深度追問</button>',
             '  </div>',
             '  <div class="sg-box sg-box-blue">',
             '    <div class="sg-box-title">💡 高中生生活比喻：量不到「平行宇宙」的電費，怎麼證明省電？</div>',
@@ -788,7 +787,6 @@
             '      <div class="sg-field"><label>非例行調整 NRA (kWh)</label><input type="number" data-sg-in="nra" value="5000" step="500"></div>',
             '    </div>',
             '    <div class="sg-calc-out" data-sg-out></div>',
-            '    <div class="sg-nb-bar"><button type="button" class="sg-nb-btn" data-sg-notebook="T1">📓 串接 Gemini Notebook 深度追問</button></div>',
             '  </div>',
             '</div>'
           ].join('\n')
@@ -838,7 +836,6 @@
             '<div class="sg-wrap">',
             '  <div class="sg-nb-bar">',
             '    <span class="sg-badge">T2 核心知識卡</span>',
-            '    <button type="button" class="sg-nb-btn" data-sg-notebook="T2">📓 串接 Gemini Notebook 深度追問</button>',
             '  </div>',
             '  <div class="sg-box sg-box-blue">',
             '    <div class="sg-box-title">💡 高中生生活比喻：想知道新球鞋幫你跑多快，要看什麼表？</div>',
@@ -885,7 +882,6 @@
             '      <div class="sg-field"><label>製程／其他：<span data-sg-lbl="otherKw">140 kW</span></label><input type="range" data-sg-in="otherKw" min="0" max="500" step="10" value="140"></div>',
             '    </div>',
             '    <div class="sg-calc-out" data-sg-out></div>',
-            '    <div class="sg-nb-bar"><button type="button" class="sg-nb-btn" data-sg-notebook="T2">📓 串接 Gemini Notebook 深度追問</button></div>',
             '  </div>',
             '</div>'
           ].join('\n')
@@ -976,7 +972,6 @@
             '<div class="sg-wrap">',
             '  <div class="sg-nb-bar">',
             '    <span class="sg-badge">T3 核心知識卡</span>',
-            '    <button type="button" class="sg-nb-btn" data-sg-notebook="T3">📓 串接 Gemini Notebook 深度追問</button>',
             '  </div>',
             '  <div class="sg-box sg-box-blue">',
             '    <div class="sg-box-title">💡 高中生白話：簽約前要先寫好「遊戲規則說明書（M&V Plan）」</div>',
@@ -1101,7 +1096,6 @@
             '<div class="sg-wrap">',
             '  <div class="sg-nb-bar">',
             '    <span class="sg-badge">T4 核心知識卡</span>',
-            '    <button type="button" class="sg-nb-btn" data-sg-notebook="T4">📓 串接 Gemini Notebook 深度追問</button>',
             '  </div>',
             '  <div class="sg-box sg-box-blue">',
             '    <div class="sg-box-title">💡 高中生「考卷平均分數與離散度」比喻</div>',
@@ -1234,7 +1228,6 @@
             '      <div class="sg-field"><label>總合成不確定度 (kWh)</label><input type="number" data-sg-in="fsuUnc" value="36000" min="0"></div>',
             '    </div>',
             '    <div class="sg-calc-out" data-sg-out></div>',
-            '    <div class="sg-nb-bar"><button type="button" class="sg-nb-btn" data-sg-notebook="T4">📓 串接 Gemini Notebook 深度追問</button></div>',
             '  </div>',
             '</div>'
           ].join('\n')
@@ -1318,7 +1311,6 @@
             '<div class="sg-wrap">',
             '  <div class="sg-nb-bar">',
             '    <span class="sg-badge">T5 核心知識卡</span>',
-            '    <button type="button" class="sg-nb-btn" data-sg-notebook="T5">📓 串接 Gemini Notebook 深度追問</button>',
             '  </div>',
             '  <div class="sg-box sg-box-red">',
             '    <div class="sg-box-title">🚫 IPMVP 絕對紅線：嚴禁挑選數據（Cherry-picking）</div>',
@@ -1427,7 +1419,6 @@
             '<div class="sg-wrap">',
             '  <div class="sg-nb-bar">',
             '    <span class="sg-badge">T6 核心知識卡</span>',
-            '    <button type="button" class="sg-nb-btn" data-sg-notebook="T6">📓 串接 Gemini Notebook 深度追問</button>',
             '  </div>',
             '  <div class="sg-tabs" data-sg-tabs="T6-util">',
             '    <div class="sg-tab-bar">',
@@ -1535,7 +1526,6 @@
             '      <div class="sg-field"><label>生啤酒虛功 (kVAR)</label><input type="number" data-sg-in="kvar" value="300" min="0"></div>',
             '    </div>',
             '    <div class="sg-calc-out" data-sg-out></div>',
-            '    <div class="sg-nb-bar"><button type="button" class="sg-nb-btn" data-sg-notebook="T6">📓 串接 Gemini Notebook 深度追問</button></div>',
             '  </div>',
             '  <div class="sg-calc" data-sg-calc="t6-roi">',
             '    <div class="sg-calc-title">🧮 試算器 3：節能投資 ROI 回收年限與 NPV 淨現值試算</div>',
