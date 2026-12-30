@@ -1,7 +1,6 @@
 ﻿# ipas-netzero-web 專案進度紀錄
 
-## Phase 34：IPMVP 介面防呆修復與排版行距優化（2026-12-30）
-- [x] **34.1 JS DOM 空值防護**：全面檢查 ipmvp/index.html 中的 JS 腳本，為所有已移除之 DOM 元素（header-q-count、cnt-trunk_*、	opic-quiz-dock、
-ode-cta-top 等）補上嚴格的空值判斷（if (el) ...），確保導覽與二級子分頁切換順暢、無 Null 報錯死當。
-- [x] **34.2 表格標籤行距微調**：針對「IPMVP 核心概念總覽」表格中的圓角標籤（如準、完、保、一、相等）加上 display:inline-block; margin:3px 0; line-height:normal;，徹底消除上下行重疊現象。
-- [x] **34.3 正式網站同步與部署**：完成語法複核與 git commit、git push origin HEAD:main 推送至 Xiangyangcheng/ipas-netzero-web。
+## Phase 35：徹底排查與修復主幹與子分頁按鈕事件防呆（2026-12-30）
+- [x] **35.1 核心切換函式強化**：為 selectTrunk 與 selectSubTopic 加上嚴格的 	ry...catch 例外捕捉與主控台錯誤日誌，徹底防止單行報錯導致整個分頁切換流程死當。
+- [x] **35.2 按鈕事件綁定覆核**：確認主幹按鈕與二級子分頁按鈕的 onclick 事件呼叫與對應 JS 函式名稱完全一致。
+- [x] **35.3 正式網站同步與部署**：完成驗證後更新 PROGRESS.md，並執行 git commit 與 git push origin HEAD:main 推送至 Xiangyangcheng/ipas-netzero-web。

@@ -4577,6 +4577,8 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
 
 
     function selectTrunk(trunkId) {
+    try {
+        
       var tr = TREE_CONFIG[trunkId] || TREE_CONFIG.trunk_1;
       ACTIVE_TRUNK_ID = tr.id;
 
@@ -4585,7 +4587,11 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
         var isAct = (btn.getAttribute('data-trunk') === tr.id);
         btn.classList.toggle('active', isAct);
         btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-      });
+      
+    } catch (err) {
+        console.error("selectTrunk error:", err);
+    }
+});
 
       // 2. 動態渲染第二階子題切換列
       var l2Row = document.getElementById('tree-l2-row');
@@ -4606,6 +4612,8 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
     }
 
     function selectSubTopic(subId) {
+    try {
+        
       var foundTrunk = null;
       var foundSub = null;
       Object.keys(TREE_CONFIG).forEach(function (tk) {
@@ -4613,7 +4621,11 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
           if (s.id === subId) {
             foundTrunk = TREE_CONFIG[tk];
             foundSub = s;
-          }
+          
+    } catch (err) {
+        console.error("selectSubTopic error:", err);
+    }
+}
         });
       });
       if (!foundSub) return;
