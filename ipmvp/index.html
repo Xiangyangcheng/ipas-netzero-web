@@ -4,6 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IPMVP 國際量測與驗證實戰平台｜三階樹狀研讀・百科・題庫</title>
+  <script>
+    (function () {
+      var memStore = Object.create(null);
+      window.__IPMVP_MEM_STORAGE = memStore;
+      try {
+        var origSet = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) {
+          try { return origSet.call(this, k, v); } catch (e) { memStore[String(k)] = String(v); }
+        };
+        var origGet = Storage.prototype.getItem;
+        Storage.prototype.getItem = function (k) {
+          try {
+            var val = origGet.call(this, k);
+            return val !== null ? val : (Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+          }
+        };
+      } catch (e) {}
+      window.onerror = function (msg, src, line) {
+        console.warn('[IPMVP Global Shield]', msg, src, line);
+        return true;
+      };
+      window.addEventListener('unhandledrejection', function (ev) {
+        console.warn('[IPMVP Promise Shield]', ev && ev.reason);
+        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      });
+    })();
+  </script>
   <style>
     :root {
       --navy-900: #0F172A;
@@ -40,9 +69,13 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     html {
       font-size: 16px;
-      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -55,7 +88,6 @@
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       font-weight: 600;
       line-height: 1.7;
-      overflow-x: clip;
       word-break: break-word;
       overflow-wrap: anywhere;
       -webkit-font-smoothing: antialiased;

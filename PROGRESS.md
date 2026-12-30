@@ -24,4 +24,10 @@
 - [x] **41.2 快速連點競態防護**：於 `selectSubTopic` 導入 `SWITCH_SEQ` 遞增序號比對與 `try...catch` 熔斷，確保平板快速連點僅提交最後一次有效切換。
 - [x] **41.3 跨頁細節與自動化全檢**：`ipmvp/glossary.html` 核心內文提升至 `font-weight: 600`，全站 7 份 JSON、5 份 CSV、12 份 HTML 與 16 組 JS 語法全檢 0 錯誤。
 
+## Phase 42：v3.0 防崩潰加固、架構鎖定與守門員腳本（2026-12-30）
+- [x] **雙站架構已於 2026-12-30 完成 v3.0 驗收並上鎖，非經明確更新指令嚴禁更動版面結構**。
+- [x] **防崩潰與儲存保護**：於 `ipmvp/index.html` 植入 `window.onerror`、`unhandledrejection` 與 `localStorage` 滿載記憶體降級護盾，並鎖定 `html, body { max-width: 100%; overflow-x: hidden; }`。
+- [x] **架構鎖定與守門員**：建立 `ipmvp/ARCH_LOCK.json`（`LOCKED_PRODUCTION_V3`）與 `ipmvp/verify_lock.py`（5 大紅線全檢 PASS）。
+
+
 
