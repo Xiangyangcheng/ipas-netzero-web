@@ -25,6 +25,27 @@
   };
 
   var containerStates = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+  var globalSearchKeyword = '';
+  var lastRenderCtx = null;
+
+  function playSfx(type) {
+    try {
+      if (global && global.IPMVP_SFX && typeof global.IPMVP_SFX.play === 'function') {
+        global.IPMVP_SFX.play(type);
+      }
+    } catch (e) {
+      // ignore sfx errors
+    }
+  }
+
+  function getGeminiApiKey() {
+    try {
+      if (typeof localStorage === 'undefined') return '';
+      return String(localStorage.getItem('gemini_api_key') || '').trim();
+    } catch (e) {
+      return '';
+    }
+  }
 
   function getContainerState(container) {
     if (!container) return null;
@@ -442,7 +463,7 @@
       '.ipmvp-quiz-wrap * { box-sizing: border-box; }',
       '.ipmvp-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.625rem; margin-bottom: 0.875rem; padding: 0.75rem 1rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0.75rem; }',
       '.ipmvp-toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }',
-      '.ipmvp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.9rem; font-size: 0.9rem; font-weight: 600; border-radius: 0.5rem; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; cursor: pointer; transition: all 0.15s ease; min-height: 2.35rem; }',
+      '.ipmvp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.9rem; font-size: 0.9rem; font-weight: 600; border-radius: 0.5rem; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; cursor: pointer; transition: all 0.2s ease; min-height: 2.35rem; }',
       '.ipmvp-btn:hover { background: #f1f5f9; border-color: #94a3b8; }',
       '.ipmvp-btn:disabled { opacity: 0.45; cursor: not-allowed; }',
       '.ipmvp-btn-primary { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }',
@@ -450,8 +471,12 @@
       '.ipmvp-btn-success { background: #14532d; color: #ffffff; border-color: #14532d; }',
       '.ipmvp-btn-success:hover { background: #166534; border-color: #166534; }',
       '.ipmvp-btn-active { background: #0f766e; color: #ffffff; border-color: #0f766e; }',
+      '.ipmvp-btn-sim { background: #eff6ff; color: #1e40af; border-color: #93c5fd; font-size: 0.84rem; padding: 0.4rem 0.78rem; min-height: 2rem; }',
+      '.ipmvp-btn-sim:hover { background: #dbeafe; border-color: #60a5fa; }',
+      '.ipmvp-btn-gemini { background: linear-gradient(135deg, #4338ca, #2563eb); color: #ffffff; border-color: #4338ca; }',
+      '.ipmvp-btn-gemini:hover { filter: brightness(1.08); }',
       '.ipmvp-dots { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; padding: 0.65rem; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 0.75rem; }',
-      '.ipmvp-dot { min-width: 2rem; white-space: nowrap; height: 2rem; padding: 0 0.45rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; }',
+      '.ipmvp-dot { min-width: 2rem; white-space: nowrap; height: 2rem; padding: 0 0.45rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s ease; }',
       '.ipmvp-dot.is-answered { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }',
       '.ipmvp-dot.is-current { outline: 2px solid #1e3a8a; outline-offset: 1px; background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }',
       '.ipmvp-dot.is-correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }',
@@ -463,7 +488,7 @@
       '.ipmvp-badge-topic { background: #dbeafe; color: #1e40af; }',
       '.ipmvp-q-stem { font-size: 1.04rem; line-height: 1.65; font-weight: 600; color: #0f172a; margin: 0 0 1rem 0; word-break: break-word; }',
       '.ipmvp-opts { display: flex; flex-direction: column; gap: 0.6rem; }',
-      '.ipmvp-opt-btn { width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.78rem 0.95rem; border: 1.5px solid #cbd5e1; border-radius: 0.65rem; background: #ffffff; color: #1e293b; font-size: 0.96rem; line-height: 1.5; cursor: pointer; transition: all 0.15s ease; word-break: break-word; }',
+      '.ipmvp-opt-btn { width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.78rem 0.95rem; border: 1.5px solid #cbd5e1; border-radius: 0.65rem; background: #ffffff; color: #1e293b; font-size: 0.96rem; line-height: 1.5; cursor: pointer; transition: all 0.2s ease; word-break: break-word; }',
       '.ipmvp-opt-btn:hover { border-color: #3b82f6; background: #f8fafc; }',
       '.ipmvp-opt-btn.is-selected { border-color: #1e3a8a; background: #eff6ff; color: #1e3a8a; font-weight: 600; }',
       '.ipmvp-opt-btn.is-right-ans { border-color: #16a34a; background: #f0fdf4; color: #14532d; }',
@@ -476,7 +501,7 @@
       '.ipmvp-wrong-list { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }',
       '.ipmvp-wrong-item { background: #ffffff; border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626; border-radius: 0.75rem; padding: 1rem; }',
       '.ipmvp-wrong-ans-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0; font-size: 0.9rem; }',
-      '.ipmvp-exp-box { margin-top: 0.6rem; padding: 0.75rem 0.9rem; background: #f8fafc; border-radius: 0.5rem; border: 1px solid #e2e8f0; font-size: 0.92rem; line-height: 1.65; color: #334155; }',
+      '.ipmvp-exp-box { margin-top: 0.6rem; padding: 0.75rem 0.9rem; background: #f8fafc; border-radius: 0.5rem; border: 1px solid #e2e8f0; font-size: 0.92rem; line-height: 1.65; color: #334155; word-break: break-word; }',
       '.ipmvp-mock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }',
       '.ipmvp-mock-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 0.875rem; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }',
       '.ipmvp-bar-list { display: flex; flex-direction: column; gap: 0.65rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 0.875rem; padding: 1rem; }',
@@ -484,7 +509,21 @@
       '.ipmvp-bar-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem; font-size: 0.88rem; font-weight: 600; }',
       '.ipmvp-bar-track { width: 100%; height: 0.65rem; background: #e2e8f0; border-radius: 9999px; overflow: hidden; }',
       '.ipmvp-bar-fill { height: 100%; border-radius: 9999px; transition: width 0.3s ease; }',
-      '.ipmvp-notice { padding: 0.75rem 1rem; border-radius: 0.65rem; background: #fefce8; border: 1px solid #fde047; color: #854d0e; font-size: 0.9rem; margin-bottom: 0.85rem; }'
+      '.ipmvp-notice { padding: 0.75rem 1rem; border-radius: 0.65rem; background: #fefce8; border: 1px solid #fde047; color: #854d0e; font-size: 0.9rem; margin-bottom: 0.85rem; }',
+      '.ipmvp-tutor-box { margin-top: 0.85rem; border: 1.5px solid #93c5fd; border-radius: 0.85rem; background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); padding: 0.95rem 1rem; }',
+      '.ipmvp-tutor-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem; flex-wrap: wrap; }',
+      '.ipmvp-tutor-avatar { width: 2.35rem; height: 2.35rem; border-radius: 9999px; background: #1e3a8a; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(30,58,138,0.25); }',
+      '.ipmvp-tutor-name { font-weight: 800; font-size: 0.95rem; color: #1e3a8a; }',
+      '.ipmvp-tutor-role { font-size: 0.78rem; font-weight: 700; color: #0f766e; background: #ccfbf1; padding: 0.12rem 0.5rem; border-radius: 9999px; }',
+      '.ipmvp-tutor-grid { display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.9rem; line-height: 1.65; color: #1e293b; word-break: break-word; }',
+      '.ipmvp-tutor-block { background: rgba(255,255,255,0.88); border: 1px solid #dbeafe; border-radius: 0.6rem; padding: 0.6rem 0.8rem; }',
+      '.ipmvp-tutor-actions { margin-top: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }',
+      '.ipmvp-diag-panel { margin-top: 1.1rem; border: 1.5px solid #cbd5e1; border-radius: 0.95rem; background: #ffffff; padding: 1.1rem; box-shadow: 0 2px 10px rgba(15,23,42,0.05); display: flex; flex-direction: column; gap: 0.95rem; }',
+      '.ipmvp-diag-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.7rem; }',
+      '.ipmvp-diag-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.6rem; }',
+      '.ipmvp-diag-chip { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 0.7rem; padding: 0.65rem 0.8rem; }',
+      '.ipmvp-gemini-box { border: 1.5px dashed #6366f1; border-radius: 0.75rem; background: #eef2ff; padding: 0.85rem 1rem; font-size: 0.9rem; line-height: 1.7; color: #1e1b4b; word-break: break-word; }',
+      '.ipmvp-gemini-result { margin-top: 0.65rem; background: #ffffff; border: 1px solid #c7d2fe; border-radius: 0.6rem; padding: 0.75rem 0.9rem; white-space: pre-line; line-height: 1.7; color: #0f172a; }'
     ].join('\n');
 
     var styleEl = document.createElement('style');
@@ -504,6 +543,359 @@
       parts.push(text ? (ch + '. ' + text) : ch);
     }
     return parts.join(' ／ ');
+  }
+
+  function detectErrorCategory(q) {
+    var txt = [q.q, q.exp, q.law, (q.opts || []).join(' ')].join(' ');
+    if (/(800\s*kW|800\s*千瓦|能管員|能源管理法|查核|能說書|CV\s*\(RMSE\)|NMBE|15%|±5%|5%|14\s*項|13\s*項|ISO\s*50001|ISO\s*50015|90\/10|信心水準|精準度)/i.test(txt)) {
+      return '法規門檻混淆';
+    }
+    if (/(規避能源|標準化節能|省錢|節費|需量|契約容量|NPV|IRR|回收期|靜態因子|NRA|非例行調整|基準線|反事實)/i.test(txt)) {
+      return '省錢與省電陷阱';
+    }
+    if (/(kWh|kW|RT|冷凍噸|℃|°C|溫差|三次方|相似定律|VFD|變頻|0\.466|排碳係數|RSS|SRSS|不確定度|誤差放大|公升|m³|立方)/i.test(txt)) {
+      return '單位換算失誤';
+    }
+    return '核心觀念待釐清';
+  }
+
+  function resolveSimulationTarget(q) {
+    var txt = [q.q, q.exp, q.law, q.unit].join(' ');
+    if (/(CV\s*\(RMSE\)|NMBE|迴歸|R²|90\/10|抽樣|統計檢定|變點|3P|5P)/i.test(txt)) {
+      return { topicId: 'T4', label: '📐 一鍵跳轉：T4 統計檢定動態模擬' };
+    }
+    if (/(泵浦|風機|變頻|三次方|相似定律|冰水|低溫差|RSS|公用系統)/i.test(txt)) {
+      return { topicId: 'T6', label: '📐 一鍵跳轉：T6 變頻與冰水動態模擬' };
+    }
+    if (/(Option\s*[A-D]|選項\s*[A-D]|量測邊界|互動效應)/i.test(txt)) {
+      return { topicId: 'T2', label: '📐 一鍵跳轉：T2 四大選項動態模擬' };
+    }
+    if (/(基準線|規避能源|反事實|平行宇宙|報告期|NRA|靜態因子)/i.test(txt) || q.topicId === 'T1' || q.topicId === 'T5') {
+      return { topicId: 'T1', label: '📐 一鍵跳轉：T1 基準線動態模擬' };
+    }
+    if (q.topicId === 'T4') {
+      return { topicId: 'T4', label: '📐 一鍵跳轉：T4 統計檢定動態模擬' };
+    }
+    if (q.topicId === 'T2' || q.topicId === 'T6') {
+      return { topicId: q.topicId, label: '📐 一鍵跳轉：' + q.topicId + ' 物理動態模擬' };
+    }
+    return null;
+  }
+
+  function buildAiTutorMeta(q, userAns) {
+    var txt = [q.q, q.exp, q.law, (q.opts || []).join(' ')].join(' ');
+    var metaphor = '';
+    if (/(NRA|非例行調整|靜態因子)/i.test(txt)) {
+      metaphor = '想像你搬進新家或家裡多裝了一台大冷氣，電費變高不能怪原本換的省電燈泡沒效！IPMVP 的「非例行調整（NRA）」就是先把這種「非節能專案造成的設備增減」扣掉，才算得準真正省了多少電。';
+    } else if (/(CV\s*\(RMSE\)|NMBE|迴歸|R²)/i.test(txt)) {
+      metaphor = '把建模型想像成「射箭打靶」：NMBE 看的是箭群有沒有整體偏左或偏右（系統偏差要壓在 ±5% 內）；CV(RMSE) 看的是箭散得開不開（離散度要壓在 15% 內），兩關都過模型才算準！';
+    } else if (/(Option\s*[A-D]|選項\s*[A-D])/i.test(txt)) {
+      metaphor = '四大選項就像四種記帳方式：Option A 只量關鍵參數（像只量燈泡瓦數、時數用估的）；Option B 裝表全程緊盯單一設備；Option C 直接看整棟大樓總電表；Option D 用電腦蓋虛擬雙胞胎大樓模擬。';
+    } else if (/(冰水|溫差|低溫差|RSS)/i.test(txt)) {
+      metaphor = '拿只有 1 元誤差的秤去秤 100 元西瓜沒問題，但拿去秤 2 元的糖果誤差就瞬間放大 50 倍！冰水溫差只有 1.5°C 時，溫度計一點點誤差就會讓算出的冷凍噸大走鐘。';
+    } else if (/(泵浦|風機|變頻|三次方|相似定律)/i.test(txt)) {
+      metaphor = '騎腳踏車風阻隨速度飆升：把水泵或風機轉速降到 80%，耗電不是變 80%，而是 0.8 × 0.8 × 0.8 ＝ 51.2%，一口氣省下將近一半（48.8%）的電費！';
+    } else if (/(800\s*kW|能管員|能源管理法|查核)/i.test(txt)) {
+      metaphor = '契約容量超過 800 kW 就像社區裡的大型用電戶，政府規定一定要請專任「能源管理人員（能管員）」坐鎮，並且每年定期繳交能源健檢報告。';
+    } else if (q.topicId === 'T3') {
+      metaphor = '寫 M&V 計畫書就像出門前先拍「事前約定契約」，把儀表怎麼校正、放哪裡、何時量先白紙黑字寫清楚，才不會事後業主跟 ESCO 廠商各說各話。';
+    } else if (q.topicId === 'T4') {
+      metaphor = '統計學檢定就像幫基準線模型做「體檢」，用數字客觀證明這條數學線不是亂畫的，而是真的能代表設備過去的用電脾氣。';
+    } else {
+      metaphor = '把「基準線」想成沒做節能改造的平行宇宙用電量，把「報告期」想成改造後的實際用電量，兩者相減就是真正靠實力省下來的「規避能源」！';
+    }
+
+    var errCat = detectErrorCategory(q);
+    var trap = '';
+    if (!userAns) {
+      trap = '你這題先留白了，常見卡關點是「' + errCat + '」。考試時先把題幹裡的數字門檻與關鍵限定詞圈起來，排除絕對字眼選項，正確率就會立刻拉高！';
+    } else {
+      trap = '誘答陷阱類型屬於【' + errCat + '】。你選了「' + formatOptionDisplay(q, userAns) + '」，最容易混淆的是題目把條件或單位微調了，而正解「' + q.ans + '」才精準符合標準定義。';
+    }
+
+    var expClean = String(q.exp || '').replace(/\$/g, '').trim();
+    var steps = '';
+    if (expClean) {
+      steps = expClean;
+    } else {
+      steps = 'Step 1 ➔ 鎖定主題核心：確認本題屬於「' + ((TOPIC_META[q.topicId] && TOPIC_META[q.topicId].title) || q.topicId) + '」。\n' +
+        'Step 2 ➔ 套用標準條件：比對題幹關鍵數據與選項文字，排除「' + errCat + '」干擾項。\n' +
+        'Step 3 ➔ 驗證正解：確認選項 ' + q.ans + ' 完全符合 IPMVP 與實務規範。';
+    }
+
+    return {
+      metaphor: metaphor,
+      trap: trap,
+      steps: steps,
+      simTarget: resolveSimulationTarget(q)
+    };
+  }
+
+  function renderAiTutorBox(q, userAns) {
+    var meta = buildAiTutorMeta(q, userAns);
+    var html = [];
+    html.push('<div class="ipmvp-tutor-box">');
+    html.push('<div class="ipmvp-tutor-head">');
+    html.push('<span class="ipmvp-tutor-avatar" aria-hidden="true">');
+    html.push('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9 17h6"/></svg>');
+    html.push('</span>');
+    html.push('<div><div class="ipmvp-tutor-name">AI 學習教練｜小碳學長</div><span class="ipmvp-tutor-role">高中生白話陪練模式</span></div>');
+    html.push('</div>');
+
+    html.push('<div class="ipmvp-tutor-grid">');
+    html.push('<div class="ipmvp-tutor-block"><strong>💡 白話生活比喻：</strong>' + escapeHtml(meta.metaphor) + '</div>');
+    html.push('<div class="ipmvp-tutor-block"><strong>🎯 盲點拆解：</strong>' + escapeHtml(meta.trap) + '</div>');
+    html.push('<div class="ipmvp-tutor-block"><strong>🧮 逐步算式／邏輯驗證：</strong><span style="white-space:pre-line;">' + escapeHtml(meta.steps) + '</span></div>');
+    html.push('</div>');
+
+    if (meta.simTarget) {
+      html.push('<div class="ipmvp-tutor-actions">');
+      html.push('<button type="button" class="ipmvp-btn ipmvp-btn-sim" data-ipmvp-action="jump-to-sim" data-sim-topic="' + escapeHtml(meta.simTarget.topicId) + '">' + escapeHtml(meta.simTarget.label) + '</button>');
+      html.push('</div>');
+    }
+
+    html.push('</div>');
+    return html.join('');
+  }
+
+  function buildDiagnosisSummary(questions, answers) {
+    var total = questions.length;
+    var correct = 0;
+    var byTopic = {};
+    var errCats = {
+      '法規門檻混淆': 0,
+      '省錢與省電陷阱': 0,
+      '單位換算失誤': 0,
+      '核心觀念待釐清': 0
+    };
+    var wrongList = [];
+
+    for (var i = 0; i < TOPIC_IDS.length; i++) {
+      byTopic[TOPIC_IDS[i]] = { total: 0, correct: 0 };
+    }
+
+    for (var k = 0; k < questions.length; k++) {
+      var q = questions[k];
+      var tid = q.topicId || 'T1';
+      if (!byTopic[tid]) byTopic[tid] = { total: 0, correct: 0 };
+      byTopic[tid].total += 1;
+
+      var ua = normalizeAnswer(answers[q.id] || '');
+      if (ua === q.ans) {
+        correct += 1;
+        byTopic[tid].correct += 1;
+      } else {
+        var cat = detectErrorCategory(q);
+        errCats[cat] = (errCats[cat] || 0) + 1;
+        wrongList.push({ index: k + 1, q: q, userAns: ua, errCat: cat });
+      }
+    }
+
+    var rate = total > 0 ? Math.round((correct / total) * 100) : 0;
+    return {
+      total: total,
+      correct: correct,
+      rate: rate,
+      byTopic: byTopic,
+      errCats: errCats,
+      wrongList: wrongList
+    };
+  }
+
+  function buildDiagnosisTextPack(diag, bannerTitle) {
+    var lines = [];
+    lines.push('=== IPMVP 學習診斷包 ===');
+    lines.push('測驗單元：' + (bannerTitle || 'IPMVP 實戰測驗'));
+    lines.push('本次成績：' + diag.rate + '%（答對 ' + diag.correct + ' / ' + diag.total + ' 題）');
+    lines.push('');
+    lines.push('【T1–T6 各主題答對率】');
+    for (var i = 0; i < TOPIC_IDS.length; i++) {
+      var tid = TOPIC_IDS[i];
+      var st = diag.byTopic[tid];
+      if (st && st.total > 0) {
+        var pct = Math.round((st.correct / st.total) * 100);
+        lines.push('- ' + TOPIC_META[tid].title + '：' + pct + '%（' + st.correct + '/' + st.total + '）');
+      }
+    }
+    lines.push('');
+    lines.push('【常見錯誤類型歸納】');
+    var catKeys = Object.keys(diag.errCats);
+    for (var c = 0; c < catKeys.length; c++) {
+      if (diag.errCats[catKeys[c]] > 0) {
+        lines.push('- ' + catKeys[c] + '：' + diag.errCats[catKeys[c]] + ' 題');
+      }
+    }
+    if (diag.wrongList.length > 0) {
+      lines.push('');
+      lines.push('【錯題明細（共 ' + diag.wrongList.length + ' 題）】');
+      for (var w = 0; w < diag.wrongList.length; w++) {
+        var item = diag.wrongList[w];
+        lines.push((w + 1) + '. [' + item.q.id + ' / ' + item.errCat + '] ' + item.q.q);
+        lines.push('   我的答案：' + formatOptionDisplay(item.q, item.userAns) + '｜正解：' + formatOptionDisplay(item.q, item.q.ans));
+        if (item.q.exp) lines.push('   解析：' + item.q.exp);
+      }
+    }
+    return lines.join('\n');
+  }
+
+  function renderDiagnosisReportHtml(state) {
+    var diag = buildDiagnosisSummary(state.questions, state.answers);
+    var apiKey = getGeminiApiKey();
+    var html = [];
+
+    html.push('<div class="ipmvp-diag-panel">');
+    html.push('<div class="ipmvp-diag-head">');
+    html.push('<div><strong style="font-size:1.05rem;color:#0f172a;">🩺 AI 導師學習診斷報告（雙模式）</strong><div style="font-size:0.84rem;color:#475569;">預設零額度智慧診斷，亦可選填個人 Gemini API Key 生成深度處方</div></div>');
+    html.push('<button type="button" class="ipmvp-btn" data-ipmvp-action="copy-diag-pack">' + (state.diagCopied ? '✅ 已複製完整錯題診斷包' : '📋 一鍵複製完整錯題診斷包') + '</button>');
+    html.push('</div>');
+
+    // 模式一：零額度智慧診斷
+    html.push('<div class="ipmvp-diag-chips">');
+    html.push('<div class="ipmvp-diag-chip"><div style="font-size:0.78rem;color:#64748b;">本次答對率</div><div style="font-size:1.35rem;font-weight:800;color:' + (diag.rate >= 70 ? '#15803d' : '#b45309') + ';">' + diag.rate + '%</div><div style="font-size:0.8rem;color:#475569;">答對 ' + diag.correct + ' / ' + diag.total + ' 題</div></div>');
+
+    var catKeys = ['法規門檻混淆', '省錢與省電陷阱', '單位換算失誤'];
+    for (var c = 0; c < catKeys.length; c++) {
+      var ck = catKeys[c];
+      var cnt = diag.errCats[ck] || 0;
+      html.push('<div class="ipmvp-diag-chip"><div style="font-size:0.78rem;color:#64748b;">錯誤歸納｜' + ck + '</div><div style="font-size:1.25rem;font-weight:800;color:' + (cnt > 0 ? '#dc2626' : '#0f766e') + ';">' + cnt + ' 題</div><div style="font-size:0.78rem;color:#475569;">' + (cnt > 0 ? '建議優先複習此類陷阱' : '本回合零失誤') + '</div></div>');
+    }
+    html.push('</div>');
+
+    // T1-T6 本次答對率長條圖
+    html.push('<div class="ipmvp-bar-list" style="padding:0.85rem;">');
+    html.push('<strong style="font-size:0.92rem;">T1–T6 本次測驗各主題答對率長條圖</strong>');
+    for (var i = 0; i < TOPIC_IDS.length; i++) {
+      var tid = TOPIC_IDS[i];
+      var st = diag.byTopic[tid];
+      if (!st || st.total === 0) continue;
+      var pct = Math.round((st.correct / st.total) * 100);
+      var barColor = pct >= 70 ? '#16a34a' : (pct >= 40 ? '#d97706' : '#dc2626');
+      html.push('<div class="ipmvp-bar-row">');
+      html.push('<div class="ipmvp-bar-head"><span>' + escapeHtml(TOPIC_META[tid].title) + '</span><span>答對率 ' + pct + '%（' + st.correct + ' / ' + st.total + ' 題）</span></div>');
+      html.push('<div class="ipmvp-bar-track"><div class="ipmvp-bar-fill" style="width:' + pct + '%;background:' + barColor + ';"></div></div>');
+      html.push('</div>');
+    }
+    html.push('</div>');
+
+    // 模式二：選填 Gemini API Key 直連模式
+    html.push('<div class="ipmvp-gemini-box">');
+    if (apiKey) {
+      html.push('<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">');
+      html.push('<div><strong>✨ Gemini API Key 直連模式已就緒</strong><div style="font-size:0.82rem;color:#3730a3;">將使用您的本地 API Key 直接呼叫 gemini-2.5-flash 產出個人化補強處方</div></div>');
+      html.push('<button type="button" class="ipmvp-btn ipmvp-btn-gemini" data-ipmvp-action="call-gemini-rx"' + (state.geminiLoading ? ' disabled' : '') + '>' + (state.geminiLoading ? '⏳ AI 導師生成處方中…' : '✨ 呼叫 Gemini AI 導師生成個人化補強處方') + '</button>');
+      html.push('</div>');
+      if (state.geminiError) {
+        html.push('<div class="ipmvp-gemini-result" style="border-color:#fca5a5;color:#991b1b;">⚠️ 呼叫 Gemini 失敗：' + escapeHtml(state.geminiError) + '</div>');
+      }
+      if (state.geminiPrescription) {
+        html.push('<div class="ipmvp-gemini-result">' + escapeHtml(state.geminiPrescription) + '</div>');
+      }
+    } else {
+      html.push('<div><strong>🔑 選填：Gemini API Key 直連模式（目前未設定）</strong><div style="font-size:0.84rem;color:#3730a3;margin-top:0.2rem;">您可免費使用上方「零額度智慧診斷」與「📋 一鍵複製完整錯題診斷包」；若需網頁內即時生成個人化補強處方，請點擊頂部導覽列「🔑 Gemini API Key 設定」填入個人 Key。</div></div>');
+    }
+    html.push('</div>');
+
+    html.push('</div>');
+    return html.join('');
+  }
+
+  function jumpToSimulation(topicId) {
+    try {
+      if (global && typeof global.IPMVP_JUMP_TO_SIM === 'function') {
+        global.IPMVP_JUMP_TO_SIM(topicId);
+        return;
+      }
+      if (typeof document === 'undefined') return;
+      var tabBtn = document.querySelector('.topic-tab[data-topic-id="' + topicId + '"]');
+      if (tabBtn) {
+        tabBtn.click();
+      }
+      setTimeout(function () {
+        var tier2 = document.getElementById('tier2Container');
+        if (tier2) {
+          var firstCard = tier2.querySelector('.accordion-card');
+          if (firstCard && !firstCard.classList.contains('is-open')) {
+            var trig = firstCard.querySelector('.accordion-trigger');
+            if (trig) trig.click();
+          }
+          tier2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+    } catch (e) {
+      // ignore navigation errors
+    }
+  }
+
+  function copyTextToClipboard(text) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  async function callGeminiTutorDiagnosis(container, state) {
+    var apiKey = getGeminiApiKey();
+    if (!apiKey) return;
+
+    state.geminiLoading = true;
+    state.geminiError = '';
+    renderQuizUI(container, state);
+
+    try {
+      var diag = buildDiagnosisSummary(state.questions, state.answers);
+      var diagText = buildDiagnosisTextPack(diag, state.bannerTitle);
+      var promptText = [
+        '你是一位親切的高中生節能與 IPMVP 量測驗證陪練教練「小碳學長」。',
+        '請根據以下學員的測驗診斷紀錄，用台灣繁體中文（zh-TW）產出個人化補強處方：',
+        '1. 【總評與鼓勵】（2 句話肯定表現並點出最急需補強的主題）',
+        '2. 【三大盲點破解】（針對錯題歸納與生活比喻，嚴禁使用 LaTeX 語法，數學請用 × ÷ ＋ － ＝）',
+        '3. 【下一步複習處方】（明確指出該回去看哪個主題與模擬圖）',
+        '',
+        diagText.slice(0, 3500)
+      ].join('\n');
+
+      var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+      var res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }]
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status);
+      }
+      var data = await res.json();
+      var text = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+        data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+        data.candidates[0].content.parts[0].text;
+      if (!text) {
+        throw new Error('Gemini 回傳內容為空');
+      }
+      state.geminiPrescription = String(text).replace(/\$/g, '').trim();
+    } catch (err) {
+      state.geminiError = err && err.message ? err.message : '連線失敗，請檢查 API Key 或網路狀態';
+    } finally {
+      state.geminiLoading = false;
+      renderQuizUI(container, state);
+    }
   }
 
   function bindContainerEvents(container) {
@@ -539,31 +931,37 @@
           } else {
             state.answers[qid] = letter;
           }
+          playSfx('click');
           renderQuizUI(container, state);
         } else if (action === 'goto') {
           var idx = parseInt(btn.getAttribute('data-idx'), 10);
           if (!isNaN(idx) && idx >= 0 && idx < state.questions.length) {
             state.currentIndex = idx;
+            playSfx('click');
             renderQuizUI(container, state);
           }
         } else if (action === 'prev') {
           if (state.currentIndex > 0) {
             state.currentIndex -= 1;
+            playSfx('click');
             renderQuizUI(container, state);
           }
         } else if (action === 'next') {
           if (state.currentIndex < state.questions.length - 1) {
             state.currentIndex += 1;
+            playSfx('click');
             renderQuizUI(container, state);
           }
         } else if (action === 'submit') {
           if (!state.submitted) {
             state.submitted = true;
             state.statsSnapshot = recordGradingStats(state.questions, state.answers);
+            var diag = buildDiagnosisSummary(state.questions, state.answers);
+            playSfx(diag.rate >= 70 ? 'correct' : 'submit');
             renderQuizUI(container, state);
           }
         } else if (action === 'toggle-topic-mode') {
-          var pool = cache.byTopic[state.topicId] || [];
+          var pool = getFilteredTopicPool(state.topicId);
           if (state.topicMode === 'random10') {
             state.topicMode = 'all';
             state.questions = pool.slice();
@@ -574,10 +972,13 @@
           state.currentIndex = 0;
           state.answers = {};
           state.submitted = false;
+          state.diagCopied = false;
+          state.geminiPrescription = '';
+          state.geminiError = '';
           renderQuizUI(container, state);
         } else if (action === 'reshuffle') {
           if (state.kind === 'topic') {
-            var topicPool = cache.byTopic[state.topicId] || [];
+            var topicPool = getFilteredTopicPool(state.topicId);
             var limit = state.topicMode === 'all' ? topicPool.length : Math.min(10, topicPool.length);
             state.questions = shuffleArray(topicPool).slice(0, limit);
           } else if (state.kind === 'mock20') {
@@ -588,6 +989,9 @@
           state.currentIndex = 0;
           state.answers = {};
           state.submitted = false;
+          state.diagCopied = false;
+          state.geminiPrescription = '';
+          state.geminiError = '';
           renderQuizUI(container, state);
         } else if (action === 'start-mock20') {
           startMockQuiz(container, 20);
@@ -602,11 +1006,41 @@
           }
           writeWrongStats(fresh);
           renderMockExamHome(container);
+        } else if (action === 'copy-diag-pack') {
+          var diagSummary = buildDiagnosisSummary(state.questions, state.answers);
+          var textPack = buildDiagnosisTextPack(diagSummary, state.bannerTitle);
+          copyTextToClipboard(textPack).then(function () {
+            state.diagCopied = true;
+            playSfx('correct');
+            renderQuizUI(container, state);
+          }).catch(function () {});
+        } else if (action === 'call-gemini-rx') {
+          callGeminiTutorDiagnosis(container, state);
+        } else if (action === 'jump-to-sim') {
+          var simTopic = btn.getAttribute('data-sim-topic') || 'T1';
+          playSfx('click');
+          jumpToSimulation(simTopic);
+        } else if (action === 'toggle-inline-tutor') {
+          state.showInlineTutor = !state.showInlineTutor;
+          renderQuizUI(container, state);
         }
       } catch (err) {
         // 避免未捕獲例外中斷使用者介面
       }
     });
+  }
+
+  function getFilteredTopicPool(topicId) {
+    var pool = cache.byTopic[topicId] || [];
+    var kw = String(globalSearchKeyword || '').trim().toLowerCase();
+    if (!kw) return pool;
+    var filtered = [];
+    for (var i = 0; i < pool.length; i++) {
+      var q = pool[i];
+      var hay = [q.id, q.q, q.exp, q.law, q.note, (q.opts || []).join(' ')].join(' ').toLowerCase();
+      if (hay.indexOf(kw) >= 0) filtered.push(q);
+    }
+    return filtered;
   }
 
   function renderQuizUI(container, state) {
@@ -617,7 +1051,10 @@
 
     var qs = state.questions || [];
     if (qs.length === 0) {
-      container.innerHTML = '<div class="ipmvp-quiz-wrap"><div class="ipmvp-notice">目前沒有符合條件的題目可供練習，請切換其他主題或關鍵字。</div></div>';
+      var emptyMsg = state.globalSearchActive
+        ? '全局搜尋「' + escapeHtml(globalSearchKeyword) + '」在本主題目前無直接命中題目，請嘗試其他關鍵字或清除搜尋。'
+        : '目前沒有符合條件的題目可供練習，請切換其他主題或關鍵字。';
+      container.innerHTML = '<div class="ipmvp-quiz-wrap"><div class="ipmvp-notice">' + emptyMsg + '</div></div>';
       return;
     }
 
@@ -644,7 +1081,7 @@
 
     html.push('<div class="ipmvp-toolbar-group">');
     if (state.kind === 'topic') {
-      var fullCount = (cache.byTopic[state.topicId] || []).length;
+      var fullCount = getFilteredTopicPool(state.topicId).length;
       if (state.topicMode === 'random10') {
         html.push('<button type="button" class="ipmvp-btn" data-ipmvp-action="toggle-topic-mode">切換：本主題全題庫練習（共 ' + fullCount + ' 題）</button>');
         html.push('<button type="button" class="ipmvp-btn" data-ipmvp-action="reshuffle">重新抽 10 題</button>');
@@ -714,6 +1151,9 @@
     html.push('<div class="ipmvp-toolbar-group">');
     html.push('<button type="button" class="ipmvp-btn" data-ipmvp-action="prev"' + (state.currentIndex === 0 ? ' disabled' : '') + '>上一題</button>');
     html.push('<button type="button" class="ipmvp-btn" data-ipmvp-action="next"' + (state.currentIndex >= qs.length - 1 ? ' disabled' : '') + '>下一題</button>');
+    if (state.submitted) {
+      html.push('<button type="button" class="ipmvp-btn ipmvp-btn-sim" data-ipmvp-action="toggle-inline-tutor">' + (state.showInlineTutor ? '收合小碳學長解析' : '🤖 小碳學長解析本題') + '</button>');
+    }
     html.push('</div>');
 
     html.push('<div class="ipmvp-toolbar-group">');
@@ -724,9 +1164,14 @@
     }
     html.push('</div>');
     html.push('</div>');
+
+    if (state.submitted && (state.showInlineTutor || userAns !== q.ans)) {
+      html.push(renderAiTutorBox(q, userAns));
+    }
+
     html.push('</div>'); // .ipmvp-card
 
-    // Post-submit Grading Banner & Auto-expanded Wrong Answer List
+    // Post-submit Grading Banner, Dual-mode Diagnosis Report & Auto-expanded Wrong Answer List
     if (state.submitted) {
       var correctCount = 0;
       var wrongItems = [];
@@ -746,9 +1191,11 @@
       if (wrongItems.length === 0) {
         html.push('<div>太棒了！本回合全部答對，已同步更新您的學習紀錄。</div>');
       } else {
-        html.push('<div>共有 <strong>' + wrongItems.length + ' 題</strong>答錯，已自動為您展開完整錯題解析並寫入弱點紀錄：</div>');
+        html.push('<div>共有 <strong>' + wrongItems.length + ' 題</strong>答錯，AI 導師「小碳學長」已為您展開逐題白話拆解並產出學習診斷報告：</div>');
       }
       html.push('</div>');
+
+      html.push(renderDiagnosisReportHtml(state));
 
       if (wrongItems.length > 0) {
         html.push('<div class="ipmvp-wrong-list">');
@@ -766,12 +1213,10 @@
           html.push('<span style="color:#991b1b;"><strong>您的誤選：</strong>' + escapeHtml(formatOptionDisplay(wq, wi.userAns)) + '</span>');
           html.push('<span style="color:#14532d;"><strong>正確答案：</strong>' + escapeHtml(formatOptionDisplay(wq, wq.ans)) + '</span>');
           html.push('</div>');
-          html.push('<div class="ipmvp-exp-box">');
-          html.push('<div><strong>白話步驟解析：</strong>' + escapeHtml(wq.exp || '暫無解析') + '</div>');
           if (wq.law) {
-            html.push('<div style="margin-top:0.35rem;color:#475569;font-size:0.85rem;"><strong>法規與標準依據：</strong>' + escapeHtml(wq.law) + '</div>');
+            html.push('<div class="ipmvp-exp-box"><strong>法規與標準依據：</strong>' + escapeHtml(wq.law) + '</div>');
           }
-          html.push('</div>');
+          html.push(renderAiTutorBox(wq, wi.userAns));
           html.push('</div>');
         }
         html.push('</div>');
@@ -785,15 +1230,21 @@
   function renderTopicQuiz(container, topicId) {
     if (!container) return;
     var tid = TOPIC_META[topicId] ? topicId : 'T1';
+    lastRenderCtx = { kind: 'topic', container: container, topicId: tid };
 
     var renderNow = function () {
-      var pool = cache.byTopic[tid] || [];
+      var pool = getFilteredTopicPool(tid);
       var picked = shuffleArray(pool).slice(0, Math.min(10, pool.length));
+      var notice = globalSearchKeyword
+        ? '全局搜尋「' + globalSearchKeyword + '」：本主題共篩選出 ' + pool.length + ' 題相關考題。'
+        : '';
       renderQuizUI(container, {
         kind: 'topic',
         topicId: tid,
         topicMode: 'random10',
         bannerTitle: TOPIC_META[tid].title,
+        notice: notice,
+        globalSearchActive: Boolean(globalSearchKeyword),
         questions: picked,
         currentIndex: 0,
         answers: {},
@@ -991,6 +1442,7 @@
 
   function renderMockExam(container) {
     if (!container) return;
+    lastRenderCtx = { kind: 'mock', container: container };
     if (!cache.initialized) {
       container.innerHTML = '<div class="ipmvp-quiz-wrap"><div class="ipmvp-notice">正在載入題庫資料，請稍候…</div></div>';
       init().then(function () {
@@ -1001,9 +1453,31 @@
     renderMockExamHome(container);
   }
 
+  function setGlobalSearch(kw) {
+    globalSearchKeyword = String(kw || '').trim();
+    var kwLower = globalSearchKeyword.toLowerCase();
+    var totalMatches = 0;
+    var byTopic = {};
+    for (var i = 0; i < TOPIC_IDS.length; i++) {
+      var tid = TOPIC_IDS[i];
+      var pool = getFilteredTopicPool(tid);
+      byTopic[tid] = pool.length;
+      totalMatches += pool.length;
+    }
+    if (lastRenderCtx && lastRenderCtx.kind === 'topic' && lastRenderCtx.container) {
+      renderTopicQuiz(lastRenderCtx.container, lastRenderCtx.topicId);
+    }
+    return {
+      keyword: globalSearchKeyword,
+      totalMatches: kwLower ? totalMatches : cache.all.length,
+      byTopic: byTopic
+    };
+  }
+
   var api = {
     init: init,
     getSummary: getSummary,
+    setGlobalSearch: setGlobalSearch,
     getTopicQuestions: function (topicId) {
       return (cache.byTopic[topicId] || []).slice();
     },
