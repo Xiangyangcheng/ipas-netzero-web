@@ -5304,7 +5304,8 @@ cursor: pointer;
       panel.appendChild(botBar);
 
       var inp = document.getElementById('step-search-' + key);
-      if (inp) {
+      if (inp && !inp.dataset.bound) {
+        inp.dataset.bound = '1';
         inp.addEventListener('input', debounceFn(function () {
           STEPPER_STATE[key].query = (inp.value || '').trim().toLowerCase();
           STEPPER_STATE[key].idx = 0;
@@ -5395,7 +5396,8 @@ cursor: pointer;
       panel.appendChild(shell);
 
       var inp = document.getElementById('term-live-search');
-      if (inp) {
+      if (inp && !inp.dataset.bound) {
+        inp.dataset.bound = '1';
         inp.addEventListener('input', debounceFn(function () {
           TERM_STATE.query = (inp.value || '').trim().toLowerCase();
           TERM_STATE.page = 1;
@@ -5511,7 +5513,8 @@ cursor: pointer;
       }
 
       var inp = document.getElementById('quiz-live-search');
-      if (inp) {
+      if (inp && !inp.dataset.bound) {
+        inp.dataset.bound = '1';
         inp.addEventListener('input', debounceFn(function () {
           QUIZ_UNI_STATE.query = (inp.value || '').trim().toLowerCase();
           QUIZ_UNI_STATE.page = 1;
@@ -5520,8 +5523,8 @@ cursor: pointer;
       }
       var fUnit = document.getElementById('f-unit');
       var fQtype = document.getElementById('f-qtype');
-      if (fUnit) fUnit.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); });
-      if (fQtype) fQtype.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); });
+      if (fUnit && !fUnit.dataset.bound) { fUnit.dataset.bound = '1'; fUnit.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); }); }
+      if (fQtype && !fQtype.dataset.bound) { fQtype.dataset.bound = '1'; fQtype.addEventListener('change', function () { QUIZ_UNI_STATE.page = 1; renderQuizPaged(false); }); }
     }
 
     function getQuizFilteredUni() {
@@ -6025,34 +6028,41 @@ cursor: pointer;
       topBar.style.display = 'flex';
     };
 
-    // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四三大子題
+    // 包裝 selectSubTopic：毫秒級切換＋競態序號防護（僅執行最後一次點擊）
+    var SWITCH_SEQ = 0;
     var _origSelectSubTopic = selectSubTopic;
     selectSubTopic = function (subId) {
-      if (subId === 'L4_Practice') subId = 'L4_Mock';
-      _origSelectSubTopic(subId);
-      if (subId.indexOf('L4_') === 0) {
-        var dock = document.getElementById('topic-quiz-dock');
-        if (dock) dock.style.display = 'none';
-        if (subId === 'L4_Mock') renderMockStage(false);
-        else if (subId === 'L4_Special') renderSpecialStage(false);
-        else if (subId === 'L4_Weakness') renderWeaknessRadar();
-      } else {
-        var subLabel = subId;
-        Object.keys(TREE_CONFIG).forEach(function (tk) {
-          TREE_CONFIG[tk].subs.forEach(function (s) { if (s.id === subId) subLabel = s.label; });
-        });
-        TOPIC_QUIZ_STATE.subId = subId;
-        TOPIC_QUIZ_STATE.subLabel = subLabel;
-        TOPIC_QUIZ_STATE.query = '';
-        TOPIC_QUIZ_STATE.pill = 'ALL';
-        TOPIC_QUIZ_STATE.randomPool = null;
-        TOPIC_QUIZ_STATE.page = 1;
-        var sInp = document.getElementById('topic-quiz-search');
-        if (sInp) sInp.value = '';
-        document.querySelectorAll('#topic-quiz-pills .uni-pill').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-pill') === 'ALL');
-        });
-        renderTopicQuizDock(false);
+      var mySeq = ++SWITCH_SEQ;
+      try {
+        if (subId === 'L4_Practice') subId = 'L4_Mock';
+        _origSelectSubTopic(subId);
+        if (mySeq !== SWITCH_SEQ) return;
+        if (subId.indexOf('L4_') === 0) {
+          var dock = document.getElementById('topic-quiz-dock');
+          if (dock) dock.style.display = 'none';
+          if (subId === 'L4_Mock') renderMockStage(false);
+          else if (subId === 'L4_Special') renderSpecialStage(false);
+          else if (subId === 'L4_Weakness') renderWeaknessRadar();
+        } else {
+          var subLabel = subId;
+          Object.keys(TREE_CONFIG).forEach(function (tk) {
+            TREE_CONFIG[tk].subs.forEach(function (s) { if (s.id === subId) subLabel = s.label; });
+          });
+          TOPIC_QUIZ_STATE.subId = subId;
+          TOPIC_QUIZ_STATE.subLabel = subLabel;
+          TOPIC_QUIZ_STATE.query = '';
+          TOPIC_QUIZ_STATE.pill = 'ALL';
+          TOPIC_QUIZ_STATE.randomPool = null;
+          TOPIC_QUIZ_STATE.page = 1;
+          var sInp = document.getElementById('topic-quiz-search');
+          if (sInp) sInp.value = '';
+          document.querySelectorAll('#topic-quiz-pills .uni-pill').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-pill') === 'ALL');
+          });
+          renderTopicQuizDock(false);
+        }
+      } catch (err) {
+        console.error('[selectSubTopic error]', err);
       }
     };
     window.selectSubTopic = selectSubTopic;

@@ -19,3 +19,9 @@
 - [x] **40.2 跨頁參數與主題同步修復**：修復 `ipmvp/index.html` 舊版 `?quiz_kw=` 與 `?lab=` 失效路由，改以 `selectSubTopic` 與 `IPMVP_CACHE` 即時篩選連動；修正 `.tree-l2-btn[data-sub="L4_Weakness"] .tree-l2-tag` 選擇器。
 - [x] **40.3 滿版對稱與高可讀性優化**：新增 `.grid-sym-2` 與 `.grid-sym-auto` 自適應對稱網格消除暖身艙與四大實務案例半邊空白，核心說明與條列提升至 `font-weight: 600`，`.step-dot` 維持 `min-width: 2rem; white-space: nowrap`。
 
+## Phase 41：深層邏輯、狀態機、競態序號防護與監聽器防重除錯（2026-12-30）
+- [x] **41.1 事件監聽器防重複掛載**：為 `ipmvp/index.html` 內 `#step-search-*`、`#term-live-search`、`#quiz-live-search`、`#f-unit`、`#f-qtype` 加上 `dataset.bound` 防護旗標，根絕多次初始化造成重複監聽。
+- [x] **41.2 快速連點競態防護**：於 `selectSubTopic` 導入 `SWITCH_SEQ` 遞增序號比對與 `try...catch` 熔斷，確保平板快速連點僅提交最後一次有效切換。
+- [x] **41.3 跨頁細節與自動化全檢**：`ipmvp/glossary.html` 核心內文提升至 `font-weight: 600`，全站 7 份 JSON、5 份 CSV、12 份 HTML 與 16 組 JS 語法全檢 0 錯誤。
+
+
