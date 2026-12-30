@@ -10,7 +10,7 @@
     T3: { id: 'T3', title: 'T3｜M&V 計畫書擬定實務', short: '計畫書與儀表' },
     T4: { id: 'T4', title: 'T4｜M&V 統計學與數學計算', short: '統計與計算' },
     T5: { id: 'T5', title: 'T5｜關鍵議題與例外狀況處理', short: 'NRA 與法規' },
-    T6: { id: 'T6', title: 'T6｜案例演練與五大公用系統', short: '公用系統案例' }
+    T6: { id: 'T6', title: 'T6｜案例演練與四大系統與實務', short: '公用系統案例' }
   };
 
   var TOPIC_IDS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
