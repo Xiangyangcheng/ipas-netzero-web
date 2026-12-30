@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var NOTEBOOK_URL = '[https://notebooklm.google.com/](https://notebooklm.google.com/)';
-  var ANKIDROID_URL = '[https://play.google.com/store/apps/details?id=com.ichi2.anki](https://play.google.com/store/apps/details?id=com.ichi2.anki)';
+  var NOTEBOOK_URL = 'https://notebooklm.google.com/';
+  var ANKIDROID_URL = 'https://play.google.com/store/apps/details?id=com.ichi2.anki';
   var STORAGE_MODE_KEY = 'ipas_studyhub_ipmvp_mode_v2';
 
   function getSavedMode() {
@@ -164,7 +164,7 @@
     var idx = 0;
 
     if (btnEl) btnEl.disabled = true;
-    setStatus(statusEl, '依序載入分片中（維持 LRU＝' + (loader.MAX_LRU_MODULES || 2) + '）...', false);
+    setStatus(statusEl, '依序載入分片中（維持 LRU 上限為 ' + (loader.MAX_LRU_MODULES || 2) + '）...', false);
 
     function next() {
       if (idx >= mods.length) {
@@ -226,43 +226,43 @@
       optionsHtml += '<option value="' + id + '"' + sel + '>iPAS 中級｜' + id + '（模組總數 ' + cnt + ' 題，匯出時自動排除 IPMVP 專軌）</option>';
     }
 
-    root.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:16px;';
+    root.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 1px 3px rgba(15,23,42,0.06);display:flex;flex-direction:column;gap:16px;box-sizing:border-box;width:100%;max-width:100%;overflow-wrap:break-word;word-break:break-word;';
     root.innerHTML =
       '<div>' +
         '<h3 style="margin:0;font-size:17px;font-weight:700;color:#0f172a;">備考資源整合與離線記憶工具</h3>' +
         '<p style="margin:4px 0 0;font-size:12px;color:#64748b;">零外部 CDN 靜態整合；考期與計算機規定請依官方最新公告為準。</p>' +
       '</div>' +
 
-      '<div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">' +
+      '<div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;overflow-wrap:break-word;word-break:break-word;">' +
         '<div style="font-size:14px;font-weight:700;color:#115e59;">Gemini Notebook（原 NotebookLM）雙筆記本</div>' +
         '<div style="font-size:12px;color:#334155;line-height:1.5;">建議分別搭配「IPAS 淨零碳規劃管理師(中級)筆記本」與「IPMVP課程筆記本」產出語音摘要、心智圖與引文問答。</div>' +
         '<div style="font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px;">隱私提醒：僅將公開法規、官方教材與去識別化整理稿匯入雲端 AI 筆記本，勿上傳個資、客戶資料或原始檢測報告。</div>' +
-        '<a href="' + NOTEBOOK_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;background:#0f766e;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">開啟 Gemini Notebook（需連網）</a>' +
+        '<a href="' + NOTEBOOK_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;background:#0f766e;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;text-align:center;">開啟 Gemini Notebook（需連網）</a>' +
       '</div>' +
 
-      '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">' +
+      '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;overflow-wrap:break-word;word-break:break-word;">' +
         '<div style="font-size:14px;font-weight:700;color:#0f172a;">考科一高頻弱點公式速查</div>' +
         '<div style="font-size:12px;color:#334155;line-height:1.6;">' +
-          '1. 冰水主機效率：COP ＝ 冷凍能力 (kW) ÷ 耗電功率 (kW)；1 RT ≒ 3.517 kW；kW/RT ＝ 3.517 ÷ COP。<br>' +
-          '2. 變頻相似定律：流量與轉速比成正比；揚程與轉速比平方成正比；軸功率與轉速比三次方成正比（轉速降為 0.8 倍時，理論功率為 0.8³ ＝ 0.512 倍）。<br>' +
-          '3. 單位換算陷阱：1 kL ＝ 1,000 L；1 t ＝ 1,000 kg；1 kWh ＝ 3.6 MJ；1 MWh ＝ 1,000 kWh。<br>' +
-          '4. 投資評估提醒：簡易回收期 PP ＝ 期初淨投資 ÷ 年均淨節省現金流（未計折現）；考量資金時間價值時應搭配 NPV 或折現回收期檢視。' +
+          '1. 冰水主機效率：性能係數 COP 等於 冷凍能力（千瓦）除以 耗電功率（千瓦）；1 冷凍噸約等於 3.517 千瓦；每冷凍噸耗電量等於 3.517 除以 COP。<br>' +
+          '2. 變頻相似定律：流量與轉速比成正比；揚程與轉速比平方成正比；軸功率與轉速比三次方成正比（轉速降為 0.8 倍時，理論功率為 0.8 的三次方等於 0.512 倍）。<br>' +
+          '3. 單位換算陷阱：1 公秉等於 1,000 公升；1 公噸等於 1,000 公斤；1 度電等於 3.6 百萬焦耳；1 千度電等於 1,000 度電。<br>' +
+          '4. 投資評估提醒：簡易回收期等於 期初淨投資 除以 年均淨節省現金流（未計折現）；考量資金時間價值時應搭配淨現值或折現回收期檢視。' +
         '</div>' +
       '</div>' +
 
-      '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">' +
+      '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow-wrap:break-word;word-break:break-word;">' +
         '<div style="font-size:14px;font-weight:700;color:#0f172a;">AnkiDroid 離線複習卡匯出（UTF-8 TSV，雙軌隔離）</div>' +
         '<div style="font-size:12px;color:#475569;line-height:1.5;">Android 裝置建議安裝官方開源免費版 AnkiDroid（套件 com.ichi2.anki），避開仿冒訂閱 App；匯出後於 AnkiDroid「匯入牌組」選擇檔案即可離線複習。</div>' +
         '<label for="studyhub-scope" style="font-size:12px;font-weight:600;color:#334155;">匯出範圍（單一牌組隔離匯出）</label>' +
-        '<select id="studyhub-scope" style="min-height:48px;padding:8px 10px;border-radius:10px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;font-size:13px;">' + optionsHtml + '</select>' +
+        '<select id="studyhub-scope" style="width:100%;max-width:100%;box-sizing:border-box;min-height:48px;padding:8px 10px;border-radius:10px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;font-size:13px;">' + optionsHtml + '</select>' +
         '<label for="studyhub-mode" style="font-size:12px;font-weight:600;color:#334155;">Q-M09B 分流規則</label>' +
-        '<select id="studyhub-mode" style="min-height:48px;padding:8px 10px;border-radius:10px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;font-size:13px;">' +
+        '<select id="studyhub-mode" style="width:100%;max-width:100%;box-sizing:border-box;min-height:48px;padding:8px 10px;border-radius:10px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;font-size:13px;">' +
           '<option value="A"' + (savedMode === 'A' ? ' selected' : '') + '>模式 A：僅 IPMVP- 題號進專軌；Q-M09B 留 iPAS（加跨概念標籤）</option>' +
           '<option value="B"' + (savedMode === 'B' ? ' selected' : '') + '>模式 B（預設）：題號或單元含 IPMVP 皆進專軌（含 Q-M09B）</option>' +
         '</select>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-          '<button id="studyhub-export-btn" type="button" style="flex:1;min-width:180px;min-height:48px;padding:0 16px;border-radius:10px;border:none;background:#0f766e;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">下載 UTF-8 Anki TSV</button>' +
-          '<a href="' + ANKIDROID_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid #0f766e;background:#ffffff;color:#0f766e;font-size:13px;font-weight:700;text-decoration:none;">取得 AnkiDroid（需連網）</a>' +
+          '<button id="studyhub-export-btn" type="button" style="flex:1 1 180px;min-width:0;min-height:48px;padding:0 16px;border-radius:10px;border:none;background:#0f766e;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">下載 UTF-8 Anki TSV</button>' +
+          '<a href="' + ANKIDROID_URL + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;flex:1 1 160px;min-width:0;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid #0f766e;background:#ffffff;color:#0f766e;font-size:13px;font-weight:700;text-decoration:none;text-align:center;">取得 AnkiDroid（需連網）</a>' +
         '</div>' +
         '<div id="studyhub-status" role="status" aria-live="polite" style="font-size:12px;color:#0f766e;min-height:18px;"></div>' +
         '<div style="font-size:11px;color:#64748b;">註：已接入本機錯題紀錄（ipas_netzero_v7_state / wrongQuestionIds），匯出時仍嚴格維持 iPAS 與 IPMVP 雙軌隔離。</div>' +
