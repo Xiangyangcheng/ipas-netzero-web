@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPMVP 能源基準線與節能量驗證計算器｜Baseline Verifier</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #1E293B;
+      --green: #14532D;
+      --green-mid: #166534;
+      --green-soft: #DCFCE7;
+      --blue: #1E3A8A;
+      --blue-soft: #DBEAFE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --border: #CBD5E1;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #14532D 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: background 0.18s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: #FFFFFF;
+      color: #14532D;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      font-weight: 900;
+      color: var(--green);
+    }
+    .pill-red {
+      background: #DC2626;
+      color: #FFFFFF;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      font-family: inherit;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-amber { background: #D97706; color: #FFFFFF; }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      min-width: 0;
+    }
+    .card-header {
+      background: var(--green);
+      color: #FFFFFF;
+      margin: -18px -18px 16px;
+      padding: 12px 18px;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .card-header.blue { background: var(--blue); }
+    .num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .card-header.blue .num-badge { color: var(--blue); }
+    .field-group {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+    .field-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .field-label-row label {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: 1fr 122px;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      height: 7px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: #F8FAFC;
+      text-align: right;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-box {
+      border-radius: 12px;
+      padding: 14px 12px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      min-width: 0;
+    }
+    .kpi-box.ok { border-color: #16A34A; background: #F0FDF4; }
+    .kpi-box.warn { border-color: #DC2626; background: #FEF2F2; }
+    .kpi-box.info { border-color: #2563EB; background: #EFF6FF; }
+    .kpi-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      font-weight: 900;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .chart-box {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .chart-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--blue);
+      margin: 0 0 10px;
+    }
+    .bar-row {
+      margin-bottom: 11px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bar-track {
+      width: 100%;
+      height: 24px;
+      background: #E2E8F0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.25s ease;
+    }
+    .formula-box {
+      background: #EFF6FF;
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .verdict-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid #16A34A;
+      background: #F0FDF4;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .verdict-banner.danger {
+      border-color: #DC2626;
+      background: #FEF2F2;
+    }
+    .bang-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .verdict-banner.danger .bang-icon { background: #DC2626; }
+    .section-gap { margin-top: 22px; }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .check-item:hover { border-color: var(--blue); }
+    .check-item.selected-routine {
+      border-color: #2563EB;
+      background: #EFF6FF;
+    }
+    .check-item.selected-nra {
+      border-color: #D97706;
+      background: #FFFBEB;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+    .check-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .check-desc {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .tag-routine { background: #DBEAFE; color: #1E3A8A; }
+    .tag-nra { background: #FEF3C7; color: #92400E; }
+    .diag-panel {
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px;
+      background: #F8FAFC;
+    }
+    .diag-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .diag-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .diag-list li { margin-bottom: 6px; }
+    .warn-footer {
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FEF3C7;
+      border: 2px solid #D97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .check-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .input-pair { grid-template-columns: 1fr 98px; }
+      .topbar { padding: 10px 12px; }
+      .container { padding: 14px 10px 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>📊 能源基準線與節能量驗證計算器</span>
+        <span class="brand-badge">EnB × M&amp;V 實戰</span>
+      </div>
+      <nav class="nav-links" aria-label="主導覽列">
+        <a href="index.html">🏠 心智圖主戰台（754 題）</a>
+        <a href="glossary.html">📘 1. 知識與百科</a>
+        <a href="five_utilities_mv.html" class="active">🧮 2. 公式與計算室</a>
+        <a href="utilities_onepage_review.html">🗺️ 3. 平板總複習</a>
+        <a href="ipas_30day_sprint.html">🎯 4. 30天衝刺</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <h1>能源基準線（EnB）與規避能源使用量驗證器</h1>
+        <span class="pill-red">電費下降 ≠ 節能成功</span>
+      </div>
+      <p>
+        立即模擬「產量波動、外氣溫度變化與靜態因子新增負荷」如何扭曲台電帳面電費單！透過調整基準線迴歸參數與非常規調整（NRA），一眼看穿被天氣與訂單掩蓋的真實節電成效。
+      </p>
+      <div class="preset-bar">
+        <button class="btn btn-green" type="button" onclick="loadPreset('growth')">📈 情境一：產量暴增掩蓋真節電</button>
+        <button class="btn btn-amber" type="button" onclick="loadPreset('fake')">❄️ 情境二：涼夏縮班製造假節電</button>
+        <button class="btn btn-blue" type="button" onclick="loadPreset('nra')">🏭 情境三：新增包裝產線 NRA 還原</button>
+        <button class="btn btn-outline" type="button" onclick="speakSummary()">🔊 語音朗讀驗算結論</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <!-- 左側：參數輸入 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="num-badge">1</span>
+          <span>互動試算模擬器：基準線與報告期參數</span>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="baseLoad">基準期固定基載（截距 b0，kWh/月）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="baseLoadRange" min="0" max="200000" step="1000" value="50000" oninput="syncInput('baseLoad', this.value)" />
+            <input type="number" id="baseLoad" value="50000" step="1000" oninput="syncRange('baseLoad', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="prodSlope">單位產量耗電斜率（b1，kWh／件）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="prodSlopeRange" min="0" max="50" step="0.5" value="12" oninput="syncInput('prodSlope', this.value)" />
+            <input type="number" id="prodSlope" value="12" step="0.5" oninput="syncRange('prodSlope', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="tempSlope">外氣溫度係數（b2，kWh／°C）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="tempSlopeRange" min="0" max="5000" step="100" value="1500" oninput="syncInput('tempSlope', this.value)" />
+            <input type="number" id="tempSlope" value="1500" step="100" oninput="syncRange('tempSlope', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="repProd">報告期實際產量（件／月）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="repProdRange" min="0" max="30000" step="500" value="10000" oninput="syncInput('repProd', this.value)" />
+            <input type="number" id="repProd" value="10000" step="500" oninput="syncRange('repProd', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="repTemp">報告期實際平均氣溫（°C）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="repTempRange" min="10" max="38" step="0.5" value="26" oninput="syncInput('repTemp', this.value)" />
+            <input type="number" id="repTemp" value="26" step="0.5" oninput="syncRange('repTemp', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="baseBill">基準期月均帳面電量（未調整對照，kWh）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="baseBillRange" min="20000" max="400000" step="1000" value="175000" oninput="syncInput('baseBill', this.value)" />
+            <input type="number" id="baseBill" value="175000" step="1000" oninput="syncRange('baseBill', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="repMeter">報告期實際台電電表度數（kWh）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="repMeterRange" min="20000" max="400000" step="1000" value="182000" oninput="syncInput('repMeter', this.value)" />
+            <input type="number" id="repMeter" value="182000" step="1000" oninput="syncRange('repMeter', this.value)" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="nraVal">非常規調整值 NRA（新增負荷填正值、拆除填負值，kWh）</label>
+          </div>
+          <div class="input-pair">
+            <input type="range" id="nraValRange" min="-60000" max="60000" step="1000" value="0" oninput="syncInput('nraVal', this.value)" />
+            <input type="number" id="nraVal" value="0" step="1000" oninput="syncRange('nraVal', this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：即時計算與長條對比圖 -->
+      <div class="card">
+        <div class="card-header blue">
+          <span class="num-badge">2</span>
+          <span>帳面差額 vs. 真實規避能源使用量（即時對比）</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" id="kpiBillBox">
+            <div class="kpi-title">帳面用電差額（未調整）</div>
+            <div class="kpi-val" id="kpiBillDiff">-7,000 kWh</div>
+            <div class="kpi-sub" id="kpiBillNote">看起來多耗電</div>
+          </div>
+          <div class="kpi-box info">
+            <div class="kpi-title">調整後基準線能耗（含 NRA）</div>
+            <div class="kpi-val" id="kpiAdjBase">209,000 kWh</div>
+            <div class="kpi-sub" id="kpiAdjSub">反事實應耗電量</div>
+          </div>
+          <div class="kpi-box ok" id="kpiRealBox">
+            <div class="kpi-title">真實規避能源使用量</div>
+            <div class="kpi-val" id="kpiRealSave">+27,000 kWh</div>
+            <div class="kpi-sub" id="kpiCarbon">減碳約 12.58 公噸 CO2e</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <h3 class="chart-title">📊 視覺化對比圖：揭開天氣與產量掩蓋的真實績效</h3>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>① 基準期帳面月均電量（未調整）</span>
+              <span id="barBaseBillTxt">175,000 kWh</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barBaseBill" style="width:70%; background:#64748B;"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>② 調整後基準線能耗（常規調整 ＋ NRA）</span>
+              <span id="barAdjBaseTxt">209,000 kWh</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barAdjBase" style="width:90%; background:#1E3A8A;"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>③ 報告期台電總表實測用電量</span>
+              <span id="barRepMeterTxt">182,000 kWh</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barRepMeter" style="width:78%; background:#16A34A;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-box" id="formulaSteps">
+          計算步驟載入中…
+        </div>
+
+        <div class="verdict-banner" id="verdictBanner">
+          <span class="bang-icon" id="verdictIcon">✓</span>
+          <div id="verdictText">驗算診斷載入中…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能 2：靜態因子與相關變數互動檢核表 -->
+    <section class="card section-gap">
+      <div class="card-header">
+        <span class="num-badge">3</span>
+        <span>現場診斷檢核表：相關變數（常規調整）vs. 靜態因子（非常規調整／重設基準線）</span>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">
+        請勾選報告期內工廠或大樓實際發生的變動項目，系統將即時判定應採「常規調整（代入迴歸公式）」或「非常規調整 NRA（工程估算或重設基準線）」。
+      </p>
+
+      <div class="check-grid" id="checklistGrid">
+        <label class="check-item" data-type="routine">
+          <input type="checkbox" value="產量變動" onchange="updateChecklist()" />
+          <div>
+            <div class="check-title">訂單與月產量變動（件／噸）</div>
+            <div class="check-desc">工廠產能利用率隨景氣與淡旺季持續變動。</div>
+            <span class="tag tag-routine">相關變數 → 常規調整</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-type="routine">
+          <input type="checkbox" value="外氣溫度與冷房度日" onchange="updateChecklist()" />
+          <div>
+            <div class="check-title">外氣溫度與冷房度日（CDD）波動</div>
+            <div class="check-desc">今年夏天特別酷熱或特別涼爽所造成的空調負載增減。</div>
+            <span class="tag tag-routine">相關變數 → 常規調整</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-type="routine">
+          <input type="checkbox" value="每月稼動天數與營業時數" onchange="updateChecklist()" />
+          <div>
+            <div class="check-title">每月稼動天數／開工時數變動</div>
+            <div class="check-desc">大小月天數、連假與排程稼動小時數之可預期變化。</div>
+            <span class="tag tag-routine">相關變數 → 常規調整</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-type="nra">
+          <input type="checkbox" value="擴建廠房或新增樓地板面積" onchange="updateChecklist()" />
+          <div>
+            <div class="check-title">擴建廠房／新增空調樓地板面積</div>
+            <div class="check-desc">原本假設固定的建築空間擴大或新增租戶進駐。</div>
+            <span class="tag tag-nra">靜態因子 → 非常規調整／重設基準線</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-type="nra">
+          <input type="checkbox" value="製程變更或新增大型機台" onchange="updateChecklist()" />
+          <div>
+            <div class="check-title">製程路線變更／新增或永久拆除產線機台</div>
+            <div class="check-desc">邊界內生產設備清冊改變（例如新增包裝線或拆除舊烤爐）。</div>
+            <span class="tag tag-nra">靜態因子 → 非常規調整（NRA）</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-type="nra">
+          <input type="checkbox" value="生產班制變更或空調設定溫度改變" onchange="updateChecklist()" />
+          <div>
+            <div class="check-title">班制改變（兩班改三班）或室內設定溫度變更</div>
+            <div class="check-desc">營運排程結構改變，或室內空調從 26°C 調降至 22°C。</div>
+            <span class="tag tag-nra">靜態因子 → 非常規調整（NRA）</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="diag-panel" id="diagPanel">
+        <h3>🧭 即時判定結果：尚未勾選任何現場變動項目</h3>
+        <p style="margin:0; color:var(--muted);">請點選上方一項或多項現場狀況，系統將立即輸出對應的調整處置方案與稽核注意要點。</p>
+      </div>
+
+      <div class="warn-footer">
+        <span class="bang-icon" style="background:#D97706;">!</span>
+        <div>
+          <strong>適用邊界與防雷警示：</strong>若全廠固定基載佔比偏高，嚴禁單純以「每件產品耗電量（SEC）」下降作為節能證明；且所有常規調整公式與靜態因子清冊皆須於施工前載明於 M&amp;V 計畫書，嚴禁事後挑選有利區間重算。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function num(id) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) ? 0 : v;
+    }
+    function fmt(n) {
+      return Math.round(n).toLocaleString('zh-TW');
+    }
+    function syncInput(id, val) {
+      document.getElementById(id).value = val;
+      recalc();
+    }
+    function syncRange(id, val) {
+      var r = document.getElementById(id + 'Range');
+      if (r) r.value = val;
+      recalc();
+    }
+
+    function recalc() {
+      var b0 = num('baseLoad');
+      var b1 = num('prodSlope');
+      var b2 = num('tempSlope');
+      var prod = num('repProd');
+      var temp = num('repTemp');
+      var baseBill = num('baseBill');
+      var repMeter = num('repMeter');
+      var nra = num('nraVal');
+
+      var routineBase = b0 + (b1 * prod) + (b2 * temp);
+      var adjBase = routineBase + nra;
+      var billDiff = baseBill - repMeter;
+      var realSave = adjBase - repMeter;
+      var carbonTon = (realSave * 0.466) / 1000;
+      var moneySave = realSave * 4.5;
+
+      // Update KPI cards
+      var kpiBillDiff = document.getElementById('kpiBillDiff');
+      var kpiBillNote = document.getElementById('kpiBillNote');
+      var kpiBillBox = document.getElementById('kpiBillBox');
+      kpiBillDiff.textContent = (billDiff >= 0 ? '+' : '') + fmt(billDiff) + ' kWh';
+      if (billDiff >= 0) {
+        kpiBillNote.textContent = '帳單看似少用電';
+        kpiBillBox.className = 'kpi-box ok';
+      } else {
+        kpiBillNote.textContent = '帳單看似多用電（易遭誤判）';
+        kpiBillBox.className = 'kpi-box warn';
+      }
+
+      document.getElementById('kpiAdjBase').textContent = fmt(adjBase) + ' kWh';
+      document.getElementById('kpiAdjSub').textContent = '常規 ' + fmt(routineBase) + ' ＋ NRA ' + fmt(nra);
+
+      var kpiRealBox = document.getElementById('kpiRealBox');
+      document.getElementById('kpiRealSave').textContent = (realSave >= 0 ? '+' : '') + fmt(realSave) + ' kWh';
+      document.getElementById('kpiCarbon').textContent =
+        (realSave >= 0 ? '減碳約 ' : '增碳約 ') + Math.abs(carbonTon).toFixed(2) + ' 公噸 CO2e（約 ' + fmt(Math.abs(moneySave)) + ' 元）';
+      kpiRealBox.className = realSave >= 0 ? 'kpi-box ok' : 'kpi-box warn';
+
+      // Update Bars
+      var maxVal = Math.max(baseBill, adjBase, repMeter, 1);
+      document.getElementById('barBaseBillTxt').textContent = fmt(baseBill) + ' kWh';
+      document.getElementById('barAdjBaseTxt').textContent = fmt(adjBase) + ' kWh';
+      document.getElementById('barRepMeterTxt').textContent = fmt(repMeter) + ' kWh';
+      document.getElementById('barBaseBill').style.width = Math.max(6, Math.round((baseBill / maxVal) * 100)) + '%';
+      document.getElementById('barAdjBase').style.width = Math.max(6, Math.round((adjBase / maxVal) * 100)) + '%';
+      var repBar = document.getElementById('barRepMeter');
+      repBar.style.width = Math.max(6, Math.round((repMeter / maxVal) * 100)) + '%';
+      repBar.style.background = realSave >= 0 ? '#16A34A' : '#DC2626';
+
+      // Formula breakdown (pure Chinese operators, zero LaTeX)
+      document.getElementById('formulaSteps').innerHTML =
+        '<div><strong>調整後基準線：</strong>' + fmt(b0) + ' ＋ （' + b1 + ' × ' + fmt(prod) + '） ＋ （' + b2 + ' × ' + temp + '） ＋ NRA（' + fmt(nra) + '） ＝ <strong>' + fmt(adjBase) + ' kWh</strong></div>' +
+        '<div><strong>真實規避能源使用量：</strong>' + fmt(adjBase) + ' － ' + fmt(repMeter) + ' ＝ <strong>' + (realSave >= 0 ? '+' : '') + fmt(realSave) + ' kWh</strong></div>';
+
+      // Verdict banner
+      var banner = document.getElementById('verdictBanner');
+      var icon = document.getElementById('verdictIcon');
+      var vtxt = document.getElementById('verdictText');
+      if (realSave > 0 && billDiff < 0) {
+        banner.className = 'verdict-banner';
+        icon.textContent = '✓';
+        vtxt.innerHTML = '<strong>【真實節電被訂單與天氣掩蓋！】</strong>帳面電表雖比基準期多耗 ' + fmt(Math.abs(billDiff)) + ' kWh，但扣除產量與氣溫推升後，設備實際創造了 <strong>' + fmt(realSave) + ' kWh</strong> 真實節電量！';
+      } else if (realSave < 0 && billDiff > 0) {
+        banner.className = 'verdict-banner danger';
+        icon.textContent = '!';
+        vtxt.innerHTML = '<strong>【假節電警訊！】</strong>帳面電費單雖減少 ' + fmt(billDiff) + ' kWh，但實際上是因為產量減少或天氣變涼；拉齊條件後設備反倒退步多耗 <strong>' + fmt(Math.abs(realSave)) + ' kWh</strong>，請立即查修設備！';
+      } else if (realSave >= 0) {
+        banner.className = 'verdict-banner';
+        icon.textContent = '✓';
+        vtxt.innerHTML = '<strong>【真實節能成效達標！】</strong>扣除相關變數與非常規調整後，本期確認達成真實規避能源使用量 <strong>' + fmt(realSave) + ' kWh</strong>，對應範疇二減碳約 <strong>' + carbonTon.toFixed(2) + ' 公噸 CO2e</strong>。';
+      } else {
+        banner.className = 'verdict-banner danger';
+        icon.textContent = '!';
+        vtxt.innerHTML = '<strong>【能耗超標警訊！】</strong>報告期實測用電量高於調整後基準線 <strong>' + fmt(Math.abs(realSave)) + ' kWh</strong>，建議檢查設備運轉效率或確認是否有未申報之新增負載。';
+      }
+    }
+
+    function loadPreset(mode) {
+      var presets = {
+        growth: { baseLoad: 50000, prodSlope: 12, tempSlope: 1500, repProd: 10000, repTemp: 26, baseBill: 175000, repMeter: 182000, nraVal: 0 },
+        fake:   { baseLoad: 40000, prodSlope: 8,  tempSlope: 500,  repProd: 8000,  repTemp: 16, baseBill: 140000, repMeter: 116000, nraVal: 0 },
+        nra:    { baseLoad: 60000, prodSlope: 15, tempSlope: 2000, repProd: 14000, repTemp: 25, baseBill: 300000, repMeter: 295000, nraVal: 12000 }
+      };
+      var p = presets[mode];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) {
+        document.getElementById(k).value = p[k];
+        var r = document.getElementById(k + 'Range');
+        if (r) r.value = p[k];
+      });
+      recalc();
+    }
+
+    function updateChecklist() {
+      var items = document.querySelectorAll('#checklistGrid .check-item');
+      var routines = [];
+      var nras = [];
+      items.forEach(function (el) {
+        var cb = el.querySelector('input[type="checkbox"]');
+        var type = el.getAttribute('data-type');
+        el.classList.remove('selected-routine', 'selected-nra');
+        if (cb.checked) {
+          if (type === 'routine') {
+            el.classList.add('selected-routine');
+            routines.push(cb.value);
+          } else {
+            el.classList.add('selected-nra');
+            nras.push(cb.value);
+          }
+        }
+      });
+
+      var panel = document.getElementById('diagPanel');
+      if (routines.length === 0 && nras.length === 0) {
+        panel.innerHTML = '<h3>🧭 即時判定結果：尚未勾選任何現場變動項目</h3><p style="margin:0; color:var(--muted);">請點選上方一項或多項現場狀況，系統將立即輸出對應的調整處置方案與稽核注意要點。</p>';
+        return;
+      }
+
+      var html = '<h3>🧭 即時判定結果：';
+      if (routines.length > 0 && nras.length > 0) {
+        html += '複合變動（同時執行「常規調整」＋「非常規調整 NRA」）</h3>';
+      } else if (nras.length > 0) {
+        html += '靜態因子變動（必須啟動「非常規調整 NRA」或重設基準線）</h3>';
+      } else {
+        html += '相關變數變動（執行「常規調整」即可，無須重設基準線）</h3>';
+      }
+      html += '<ul class="diag-list">';
+      if (routines.length > 0) {
+        html += '<li><strong>常規調整項目（' + routines.join('、') + '）：</strong>直接將報告期實際數值代入基準線迴歸公式自動計算調整後基準線，不可藉此重設能源基準線。</li>';
+      }
+      if (nras.length > 0) {
+        html += '<li><strong>非常規調整項目（' + nras.join('、') + '）：</strong>屬靜態因子改變！須以子表實測或工程算式估算該事件耗電量並填入上方「非常規調整值 NRA」欄位；若屬永久結構大改（如擴廠），應同步評估依程序重設能源基準線（EnB）並保留原基準歷史紀錄。</li>';
+      }
+      html += '</ul>';
+      panel.innerHTML = html;
+    }
+
+    function speakSummary() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var txt = document.getElementById('verdictText').innerText;
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'zh-TW';
+      u.rate = 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    recalc();
+  </script>
+</body>
+</html>

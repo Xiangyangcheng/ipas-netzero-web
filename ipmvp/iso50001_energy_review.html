@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISO 50001 能源審查與 EnPI 建立實務 SOP｜SEU 占比計算器</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #1E293B;
+      --green: #14532D;
+      --green-soft: #DCFCE7;
+      --blue: #1E3A8A;
+      --blue-soft: #DBEAFE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --border: #CBD5E1;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      line-height: 1.72;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #14532D 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: #FFFFFF;
+      color: #14532D;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.8vw, 1.85rem);
+      font-weight: 900;
+      color: var(--green);
+    }
+    .pill-red {
+      background: #DC2626;
+      color: #FFFFFF;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      min-width: 0;
+    }
+    .card-header {
+      background: var(--green);
+      color: #FFFFFF;
+      margin: -18px -18px 16px;
+      padding: 12px 18px;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .card-header.blue { background: var(--blue); }
+    .hdr-left { display: flex; align-items: center; gap: 10px; }
+    .num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .card-header.blue .num-badge { color: var(--blue); }
+    .sop-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sop-step-btn {
+      cursor: pointer;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: #F8FAFC;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.16s;
+      min-width: 0;
+    }
+    .sop-step-btn:hover { border-color: var(--blue); }
+    .sop-step-btn.active {
+      border-color: var(--green);
+      background: #DCFCE7;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.15);
+    }
+    .step-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .step-btn-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: block;
+    }
+    .step-btn-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .sop-detail {
+      border: 2px solid var(--green);
+      border-radius: 12px;
+      padding: 18px;
+      background: #F0FDF4;
+    }
+    .sop-detail h2 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .sop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .sop-box {
+      background: #FFFFFF;
+      border: 1.5px solid #BBF7D0;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .sop-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .sop-box p, .sop-box li {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sop-box ul { margin: 4px 0 0; padding-left: 18px; }
+    .sop-box li { margin-bottom: 4px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-family: inherit;
+    }
+    .btn-green { background: var(--green); color: #FFFFFF; }
+    .btn-blue { background: var(--blue); color: #FFFFFF; }
+    .btn-amber { background: #D97706; color: #FFFFFF; }
+    .btn-white { background: #FFFFFF; color: var(--green); border: 2px solid #FFFFFF; }
+    .seu-row {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+    .seu-row:last-child { border-bottom: none; }
+    .seu-row label {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .seu-row input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: #F8FAFC;
+      text-align: right;
+    }
+    .threshold-box {
+      background: #EFF6FF;
+      border: 2px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi.hot { border-color: #DC2626; background: #FEF2F2; }
+    .kpi.ok { border-color: #16A34A; background: #F0FDF4; }
+    .kpi-lbl { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+    .kpi-num { font-size: 1.25rem; font-weight: 900; color: var(--ink); margin-top: 2px; }
+    .bar-item {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+    }
+    .bar-item.is-seu {
+      border-color: #DC2626;
+      background: #FEF2F2;
+    }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .seu-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .non-seu-badge {
+      background: #E2E8F0;
+      color: #1E293B;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: #E2E8F0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.25s ease;
+    }
+    .bar-rec {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .warn-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FEF3C7;
+      border: 2px solid #D97706;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .bang {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #D97706;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    @media (max-width: 900px) {
+      .sop-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sop-grid, .grid-2, .kpi-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .sop-tabs { grid-template-columns: 1fr; }
+      .seu-row { grid-template-columns: 1fr 112px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🏭 ISO 50001 能源審查與 EnPI 建立實務 SOP</span>
+        <span class="brand-badge">五步驟實戰</span>
+      </div>
+      <nav class="nav-links" aria-label="主導覽列">
+        <a href="index.html">🏠 心智圖主戰台（754 題）</a>
+        <a href="glossary.html" class="active">📘 1. 知識與百科</a>
+        <a href="five_utilities_mv.html">🧮 2. 公式與計算室</a>
+        <a href="utilities_onepage_review.html">🗺️ 3. 平板總複習</a>
+        <a href="ipas_30day_sprint.html">🎯 4. 30天衝刺</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <h1>ISO 50001 能源審查五步驟 SOP × SEU 優先改善計算器</h1>
+        <span class="pill-red">抓大放小・數據驗證</span>
+      </div>
+      <p>
+        用「體重管理與基礎代謝率」的白話邏輯，帶您從 12 個月電費帳單盤點、篩選重大能源使用設備（SEU）、切分相關變數與靜態因子，一路建立具備統計公信力的能源基準線（EnB）與節能行動計畫。
+      </p>
+    </section>
+
+    <!-- 模組 1：五步驟實務 SOP 互動流程圖 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="hdr-left">
+          <span class="num-badge">1</span>
+          <span>ISO 50001 能源審查五步驟實務 SOP（點選步驟展開細則）</span>
+        </div>
+        <button class="btn btn-white" type="button" onclick="speakStep()">🔊 語音朗讀本步驟</button>
+      </div>
+
+      <div class="sop-tabs" id="sopTabs">
+        <button class="sop-step-btn active" type="button" onclick="selectStep(0)">
+          <span class="step-circle">1</span>
+          <span class="step-btn-title">盤點能源與帳單</span>
+          <span class="step-btn-sub">建立 12 個月基準期</span>
+        </button>
+        <button class="sop-step-btn" type="button" onclick="selectStep(1)">
+          <span class="step-circle">2</span>
+          <span class="step-btn-title">篩選重大設備 SEU</span>
+          <span class="step-btn-sub">柏拉圖抓大放小</span>
+        </button>
+        <button class="sop-step-btn" type="button" onclick="selectStep(2)">
+          <span class="step-circle">3</span>
+          <span class="step-btn-title">辨識變數與因子</span>
+          <span class="step-btn-sub">相關變數 vs 靜態因子</span>
+        </button>
+        <button class="sop-step-btn" type="button" onclick="selectStep(3)">
+          <span class="step-circle">4</span>
+          <span class="step-btn-title">建立 EnPI 與 EnB</span>
+          <span class="step-btn-sub">迴歸模型與門檻檢定</span>
+        </button>
+        <button class="sop-step-btn" type="button" onclick="selectStep(4)">
+          <span class="step-circle">5</span>
+          <span class="step-btn-title">目標計畫與 M&amp;V</span>
+          <span class="step-btn-sub">驗證真實節能量</span>
+        </button>
+      </div>
+
+      <div class="sop-detail" id="sopDetail"></div>
+    </section>
+
+    <!-- 模組 2：SEU 重大能源使用設備占比互動計算器 -->
+    <section class="card">
+      <div class="card-header blue">
+        <div class="hdr-left">
+          <span class="num-badge">2</span>
+          <span>SEU 重大能源使用設備占比互動計算器（柏拉圖自動篩選）</span>
+        </div>
+      </div>
+
+      <div class="preset-bar">
+        <button class="btn btn-green" type="button" onclick="loadSeuPreset('fab')">🏭 半導體／電子廠範例</button>
+        <button class="btn btn-blue" type="button" onclick="loadSeuPreset('machinery')">⚙️ 傳統機械加工廠範例</button>
+        <button class="btn btn-amber" type="button" onclick="loadSeuPreset('office')">🏢 大型商辦大樓範例</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="seu-row">
+            <label for="uHvac">❄️ 空調系統（冰水主機、水泵、冷卻水塔）kWh/年</label>
+            <input type="number" id="uHvac" value="3200000" min="0" step="10000" oninput="calcSEU()" />
+          </div>
+          <div class="seu-row">
+            <label for="uAir">💨 空壓系統（空壓機、乾燥機、管路洩漏）kWh/年</label>
+            <input type="number" id="uAir" value="1850000" min="0" step="10000" oninput="calcSEU()" />
+          </div>
+          <div class="seu-row">
+            <label for="uMotor">⚙️ 製程馬達與動力設備（泵浦、風機、射出機）kWh/年</label>
+            <input type="number" id="uMotor" value="2400000" min="0" step="10000" oninput="calcSEU()" />
+          </div>
+          <div class="seu-row">
+            <label for="uHeat">🔥 電熱／鍋爐與製程加熱系統 kWh當量/年</label>
+            <input type="number" id="uHeat" value="950000" min="0" step="10000" oninput="calcSEU()" />
+          </div>
+          <div class="seu-row">
+            <label for="uLight">💡 照明系統（廠房高天井燈、辦公區照明）kWh/年</label>
+            <input type="number" id="uLight" value="480000" min="0" step="10000" oninput="calcSEU()" />
+          </div>
+          <div class="seu-row">
+            <label for="uOther">🔌 其他輔助負載（事務機、茶水間、雜項）kWh/年</label>
+            <input type="number" id="uOther" value="320000" min="0" step="10000" oninput="calcSEU()" />
+          </div>
+
+          <div class="threshold-box">
+            <label for="seuThresh" style="font-weight:900; color:var(--blue);">🎯 SEU 篩選門檻（預設占比 10% 以上）：</label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <input type="number" id="seuThresh" value="10" min="1" max="50" step="1" style="width:82px; padding:6px 8px; border:2px solid var(--blue); border-radius:8px; font-weight:900; text-align:right;" oninput="calcSEU()" />
+              <strong>%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-lbl">全廠年總耗能</div>
+              <div class="kpi-num" id="seuTotal">9,200,000 kWh</div>
+            </div>
+            <div class="kpi hot">
+              <div class="kpi-lbl">識別出 SEU 項目數</div>
+              <div class="kpi-num" id="seuCount">4 項</div>
+            </div>
+            <div class="kpi ok">
+              <div class="kpi-lbl">SEU 涵蓋全廠能耗占比</div>
+              <div class="kpi-num" id="seuCover">91.3%</div>
+            </div>
+          </div>
+
+          <div id="seuBars"></div>
+        </div>
+      </div>
+
+      <div class="warn-footer">
+        <span class="bang">!</span>
+        <div>
+          <strong>稽核實務提醒：</strong>重大能源使用設備（SEU）並非只看耗電占比單一指標！即使某系統占比略低於 10%，但若具備「極高改善潛力」（例如老舊定速空壓機嚴重漏氣或高單價燃料鍋爐），仍應納入 SEU 優先管制清冊並搭配對應 M&amp;V 驗證選項。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var SOP_STEPS = [
+      {
+        title: '步驟 1：盤點能源種類與過去 12 個月帳單數據（建立基準期）',
+        analogy: '就像減重前先連續紀錄一整年的每日飲食熱量與體重變化，涵蓋春夏秋冬四季，才不會只看冬天吃火鍋就誤判全年食量。',
+        actions: [
+          '清查廠區所有輸入能源種類：外購台電電力、天然氣、燃料油、柴油、外購蒸汽與自設再生能源。',
+          '收集至少連續 12 個月公用事業帳單或智慧電表（AMI）讀值，統一換算為能量單位（kWh 或公秉油當量）。',
+          '確認帳單抄表區間與產量統計月份是否對齊，避免跨月錯位造成迴歸雜訊。'
+        ],
+        deliverables: '全廠能源流向圖、12 個月基準期能源清冊、能源種類占比表。',
+        trap: '只拿 3 個月夏季電費當基準期，漏掉冬季低負載區間，導致模型外推完全失準。'
+      },
+      {
+        title: '步驟 2：篩選重大能源使用設備（SEU，如空壓、冰水主機、鍋爐）',
+        analogy: '就像體檢找出最容易發胖的兩大元凶（例如珍奶與宵夜），把資源集中在佔總熱量 80% 的關鍵少數，而不是計較一杯無糖綠茶。',
+        actions: [
+          '透過分電表實測、勾表量測或銘牌功率 × 負載率 × 運轉時數，估算各公用與製程系統年耗能。',
+          '套用柏拉圖 80/20 法則，訂定明確書面準則（例如單一系統占比大於等於 10% 或具高度改善潛力）。',
+          '將高耗能系統（冰水主機、空壓機、製程馬達、鍋爐）正式列管為 SEU 清冊並指派專責人員。'
+        ],
+        deliverables: '重大能源使用（SEU）判定準則書、全廠能耗柏拉圖、SEU 優先改善清單。',
+        trap: '憑主觀印象挑選 SEU 卻沒有書面量化篩選準則，在第三方稽核時將直接被開立不符合事項。'
+      },
+      {
+        title: '步驟 3：辨識相關變數（產量、氣溫）與靜態因子（面積、班別）',
+        analogy: '區分「每天都在變的運動量與天氣（相關變數）」以及「本來固定不變的身高與體質（靜態因子）」，才能公平比較減重成效。',
+        actions: [
+          '針對每個 SEU 找出顯著驅動能耗的相關變數：空調看外氣溫度／冷房度日（CDD），產線看產量（件／噸）與稼動時數。',
+          '建立靜態因子清冊：空調樓地板面積、廠房隔熱、班制（兩班／三班）、室內設定溫度與設備數量。',
+          '設定靜態因子異動通報機制，一旦發生擴廠、改班制或新增機台，立即啟動非常規調整（NRA）。'
+        ],
+        deliverables: '相關變數資料收集表、靜態因子清冊與變更通報程序。',
+        trap: '把「外氣溫度升高」誤當成靜態因子去重設基準線，或忽略「新增產線」導致真實節電量被嚴重低估。'
+      },
+      {
+        title: '步驟 4：建立能源績效指標（EnPI）與能源基準線（EnB）迴歸模型',
+        analogy: '用過去一年的數據算出自己的「專屬基礎代謝率公式（EnB）」，以後每天拿實際體重變化除以公式預期值，就是最精準的健康分數（EnPI）。',
+        actions: [
+          '當廠區固定基載佔比高時，棄用簡單比率（kWh ÷ 產量），改建含截距項的多元線性迴歸模型（EnB）。',
+          '執行統計品質檢定：確認判定係數 R 平方大於等於 0.75、月度 CV(RMSE) 小於等於 15%、NMBE 介於正負 5%、個別變數 t 值絕對值大於等於 2.0。',
+          '將 EnPI 定義為「報告期實際能耗 ÷ 調整後基準線能耗」，小於 1.0 代表真實改善。'
+        ],
+        deliverables: '基準線迴歸方程式、統計檢定合格報告、EnPI 追蹤儀表板。',
+        trap: '固定基載佔比高達 65% 卻仍用簡單 kWh/件 當 EnPI，把訂單暴增稀釋基載誤當成節能 25%。'
+      },
+      {
+        title: '步驟 5：設定能源目標與行動計畫（搭配 M&V 驗證真實節能量）',
+        analogy: '訂下「三個月減脂 3 公斤」的具體目標與運動處方，並在開始前約定好同一台體脂計與量測規則，避免事後各說各話。',
+        actions: [
+          '依 SEU 改善清單制定能源目標（對齊深度節能法定 1% 或 1.5% 年節電率）與具體行動計畫（權責、預算、時程）。',
+          '於節能設備施工安裝「之前」，選定適當量測驗證選項（照明選 Option A、變頻空壓／冰機選 Option B、全廠多重改造選 Option C）並核准 M&V 計畫書。',
+          '定期以 CUSUM 累積和控制圖追蹤績效，確認範疇二減碳量與電費節省如實入帳。'
+        ],
+        deliverables: '年度節能目標與行動計畫書、施工前核准之 M&V 計畫書、驗證節能與減碳報告。',
+        trap: '設備完工半年後才回頭補寫 M&V 計畫書並挑選最有利的計算公式，將直接喪失驗證公信力。'
+      }
+    ];
+
+    var currentStepIdx = 0;
+
+    function selectStep(idx) {
+      currentStepIdx = idx;
+      var btns = document.querySelectorAll('#sopTabs .sop-step-btn');
+      btns.forEach(function (b, i) {
+        b.classList.toggle('active', i === idx);
+      });
+      var s = SOP_STEPS[idx];
+      var actionsHtml = s.actions.map(function (a) { return '<li>' + a + '</li>'; }).join('');
+      document.getElementById('sopDetail').innerHTML =
+        '<h2>' + s.title + '</h2>' +
+        '<p style="margin:0; font-weight:700; color:#0F172A;">💡 <strong>生活白話比喻：</strong>' + s.analogy + '</p>' +
+        '<div class="sop-grid">' +
+          '<div class="sop-box"><h3>✅ 現場執行關鍵動作</h3><ul>' + actionsHtml + '</ul></div>' +
+          '<div class="sop-box">' +
+            '<h3>📄 必備書面產出</h3><p style="margin-bottom:10px;">' + s.deliverables + '</p>' +
+            '<h3 style="color:#B91C1C;">⚠️ 稽核與考場高頻陷阱</h3><p>' + s.trap + '</p>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function speakStep() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      var s = SOP_STEPS[currentStepIdx];
+      var u = new SpeechSynthesisUtterance(s.title + '。白話比喻：' + s.analogy + '。高頻陷阱提醒：' + s.trap);
+      u.lang = 'zh-TW';
+      u.rate = 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function loadSeuPreset(type) {
+      var presets = {
+        fab:       { uHvac: 3200000, uAir: 1850000, uMotor: 2400000, uHeat: 950000,  uLight: 480000, uOther: 320000 },
+        machinery: { uHvac: 650000,  uAir: 1900000, uMotor: 2800000, uHeat: 1400000, uLight: 350000, uOther: 200000 },
+        office:    { uHvac: 2600000, uAir: 80000,   uMotor: 350000,  uHeat: 120000,  uLight: 1150000, uOther: 450000 }
+      };
+      var p = presets[type];
+      if (!p) return;
+      Object.keys(p).forEach(function (k) {
+        document.getElementById(k).value = p[k];
+      });
+      calcSEU();
+    }
+
+    function calcSEU() {
+      var thresh = parseFloat(document.getElementById('seuThresh').value);
+      if (isNaN(thresh) || thresh <= 0) thresh = 10;
+
+      var items = [
+        { name: '❄️ 空調系統（冰水主機與泵浦）', val: parseFloat(document.getElementById('uHvac').value) || 0, rec: '建議措施：磁浮變頻主機、一次側變流量 VPF、群控最佳化（建議採 Option B 或 C）' },
+        { name: '💨 空壓系統（空壓機與管路）',   val: parseFloat(document.getElementById('uAir').value) || 0,  rec: '建議措施：超音波抓漏、降壓 1 kg/cm² 省電約 7%、變頻調速（建議採 Option B 測比能耗）' },
+        { name: '⚙️ 製程馬達與動力設備',         val: parseFloat(document.getElementById('uMotor').value) || 0, rec: '建議措施：IE4 高效率馬達、加裝變頻器 VFD 套用相似定律（建議採 Option B）' },
+        { name: '🔥 電熱／鍋爐與加熱系統',       val: parseFloat(document.getElementById('uHeat').value) || 0,  rec: '建議措施：廢熱回收、燃燒空燃比優化、管路保溫強化（建議採 Option B 或熱平衡法）' },
+        { name: '💡 照明系統',                   val: parseFloat(document.getElementById('uLight').value) || 0, rec: '建議措施：高效率 LED 汰換與感應調光（建議採 Option A 抽樣量測功率）' },
+        { name: '🔌 其他輔助負載',               val: parseFloat(document.getElementById('uOther').value) || 0, rec: '建議措施：排程待機管理與拔除幽靈待機負載' }
+      ];
+
+      items.sort(function (a, b) { return b.val - a.val; });
+      var total = items.reduce(function (acc, x) { return acc + x.val; }, 0);
+      var seuCount = 0;
+      var seuSum = 0;
+
+      var html = items.map(function (it) {
+        var pct = total > 0 ? (it.val / total) * 100 : 0;
+        var isSeu = pct >= thresh;
+        if (isSeu) {
+          seuCount++;
+          seuSum += it.val;
+        }
+        return (
+          '<div class="bar-item ' + (isSeu ? 'is-seu' : '') + '">' +
+            '<div class="bar-top">' +
+              '<span>' + it.name + '</span>' +
+              '<span>' + Math.round(it.val).toLocaleString('zh-TW') + ' kWh（<strong>' + pct.toFixed(1) + '%</strong>） ' +
+                (isSeu ? '<span class="seu-badge">🔥 SEU 優先改善</span>' : '<span class="non-seu-badge">一般負載</span>') +
+              '</span>' +
+            '</div>' +
+            '<div class="bar-track">' +
+              '<div class="bar-fill" style="width:' + Math.min(100, Math.max(2, pct)).toFixed(1) + '%; background:' + (isSeu ? '#DC2626' : '#64748B') + ';"></div>' +
+            '</div>' +
+            '<div class="bar-rec">' + it.rec + '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      document.getElementById('seuTotal').textContent = Math.round(total).toLocaleString('zh-TW') + ' kWh';
+      document.getElementById('seuCount').textContent = seuCount + ' 項';
+      document.getElementById('seuCover').textContent = (total > 0 ? ((seuSum / total) * 100).toFixed(1) : '0.0') + '%';
+      document.getElementById('seuBars').innerHTML = html;
+    }
+
+    selectStep(0);
+    calcSEU();
+  </script>
+</body>
+</html>

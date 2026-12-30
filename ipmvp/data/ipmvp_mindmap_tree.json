@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "2026.12.29-v2-tree-4x8",
+  "root": {
+    "id": "root",
+    "title": "IPMVP × iPAS 淨零能源管理三階樹狀數據鏈",
+    "subtitle": "4 大主幹與 7 大內容節點 ＋ 754 題雙模式弱點診斷",
+    "totalQuestions": 754,
+    "totalGlossary": 70,
+    "totalTrunks": 4,
+    "totalNodes": 8
+  },
+  "trunks": [
+    {
+      "id": "T1",
+      "code": "主幹一",
+      "icon": "📘",
+      "title": "核心理論圖解",
+      "subtitle": "IPMVP 原則・邊界調整・70 詞條百科",
+      "color": "#0EA5E9",
+      "questionCount": 96,
+      "nodes": [
+        {
+          "id": "L1_Core",
+          "code": "L1_Core",
+          "title": "九大課程與六大主題圖解",
+          "desc": "反事實邏輯、準完保一相透、例行與非例行調整、Option A–D 決策樹、ASHRAE 14 紅線。",
+          "targetType": "tab",
+          "target": "tab-infographics",
+          "extHref": "",
+          "questionCount": 73
+        },
+        {
+          "id": "L1_Term",
+          "code": "L1_Term",
+          "title": "專有名詞深度百科（70 詞條）",
+          "desc": "70 筆全領域名詞與 8 大高頻易混淆對照表，支援站內分頁與獨立全頁切換。",
+          "targetType": "tab",
+          "target": "tab-glossary",
+          "extHref": "glossary.html",
+          "questionCount": 23
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "code": "主幹二",
+      "icon": "⚙️",
+      "title": "工程實務衝刺",
+      "subtitle": "ESCO 六步驟・五大公用系統・30 天衝刺",
+      "color": "#10B981",
+      "questionCount": 490,
+      "nodes": [
+        {
+          "id": "L2_Case",
+          "code": "L2_Case",
+          "title": "學科暖身與六步驟實務案例",
+          "desc": "ESCO 流程、M&V 計畫書 14 項要素、現場儀表校準與跨廠案例實戰。",
+          "targetType": "tab",
+          "target": "tab-warmup",
+          "extHref": "",
+          "questionCount": 95
+        },
+        {
+          "id": "L2_Sys",
+          "code": "L2_Sys",
+          "title": "五大公用系統與能源審查 SOP",
+          "desc": "內嵌五大公用系統互動 SVG 圖解（冰水重設陷阱、空壓、鍋爐、照明動力、變頻泵浦）與 ISO 50001 審查。",
+          "targetType": "tab",
+          "target": "tab-sys",
+          "extHref": "five_utilities_mv.html",
+          "questionCount": 356
+        },
+        {
+          "id": "L2_Sprint",
+          "code": "L2_Sprint",
+          "title": "30 天衝刺計畫與平板一頁總複習",
+          "desc": "整合 116 年度考前 30 天戰情室、平板一頁式總複習與深度節能法規陷阱。",
+          "targetType": "link",
+          "target": "ipas_30day_sprint.html",
+          "extHref": "utilities_onepage_review.html",
+          "questionCount": 39
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "code": "主幹三",
+      "icon": "🧮",
+      "title": "公式互動實驗",
+      "subtitle": "九大公式財務實驗室・基準線統計檢定",
+      "color": "#8B5CF6",
+      "questionCount": 168,
+      "nodes": [
+        {
+          "id": "L3_Math",
+          "code": "L3_Math",
+          "title": "九大互動公式與財務實驗室",
+          "desc": "整併數學公式實驗室：節能量計算、取樣數 FPC、不確定度 RSS、NPV／IRR／回收期。",
+          "targetType": "tab",
+          "target": "tab-lab",
+          "extHref": "formula-lab.html",
+          "questionCount": 61
+        },
+        {
+          "id": "L3_Base",
+          "code": "L3_Base",
+          "title": "基準線檢定計算機",
+          "desc": "整併基準線驗證器：R²、CV(RMSE)、NMBE、t-stat 自動判定與 NRA 精算。",
+          "targetType": "link",
+          "target": "calculator.html",
+          "extHref": "baseline_verifier.html",
+          "questionCount": 107
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "code": "主幹四",
+      "icon": "🎯",
+      "title": "題庫弱點診斷",
+      "subtitle": "754 題雙模式測驗・節點精準刷題・弱點雷達",
+      "color": "#F59E0B",
+      "questionCount": 754,
+      "nodes": [
+        {
+          "id": "L4_Exam",
+          "code": "L4_Exam",
+          "title": "754 題雙模式測驗與錯題弱點雷達圖",
+          "desc": "支援練習模式／計時模考、七大三階節點精準篩選、ONE BY ONE 七段式詳解與弱點雷達診斷。",
+          "targetType": "tab",
+          "target": "tab-quiz",
+          "extHref": "",
+          "questionCount": 754
+        }
+      ]
+    }
+  ]
+}
