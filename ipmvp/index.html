@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IPMVP 九大課程・九大實驗室・754題旗艦實戰平台</title>
+  <title>IPMVP 九大課程・九大實驗室・714題旗艦實戰平台</title>
   <style>
     :root {
       --green-dark: #14532D;
@@ -290,9 +290,9 @@
       color: #FFFFFF;
     }
 
-    /* ====
+    /* ============================================================
        三段式標準資訊圖表（Infographic Visual Spec V2）
-       ==== */
+       ============================================================ */
     .infographic-board {
       background: #FFFFFF;
       border: 2px solid #CBD5E1;
@@ -571,9 +571,9 @@
       color: #78350F;
     }
 
-    /* ====
+    /* ============================================================
        互動數學公式實驗室
-       ==== */
+       ============================================================ */
     .lab-card {
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -702,9 +702,9 @@
       flex-wrap: wrap;
     }
 
-    /* ====
+    /* ============================================================
        140 題雙模式測驗與弱點診斷
-       ==== */
+       ============================================================ */
     .quiz-controls {
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -2198,6 +2198,12 @@ cursor: pointer;
   .mock-mode-grid, .special-pack-grid { grid-template-columns: 1fr; }
 }
 
+
+/* === 任務需求：純 CSS 隱藏題數徽章與冗餘橫幅，100% 保留 DOM 與 JS 事件 === */
+#header-q-count, .tree-l1-count, #topic-quiz-dock, #node-cta-top {
+    display: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -2206,25 +2212,29 @@ cursor: pointer;
       <div class="brand-row">
         <h1 class="brand-title">
           <span class="nowrap-badge">IPMVP 國際績效量測與驗證協定</span>
-<span class="red-pill">九大課程地圖・九大實驗室・754 題實戰</span>
+          <span class="red-pill">九大課程地圖・九大實驗室・714 題實戰</span>
         </h1>
-        <div class="header-stats"></div>
+        <div class="header-stats">
+          <span class="stat-chip" id="header-q-count">題庫共 714 題</span>
+        </div>
       </div>
       <nav class="tree-nav-wrap" id="main-nav" aria-label="三階樹狀互動導覽列">
         <div class="tree-l1-row" id="tree-l1-row" role="tablist" aria-label="第一階四大主幹">
           <button type="button" class="tree-l1-btn active" id="btn-trunk_1" data-trunk="trunk_1" onclick="selectTrunk('trunk_1')">
             <span>📘 主幹一：核心理論圖解</span>
-</button>
+            <span class="tree-l1-count" id="cnt-trunk_1">82 題</span>
+          </button>
           <button type="button" class="tree-l1-btn" id="btn-trunk_2" data-trunk="trunk_2" onclick="selectTrunk('trunk_2')">
             <span>⚙️ 主幹二：工程實務衝刺</span>
-            
+            <span class="tree-l1-count" id="cnt-trunk_2">461 題</span>
           </button>
           <button type="button" class="tree-l1-btn" id="btn-trunk_3" data-trunk="trunk_3" onclick="selectTrunk('trunk_3')">
             <span>🧮 主幹三：公式互動實驗</span>
-            
+            <span class="tree-l1-count" id="cnt-trunk_3">151 題</span>
           </button>
           <button type="button" class="tree-l1-btn" id="btn-trunk_4" data-trunk="trunk_4" onclick="selectTrunk('trunk_4')">
             <span>🎯 主幹四：題庫弱點診斷</span>
+            <span class="tree-l1-count" id="cnt-trunk_4">714 題</span>
           </button>
         </div>
         <div class="tree-l2-panel" aria-label="第二階子題導覽區">
@@ -2237,8 +2247,8 @@ cursor: pointer;
 
   <main class="main-container">
     <div id="active-viewport">
-
-    <!-- ====== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ====== -->
+      <div id="node-cta-top" class="sub-cta-strip" style="display:none;"></div>
+    <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
     <section id="tab-infographics" class="tab-panel active">
       <!-- 核心概念與考點拆解：四大核心模組（六大原則・雙重調整・選項決策樹・統計門檻） -->
       <article class="infographic-board" style="--header-accent:#0F172A; border-color:#1D4ED8;">
@@ -2587,14 +2597,14 @@ cursor: pointer;
       <div id="infographics-mount"></div>
     </section>
 
-    <!-- ====== 分頁 2：大學生學科基礎暖身艙 ====== -->
+    <!-- ==================== 分頁 2：大學生學科基礎暖身艙 ==================== -->
     <section id="tab-warmup" class="tab-panel">
       <div class="section-intro">
         <h2>大學生學科基礎暖身艙與五大生活化比喻</h2>
         <p>零基礎也能快速建立節能驗證直覺！所有公式皆以清晰中文運算詞彙撰寫，點擊「語音朗讀」即可直接透過瀏覽器聆聽學習。</p>
       </div>
       <h3 style="margin: 0 0 12px; color: var(--blue-dark);">一、四大學科暖身核心概念</h3>
-<div id="warmup-mount" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;" style="margin-bottom: 28px;"></div>
+      <div id="warmup-mount" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;" style="margin-bottom: 28px;"></div>
 
       <h3 style="margin: 0 0 12px; color: var(--green-dark);">二、五大生活化比喻記憶錨點</h3>
       <div id="metaphors-mount" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;" style="margin-bottom: 28px;"></div>
@@ -2630,7 +2640,7 @@ cursor: pointer;
       </div>
 
       <h3 style="margin: 0 0 12px; color: var(--green-dark);">四、四大實務應用案例與考前秒殺口訣</h3>
-<div class="grid-2"> style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;"
+      <div class="grid-2"> style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; width:100%;"
         <article class="card">
           <div class="card-header-flex"><div><span class="tag-green" style="display:inline-block; margin:3px 0; line-height:normal;">Option A 實務</span><h4 style="margin:6px 0 0;">商業照明汰換與照度服務品質檢核</h4></div></div>
           <p style="margin:0; color:var(--slate-700);">除抽樣實測照明迴路功率、確認點燈時數與晝光調光外，必須於改裝前後現場實測作業面照度（勒克斯），確保空間服務品質不縮水，杜絕拔燈管假節能。</p>
@@ -2650,7 +2660,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ====== 分頁 3：互動數學公式實驗室 ====== -->
+    <!-- ==================== 分頁 3：互動數學公式實驗室 ==================== -->
     <section id="tab-lab" class="tab-panel">
       <div class="section-intro">
         <h2>九大互動式數學公式、空壓泵浦、財務 NPV 與 CUSUM 實驗室</h2>
@@ -2982,7 +2992,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ====== 分頁 4：專有名詞深度百科（Glossary & Concept Lab） ====== -->
+    <!-- ==================== 分頁 4：專有名詞深度百科（Glossary & Concept Lab） ==================== -->
     <section id="tab-glossary" class="tab-panel">
       <div class="section-intro">
         <h2>IPMVP ＆ 能源管理全領域專有名詞深度百科（70 大核心詞條・雙向串聯題庫與實驗室）</h2>
@@ -3008,9 +3018,9 @@ cursor: pointer;
       <div id="glossary-mount" class="grid-2"></div>
     </section>
 
-<!--
+    <!-- ==================== 分頁 5：714 題雙模式測驗與弱點診斷 ==================== -->
     
-    <!-- ====== 分頁 L2_Sys：五大公用系統與冰水重設陷阱 互動 SVG 圖解 ====== -->
+    <!-- ==================== 分頁 L2_Sys：五大公用系統與冰水重設陷阱 互動 SVG 圖解 ==================== -->
     <section id="tab-sys" class="tab-panel">
       <div class="section-intro">
         <h2>⚙️ L2_Sys｜五大公用系統與冰水重設陷阱 互動 SVG 架構圖</h2>
@@ -3061,13 +3071,13 @@ cursor: pointer;
 
     <section id="tab-quiz" class="tab-panel">
       <div class="section-intro">
-<h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 754 題統一計數）</h2>
+        <h2>🏆 L4_Mock｜4.1 全庫綜合模擬考（共 714 題統一計數）</h2>
         <p>已全面整合單一題庫來源（<code>window.IPMVP_CACHE.ALL</code>），消除舊版重複控制列與數字不同步問題。請選擇下方任一模擬考模式立即應試。</p>
       </div>
       <div class="mock-mode-grid">
         <div class="mock-mode-card">
           <h3>🏆 50 題全真考前衝刺（100 分制）</h3>
-<p>從全庫 754 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
+          <p>從全庫 714 題依比例隨機抽選 50 題（每題 2 分，及格門檻 70 分），支援即時計時、自動批改評分，錯題自動寫入弱點雷達圖。</p>
           <div style="margin-top:auto; padding-top:8px;">
             <button type="button" class="sub-cta-btn" data-act="start-mock-50">🚀 開始 50 題全真衝刺模考</button>
           </div>
@@ -3107,7 +3117,7 @@ cursor: pointer;
 
     
     
-    <!-- ====== 分頁 L2_Sprint：30 天衝刺與平板一頁總複習 ====== -->
+    <!-- ==================== 分頁 L2_Sprint：30 天衝刺與平板一頁總複習 ==================== -->
     <section id="tab-sprint" class="tab-panel">
       <div class="section-intro">
         <h2>🚀 L2_Sprint｜2.3 30 天衝刺計畫與平板一頁總複習</h2>
@@ -3150,7 +3160,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ====== 分頁 L3_Base：基準線檢定計算機（ASHRAE 14 統計驗證） ====== -->
+    <!-- ==================== 分頁 L3_Base：基準線檢定計算機（ASHRAE 14 統計驗證） ==================== -->
     <section id="tab-base" class="tab-panel">
       <div class="section-intro">
         <h2>📐 L3_Base｜3.2 基準線檢定計算機（ASHRAE 14 統計驗證）</h2>
@@ -3199,7 +3209,7 @@ cursor: pointer;
       </div>
     </section>
 
-    <!-- ====== 分頁 L4_Weakness：錯題弱點診斷雷達圖 ====== -->
+    <!-- ==================== 分頁 L4_Weakness：錯題弱點診斷雷達圖 ==================== -->
     <section id="tab-weakness" class="tab-panel">
       <div class="section-intro">
         <h2>📊 L4_Weakness｜4.3 錯題弱點診斷雷達圖（七大三階節點即時追蹤）</h2>
@@ -3217,7 +3227,34 @@ cursor: pointer;
       </div>
     </section>
 
-
+            <section id="topic-quiz-dock" class="topic-quiz-dock" style="display:none;" aria-label="當前主題專屬測驗區塊">
+        <div class="topic-quiz-hdr">
+          <h3 id="topic-quiz-title">【當前主題專屬測驗】載入中...</h3>
+          <button type="button" class="sub-cta-btn" data-act="topic-rand10">🎲 開始本主題隨機 10 題測驗</button>
+        </div>
+        <div class="uni-search-bar">
+          <div class="uni-search-top">
+            <div class="uni-search-input-wrap">
+              <input type="text" class="uni-search-input" id="topic-quiz-search" placeholder="即時搜尋本主題題目、選項或七大解析（免按 Enter）..." />
+              <button type="button" class="uni-clear-btn" data-act="topic-clear-search">✕</button>
+            </div>
+            <span class="uni-count-badge" id="topic-quiz-count">符合條件共 0 題</span>
+          </div>
+          <div class="uni-pills-row" id="topic-quiz-pills">
+            <button type="button" class="uni-pill active" data-act="topic-pill" data-pill="ALL">全部</button>
+            <button type="button" class="uni-pill" data-act="topic-pill" data-pill="CALC">🧮 計算與公式</button>
+            <button type="button" class="uni-pill" data-act="topic-pill" data-pill="TRAP">🚨 易混淆陷阱</button>
+            <button type="button" class="uni-pill" data-act="topic-pill" data-pill="LAW">📜 法規邊界</button>
+          </div>
+        </div>
+        <div class="quiz-mode-switch" id="topic-quiz-modes">
+          <button type="button" class="uni-pill active" data-act="topic-mode" data-mode="single">🎯 單題專注練習（1 題／頁）</button>
+          <button type="button" class="uni-pill" data-act="topic-mode" data-mode="list">📋 每頁 10 題列表檢視</button>
+        </div>
+        <div id="topic-quiz-pager-top"></div>
+        <div id="topic-quiz-list"></div>
+        <div id="topic-quiz-pager-bot"></div>
+      </section>
       <div id="node-cta-bottom" class="sub-cta-strip bottom" style="display:none;"></div>
     </div>
 
@@ -3238,12 +3275,12 @@ cursor: pointer;
   </aside>
 
   <!-- 載入離線／線上雙軌安全資料包（已完全剝離後端稽核欄位） -->
-<script src="data/ipmvp_bundle.js?v=20261230.2"></script>
+  <script src="data/ipmvp_bundle.js"></script>
   <script>
   (function () {
     'use strict';
 
-    // ====== 1. 安全資料載入與防崩潰保護 ======
+    // ==================== 1. 安全資料載入與防崩潰保護 ====================
     var KNOWLEDGE = (window.IPMVP_KNOWLEDGE && typeof window.IPMVP_KNOWLEDGE === 'object') ? window.IPMVP_KNOWLEDGE : { metaphors: [], warmup_cards: [], infographics: [] };
     var QUESTIONS = Array.isArray(window.IPMVP_QUESTIONS) ? window.IPMVP_QUESTIONS : (Array.isArray(window.IPMVP_QUESTIONS_DATA) ? window.IPMVP_QUESTIONS_DATA : []);
     var GLOSSARY = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
@@ -3269,7 +3306,7 @@ cursor: pointer;
         .catch(function () { /* 靜默降級 */ });
     }
 
-    // ====== 2. 瀏覽器中文語音朗讀 (TTS) ======
+    // ==================== 2. 瀏覽器中文語音朗讀 (TTS) ====================
     function speakZh(text) {
       if (!('speechSynthesis' in window)) {
         alert('您的瀏覽器目前不支援語音朗讀功能。');
@@ -3283,7 +3320,7 @@ cursor: pointer;
       window.speechSynthesis.speak(u);
     }
 
-    // ====== 3. 主題扁平化 SVG 向量插畫工廠 ======
+    // ==================== 3. 主題扁平化 SVG 向量插畫工廠 ====================
     function getTopicSvg(type) {
       if (type === 'hvac') {
         return '<svg viewBox="0 0 150 110" aria-hidden="true" style="width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto;">' +
@@ -3323,7 +3360,7 @@ cursor: pointer;
         '</svg>';
     }
 
-    // ====== 4. 渲染四大主題三段式標準資訊圖表 ======
+    // ==================== 4. 渲染四大主題三段式標準資訊圖表 ====================
     function renderInfographics() {
       var mount = document.getElementById('infographics-mount');
       if (!mount) return;
@@ -3390,7 +3427,7 @@ cursor: pointer;
       mount.innerHTML = html;
     }
 
-    // ====== 5. 渲染暖身艙與五大生活化比喻 ======
+    // ==================== 5. 渲染暖身艙與五大生活化比喻 ====================
     function renderWarmup() {
       var wMount = document.getElementById('warmup-mount');
       var mMount = document.getElementById('metaphors-mount');
@@ -3423,7 +3460,7 @@ cursor: pointer;
       }
     }
 
-    // ====== 6. 六大互動公式實驗室（含防呆機制） ======
+    // ==================== 6. 六大互動公式實驗室（含防呆機制） ====================
     function clamp(val, min, max, fallback) {
       var n = Number(val);
       if (!isFinite(n)) return fallback;
@@ -3734,7 +3771,7 @@ cursor: pointer;
         '中文推演：綜合剩餘耗電比 等於 括號 1 減 百分之 ' + leakPct + ' 括號 乘以 括號 1 減 百分之 ' + (barDrop * 7).toFixed(1) + ' 括號 等於 百分之 ' + (remRatio * 100).toFixed(1) + '；年節電 ' + Math.round(savKwh).toLocaleString() + ' 度。';
     }
 
-    // ====== 7. 140 題雙模式測驗與 SVG 弱點雷達圖 ======
+    // ==================== 7. 140 題雙模式測驗與 SVG 弱點雷達圖 ====================
     var quizState = {
       active: false,
       mode: 'practice',
@@ -3831,7 +3868,7 @@ cursor: pointer;
       if (!chip) return;
       if (activeQuizKeyword) {
         chip.style.display = 'inline-block';
-chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 754 題）';
+        chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」（點重設條件可返回全部 714 題）';
       } else {
         chip.style.display = 'none';
       }
@@ -4192,7 +4229,7 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
         .replace(/'/g, '&#39;');
     }
 
-    // ====== 8. 全域 data-* 事件委派（防崩潰鐵律） ======
+    // ==================== 8. 全域 data-* 事件委派（防崩潰鐵律） ====================
     document.addEventListener('click', function (ev) {
       var btn = ev.target.closest('[data-action]');
       if (!btn) return;
@@ -4502,11 +4539,11 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
       else if (lab === 'ef') updateHeroEF();
     });
 
-    // ====== 9. 系統啟動初始化 ======
-    var el=document.getElementById('header-q-count'); if(el) el.textContent='';
+    // ==================== 9. 系統啟動初始化 ====================
+    document.getElementById('header-q-count').textContent = '題庫共 ' + QUESTIONS.length + ' 題';
 
-    // ====== 三階樹狀心智圖導覽與數據鏈渲染 ======
-// ====== 嚴格三階樹狀互動導覽引擎（視圖隔離 View Isolation） ======
+    // ==================== 三階樹狀心智圖導覽與數據鏈渲染 ====================
+// ==================== 嚴格三階樹狀互動導覽引擎（視圖隔離 View Isolation） ====================
     var TREE_CONFIG = {
       trunk_1: {
         id: 'trunk_1',
@@ -4560,25 +4597,46 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
     }
 
     function updateTrunkBadges() {
-    var qBadge = document.getElementById('header-q-count');
-    if (qBadge) qBadge.textContent = '題庫共 ' + (typeof QUESTIONS !== 'undefined' ? QUESTIONS.length : 0) + ' 題';
-    ['trunk_1', 'trunk_2', 'trunk_3', 'trunk_4'].forEach(function(k) {
-        var el = document.getElementById('cnt-' + k);
-        if (el) el.textContent = '';
-    });
-}
+      var qBadge = document.getElementById('header-q-count');
+      if (qBadge) qBadge.textContent = '題庫共 ' + QUESTIONS.length + ' 題';
+      var t1 = countByNode('L1_Core') + countByNode('L1_Term');
+      var t2 = countByNode('L2_Case') + countByNode('L2_Sys') + countByNode('L2_Sprint');
+      var t3 = countByNode('L3_Math') + countByNode('L3_Base');
+      var t4 = QUESTIONS.length;
+      var el1 = document.getElementById('cnt-trunk_1'); if (el1) el1.textContent = t1 + ' 題';
+      var el2 = document.getElementById('cnt-trunk_2'); if (el2) el2.textContent = t2 + ' 題';
+      var el3 = document.getElementById('cnt-trunk_3'); if (el3) el3.textContent = t3 + ' 題';
+      var el4 = document.getElementById('cnt-trunk_4'); if (el4) el4.textContent = t4 + ' 題';
+    }
 
     function renderSubCtaStrips(subObj) {
-    var topBar = document.getElementById("node-cta-top");
-    if (topBar) topBar.style.display = "none";
-    var botBar = document.getElementById("node-cta-bottom");
-    if (botBar) botBar.style.display = "none";
-}
-
+      var topBar = document.getElementById('node-cta-top');
+      var botBar = document.getElementById('node-cta-bottom');
+      if (!topBar || !botBar) return;
+      var isExamTrunk = (subObj.id.indexOf('L4_') === 0);
+      if (isExamTrunk) {
+        topBar.style.display = 'none';
+        botBar.style.display = 'none';
+        return;
+      }
+      var cnt = countByNode(subObj.id);
+      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
+      var html =
+        '<div class="sub-cta-meta">' +
+          '<strong>🎯 當前聚焦子題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
+          '<span>專屬題庫已自動綁定，點擊右側按鈕立即切入主幹四進行本子題精準刷題</span>' +
+        '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+          extHtml +
+          '<button type="button" class="sub-cta-btn" onclick="jumpSubQuiz(\'' + subObj.id + '\')">演練本子題專屬考題（' + cnt + ' 題）</button>' +
+        '</div>';
+      topBar.innerHTML = html;
+      botBar.innerHTML = html;
+      topBar.style.display = 'flex';
+      botBar.style.display = 'flex';
+    }
 
     function selectTrunk(trunkId) {
-    try {
-        
       var tr = TREE_CONFIG[trunkId] || TREE_CONFIG.trunk_1;
       ACTIVE_TRUNK_ID = tr.id;
 
@@ -4587,11 +4645,7 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
         var isAct = (btn.getAttribute('data-trunk') === tr.id);
         btn.classList.toggle('active', isAct);
         btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-      
-    } catch (err) {
-        console.error("selectTrunk error:", err);
-    }
-});
+      });
 
       // 2. 動態渲染第二階子題切換列
       var l2Row = document.getElementById('tree-l2-row');
@@ -4612,8 +4666,6 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
     }
 
     function selectSubTopic(subId) {
-    try {
-        
       var foundTrunk = null;
       var foundSub = null;
       Object.keys(TREE_CONFIG).forEach(function (tk) {
@@ -4621,11 +4673,7 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
           if (s.id === subId) {
             foundTrunk = TREE_CONFIG[tk];
             foundSub = s;
-          
-    } catch (err) {
-        console.error("selectSubTopic error:", err);
-    }
-}
+          }
         });
       });
       if (!foundSub) return;
@@ -5136,7 +5184,7 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
     window.selectSysPoint = selectSysPoint;
 
     
-    // ====== 通用即時關鍵字搜尋框 ＋ 單屏智能分頁器引擎 ======
+    // ==================== 通用即時關鍵字搜尋框 ＋ 單屏智能分頁器引擎 ====================
     function debounceFn(fn, waitMs) {
       var timer = null;
       return function () {
@@ -5599,7 +5647,7 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
     });
 
 
-    // ====== 效能極致優化：單次預載記憶體索引 (IPMVP_CACHE) ＋ 統一測驗引擎 ======
+    // ==================== 效能極致優化：單次預載記憶體索引 (IPMVP_CACHE) ＋ 統一測驗引擎 ====================
     var IPMVP_CACHE = {
       L1_Core: [], L1_Term: [], L2_Case: [], L2_Sys: [], L2_Sprint: [], L3_Math: [], L3_Base: [],
       ALL: [],
@@ -5918,7 +5966,28 @@ chip.textContent = '目前百科主題篩選：「' + activeQuizKeyword + '」�
     window.uniGoPage = uniGoPage;
     window.uniSetPageSize = uniSetPageSize;
 
-    renderSubCtaStrips = function(subObj) {};;
+    // 覆寫 renderSubCtaStrips：頂部快速按鈕直接捲動至下方「當前主題專屬測驗區塊」；底部由 #topic-quiz-dock 取代避免重複
+    renderSubCtaStrips = function (subObj) {
+      var topBar = document.getElementById('node-cta-top');
+      var botBar = document.getElementById('node-cta-bottom');
+      if (botBar) botBar.style.display = 'none';
+      if (!topBar) return;
+      if (subObj.id.indexOf('L4_') === 0) {
+        topBar.style.display = 'none';
+        return;
+      }
+      var cnt = countByNode(subObj.id);
+      var extHtml = subObj.extHref ? '<a class="sub-cta-ext" href="' + subObj.extHref + '">' + subObj.extLabel + '</a>' : '';
+      topBar.innerHTML =
+        '<div class="sub-cta-meta">' +
+          '<strong>🎯 當前主題：[' + subObj.code + '] ' + subObj.label + '</strong>' +
+          '<span>下方已內嵌本主題專屬測驗（共 ' + cnt + ' 題，自動鎖定不混雜其他主題）</span>' +
+        '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+          extHtml +
+          '<button type="button" class="sub-cta-btn" data-act="scroll-topic-quiz">直達本主題專屬測驗（' + cnt + ' 題）↓</button>' +
+        '</div>';
+      topBar.style.display = 'flex';
     };
 
     // 包裝 selectSubTopic：毫秒級切換，自動綁定主題專屬測驗區 / 主幹四三大子題
