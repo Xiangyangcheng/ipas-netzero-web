@@ -145,11 +145,12 @@
 
   /**
    * iPAS 無關題過濾規則：
-   * 僅針對 IPAS116-* 或單元含 L21/L22 題目，過濾純碳盤查/碳足跡/CBAM/碳費/SBTi/Scope 3；
-   * 保留《能源管理法》、ISO 50001、ISO 50015、EnB/EnPI、公用設備節能與 M&V 跨界實務題。
+   * 僅針對 IPAS116-* 或單元含 L21/L22 題目，僅過濾純碳費徵收、CBAM 與純產品碳足跡題目；
+   * 務必完整保留《能源管理法》、ISO 50001 / 50006 / 50015、能源查核、能說書、
+   * 能源管理人員職責、用電大戶義務、再生能源匹配/T-REC、公用設備節能與 M&V 跨界實務考題。
    */
-  var IPAS_KEEP_RE = /(能源管理法|ISO\s*50001|ISO\s*50015|ISO\s*50006|能源基線|EnB|EnPI|IPMVP|M&V|量測與驗證|冰水主機|空調|空壓機|泵浦|風機|鍋爐|蒸汽|照明|馬達|電動機|電力系統|功率因數|需量|變頻|儲能|節能)/i;
-  var IPAS_DROP_RE = /(ISO\s*14064|ISO\s*14067|ISO\s*14068|碳盤查|碳足跡|PCR|碳標籤|CBAM|碳費徵收|碳費|SBTi|Scope\s*3|範疇三|綠電憑證|T-REC|碳權|碳捕捉|CCU|CDR|生質燃料|氫能|藍氫|綠氨|組織邊界|碳中和)/i;
+  var IPAS_KEEP_RE = /(能源管理法|ISO\s*50001|ISO\s*50006|ISO\s*50015|能源查核|能源使用說明書|能說書|能源管理人員|能管員|用電大戶|再生能源發展條例|再生能源匹配|轉供綠電|再生能源憑證|T-REC|綠電憑證|太陽光電|風力發電|微電網|儲能|BESS|能源基線|EnB|EnPI|IPMVP|M&V|量測與驗證|冰水主機|空調|空壓機|泵浦|風機|鍋爐|蒸汽|祛水器|疏水閥|照明|馬達|電動機|電力系統|功率因數|需量|變頻|節能)/i;
+  var IPAS_DROP_RE = /(ISO\s*14067|產品碳足跡|碳足跡標籤|減量標籤|減碳標籤|產品類別規則|CFP-PCR|功能單位|宣告單位|CBAM|歐盟碳邊境調整機制|碳邊境調整機制|碳費收費辦法|碳費徵收|自主減量計畫|高碳洩漏風險|碳費費率|碳費)/i;
 
   function isIrrelevantIPAS(q) {
     var id = String(q.id || '');
@@ -157,8 +158,8 @@
     if (id.indexOf('IPAS116') !== 0 && !/L21|L22/i.test(unit)) {
       return false;
     }
-    var txt = [unit, q.q, q.exp, q.law, q.note].join(' ');
-    return IPAS_DROP_RE.test(txt) && !IPAS_KEEP_RE.test(txt);
+    var coreTxt = [unit, q.q, q.law, q.note].join(' ');
+    return IPAS_DROP_RE.test(coreTxt) && !IPAS_KEEP_RE.test(coreTxt);
   }
 
   function isExpiredQuestion(validUntil) {
@@ -181,7 +182,7 @@
   function classifyTopic(q) {
     var txt = [q.unit, q.q, q.law, q.note, q.origUnit, q.qtype].join(' ');
 
-    if (/(NRA|非例行調整|靜態因子|static\s*factor|規避能源|avoided\s*energy|標準化節能|normalized\s*saving|能源管理法|800\s*kW|800\s*千瓦|能管員|ISO\s*50001|ISO\s*50015|ISO\s*50006|EnB|EnPI|漂綠|例外狀況|基準線調整|互動效應.*調整)/i.test(txt)) {
+    if (/(NRA|非例行調整|靜態因子|static\s*factor|規避能源|avoided\s*energy|標準化節能|normalized\s*saving|能源管理法|800\s*kW|800\s*千瓦|能源查核|能源使用說明書|能說書|能源管理人員|能管員|ISO\s*50001|ISO\s*50015|ISO\s*50006|EnB|EnPI|漂綠|例外狀況|基準線調整|互動效應.*調整)/i.test(txt)) {
       return 'T5';
     }
     if (/(Option\s*[A-D]|選項\s*[A-D]|抽樣|FPC|有限母體|校準模擬|calibrated\s*simulation|全館|全廠量測|部分隔離|關鍵參數|量測邊界|互動效應|interactive\s*effect)/i.test(txt)) {
@@ -193,7 +194,7 @@
     if (/(迴歸|regression|R²|R\^2|判定係數|CV\s*\(RMSE\)|CVRMSE|NMBE|MBE|t\s*值|t-stat|FSU|不確定度|DW|Durbin|自相關|3P|5P|變點|change-point|NPV|IRR|回收期|0\.466|排碳係數|標準誤|變異數|自由度|ASHRAE\s*Guideline\s*14)/i.test(txt)) {
       return 'T4';
     }
-    if (/(冰水主機|冷卻水塔|冷凍噸|空調|HVAC|空壓機|壓縮空氣|泵浦|水泵|風機|風車|鍋爐|蒸汽|疏水閥|照明|LED|馬達|電動機|IE3|IE4|變頻器|VFD|相似定律|功率因數|需量|契約容量|儲能|BESS|熱泵|公用系統)/i.test(txt)) {
+    if (/(冰水主機|冷卻水塔|冷凍噸|空調|HVAC|空壓機|壓縮空氣|泵浦|水泵|風機|風車|鍋爐|蒸汽|祛水器|疏水閥|照明|LED|馬達|電動機|IE3|IE4|變頻器|VFD|相似定律|功率因數|需量|契約容量|儲能|BESS|熱泵|公用系統|用電大戶|再生能源|T-REC|綠電憑證|轉供綠電|太陽光電|風力發電|微電網)/i.test(txt)) {
       return 'T6';
     }
     if (/(IPMVP|EVO|M&V|反事實|counterfactual|基準線|baseline|報告期|reporting\s*period|核心原則|準確|完整|保守|一致|相關|透明|能源節省|量測與驗證)/i.test(txt)) {
