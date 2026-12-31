@@ -1,0 +1,155 @@
+---
+name: 週日弱點增量同步 v7.3
+
+# 每週日 UTC 14:00（Asia/Taipei 週日 22:00）執行弱點增量同步至 99_AgentOS/Weak_Points.md
+# 與 GAS 排程（週四 06:00 / 週六 08:00）及每月 15 日 03:00 法規整理完全零重疊
+'on':
+  schedule:
+    - cron: '0 14 * * 0'
+  workflow_dispatch:
+    inputs:
+      sync_date:
+        description: '指定同步日期（YYYY-MM-DD，留空預設台北當日）'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: '乾跑模式（true 不寫入亦不推送）'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+concurrency:
+  group: hermes-sunday-weak-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sunday_weak_sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 檢出倉庫
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: 停機開關檢查
+        id: kill_switch
+        env:
+          HERMES_ENABLED_VAR: ${{ vars.HERMES_ENABLED }}
+        run: |
+          set -euo pipefail
+          if [ "${HERMES_ENABLED_VAR}" != "true" ]; then
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+            echo "[STOPPED] vars.HERMES_ENABLED 非 true，略過週日弱點同步。"
+            exit 0
+          fi
+          if [ -f ".hermes/DISABLED" ]; then
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+            echo "[STOPPED] 偵測到 .hermes/DISABLED，略過週日弱點同步。"
+            exit 0
+          fi
+          echo "disabled=false" >> "$GITHUB_OUTPUT"
+
+      - name: 設定 Python 3.11（純標準函式庫零相依）
+        if: steps.kill_switch.outputs.disabled != 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: 金鑰外洩掃描
+        if: steps.kill_switch.outputs.disabled != 'true'
+        run: |
+          set -euo pipefail
+          python3 scripts/lib/secret_scan.py --git-tracked
+
+      - name: 查詢當日額度使用率（90%/95% 熔斷前置）
+        if: steps.kill_switch.outputs.disabled != 'true'
+        id: quota_check
+        env:
+          GAS_QUOTA_URL: ${{ secrets.GAS_QUOTA_URL }}
+          GAS_QUOTA_TOKEN: ${{ secrets.GAS_QUOTA_TOKEN }}
+        run: |
+          set -euo pipefail
+          RATIO="0.0"
+          if [ -n "${GAS_QUOTA_URL}" ] && [ -n "${GAS_QUOTA_TOKEN}" ]; then
+            RAW_STATUS="$(DRY_RUN=false bash scripts/lib/quota_gate.sh status 2>/dev/null || true)"
+            RATIO="$(python3 - "${RAW_STATUS}" <<'PY'
+          import json, sys
+          try:
+              data = json.loads(sys.argv[1])
+              val = float(data.get("usage_ratio", 0.0))
+              print(f"{max(0.0, min(1.0, val)):.4f}")
+          except Exception:
+              print("0.0")
+          PY
+          )"
+          fi
+          echo "quota_ratio=${RATIO}" >> "$GITHUB_OUTPUT"
+
+      - name: 執行週日弱點增量同步（sync_weak_points.py）
+        if: steps.kill_switch.outputs.disabled != 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SYNC_DATE: ${{ inputs.sync_date }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          QUOTA_RATIO: ${{ steps.quota_check.outputs.quota_ratio }}
+          LLM_MOCK: '1'
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${INPUT_DRY_RUN:-true}" = "true" ]; then
+            MODE_FLAG="--dry-run"
+            export DRY_RUN="true"
+          else
+            MODE_FLAG="--apply"
+            export DRY_RUN="false"
+          fi
+          ARGS=(
+            "--repo-root" "."
+            "--csv" "03_Mock_Exams/export/questions_latest.csv"
+            "--weak-topics" "00_Meta/weak_topics.json"
+            "--output" "99_AgentOS/Weak_Points.md"
+            "--quota-ratio" "${QUOTA_RATIO:-0.0}"
+            "${MODE_FLAG}"
+          )
+          if [ -n "${INPUT_SYNC_DATE}" ]; then
+            ARGS+=("--sync-date" "${INPUT_SYNC_DATE}")
+          fi
+          python3 scripts/sync_weak_points.py "${ARGS[@]}"
+
+      - name: 安全提交並推送 Weak_Points.md
+        if: >-
+          steps.kill_switch.outputs.disabled != 'true' &&
+          !(github.event_name == 'workflow_dispatch' &&
+            inputs.dry_run == 'true')
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add 99_AgentOS/Weak_Points.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            python3 scripts/lib/secret_scan.py --staged
+            git commit -m "chore(wave5): 週日弱點增量同步 Weak_Points.md [skip ci]"
+            DRY_RUN=false bash scripts/lib/safe_push.sh
+          else
+            echo "Weak_Points.md 無待提交變更。"
+          fi
+
+      - name: 寫入執行摘要
+        if: always()
+        env:
+          DISABLED_OUT: ${{ steps.kill_switch.outputs.disabled }}
+          QUOTA_RATIO: ${{ steps.quota_check.outputs.quota_ratio }}
+        run: |
+          {
+            echo "### 週日弱點增量同步摘要（W5-03）"
+            echo "- 時間（Asia/Taipei）：$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M')"
+            echo "- 額度使用率：${QUOTA_RATIO:-0.0}"
+            echo "- 停機狀態：${DISABLED_OUT:-unknown}"
+          } >> "$GITHUB_STEP_SUMMARY"

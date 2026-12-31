@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# 本機 Git pre-commit 金鑰掃描鉤子（W1-13）
+# 人工安裝方式：cp scripts/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+exec python3 "${REPO_ROOT}/scripts/lib/secret_scan.py" --repo-root "${REPO_ROOT}" --staged

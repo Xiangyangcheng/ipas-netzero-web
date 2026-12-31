@@ -1,0 +1,122 @@
+---
+name: 每月例行維護 v7.3
+
+# 每月 1 日 UTC 02:00（Asia/Taipei 10:00）執行月摘要與依賴版本盤點
+'on':
+  schedule:
+    - cron: '0 2 1 * *'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: '指定彙整月份（YYYY-MM，留空預設上個月）'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: '乾跑模式（true 不提交推送）'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+concurrency:
+  group: hermes-monthly-maintenance
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monthly_maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 檢出倉庫
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: 停機開關檢查
+        id: kill_switch
+        env:
+          HERMES_ENABLED_VAR: ${{ vars.HERMES_ENABLED }}
+        run: |
+          if [ "${HERMES_ENABLED_VAR}" != "true" ]; then
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+            echo "[STOPPED] vars.HERMES_ENABLED 非 true，略過月度維護。"
+            exit 0
+          fi
+          if [ -f ".hermes/DISABLED" ]; then
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+            echo "[STOPPED] 偵測到 .hermes/DISABLED，略過月度維護。"
+            exit 0
+          fi
+          echo "disabled=false" >> "$GITHUB_OUTPUT"
+
+      - name: 設定 Python 3.11
+        if: steps.kill_switch.outputs.disabled != 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: 安裝固定版本依賴
+        if: steps.kill_switch.outputs.disabled != 'true'
+        run: |
+          python3 -m pip install -r scripts/requirements.txt
+
+      - name: 金鑰外洩掃描
+        if: steps.kill_switch.outputs.disabled != 'true'
+        run: |
+          python3 scripts/lib/secret_scan.py --git-tracked
+
+      - name: 產出月摘要與重建儀表板
+        if: steps.kill_switch.outputs.disabled != 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MONTH: ${{ inputs.month }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            DRY_FLAG="${INPUT_DRY_RUN:-true}"
+          else
+            DRY_FLAG="false"
+          fi
+          if [ -n "${INPUT_MONTH}" ]; then
+            DRY_RUN="${DRY_FLAG}" python3 scripts/lib/monthly_summary.py \
+              --month "${INPUT_MONTH}"
+          else
+            DRY_RUN="${DRY_FLAG}" python3 scripts/lib/monthly_summary.py
+          fi
+          DRY_RUN="${DRY_FLAG}" python3 scripts/build_dashboard_data.py
+
+      - name: 安全提交月摘要
+        if: >-
+          steps.kill_switch.outputs.disabled != 'true' &&
+          !(github.event_name == 'workflow_dispatch' &&
+            inputs.dry_run == 'true')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add 00_Meta/runlog/ 00_Meta/dashboard_data.json \
+            00_Meta/儀表板.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            python3 scripts/lib/secret_scan.py --staged
+            git commit -m "chore(monthly): 產出月度摘要與依賴檢查清單 [skip ci]"
+            DRY_RUN=false bash scripts/lib/safe_push.sh
+          else
+            echo "無待提交變更。"
+          fi
+
+      - name: 寫入月度維護摘要
+        if: always()
+        env:
+          DISABLED_OUT: ${{ steps.kill_switch.outputs.disabled }}
+        run: |
+          {
+            echo "### 每月例行維護摘要"
+            echo "- 時間（UTC）：$(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- 時間（Asia/Taipei）：$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M')"
+            echo "- 停機狀態：${DISABLED_OUT:-unknown}"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,275 @@
+---
+name: Hermes 團隊自動化 v7.3
+
+# 排程保留既有 5 條 cron（UTC 17:00 = Asia/Taipei 隔日 01:00）
+'on':
+  schedule:
+    - cron: '0 17 * * 0'
+    - cron: '0 17 * * 1'
+    - cron: '0 17 * * 2'
+    - cron: '0 17 * * 3'
+    - cron: '0 17 * * 4'
+  workflow_dispatch:
+    inputs:
+      role:
+        description: '手動執行角色'
+        required: false
+        default: 'reg-collector'
+        type: choice
+        options:
+          - 'reg-collector'
+          - 'A-法規搜集'
+          - 'B-筆記架構'
+          - 'C-模擬出題'
+          - 'D-執行官結算'
+      force_run:
+        description: '強制執行，跳過 Guard'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      dry_run:
+        description: '乾跑模式（true 不推送且不扣額度）'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+concurrency:
+  group: hermes-llm
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  agy:
+    concurrency:
+      group: hermes-agy-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 檢出倉庫
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: 停機開關檢查
+        id: kill_switch
+        env:
+          HERMES_ENABLED_VAR: ${{ vars.HERMES_ENABLED }}
+        run: |
+          if [ "${HERMES_ENABLED_VAR}" != "true" ]; then
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+            echo "[STOPPED] vars.HERMES_ENABLED 非 true，中止執行。"
+            exit 0
+          fi
+          if [ -f ".hermes/DISABLED" ]; then
+            echo "disabled=true" >> "$GITHUB_OUTPUT"
+            echo "[STOPPED] 偵測到 .hermes/DISABLED，中止執行。"
+            exit 0
+          fi
+          echo "disabled=false" >> "$GITHUB_OUTPUT"
+
+      - name: 設定 Python 3.11
+        if: steps.kill_switch.outputs.disabled != 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: 安裝固定版本依賴
+        if: steps.kill_switch.outputs.disabled != 'true'
+        run: |
+          python3 -m pip install -r scripts/requirements.txt
+
+      - name: 金鑰外洩掃描
+        if: steps.kill_switch.outputs.disabled != 'true'
+        run: |
+          python3 scripts/lib/secret_scan.py --git-tracked
+
+      - name: 00 Guard 變更偵測
+        id: guard
+        if: steps.kill_switch.outputs.disabled != 'true'
+        env:
+          INPUT_FORCE_RUN: ${{ inputs.force_run }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "${INPUT_FORCE_RUN}" = "true" ] || \
+             [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          recent=$(git log --since="26 hours ago" --name-only \
+            --pretty=format: -- 01_Inbox_Raw 02_Structured_Notes content)
+          if [ -z "$recent" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 執行 Hermes 分派器
+        if: >-
+          steps.kill_switch.outputs.disabled != 'true' &&
+          steps.guard.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GAS_QUOTA_URL: ${{ secrets.GAS_QUOTA_URL }}
+          GAS_QUOTA_TOKEN: ${{ secrets.GAS_QUOTA_TOKEN }}
+          HERMES_ENABLED: ${{ vars.HERMES_ENABLED }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_ROLE: ${{ inputs.role }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            ROLE="${INPUT_ROLE:-reg-collector}"
+            DRY_FLAG="${INPUT_DRY_RUN:-true}"
+          else
+            DAY="$(TZ="Asia/Taipei" date +%u)"
+            DRY_FLAG="false"
+            case "${DAY}" in
+              1) ROLE="A-法規搜集" ;;
+              2) ROLE="A-法規搜集" ;;
+              3) ROLE="B-筆記架構" ;;
+              4) ROLE="C-模擬出題" ;;
+              5) ROLE="D-執行官結算" ;;
+              *)
+                echo "週六週日不跑（Asia/Taipei DAY=${DAY}）"
+                exit 0
+                ;;
+            esac
+          fi
+          echo "執行角色：${ROLE}（DRY_RUN=${DRY_FLAG}）"
+          DRY_RUN="${DRY_FLAG}" bash scripts/hermes_dispatch.sh "${ROLE}"
+
+      - name: 收尾重建題庫 CSV、儀表板、索引、Canvas 與來源包
+        if: >-
+          steps.kill_switch.outputs.disabled != 'true' &&
+          steps.guard.outputs.skip != 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            DRY_FLAG="${INPUT_DRY_RUN:-true}"
+          else
+            DRY_FLAG="false"
+          fi
+          DRY_RUN="${DRY_FLAG}" python3 scripts/build_question_csv.py
+          DRY_RUN="${DRY_FLAG}" python3 scripts/build_dashboard_data.py
+          DRY_RUN="${DRY_FLAG}" python3 scripts/build_question_index.py
+          DRY_RUN="${DRY_FLAG}" python3 scripts/build_canvas.py
+          DRY_RUN="${DRY_FLAG}" python3 scripts/build_notebooklm_sources.py
+
+      - name: 推送前金鑰複檢與安全提交
+        if: >-
+          steps.kill_switch.outputs.disabled != 'true' &&
+          steps.guard.outputs.skip != 'true' &&
+          !(github.event_name == 'workflow_dispatch' &&
+            inputs.dry_run == 'true')
+        run: |
+          python3 scripts/lib/secret_scan.py --git-tracked
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add 00_Meta/runlog/ 00_Meta/dashboard_data.json \
+            00_Meta/儀表板.md 00_Meta/題目索引.md 00_Meta/canvas/ \
+            .hermes/ 01_Inbox_Raw/ 02_Structured_Notes/ \
+            03_Mock_Exams/ NotebookLM_Sources/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            python3 scripts/lib/secret_scan.py --staged
+            git commit -m "chore(hermes): 更新 runlog 與產出 [skip ci]"
+            DRY_RUN=false bash scripts/lib/safe_push.sh
+          else
+            echo "無待提交變更。"
+          fi
+
+      - name: 失敗單一 Issue 通知與連敗停機檢查
+        id: failure_notice
+        if: failure()
+        uses: actions/github-script@v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const label = 'hermes-failure';
+            try {
+              await github.rest.issues.createLabel({
+                owner, repo, name: label, color: 'd73a4a',
+              });
+            } catch (_) {}
+            const list = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', labels: label, per_page: 5,
+            });
+            const runUrl = `${context.serverUrl}/${owner}/${repo}` +
+              `/actions/runs/${context.runId}`;
+            const now = new Date().toISOString();
+            let count = 1;
+            let issueNum = null;
+            if (list.data.length > 0) {
+              const existing = list.data[0];
+              issueNum = existing.number;
+              const m = (existing.body || '').match(
+                /consecutive_failures:\s*(\d+)/
+              );
+              count = m ? parseInt(m[1], 10) + 1 : 2;
+            }
+            const body = [
+              '### Hermes 自動化失敗追蹤（單一彙整 Issue）',
+              `- consecutive_failures: ${count}`,
+              `- 最近失敗時間（UTC）：${now}`,
+              `- 失敗執行紀錄：${runUrl}`,
+              count >= 3
+                ? '- **已達連續失敗 3 次，系統將寫入 `.hermes/DISABLED` 自動停機。**'
+                : '- 連續失敗達 3 次將自動停機。',
+            ].join('\n');
+            if (issueNum) {
+              await github.rest.issues.update({
+                owner, repo, issue_number: issueNum, body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner, repo,
+                title: '[Hermes] 自動化排程失敗告警',
+                body,
+                labels: [label],
+              });
+            }
+            core.setOutput('should_disable', count >= 3 ? 'true' : 'false');
+
+      - name: 連續失敗 3 次寫入自動停機旗標
+        if: >-
+          failure() &&
+          steps.failure_notice.outputs.should_disable == 'true'
+        run: |
+          mkdir -p .hermes
+          {
+            echo "disabled_at_utc=$(date -u "+%Y-%m-%dT%H:%M:%SZ")"
+            echo "reason=consecutive_failures_3"
+          } > .hermes/DISABLED
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .hermes/DISABLED
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(hermes): 連續失敗 3 次自動停機 [skip ci]"
+            DRY_RUN=false bash scripts/lib/safe_push.sh
+          fi
+
+      - name: 寫入執行摘要
+        if: always()
+        env:
+          DISABLED_OUT: ${{ steps.kill_switch.outputs.disabled }}
+          GUARD_SKIP: ${{ steps.guard.outputs.skip }}
+        run: |
+          {
+            echo "### Hermes 執行摘要"
+            echo "- 時間（UTC）：$(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- 時間（Asia/Taipei）：$(TZ='Asia/Taipei' date '+%Y-%m-%d %H:%M')"
+            echo "- 停機狀態：${DISABLED_OUT:-unknown}"
+            echo "- Guard skip：${GUARD_SKIP:-false}"
+          } >> "$GITHUB_STEP_SUMMARY"

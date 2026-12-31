@@ -1,6 +1,43 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
+<!-- NON_DESTRUCTIVE_OPTIMIZER_START -->
+<meta name="app-build-version" content="20261231_150738">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; connect-src 'self' https://googleapis.com https://google.com https://googleusercontent.com;">
+<script>
+(function(){
+  var V = "20261231_150738";
+  if (localStorage.getItem("final_3tier_ver") !== V) {
+    localStorage.setItem("final_3tier_ver", V);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+    if ("caches" in window) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+    if (!location.search.includes("v=" + V)) location.replace(location.pathname + "?v=" + V + location.hash);
+  }
+  // 純本機零 API Key 即時過濾強化（250ms 防抖，不消耗任何額度）
+  window.addEventListener("DOMContentLoaded", function(){
+    var searchInputs = document.querySelectorAll('input[type="search"], input[placeholder*="搜尋"]');
+    searchInputs.forEach(function(inp){
+      var timer = null;
+      inp.addEventListener("input", function(){
+        clearTimeout(timer);
+        var q = inp.value.trim().toLowerCase();
+        timer = setTimeout(function(){
+          document.querySelectorAll("[data-searchable], .term-card, .quiz-item").forEach(function(card){
+            var txt = (card.innerText || "").toLowerCase();
+            card.style.display = (!q || txt.includes(q)) ? "" : "none";
+          });
+        }, 250);
+      });
+    });
+  });
+})();
+</script>
+<style>
+  html, body { max-width: 100vw; overflow-x: hidden; word-break: keep-all; overflow-wrap: anywhere; }
+  .flex > *, .grid > * { min-width: 0; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+</style>
+<!-- NON_DESTRUCTIVE_OPTIMIZER_END -->
 <!-- SURGICAL_PATCH_START -->
 <meta name="app-build-version" content="20261231_150031">
 <script>
