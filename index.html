@@ -1,6 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- HIDE_NOTEBOOK_V2_START -->
+<meta name="app-build-version" content="v3.4-clean-20261231_162008">
+<script>
+(function(){
+  function killNotebookBtn(root){
+    (root || document).querySelectorAll("button, a, [role='button'], span, div").forEach(function(el){
+      if (el.tagName === "BODY" || el.tagName === "MAIN" || el.id === "app") return;
+      var txt = (el.textContent || "").trim();
+      if (txt === "Notebook 追問" || (txt.includes("Notebook 追問") && txt.length < 20)) {
+        el.remove();
+      }
+    });
+  }
+  window.addEventListener("DOMContentLoaded", function(){
+    killNotebookBtn(document);
+    var obs = new MutationObserver(function(muts){
+      muts.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) killNotebookBtn(n); }); });
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+<!-- HIDE_NOTEBOOK_V2_END -->
 <!-- MASK_KILLER_START -->
 <meta name="app-build-version" content="20261231_151215">
 <script>

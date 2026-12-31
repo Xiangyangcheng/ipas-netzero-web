@@ -1,3 +1,10 @@
+## [2026-12-31 16:20:08] 徹底根除雙站「Notebook 追問」按鈕（源碼移除＋MutationObserver 攔截）（v3.4-clean-20261231_162008）
+- **執行模型**：Cloud AI + Windows PowerShell (`deep_clean_notebook.py`)
+- **任務性質**：[延續介面淨化任務] 修正子節點數量限制並掃描全庫 `.html`/`.js` 源碼移除該按鈕
+- **變更明細**：修改 `index.html, ipmvp\index.html`，直接刪除 `<button>...Notebook 追問...</button>` 並加入 DOM 變動即時移除監聽器。
+- **下一步待辦**：開啟下方帶 `?v=20261231_162008` 參數網址確認按鈕徹底消失。
+
+---
 ## [2026-12-31 16:16:55] 雙站清理：移除外網不適用之「Notebook 追問」按鈕（v3.3-clean-20261231_161655）
 - **執行模型**：Cloud AI + Windows PowerShell (`clean_notebook_btn.py`)
 - **任務性質**：[局部無損介面淨化] 保留 `🔊 朗讀` 功能，移除外網訪客不適用的 `Notebook 追問` 按鈕
