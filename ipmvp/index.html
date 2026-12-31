@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
+<!-- HIDE_NOTEBOOK_BTN_START -->
+<style>
+  button[onclick*="notebook" i], button[data-action*="notebook" i], .notebook-ask-btn { display: none !important; }
+</style>
+<script>
+(function(){
+  function removeNotebookButtons(){
+    document.querySelectorAll("button, a, span").forEach(function(el){
+      if (el.children.length <= 2 && (el.innerText || "").includes("Notebook 追問")) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+  window.addEventListener("DOMContentLoaded", removeNotebookButtons);
+  setInterval(removeNotebookButtons, 400);
+})();
+</script>
+<!-- HIDE_NOTEBOOK_BTN_END -->
 <!-- V3_LOCAL_OPTIMIZER_START -->
 <meta name="app-build-version" content="v3.1-nd-20261231_160807">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; connect-src 'self' https://googleapis.com https://google.com https://googleusercontent.com;">
