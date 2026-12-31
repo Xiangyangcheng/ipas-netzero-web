@@ -2088,7 +2088,7 @@
     })();
   </script>
 <!-- KH_FACTORY_WIDGET_START -->
-<section id="kh-factory-cluster" style="max-width:1100px;margin:1.5rem auto 2.5rem auto;padding:0 1rem;">
+<section id="kh-factory-cluster" style="display:none;max-width:1100px;margin:1.5rem auto 2.5rem auto;padding:0 1rem;">
   <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:14px;padding:1.25rem;box-shadow:0 4px 12px rgba(15,23,42,0.06);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;border-bottom:1px solid #e2e8f0;padding-bottom:0.75rem;margin-bottom:1rem;">
       <div>
@@ -2168,5 +2168,38 @@
 })();
 </script>
 <!-- KH_FACTORY_WIDGET_END -->
+<!-- KH_FACTORY_SCOPE_START -->
+<script>
+(function(){
+  function syncFactoryClusterVisibility(){
+    var cluster = document.getElementById("kh-factory-cluster");
+    if (!cluster) return;
+    // 偵測目前頁面是否處於「8. 全庫模擬考」分頁或狀態
+    var isMockExam = false;
+    document.querySelectorAll("button, .active, [aria-selected='true'], .bg-white, .border-emerald-500, .border-blue-500").forEach(function(el){
+      var t = (el.innerText || "").trim();
+      if (t.includes("8. 全庫模擬考")) {
+        var cls = el.className || "";
+        var st = window.getComputedStyle(el);
+        if (cls.includes("active") || cls.includes("bg-white") || cls.includes("ring") || st.backgroundColor === "rgb(255, 255, 255)") {
+          isMockExam = true;
+        }
+      }
+    });
+    // 備援偵測：若畫面中已出現「20 題錯題弱點優先」或「50 題全真模擬考」，則判定為全庫模擬考頁面
+    var bodyTxt = document.body.innerText || "";
+    if (bodyTxt.includes("20 題錯題弱點優先") || bodyTxt.includes("50 題全真模擬考") || bodyTxt.includes("弱點分析")) {
+      isMockExam = true;
+    }
+    cluster.style.display = isMockExam ? "block" : "none";
+  }
+  window.addEventListener("DOMContentLoaded", function(){
+    syncFactoryClusterVisibility();
+    setInterval(syncFactoryClusterVisibility, 350);
+    document.addEventListener("click", function(){ setTimeout(syncFactoryClusterVisibility, 80); });
+  });
+})();
+</script>
+<!-- KH_FACTORY_SCOPE_END -->
 </body>
 </html>
