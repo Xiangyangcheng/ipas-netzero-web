@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<meta name="app-build-version" content="20261231_144006">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; connect-src 'self' https://googleapis.com https://google.com https://googleusercontent.com;">
+<script>
+(function(){
+  var V = "20261231_144006";
+  if (localStorage.getItem("site_build_ver") !== V) {
+    localStorage.setItem("site_build_ver", V);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); });
+    }
+    if ("caches" in window) {
+      caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+    }
+    if (!location.search.includes("v=" + V)) {
+      location.replace(location.pathname + "?v=" + V + location.hash);
+    }
+  }
+})();
+</script>
+<style>
+  html, body { max-width: 100vw !important; overflow-x: hidden !important; word-break: keep-all; overflow-wrap: anywhere; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  @media (min-width: 768px) {
+    #sidebar-backdrop, .backdrop-overlay, [id*="backdrop"], [class*="backdrop"] { display: none !important; pointer-events: none !important; }
+    .mobile-bottom-bar, nav.fixed.bottom-0, div.fixed.bottom-0 { display: none !important; }
+    main { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-bottom: 2.5rem !important; }
+  }
+  @media (max-width: 767px) {
+    main { padding-bottom: 6rem !important; }
+  }
+  .flex > *, .grid > * { min-width: 0 !important; }
+</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://script.google.com https://script.googleusercontent.com https://googleapis.com https://google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
@@ -495,7 +527,7 @@
     .nz-calc-copy-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col nz-mode-compact">
+<body class="min-h-screen flex flex-col nz-mode-compact" style="overflow-x:hidden;max-width:100vw;">
 
   <!-- Top Navbar -->
   <header class="nav-gradient text-white sticky top-0 z-40 shadow-md">
@@ -1232,7 +1264,7 @@
   </aside>
 
   <!-- ==================== SLIDE-OVER QUIZ DRAWER (3-Q MICRO-QUIZ / 30-Q SPRINT) ==================== -->
-  <div id="nzDrawerBackdrop" data-nz-action="close-quiz-drawer" class="nz-drawer-backdrop hidden"></div>
+  <div id="nzDrawerBackdrop" data-nz-action="close-quiz-drawer" class="hidden pointer-events-none nz-drawer-backdrop hidden"></div>
   <aside id="nzQuizDrawer" class="nz-quiz-drawer hidden" role="dialog" aria-modal="true" aria-label="滑出式隨堂微測驗抽屜"></aside>
 
   <!-- ==================== IN-PLACE STATUTE POPOVER ==================== -->
