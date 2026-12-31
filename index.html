@@ -1,6 +1,38 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- MASK_KILLER_START -->
+<meta name="app-build-version" content="20261231_151215">
+<script>
+(function(){
+  var V = "20261231_151215";
+  if (localStorage.getItem("ipas_mask_fix_v") !== V) {
+    localStorage.setItem("ipas_mask_fix_v", V);
+    if ("caches" in window) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
+    if (!location.search.includes("v=" + V)) location.replace(location.pathname + "?v=" + V);
+  }
+  function nukeFullscreenMasks() {
+    document.querySelectorAll("div, aside, section").forEach(function(el) {
+      if (el.id === "app" || el.id === "app-shell" || el.tagName === "MAIN") return;
+      var st = window.getComputedStyle(el);
+      var rect = el.getBoundingClientRect();
+      // 只要是 fixed 定位、蓋住超過 80% 螢幕、且沒有包含主要文字內容的暗色遮罩，一律強制隱藏
+      if (st.position === "fixed" && rect.width >= window.innerWidth * 0.8 && rect.height >= window.innerHeight * 0.8) {
+        if ((el.innerText || "").trim().length < 50) {
+          el.style.setProperty("display", "none", "important");
+          el.style.setProperty("pointer-events", "none", "important");
+        }
+      }
+    });
+    document.body.style.overflow = "auto";
+    document.body.style.pointerEvents = "auto";
+  }
+  window.addEventListener("DOMContentLoaded", nukeFullscreenMasks);
+  window.addEventListener("load", nukeFullscreenMasks);
+  setTimeout(nukeFullscreenMasks, 300);
+})();
+</script>
+<!-- MASK_KILLER_END -->
 <!-- NON_DESTRUCTIVE_OPTIMIZER_START -->
 <meta name="app-build-version" content="20261231_150738">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; connect-src 'self' https://googleapis.com https://google.com https://googleusercontent.com;">

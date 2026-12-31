@@ -1,3 +1,12 @@
+## [2026-12-31 15:12:15] 清除 iPAS 首頁殘留全螢幕暗色遮罩（v20261231_151215）
+- **執行模型**：Cloud AI ➔ Local Python Script (`kill_dark_mask.py`)
+- **任務性質**：[延續除錯任務] 局部無損修復（保留三階樹狀骨架）
+- **變更明細**：
+  - 修改檔案：`~/ipas-netzero-web/index.html`（備份檔：`/data/data/com.termux/files/home/ipas-netzero-web/.bak_archive/index.html.20261231_151215.bak`）
+  - 修復內容：新增 `nukeFullscreenMasks()` 物理清除器，精準移除蓋住全螢幕的無文字暗色 `fixed` 遮罩層並恢復頁面點擊權限。
+- **下一步待辦**：開啟驗收網址確認畫面明亮可點擊。
+
+---
 ## [2026-12-31 15:09:36] 升級全局「六步任務執行鐵律」規範
 - **執行模型**：Cloud AI ➔ Local Sync Script
 - **任務性質**：[新規範建置] 全生態 AI 執行紀律升級
