@@ -14,7 +14,7 @@ jobs:
       - run: python scripts/sync_official_notices.py
       - run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "github-actions[bot]@https://github.com"
           git add .
           git commit -m "chore(data): monthly official notice sync" || exit 0
           git push

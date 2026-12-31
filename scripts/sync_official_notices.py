@@ -1,5 +1,4 @@
 import os, json, datetime, urllib.request
-
 SOURCES = [
     ("iPAS 淨零官網", "https://ipas.org.tw"),
     ("環境部氣候變遷署", "https://cca.gov.tw"),
@@ -9,15 +8,12 @@ SOURCES = [
     ("EVO IPMVP", "https://evo-world.org")
 ]
 KEYWORDS = ["淨零", "碳費", "盤查", "14064", "14067", "IPMVP", "能源管理", "簡章", "報名", "修正"]
-
-data_dir = os.path.join(os.path.dirname(__file__), "..", "data")
+data_dir = os.path.join(os.getcwd(), "data")
 os.makedirs(data_dir, exist_ok=True)
 out_file = os.path.join(data_dir, "official_notices.json")
 existing = json.load(open(out_file, encoding="utf-8")) if os.path.isfile(out_file) else {"updated_at": "", "notices": [], "errors": []}
-
 now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 new_items, errors = [], []
-
 for name, url in SOURCES:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -27,7 +23,6 @@ for name, url in SOURCES:
             new_items.append({"source": name, "url": url, "matched_keywords": matched, "checked_at": now_str})
     except Exception as e:
         errors.append({"source": name, "url": url, "error": str(e)})
-
 if new_items:
     existing["updated_at"] = now_str
     existing["notices"] = (new_items + existing.get("notices", []))[:50]

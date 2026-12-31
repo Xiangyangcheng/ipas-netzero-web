@@ -1,3 +1,8 @@
+## [2026-12-31 16:08:07] ALL-IN 局部無損功能疊加＋高雄工廠案例＋每月 15 日排程（v3.1-nd-20261231_160807）
+- 執行模型：Cloud AI + Windows Python
+- 變更：注入本機秒搜與紅藍高亮、新增高雄工廠連貫題組、部署每月15日官網同步排程。
+
+---
 ## [2026-12-31 16:02:18] 完整還原 IPMVP 平台全部依賴腳本與題庫檔（Commit 1515094）
 - **執行模型**：Cloud AI + Windows Python Script
 - **任務性質**：[延續除錯任務] 修復 `window.IPMVP_STUDY_GUIDES` 與 `IPMVP_ENGINE` 缺失錯誤

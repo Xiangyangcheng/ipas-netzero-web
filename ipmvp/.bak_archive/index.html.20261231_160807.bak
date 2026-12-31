@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPMVP 國際量測與驗證實戰平台｜三階樹狀研讀・百科・題庫</title>
+  <script>
+    (function () {
+      var memStore = Object.create(null);
+      window.__IPMVP_MEM_STORAGE = memStore;
+      try {
+        var origSet = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) {
+          try { return origSet.call(this, k, v); } catch (e) { memStore[String(k)] = String(v); }
+        };
+        var origGet = Storage.prototype.getItem;
+        Storage.prototype.getItem = function (k) {
+          try {
+            var val = origGet.call(this, k);
+            return val !== null ? val : (Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+          }
+        };
+      } catch (e) {}
+      window.onerror = function (msg, src, line) {
+        console.warn('[IPMVP Global Shield]', msg, src, line);
+        return true;
+      };
+      window.addEventListener('unhandledrejection', function (ev) {
+        console.warn('[IPMVP Promise Shield]', ev && ev.reason);
+        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      --navy-900: #0F172A;
+      --navy-800: #1E293B;
+      --blue-800: #1E3A8A;
+      --blue-700: #1D4ED8;
+      --blue-100: #DBEAFE;
+      --blue-50: #EFF6FF;
+      --emerald-900: #14532D;
+      --emerald-700: #15803D;
+      --emerald-100: #DCFCE7;
+      --emerald-50: #F0FDF4;
+      --amber-700: #B45309;
+      --amber-100: #FEF3C7;
+      --red-700: #B91C1C;
+      --red-100: #FEE2E2;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(160deg, #F4F7FB 0%, #EFF6FF 48%, #F0FDF4 100%);
+      background-attachment: fixed;
+      color: var(--slate-900);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      line-height: 1.7;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6, strong, b {
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--slate-900);
+    }
+
+    img, svg, table, pre, code {
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-weight: 600;
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    /* 頂部導覽與一階 8 大主題（局部毛玻璃） */
+    .app-header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.86) 55%, rgba(20, 83, 45, 0.88) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      padding: 16px 14px 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      font-weight: 900;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tts-global-btn,
+    .sfx-toggle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+
+    .tts-global-btn:hover,
+    .sfx-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .sfx-toggle-btn.is-muted {
+      background: rgba(15, 23, 42, 0.45);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #CBD5E1;
+    }
+
+    /* 一階主題切換列 */
+    .topic-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .topic-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topic-nav {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .topic-tab {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 200ms ease;
+      min-width: 0;
+    }
+
+    .topic-tab:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .topic-tab.active {
+      background: #FFFFFF;
+      color: var(--navy-900);
+      border-color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      font-weight: 800;
+    }
+
+    .topic-tab-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .topic-badge {
+      flex: 0 0 auto;
+      background: rgba(15, 23, 42, 0.35);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .topic-tab.active .topic-badge {
+      background: var(--blue-700);
+      color: #FFFFFF;
+    }
+
+    /* 主容器 */
+    .app-main {
+      max-width: 1200px;
+      margin: 18px auto 56px;
+      padding: 0 14px;
+    }
+
+    /* 全局搜尋與 Gemini 橋接列（局部毛玻璃） */
+    .global-search-bar {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .global-search-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .global-search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      background: #FFFFFF;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .global-search-input-wrap:focus-within {
+      border-color: var(--blue-700);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .global-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      padding: 4px 2px;
+      outline: none;
+    }
+
+    .global-search-clear {
+      appearance: none;
+      border: none;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .global-search-clear:hover {
+      background: var(--slate-200);
+    }
+
+    .global-search-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .global-search-stats {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue-800);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-notebook {
+      appearance: none;
+      border: 1px solid var(--emerald-700);
+      background: var(--emerald-700);
+      color: #FFFFFF;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-notebook:hover {
+      background: var(--emerald-900);
+    }
+
+    .btn-gemini-key {
+      appearance: none;
+      border: 1px solid var(--slate-300);
+      background: #FFFFFF;
+      color: var(--slate-700);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-gemini-key:hover {
+      background: var(--slate-100);
+      border-color: var(--blue-700);
+    }
+
+    .btn-gemini-key.has-key {
+      border-color: var(--emerald-700);
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+    }
+
+    mark.global-hl {
+      background: #FEF08A;
+      color: #0F172A;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    /* API Key 設定 Modal */
+    .gemini-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gemini-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .gemini-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .gemini-modal h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .gemini-modal p {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    .gemini-modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .gemini-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    /* 三階樹狀麵包屑（局部毛玻璃） */
+    .tree-breadcrumb {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--slate-200);
+      border-left: 5px solid var(--blue-700);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--slate-700);
+    }
+
+    .crumb-pill {
+      background: var(--blue-50);
+      color: var(--blue-800);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .crumb-arrow {
+      color: var(--slate-500);
+      font-weight: 800;
+    }
+
+    /* 二階與三階容器（200ms 轉場） */
+    .tier-section {
+      margin-bottom: 24px;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+
+    .tier-section.is-switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .tier-header-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tier-header-card h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 900;
+    }
+
+    .tier-header-card p {
+      margin: 0;
+      color: var(--slate-600);
+      font-size: 0.95rem;
+    }
+
+    .tier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      appearance: none;
+      border: 1px solid var(--slate-300);
+      background: #FFFFFF;
+      color: var(--slate-700);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+      border-color: var(--slate-500);
+    }
+
+    /* 手風琴卡片（二階 T1..T6） */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .accordion-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .accordion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      border-bottom: 1px solid transparent;
+    }
+
+    .accordion-card.is-open .accordion-head {
+      background: var(--slate-100);
+      border-bottom-color: var(--slate-200);
+    }
+
+    .accordion-trigger {
+      appearance: none;
+      border: none;
+      background: transparent;
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--slate-900);
+    }
+
+    .acc-badge {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .acc-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .acc-head-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .tts-btn {
+      appearance: none;
+      border: 1px solid var(--blue-100);
+      background: var(--blue-50);
+      color: var(--blue-800);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tts-btn:hover {
+      background: var(--blue-100);
+    }
+
+    .tts-btn.speaking {
+      background: var(--blue-700);
+      color: #FFFFFF;
+      border-color: var(--blue-700);
+    }
+
+    .acc-chevron {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--slate-500);
+      transition: transform 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .accordion-card.is-open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      padding: 18px 20px;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    @media (max-width: 520px) {
+      .accordion-head {
+        padding: 12px;
+      }
+      .accordion-body {
+        padding: 14px 12px;
+      }
+    }
+
+    /* T7 專有名詞互動百科 */
+    .glossary-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .glossary-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .glossary-search-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      padding: 10px 14px;
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      color: var(--slate-900);
+      background: #FFFFFF;
+    }
+
+    .glossary-search-input:focus {
+      outline: none;
+      border-color: var(--blue-700);
+    }
+
+    .glossary-count {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--blue-800);
+      background: var(--blue-50);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .glossary-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      appearance: none;
+      border: 1px solid var(--slate-300);
+      background: #FFFFFF;
+      color: var(--slate-700);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--blue-700);
+      color: #FFFFFF;
+      border-color: var(--blue-700);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .glossary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .glossary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-card.has-open-quiz {
+      grid-column: 1 / -1;
+      border-color: var(--blue-700);
+      box-shadow: var(--shadow-md);
+    }
+
+    .glossary-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .glossary-term-zh {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .glossary-term-en {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .glossary-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-badge {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .stars-badge {
+      background: var(--amber-100);
+      color: var(--amber-700);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .glossary-block {
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border-left: 3px solid var(--slate-300);
+    }
+
+    .glossary-block.trap {
+      background: var(--amber-100);
+      border-left-color: var(--amber-700);
+    }
+
+    .glossary-related {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+
+    .related-chip {
+      appearance: none;
+      border: 1px solid var(--blue-100);
+      background: var(--blue-50);
+      color: var(--blue-800);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .glossary-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .btn-glossary-quiz {
+      appearance: none;
+      border: none;
+      background: var(--emerald-700);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-glossary-quiz:hover {
+      background: var(--emerald-900);
+    }
+
+    .glossary-quiz-slot {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--blue-100);
+    }
+
+    /* 三階題庫容器與分頁圓點鐵律 */
+    .tier3-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-top: 5px solid var(--emerald-700);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 520px) {
+      .tier3-wrapper {
+        padding: 14px 12px;
+      }
+    }
+
+    /* 分頁圓點與題號導覽鐵律 */
+    .quiz-dot,
+    .page-dot,
+    .nav-dot,
+    [data-quiz-dot],
+    .ipmvp-dot {
+      min-width: 2rem;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 載入與錯誤提示 */
+    .status-box {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      color: var(--slate-700);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-box.error {
+      border-color: var(--red-700);
+      background: var(--red-100);
+      color: var(--red-700);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-bar">
+        <h1 class="brand-title">
+          <span>IPMVP 國際量測與驗證實戰平台</span>
+          <span class="brand-pill">三階樹狀架構</span>
+        </h1>
+        <div class="brand-tools">
+          <button type="button" id="sfxToggleBtn" class="sfx-toggle-btn" aria-pressed="true" title="切換介面與答題微音效">🔊 音效：開</button>
+          <button type="button" id="globalTtsStopBtn" class="tts-global-btn" hidden>⏹ 停止語音朗讀</button>
+          <button type="button" id="toolsGearBtn" class="sfx-toggle-btn" title="全域搜尋與 Gemini 設定" aria-label="全域搜尋與 Gemini 設定">⚙️</button>
+        </div>
+      </div>
+
+      <nav class="topic-nav" id="topicNav" role="tablist" aria-label="IPMVP 八大主題導覽">
+        <button type="button" class="topic-tab active" role="tab" aria-selected="true" data-topic-id="T1">
+          <span class="topic-tab-label">1. IPMVP 與 M&amp;V 基礎架構</span>
+          <span class="topic-badge" data-topic-badge="T1" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T2">
+          <span class="topic-tab-label">2. 四大量測驗證選項（Options A, B, C, D）詳解</span>
+          <span class="topic-badge" data-topic-badge="T2" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T3">
+          <span class="topic-tab-label">3. M&amp;V 計畫書（M&amp;V Plan）擬定實務</span>
+          <span class="topic-badge" data-topic-badge="T3" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T4">
+          <span class="topic-tab-label">4. M&amp;V 統計學與數學計算</span>
+          <span class="topic-badge" data-topic-badge="T4" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T5">
+          <span class="topic-tab-label">5. 關鍵議題與例外狀況處理</span>
+          <span class="topic-badge" data-topic-badge="T5" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T6">
+          <span class="topic-tab-label">6. 案例演練與考前模擬（四大系統與實務）</span>
+          <span class="topic-badge" data-topic-badge="T6" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T7">
+          <span class="topic-tab-label">7. IPMVP 專有名詞互動百科</span>
+          <span class="topic-badge" data-topic-badge="T7" hidden></span>
+        </button>
+        <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic-id="T8">
+          <span class="topic-tab-label">8. 全庫模擬考（含錯題統計與弱點分析）</span>
+          <span class="topic-badge" data-topic-badge="T8" hidden></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" style="padding-top: 12px;">
+    <section class="global-search-bar" style="display:none !important; height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;" aria-hidden="true"></section>
+
+    <div class="tree-breadcrumb" id="treeBreadcrumb" aria-label="目前樹狀學習路徑">
+      <span class="crumb-pill">一階主題</span>
+      <span id="crumbTopic">1. IPMVP 與 M&amp;V 基礎架構</span>
+      <span class="crumb-arrow">➔</span>
+      <span class="crumb-pill">二階內容</span>
+      <span id="crumbTier2">手風琴深度研讀與計算</span>
+      <span class="crumb-arrow" id="crumbTier3Arrow">➔</span>
+      <span class="crumb-pill" id="crumbTier3Pill">三階測驗</span>
+      <span id="crumbTier3">主題實戰題庫</span>
+    </div>
+
+    <section id="tier2Container" class="tier-section" aria-live="polite">
+      <div class="status-box">正在載入 IPMVP 學習指南與題庫引擎，請稍候...</div>
+    </section>
+
+    <section id="tier3Container" class="tier-section tier3-wrapper" aria-live="polite" hidden></section>
+  </main>
+
+  <div id="toolsDrawerModal" class="gemini-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="toolsDrawerTitle">
+    <div class="gemini-modal" style="max-width: 560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 id="toolsDrawerTitle" style="margin:0;">⚙️ 全域搜尋與 Gemini 工具設定</h3>
+        <button type="button" id="toolsDrawerCloseBtn" class="btn-outline" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="global-search-input-wrap" style="margin: 12px 0;">
+        <span aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="global-search-input"
+          placeholder="全局搜尋關鍵字（如 CV(RMSE)、800 kW、影子價格、碳費、綠氫、Option C）..."
+          autocomplete="off"
+        >
+        <button type="button" id="globalSearchClearBtn" class="global-search-clear" hidden>清除</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span id="globalSearchStats" class="global-search-stats" hidden></span>
+        <button type="button" id="notebookBridgeBtn" class="btn-notebook" title="複製當前主題重點與追問 Prompt 並開啟 NotebookLM">📓 串接 Gemini Notebook 深度追問</button>
+        <button type="button" id="geminiKeyBtn" class="btn-gemini-key" title="設定本機 Gemini API Key（localStorage）">🔑 Gemini API Key 設定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="geminiKeyModal" class="gemini-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="geminiKeyModalTitle">
+    <div class="gemini-modal">
+      <h3 id="geminiKeyModalTitle">🔑 Gemini API Key 設定（僅存於本機瀏覽器）</h3>
+      <p>儲存於 <code>localStorage['gemini_api_key']</code>，供 AI 導師診斷報告直連 Gemini 模型使用，不會上傳至任何第三方伺服器。</p>
+      <input type="password" id="geminiKeyInput" placeholder="貼上 AIza... 開頭的 Gemini API Key" autocomplete="off">
+      <div class="gemini-modal-actions">
+        <button type="button" id="geminiKeyClearBtn" class="btn-outline">清除金鑰</button>
+        <button type="button" id="geminiKeyCancelBtn" class="btn-outline">取消</button>
+        <button type="button" id="geminiKeySaveBtn" class="btn-notebook">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 載入順序嚴格規定（UTF-8 無 BOM） -->
+  <script src="data/ipmvp_bundle.js?v=20261230.9"></script>
+  <script src="data/ipmvp_study_guides.js?v=20261230.9"></script>
+  <script src="js/ipmvp_quiz_engine.js?v=20261230.9"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TOPICS = {
+        T1: '1. IPMVP 與 M&V 基礎架構',
+        T2: '2. 四大量測驗證選項（Options A, B, C, D）詳解',
+        T3: '3. M&V 計畫書（M&V Plan）擬定實務',
+        T4: '4. M&V 統計學與數學計算',
+        T5: '5. 關鍵議題與例外狀況處理',
+        T6: '6. 案例演練與考前模擬（四大系統與實務）',
+        T7: '7. IPMVP 專有名詞互動百科',
+        T8: '8. 全庫模擬考（含錯題統計與弱點分析）'
+      };
+
+      var CURRENT_TOPIC = 'T1';
+      var SWITCH_SEQ = 0;
+      var GLOBAL_SEARCH_QUERY = '';
+      var GLOSSARY_STATE = {
+        query: '',
+        category: '全部'
+      };
+
+      /* 純原生 Web Audio API 合成微音效模組（click / correct / wrong / submit） */
+      window.IPMVP_SFX = (function () {
+        var KEY = 'ipmvp_sfx_enabled';
+        var ctx = null;
+        var enabled = true;
+        try {
+          enabled = localStorage.getItem(KEY) !== '0';
+        } catch (e) {}
+
+        function getCtx() {
+          if (!enabled) return null;
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!ctx) {
+            try { ctx = new AudioCtx(); } catch (e) { return null; }
+          }
+          if (ctx.state === 'suspended') {
+            try { ctx.resume(); } catch (e) {}
+          }
+          return ctx;
+        }
+
+        function tone(ac, freq, startOffset, duration, type, peakGain) {
+          var now = ac.currentTime + startOffset;
+          var osc = ac.createOscillator();
+          var gain = ac.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peakGain || 0.045, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        function play(type) {
+          var ac = getCtx();
+          if (!ac) return;
+          try {
+            if (type === 'correct') {
+              tone(ac, 523.25, 0, 0.08, 'sine', 0.05);
+              tone(ac, 659.25, 0.07, 0.09, 'sine', 0.055);
+              tone(ac, 783.99, 0.14, 0.13, 'triangle', 0.055);
+            } else if (type === 'wrong') {
+              tone(ac, 240, 0, 0.09, 'triangle', 0.045);
+              tone(ac, 185, 0.08, 0.14, 'triangle', 0.04);
+            } else if (type === 'submit') {
+              tone(ac, 440, 0, 0.08, 'sine', 0.05);
+              tone(ac, 554.37, 0.07, 0.09, 'sine', 0.05);
+              tone(ac, 659.25, 0.14, 0.16, 'triangle', 0.06);
+            } else {
+              tone(ac, 720, 0, 0.045, 'sine', 0.03);
+            }
+          } catch (e) {}
+        }
+
+        function isEnabled() { return enabled; }
+        function setEnabled(val) {
+          enabled = Boolean(val);
+          try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
+          return enabled;
+        }
+        function toggle() { return setEnabled(!enabled); }
+
+        return { play: play, isEnabled: isEnabled, setEnabled: setEnabled, toggle: toggle };
+      })();
+
+      var topicNav = document.getElementById('topicNav');
+      var tier2Container = document.getElementById('tier2Container');
+      var tier3Container = document.getElementById('tier3Container');
+      var crumbTopic = document.getElementById('crumbTopic');
+      var crumbTier2 = document.getElementById('crumbTier2');
+      var crumbTier3Arrow = document.getElementById('crumbTier3Arrow');
+      var crumbTier3Pill = document.getElementById('crumbTier3Pill');
+      var crumbTier3 = document.getElementById('crumbTier3');
+      var globalTtsStopBtn = document.getElementById('globalTtsStopBtn');
+      var sfxToggleBtn = document.getElementById('sfxToggleBtn');
+      var globalSearchInput = document.getElementById('globalSearchInput');
+      var globalSearchClearBtn = document.getElementById('globalSearchClearBtn');
+      var globalSearchStats = document.getElementById('globalSearchStats');
+      var notebookBridgeBtn = document.getElementById('notebookBridgeBtn');
+      var geminiKeyBtn = document.getElementById('geminiKeyBtn');
+      var geminiKeyModal = document.getElementById('geminiKeyModal');
+      var geminiKeyInput = document.getElementById('geminiKeyInput');
+      var geminiKeySaveBtn = document.getElementById('geminiKeySaveBtn');
+      var geminiKeyClearBtn = document.getElementById('geminiKeyClearBtn');
+      var geminiKeyCancelBtn = document.getElementById('geminiKeyCancelBtn');
+
+      function showToast(msg) {
+        var old = document.getElementById('ipmvpToastBanner');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var el = document.createElement('div');
+        el.id = 'ipmvpToastBanner';
+        el.className = 'toast-banner';
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2800);
+      }
+
+      function syncSfxBtn() {
+        if (!sfxToggleBtn) return;
+        var on = window.IPMVP_SFX.isEnabled();
+        sfxToggleBtn.textContent = on ? '🔊 音效：開' : '🔇 音效：關';
+        sfxToggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        sfxToggleBtn.classList.toggle('is-muted', !on);
+      }
+
+      function syncGeminiKeyBtn() {
+        if (!geminiKeyBtn) return;
+        var hasKey = false;
+        try {
+          hasKey = Boolean((localStorage.getItem('gemini_api_key') || '').trim());
+        } catch (e) {}
+        geminiKeyBtn.textContent = hasKey ? '🔑 Gemini API Key（已設定）' : '🔑 Gemini API Key 設定';
+        geminiKeyBtn.classList.toggle('has-key', hasKey);
+      }
+
+      if (sfxToggleBtn) {
+        syncSfxBtn();
+        sfxToggleBtn.addEventListener('click', function () {
+          var next = window.IPMVP_SFX.toggle();
+          syncSfxBtn();
+          if (next) window.IPMVP_SFX.play('click');
+        });
+      }
+
+      syncGeminiKeyBtn();
+
+      var toolsGearBtn = document.getElementById('toolsGearBtn');
+      var toolsDrawerModal = document.getElementById('toolsDrawerModal');
+      var toolsDrawerCloseBtn = document.getElementById('toolsDrawerCloseBtn');
+      if (toolsGearBtn && toolsDrawerModal) {
+        toolsGearBtn.addEventListener('click', function () {
+          window.IPMVP_SFX.play('click');
+          toolsDrawerModal.hidden = false;
+          setTimeout(function () { if (globalSearchInput) globalSearchInput.focus(); }, 30);
+        });
+        if (toolsDrawerCloseBtn) {
+          toolsDrawerCloseBtn.addEventListener('click', function () {
+            window.IPMVP_SFX.play('click');
+            toolsDrawerModal.hidden = true;
+          });
+        }
+        toolsDrawerModal.addEventListener('click', function (e) {
+          if (e.target === toolsDrawerModal) toolsDrawerModal.hidden = true;
+        });
+      }
+
+      if (geminiKeyBtn && geminiKeyModal) {
+        geminiKeyBtn.addEventListener('click', function () {
+          window.IPMVP_SFX.play('click');
+          if (toolsDrawerModal) toolsDrawerModal.hidden = true;
+          try {
+            geminiKeyInput.value = localStorage.getItem('gemini_api_key') || '';
+          } catch (e) {}
+          geminiKeyModal.hidden = false;
+          setTimeout(function () { geminiKeyInput.focus(); }, 30);
+        });
+        geminiKeyCancelBtn.addEventListener('click', function () {
+          window.IPMVP_SFX.play('click');
+          geminiKeyModal.hidden = true;
+        });
+        geminiKeyModal.addEventListener('click', function (e) {
+          if (e.target === geminiKeyModal) geminiKeyModal.hidden = true;
+        });
+        geminiKeySaveBtn.addEventListener('click', function () {
+          var val = (geminiKeyInput.value || '').trim();
+          try {
+            if (val) {
+              localStorage.setItem('gemini_api_key', val);
+              showToast('已儲存 Gemini API Key 至本機瀏覽器');
+            } else {
+              localStorage.removeItem('gemini_api_key');
+              showToast('已清除 Gemini API Key');
+            }
+          } catch (e) {}
+          window.IPMVP_SFX.play('submit');
+          syncGeminiKeyBtn();
+          geminiKeyModal.hidden = true;
+        });
+        geminiKeyClearBtn.addEventListener('click', function () {
+          geminiKeyInput.value = '';
+          try { localStorage.removeItem('gemini_api_key'); } catch (e) {}
+          window.IPMVP_SFX.play('click');
+          syncGeminiKeyBtn();
+          geminiKeyModal.hidden = true;
+          showToast('已清除本機 Gemini API Key');
+        });
+      }
+
+      if (notebookBridgeBtn) {
+        notebookBridgeBtn.addEventListener('click', function () {
+          window.IPMVP_SFX.play('click');
+          var topicName = TOPICS[CURRENT_TOPIC] || CURRENT_TOPIC;
+          var guide = (window.IPMVP_STUDY_GUIDES || {})[CURRENT_TOPIC];
+          var accTitles = guide && Array.isArray(guide.accordions)
+            ? guide.accordions.slice(0, 6).map(function (a) { return '・' + (a.title || ''); }).join('\n')
+            : '';
+          var kwLine = GLOBAL_SEARCH_QUERY.trim() ? ('\n目前關注關鍵字：「' + GLOBAL_SEARCH_QUERY.trim() + '」') : '';
+          var promptText =
+            '【IPMVP 深度追問筆記】\n' +
+            '目前研讀主題：' + topicName + kwLine + '\n' +
+            (accTitles ? ('涵蓋核心單元：\n' + accTitles + '\n') : '') +
+            '\n請針對以上 IPMVP 量測與驗證主題，幫我：\n' +
+            '1. 用工程師實務案例說明基準線調整（Routine vs Non-Routine Adjustments）與最容易搞混的選項判斷邊界；\n' +
+            '2. 列出 3 個 CMVP 考場最常見的誘答陷阱與快速檢核口訣；\n' +
+            '3. 若有計算公式（如 CV(RMSE)、NMBE、NRA），請用純中文算式逐步示範一次。';
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(promptText).then(function () {
+              showToast('已複製「' + topicName + '」重點與 Prompt，正在開啟 NotebookLM...');
+            }).catch(function () {
+              showToast('正在開啟 NotebookLM（請手動貼上或選取筆記）');
+            });
+          } else {
+            showToast('正在開啟 NotebookLM...');
+          }
+          window.open('https://notebooklm.google.com', '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      function clearHighlights(root) {
+        if (!root) return;
+        var marks = root.querySelectorAll('mark.global-hl');
+        for (var i = 0; i < marks.length; i++) {
+          var mark = marks[i];
+          var parent = mark.parentNode;
+          if (parent) {
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+          }
+        }
+      }
+
+      function highlightElementText(root, kw) {
+        if (!root || !kw) return 0;
+        var lowerKw = kw.toLowerCase();
+        var count = 0;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var p = node.parentNode;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            var tag = p.nodeName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'MARK' || tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SVG' || tag === 'PATH' || tag === 'TEXT') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (p.closest && p.closest('svg')) return NodeFilter.FILTER_REJECT;
+            return node.nodeValue.toLowerCase().indexOf(lowerKw) !== -1
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_REJECT;
+          }
+        });
+        var nodes = [];
+        var cur;
+        while ((cur = walker.nextNode())) nodes.push(cur);
+        nodes.forEach(function (textNode) {
+          var text = textNode.nodeValue;
+          var lower = text.toLowerCase();
+          var idx = lower.indexOf(lowerKw);
+          if (idx === -1) return;
+          var frag = document.createDocumentFragment();
+          var lastIdx = 0;
+          while (idx !== -1) {
+            if (idx > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+            }
+            var mark = document.createElement('mark');
+            mark.className = 'global-hl';
+            mark.textContent = text.slice(idx, idx + kw.length);
+            frag.appendChild(mark);
+            count += 1;
+            lastIdx = idx + kw.length;
+            idx = lower.indexOf(lowerKw, lastIdx);
+          }
+          if (lastIdx < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          }
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(frag, textNode);
+          }
+        });
+        return count;
+      }
+
+      function applyGlobalSearch() {
+        var kw = GLOBAL_SEARCH_QUERY.trim();
+        if (globalSearchClearBtn) globalSearchClearBtn.hidden = !kw;
+
+        /* 同步三階題庫引擎 */
+        if (window.IPMVP_ENGINE && typeof window.IPMVP_ENGINE.setGlobalSearch === 'function') {
+          try { window.IPMVP_ENGINE.setGlobalSearch(kw); } catch (e) {}
+        }
+
+        var hitSections = 0;
+        if (CURRENT_TOPIC === 'T7') {
+          GLOSSARY_STATE.query = kw;
+          var gInput = document.getElementById('glossarySearchInput');
+          if (gInput && gInput.value !== kw) gInput.value = kw;
+          updateGlossaryGrid();
+          var gCards = tier2Container.querySelectorAll('.glossary-card');
+          if (kw) {
+            gCards.forEach(function (card) { highlightElementText(card, kw); });
+            hitSections = gCards.length;
+          }
+        } else if (CURRENT_TOPIC !== 'T8') {
+          var cards = tier2Container.querySelectorAll('.accordion-card');
+          cards.forEach(function (card) {
+            clearHighlights(card);
+            var body = card.querySelector('.accordion-body');
+            var trig = card.querySelector('.accordion-trigger');
+            if (!kw) {
+              card.hidden = false;
+              var wasDefault = card.getAttribute('data-default-open') === '1';
+              card.classList.toggle('is-open', wasDefault);
+              if (body) body.hidden = !wasDefault;
+              if (trig) trig.setAttribute('aria-expanded', wasDefault ? 'true' : 'false');
+            } else {
+              var text = (card.textContent || '').toLowerCase();
+              var matched = text.indexOf(kw.toLowerCase()) !== -1;
+              card.hidden = !matched;
+              if (matched) {
+                hitSections += 1;
+                card.classList.add('is-open');
+                if (body) body.hidden = false;
+                if (trig) trig.setAttribute('aria-expanded', 'true');
+                highlightElementText(card, kw);
+              }
+            }
+          });
+        }
+
+        if (globalSearchStats) {
+          if (!kw) {
+            globalSearchStats.hidden = true;
+            globalSearchStats.textContent = '';
+          } else {
+            globalSearchStats.hidden = false;
+            if (CURRENT_TOPIC === 'T7') {
+              globalSearchStats.textContent = '命中詞條：' + hitSections + ' 筆';
+            } else if (CURRENT_TOPIC === 'T8') {
+              globalSearchStats.textContent = '模擬考篩選：「' + kw + '」';
+            } else {
+              globalSearchStats.textContent = '命中手風琴：' + hitSections + ' 節（已同步篩選題庫）';
+            }
+          }
+        }
+      }
+
+      if (globalSearchInput) {
+        globalSearchInput.addEventListener('input', function (e) {
+          GLOBAL_SEARCH_QUERY = e.target.value || '';
+          applyGlobalSearch();
+        });
+      }
+      if (globalSearchClearBtn) {
+        globalSearchClearBtn.addEventListener('click', function () {
+          window.IPMVP_SFX.play('click');
+          GLOBAL_SEARCH_QUERY = '';
+          if (globalSearchInput) globalSearchInput.value = '';
+          applyGlobalSearch();
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* 純中文口語數學符號友善朗讀轉換 */
+      function toSpokenZhText(rawText) {
+        return String(rawText || '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&nbsp;/g, ' ')
+          .replace(/&amp;/g, '與')
+          .replace(/&lt;/g, '小於')
+          .replace(/&gt;/g, '大於')
+          .replace(/<=|≦/g, '小於等於')
+          .replace(/>=|≧/g, '大於等於')
+          .replace(/≠/g, '不等於')
+          .replace(/±/g, '正負')
+          .replace(/×|\*/g, '乘以')
+          .replace(/÷|\//g, '除以')
+          .replace(/＝|=/g, '等於')
+          .replace(/＋|\+/g, '加上')
+          .replace(/－/g, '減去')
+          .replace(/°C/g, '攝氏度')
+          .replace(/²/g, '平方')
+          .replace(/³/g, '立方')
+          .replace(/R²/gi, 'R 平方')
+          .replace(/%/g, '百分之')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+        if (globalTtsStopBtn) globalTtsStopBtn.hidden = true;
+        var activeBtns = document.querySelectorAll('.tts-btn.speaking');
+        for (var i = 0; i < activeBtns.length; i++) {
+          activeBtns[i].classList.remove('speaking');
+          activeBtns[i].textContent = '🔊 朗讀';
+        }
+      }
+
+      function speakElement(btn, targetEl) {
+        if (!('speechSynthesis' in window)) {
+          alert('您的瀏覽器不支援語音朗讀功能。');
+          return;
+        }
+        var wasSpeaking = btn.classList.contains('speaking');
+        stopSpeech();
+        if (wasSpeaking) return;
+
+        var spoken = toSpokenZhText(targetEl ? targetEl.textContent : '');
+        if (!spoken) return;
+
+        var utter = new SpeechSynthesisUtterance(spoken);
+        utter.lang = 'zh-TW';
+        utter.rate = 1.0;
+
+        btn.classList.add('speaking');
+        btn.textContent = '⏹ 停止';
+        if (globalTtsStopBtn) globalTtsStopBtn.hidden = false;
+
+        utter.onend = stopSpeech;
+        utter.onerror = stopSpeech;
+        window.speechSynthesis.speak(utter);
+      }
+
+      if (globalTtsStopBtn) {
+        globalTtsStopBtn.addEventListener('click', stopSpeech);
+      }
+
+      function updateBreadcrumb(topicId) {
+        crumbTopic.textContent = TOPICS[topicId] || topicId;
+        if (topicId === 'T7') {
+          crumbTier2.textContent = '70 詞條搜尋與分類百科';
+          crumbTier3Arrow.hidden = false;
+          crumbTier3Pill.hidden = false;
+          crumbTier3.hidden = false;
+          crumbTier3.textContent = '詞條下方原地展開相關考題';
+        } else if (topicId === 'T8') {
+          crumbTier2.textContent = '全庫模擬考（20 題弱點／50 題全真）與錯題率分析';
+          crumbTier3Arrow.hidden = true;
+          crumbTier3Pill.hidden = true;
+          crumbTier3.hidden = true;
+        } else {
+          crumbTier2.textContent = '手風琴研讀（費曼拆解・法規・計算機・演練）';
+          crumbTier3Arrow.hidden = false;
+          crumbTier3Pill.hidden = false;
+          crumbTier3.hidden = false;
+          crumbTier3.textContent = '本主題實戰測驗題庫';
+        }
+      }
+
+      function updateTopicBadges() {
+        var counts = {};
+        if (window.IPMVP_ENGINE) {
+          if (typeof window.IPMVP_ENGINE.getSummary === 'function') {
+            var summary = window.IPMVP_ENGINE.getSummary();
+            counts = (summary && summary.byTopic) ? summary.byTopic : {};
+          } else if (typeof window.IPMVP_ENGINE.getTopicCounts === 'function') {
+            counts = window.IPMVP_ENGINE.getTopicCounts() || {};
+          } else if (window.IPMVP_ENGINE.cache && window.IPMVP_ENGINE.cache.byTopic) {
+            var byTopic = window.IPMVP_ENGINE.cache.byTopic;
+            Object.keys(byTopic).forEach(function (k) {
+              counts[k] = Array.isArray(byTopic[k]) ? byTopic[k].length : 0;
+            });
+          }
+        }
+        if (Array.isArray(window.IPMVP_GLOSSARY) && window.IPMVP_GLOSSARY.length > 0) {
+          counts.T7 = window.IPMVP_GLOSSARY.length;
+        }
+
+        var badges = document.querySelectorAll('[data-topic-badge]');
+        for (var i = 0; i < badges.length; i++) {
+          var badge = badges[i];
+          var tid = badge.getAttribute('data-topic-badge');
+          var cnt = Number(counts[tid] || 0);
+          if (cnt > 0) {
+            badge.textContent = tid === 'T7' ? cnt + ' 詞' : cnt + ' 題';
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
+        }
+      }
+
+      function renderStudyGuideTopic(topicId) {
+        var guides = window.IPMVP_STUDY_GUIDES || {};
+        var guide = guides[topicId];
+
+        if (!guide) {
+          tier2Container.innerHTML =
+            '<div class="status-box error">找不到主題 ' + escapeHtml(topicId) + ' 的研讀指南資料（window.IPMVP_STUDY_GUIDES）。</div>';
+        } else {
+          var accordions = Array.isArray(guide.accordions) ? guide.accordions : [];
+          var accHtml = accordions.map(function (acc, idx) {
+            var isOpen = Boolean(acc.defaultOpen);
+            var accId = acc.id || (topicId + '-acc-' + idx);
+            return (
+              '<article class="accordion-card' + (isOpen ? ' is-open' : '') + '" data-acc-card="' + escapeHtml(accId) + '" data-default-open="' + (isOpen ? '1' : '0') + '">' +
+                '<div class="accordion-head">' +
+                  '<button type="button" class="accordion-trigger" data-acc-toggle aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+                    (acc.badge ? '<span class="acc-badge">' + escapeHtml(acc.badge) + '</span>' : '') +
+                    '<span class="acc-title">' + escapeHtml(acc.title || ('單元 ' + (idx + 1))) + '</span>' +
+                  '</button>' +
+                  '<div class="acc-head-tools">' +
+                    '<button type="button" class="tts-btn" data-acc-tts title="語音朗讀本節內容">🔊 朗讀</button>' +
+                    '<span class="acc-chevron" data-acc-toggle aria-hidden="true">▼</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="accordion-body"' + (isOpen ? '' : ' hidden') + '>' +
+                  (acc.html || '') +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          tier2Container.innerHTML =
+            '<div class="tier-header-card">' +
+              '<div>' +
+                '<h2>' + escapeHtml(guide.title || TOPICS[topicId]) + '</h2>' +
+                (guide.subtitle ? '<p>' + escapeHtml(guide.subtitle) + '</p>' : '') +
+              '</div>' +
+              '<div class="tier-actions">' +
+                '<button type="button" class="btn-outline" data-acc-expand-all>全部展開</button>' +
+                '<button type="button" class="btn-outline" data-acc-collapse-all>全部收合</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="accordion-list">' + accHtml + '</div>';
+
+          if (window.SG_HELPERS && typeof window.SG_HELPERS.bind === 'function') {
+            window.SG_HELPERS.bind(tier2Container);
+          }
+        }
+
+        tier3Container.hidden = false;
+        if (window.IPMVP_ENGINE && typeof window.IPMVP_ENGINE.renderTopicQuiz === 'function') {
+          window.IPMVP_ENGINE.renderTopicQuiz(tier3Container, topicId);
+        } else {
+          tier3Container.innerHTML = '<div class="status-box error">題庫引擎尚未就緒（IPMVP_ENGINE.renderTopicQuiz）。</div>';
+        }
+      }
+
+      function renderGlossaryListHtml(items) {
+        if (!items.length) {
+          return '<div class="status-box">找不到符合條件的專有名詞，請嘗試其他關鍵字或切換分類。</div>';
+        }
+        return '<div class="glossary-grid">' + items.map(function (item, idx) {
+          var termName = item.quiz_keyword || item.term_zh || '';
+          var starsCount = Math.max(1, Math.min(5, Number(item.stars || 3)));
+          var starsText = '★'.repeat(starsCount);
+          var related = Array.isArray(item.related_terms) ? item.related_terms : [];
+          return (
+            '<article class="glossary-card" data-glossary-card="' + idx + '">' +
+              '<div class="glossary-card-top">' +
+                '<div>' +
+                  '<h3 class="glossary-term-zh">' + escapeHtml(item.term_zh) + '</h3>' +
+                  (item.term_en ? '<div class="glossary-term-en">' + escapeHtml(item.term_en) + '</div>' : '') +
+                '</div>' +
+                '<button type="button" class="tts-btn" data-glossary-tts title="語音朗讀詞條">🔊 朗讀</button>' +
+              '</div>' +
+              '<div class="glossary-meta-row">' +
+                (item.category ? '<span class="meta-badge">' + escapeHtml(item.category) + '</span>' : '') +
+                (item.subcategory ? '<span class="meta-badge">' + escapeHtml(item.subcategory) + '</span>' : '') +
+                '<span class="stars-badge">考點 ' + starsText + '</span>' +
+              '</div>' +
+              (item.analogy_definition ? '<div class="glossary-block"><strong>白話定義與比喻：</strong>' + escapeHtml(item.analogy_definition) + '</div>' : '') +
+              (item.standard_basis ? '<div class="glossary-block"><strong>標準依據：</strong>' + escapeHtml(item.standard_basis) + '</div>' : '') +
+              (item.formula_and_unit ? '<div class="glossary-block"><strong>公式與單位：</strong>' + escapeHtml(item.formula_and_unit) + '</div>' : '') +
+              (item.exam_trap_and_stars ? '<div class="glossary-block trap"><strong>考官陷阱：</strong>' + escapeHtml(item.exam_trap_and_stars) + '</div>' : '') +
+              (related.length ? (
+                '<div class="glossary-related"><span>關聯詞條：</span>' +
+                related.map(function (r) {
+                  return '<button type="button" class="related-chip" data-related-term="' + escapeHtml(r) + '">' + escapeHtml(r) + '</button>';
+                }).join('') +
+                '</div>'
+              ) : '') +
+              '<div class="glossary-card-actions">' +
+                '<button type="button" class="btn-glossary-quiz" data-glossary-quiz-btn data-term="' + escapeHtml(termName) + '">🎯 演練相關考題</button>' +
+              '</div>' +
+              '<div class="glossary-quiz-slot" hidden></div>' +
+            '</article>'
+          );
+        }).join('') + '</div>';
+      }
+
+      function filterGlossaryItems(allItems) {
+        var q = GLOSSARY_STATE.query.trim().toLowerCase();
+        var cat = GLOSSARY_STATE.category;
+        return allItems.filter(function (item) {
+          if (cat !== '全部' && item.category !== cat) return false;
+          if (!q) return true;
+          var haystack = [
+            item.term_zh,
+            item.term_en,
+            item.category,
+            item.subcategory,
+            item.analogy_definition,
+            item.standard_basis,
+            item.quiz_keyword,
+            Array.isArray(item.related_terms) ? item.related_terms.join(' ') : ''
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function updateGlossaryGrid() {
+        var allItems = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+        var filtered = filterGlossaryItems(allItems);
+        var countEl = document.getElementById('glossaryCount');
+        var listHost = document.getElementById('glossaryListHost');
+        if (countEl) {
+          countEl.textContent = '顯示 ' + filtered.length + ' / ' + allItems.length + ' 詞條';
+        }
+        if (listHost) {
+          listHost.innerHTML = renderGlossaryListHtml(filtered);
+        }
+      }
+
+      function renderGlossaryTopic() {
+        tier3Container.innerHTML = '';
+        tier3Container.hidden = true;
+
+        var allItems = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+        if (!allItems.length) {
+          tier2Container.innerHTML = '<div class="status-box error">無法載入專有名詞百科資料（window.IPMVP_GLOSSARY）。</div>';
+          return;
+        }
+
+        var categories = ['全部'];
+        allItems.forEach(function (item) {
+          if (item.category && categories.indexOf(item.category) === -1) {
+            categories.push(item.category);
+          }
+        });
+
+        var catButtonsHtml = categories.map(function (cat) {
+          var isActive = GLOSSARY_STATE.category === cat;
+          return '<button type="button" class="cat-pill' + (isActive ? ' active' : '') + '" data-glossary-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</button>';
+        }).join('');
+
+        tier2Container.innerHTML =
+          '<div class="tier-header-card">' +
+            '<div>' +
+              '<h2>7. IPMVP 專有名詞互動百科（' + allItems.length + ' 詞條）</h2>' +
+              '<p>支援即時關鍵字搜尋與分類篩選；點擊任意詞條下方的「演練相關考題」，即可原地展開題庫實戰。</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="glossary-toolbar">' +
+            '<div class="glossary-search-row">' +
+              '<input type="search" id="glossarySearchInput" class="glossary-search-input" value="' + escapeHtml(GLOSSARY_STATE.query) + '" placeholder="搜尋中英文名詞、比喻定義、標準依據（如 Option A、CV(RMSE)、NRA）...">' +
+              '<span id="glossaryCount" class="glossary-count"></span>' +
+            '</div>' +
+            '<div class="glossary-cat-bar">' + catButtonsHtml + '</div>' +
+          '</div>' +
+          '<div id="glossaryListHost"></div>';
+
+        updateGlossaryGrid();
+      }
+
+      function renderMockExamTopic() {
+        tier3Container.innerHTML = '';
+        tier3Container.hidden = true;
+        tier2Container.innerHTML = '';
+
+        if (window.IPMVP_ENGINE && typeof window.IPMVP_ENGINE.renderMockExam === 'function') {
+          window.IPMVP_ENGINE.renderMockExam(tier2Container);
+        } else {
+          tier2Container.innerHTML = '<div class="status-box error">題庫引擎尚未就緒（IPMVP_ENGINE.renderMockExam）。</div>';
+        }
+      }
+
+      function switchTopic(topicId) {
+        if (!TOPICS[topicId]) return;
+        SWITCH_SEQ += 1;
+        var mySeq = SWITCH_SEQ;
+        CURRENT_TOPIC = topicId;
+
+        stopSpeech();
+
+        var tabs = topicNav.querySelectorAll('.topic-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var t = tabs[i];
+          var isSelected = t.getAttribute('data-topic-id') === topicId;
+          t.classList.toggle('active', isSelected);
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        }
+
+        updateBreadcrumb(topicId);
+        tier2Container.classList.add('is-switching');
+        tier3Container.classList.add('is-switching');
+
+        if (mySeq !== SWITCH_SEQ) return;
+
+        try {
+          if (topicId === 'T7') {
+            renderGlossaryTopic();
+          } else if (topicId === 'T8') {
+            renderMockExamTopic();
+          } else {
+            renderStudyGuideTopic(topicId);
+          }
+          if (GLOBAL_SEARCH_QUERY.trim()) {
+            applyGlobalSearch();
+          } else if (globalSearchStats) {
+            globalSearchStats.hidden = true;
+          }
+        } catch (err) {
+          console.error('切換主題發生錯誤:', err);
+          tier2Container.innerHTML = '<div class="status-box error">渲染主題內容時發生錯誤：' + escapeHtml(err && err.message ? err.message : String(err)) + '</div>';
+        }
+
+        requestAnimationFrame(function () {
+          tier2Container.classList.remove('is-switching');
+          tier3Container.classList.remove('is-switching');
+        });
+      }
+
+      /* 一階導覽單一事件委派 */
+      topicNav.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-topic-id]');
+        if (!btn) return;
+        var tid = btn.getAttribute('data-topic-id');
+        if (tid) {
+          window.IPMVP_SFX.play('click');
+          switchTopic(tid);
+        }
+      });
+
+      /* 二階容器單一事件委派（手風琴、TTS 朗讀、百科分類與原地展開題庫） */
+      tier2Container.addEventListener('click', function (e) {
+        var expandAllBtn = e.target.closest('[data-acc-expand-all]');
+        if (expandAllBtn) {
+          window.IPMVP_SFX.play('click');
+          var cards = tier2Container.querySelectorAll('.accordion-card');
+          cards.forEach(function (card) {
+            card.classList.add('is-open');
+            var body = card.querySelector('.accordion-body');
+            var trig = card.querySelector('.accordion-trigger');
+            if (body) body.hidden = false;
+            if (trig) trig.setAttribute('aria-expanded', 'true');
+          });
+          return;
+        }
+
+        var collapseAllBtn = e.target.closest('[data-acc-collapse-all]');
+        if (collapseAllBtn) {
+          window.IPMVP_SFX.play('click');
+          var allCards = tier2Container.querySelectorAll('.accordion-card');
+          allCards.forEach(function (card) {
+            card.classList.remove('is-open');
+            var body = card.querySelector('.accordion-body');
+            var trig = card.querySelector('.accordion-trigger');
+            if (body) body.hidden = true;
+            if (trig) trig.setAttribute('aria-expanded', 'false');
+          });
+          return;
+        }
+
+        var accTtsBtn = e.target.closest('[data-acc-tts]');
+        if (accTtsBtn) {
+          window.IPMVP_SFX.play('click');
+          var accCard = accTtsBtn.closest('.accordion-card');
+          var accBody = accCard ? accCard.querySelector('.accordion-body') : null;
+          speakElement(accTtsBtn, accBody);
+          return;
+        }
+
+        var accToggle = e.target.closest('[data-acc-toggle]');
+        if (accToggle) {
+          window.IPMVP_SFX.play('click');
+          var card = accToggle.closest('.accordion-card');
+          if (!card) return;
+          var body = card.querySelector('.accordion-body');
+          var trig = card.querySelector('.accordion-trigger');
+          var nextOpen = !card.classList.contains('is-open');
+          card.classList.toggle('is-open', nextOpen);
+          if (body) body.hidden = !nextOpen;
+          if (trig) trig.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          return;
+        }
+
+        var glossaryTtsBtn = e.target.closest('[data-glossary-tts]');
+        if (glossaryTtsBtn) {
+          window.IPMVP_SFX.play('click');
+          var gCard = glossaryTtsBtn.closest('.glossary-card');
+          speakElement(glossaryTtsBtn, gCard);
+          return;
+        }
+
+        var catBtn = e.target.closest('[data-glossary-cat]');
+        if (catBtn) {
+          window.IPMVP_SFX.play('click');
+          GLOSSARY_STATE.category = catBtn.getAttribute('data-glossary-cat') || '全部';
+          var catBtns = tier2Container.querySelectorAll('[data-glossary-cat]');
+          catBtns.forEach(function (b) {
+            b.classList.toggle('active', b === catBtn);
+          });
+          updateGlossaryGrid();
+          return;
+        }
+
+        var relatedBtn = e.target.closest('[data-related-term]');
+        if (relatedBtn) {
+          window.IPMVP_SFX.play('click');
+          var term = relatedBtn.getAttribute('data-related-term') || '';
+          var cleanTerm = term.replace(/（.*?）/g, '').trim();
+          GLOSSARY_STATE.query = cleanTerm;
+          GLOSSARY_STATE.category = '全部';
+          var searchEl = document.getElementById('glossarySearchInput');
+          if (searchEl) searchEl.value = cleanTerm;
+          var allCatBtns = tier2Container.querySelectorAll('[data-glossary-cat]');
+          allCatBtns.forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-glossary-cat') === '全部');
+          });
+          updateGlossaryGrid();
+          return;
+        }
+
+        var quizBtn = e.target.closest('[data-glossary-quiz-btn]');
+        if (quizBtn) {
+          window.IPMVP_SFX.play('click');
+          var cardEl = quizBtn.closest('.glossary-card');
+          var slotEl = cardEl ? cardEl.querySelector('.glossary-quiz-slot') : null;
+          var termKeyword = quizBtn.getAttribute('data-term') || '';
+          if (!slotEl || !cardEl) return;
+
+          var isCurrentlyOpen = !slotEl.hidden;
+          if (isCurrentlyOpen) {
+            slotEl.hidden = true;
+            slotEl.innerHTML = '';
+            cardEl.classList.remove('has-open-quiz');
+            quizBtn.textContent = '🎯 演練相關考題';
+            return;
+          }
+
+          slotEl.hidden = false;
+          cardEl.classList.add('has-open-quiz');
+          quizBtn.textContent = '▲ 收合相關考題';
+          if (window.IPMVP_ENGINE && typeof window.IPMVP_ENGINE.renderKeywordQuiz === 'function') {
+            window.IPMVP_ENGINE.renderKeywordQuiz(slotEl, termKeyword);
+          } else {
+            slotEl.innerHTML = '<div class="status-box error">題庫引擎尚未就緒（IPMVP_ENGINE.renderKeywordQuiz）。</div>';
+          }
+        }
+      });
+
+      tier2Container.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'glossarySearchInput') {
+          GLOSSARY_STATE.query = e.target.value || '';
+          updateGlossaryGrid();
+        }
+      });
+
+      /* 頁面初始化：等待 IPMVP_ENGINE.init() 完成（含 try/catch 與 SWITCH_SEQ 防護） */
+      function bootstrap() {
+        var initSeq = SWITCH_SEQ;
+        if (window.IPMVP_ENGINE && typeof window.IPMVP_ENGINE.init === 'function') {
+          Promise.resolve()
+            .then(function () {
+              return window.IPMVP_ENGINE.init();
+            })
+            .then(function () {
+              if (initSeq !== SWITCH_SEQ) return;
+              updateTopicBadges();
+              switchTopic(CURRENT_TOPIC);
+            })
+            .catch(function (err) {
+              console.error('IPMVP_ENGINE.init() 失敗:', err);
+              updateTopicBadges();
+              switchTopic(CURRENT_TOPIC);
+            });
+        } else {
+          updateTopicBadges();
+          switchTopic(CURRENT_TOPIC);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
