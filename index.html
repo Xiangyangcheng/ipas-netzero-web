@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta name="app-build-version" content="20261231_144006">
+<meta name="app-build-version" content="20261231_144157">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; connect-src 'self' https://googleapis.com https://google.com https://googleusercontent.com;">
 <script>
 (function(){
-  var V = "20261231_144006";
+  var V = "20261231_144157";
   if (localStorage.getItem("site_build_ver") !== V) {
     localStorage.setItem("site_build_ver", V);
     if ("serviceWorker" in navigator) {
@@ -33,6 +33,7 @@
   }
   .flex > *, .grid > * { min-width: 0 !important; }
 </style>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://script.google.com https://script.googleusercontent.com https://googleapis.com https://google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
@@ -527,7 +528,7 @@
     .nz-calc-copy-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col nz-mode-compact" style="overflow-x:hidden;max-width:100vw;">
+<body class="overflow-x-hidden min-h-screen flex flex-col nz-mode-compact" style="overflow-x:hidden;max-width:100vw;">
 
   <!-- Top Navbar -->
   <header class="nav-gradient text-white sticky top-0 z-40 shadow-md">
@@ -620,7 +621,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7 space-y-6">
+  <main class="pb-24 md:pb-10 flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7 space-y-6">
 
     <!-- Global Error Boundary Fallback Notice (Hidden unless error caught) -->
     <div id="nzGlobalErrorBanner" class="nz-global-err-banner hidden" aria-live="assertive"></div>
@@ -1249,7 +1250,7 @@
   </div>
 
   <!-- ==================== COLLAPSIBLE LEFT CHAPTER PROGRESS DRAWER (DEFAULT COLLAPSED) ==================== -->
-  <aside id="nzChapterDrawer" class="nz-chapter-drawer hidden" aria-label="章節學習進度抽屜">
+  <aside id="nzChapterDrawer" class="hidden hidden hidden pointer-events-none nz-chapter-drawer hidden" aria-label="章節學習進度抽屜">
     <div class="nz-side-head">
       <strong style="font-size:14px;">📚 章節進度與快速導覽</strong>
       <button type="button" data-nz-action="toggle-sidebar" aria-label="收合章節抽屜" class="nz-pop-close">✕</button>
@@ -1264,8 +1265,8 @@
   </aside>
 
   <!-- ==================== SLIDE-OVER QUIZ DRAWER (3-Q MICRO-QUIZ / 30-Q SPRINT) ==================== -->
-  <div id="nzDrawerBackdrop" data-nz-action="close-quiz-drawer" class="hidden pointer-events-none nz-drawer-backdrop hidden"></div>
-  <aside id="nzQuizDrawer" class="nz-quiz-drawer hidden" role="dialog" aria-modal="true" aria-label="滑出式隨堂微測驗抽屜"></aside>
+  <div id="nzDrawerBackdrop" data-nz-action="close-quiz-drawer" class="hidden pointer-events-none hidden pointer-events-none nz-drawer-backdrop hidden"></div>
+  <aside id="nzQuizDrawer" class="hidden hidden hidden pointer-events-none nz-quiz-drawer hidden" role="dialog" aria-modal="true" aria-label="滑出式隨堂微測驗抽屜"></aside>
 
   <!-- ==================== IN-PLACE STATUTE POPOVER ==================== -->
   <div id="nzStatutePopover" class="nz-statute-popover hidden"></div>

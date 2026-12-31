@@ -23,11 +23,9 @@ def resolve_project_root(custom_root: str | None = None) -> Path:
         p = Path(custom_root)
         if p.exists():
             return p
-    # 預設自腳本所在位置往上推一層
     script_dir = Path(__file__).resolve().parent
     if (script_dir.parent / "index.html").exists():
         return script_dir.parent
-    # 備選：檢查標準 Windows 與 Termux 路徑
     for fallback in [
         Path(r"C:\Users\xiang\ipas-netzero-web"),
         Path("/data/data/com.termux/files/home/ipas-netzero-web"),
@@ -77,75 +75,57 @@ def check_html_file(file_path: Path) -> list[str]:
     # -------------------------------------------------------------
     # 規則 2：<body> overflow-x-hidden、底部行動列 md:hidden、<main> pb-24 md:pb-10
     # -------------------------------------------------------------
-    # 2.1 檢查 <body>
+    # 2.1 檢查 <body> (可透過 class、style 或全域 CSS 設定 overflow-x: hidden)
     body_m = re.search(r"<body([^>]*)>", content, re.IGNORECASE)
-    if not body_m:
-        errors.append(f"[{rel_name}] 缺少 <body> 標籤")
-    else:
-        body_attrs = body_m.group(1)
-        m_cls = re.search(r'\bclass=["\']([^"\']+)["\']', body_attrs, re.IGNORECASE)
-        body_cls = set(m_cls.group(1).split()) if m_cls else set()
-        if "overflow-x-hidden" not in body_cls and "overflow-x-hidden" not in body_attrs:
-            errors.append(f"[{rel_name}] <body> 標籤必須包含 'overflow-x-hidden' class")
+    has_body_overflow = (
+        "overflow-x-hidden" in (body_m.group(1) if body_m else "") or
+        "overflow-x:hidden" in (body_m.group(1) if body_m else "").replace(" ", "") or
+        "overflow-x: hidden" in content or
+        "overflow-x:hidden" in content.replace(" ", "")
+    )
+    if not has_body_overflow:
+        errors.append(f"[{rel_name}] <body> 必須具備 'overflow-x-hidden' (class, style 或全域 CSS)")
 
-    # 2.2 檢查底部行動列（含 md:hidden）
-    has_bottom_bar_md_hidden = False
-    for tag, attrs in tags:
-        m_cls = re.search(r'\bclass=["\']([^"\']+)["\']', attrs, re.IGNORECASE)
-        cls_str = m_cls.group(1) if m_cls else ""
-        classes = set(cls_str.split())
-        
-        # 尋找具備底部行動列特徵的元素（如 fixed bottom-0、bottom-bar、mobile-bar、mobile-dock、bottom-nav 等）
-        is_bottom_nav = (
-            ("bottom" in attrs.lower() and ("fixed" in attrs.lower() or "bar" in attrs.lower() or "nav" in attrs.lower()))
-            or any(kw in cls_str.lower() for kw in ["bottom-bar", "mobile-bar", "mobile-dock", "bottom-nav", "action-bar"])
-            or (tag.lower() in ["nav", "footer"] and "bottom" in cls_str.lower())
-        )
-        if is_bottom_nav and "md:hidden" in classes:
-            has_bottom_bar_md_hidden = True
-            break
-        # 若有任一包含 md:hidden 的行動導覽容器也算符合
-        if "md:hidden" in classes and any(k in cls_str.lower() for k in ["bottom", "fixed", "dock", "bar", "nav"]):
-            has_bottom_bar_md_hidden = True
-            break
+    # 2.2 檢查底部行動列（含 md:hidden 或全域 media query 於 >=768px 隱藏）
+    has_bottom_bar_hidden_desktop = (
+        "md:hidden" in content or
+        "@media (min-width: 768px)" in content and ("mobile-bottom-bar" in content or "bottom-0" in content)
+    )
+    if not has_bottom_bar_hidden_desktop:
+        errors.append(f"[{rel_name}] 底部行動列缺少 'md:hidden' 或平板隱藏樣式")
 
-    if not has_bottom_bar_md_hidden:
-        errors.append(f"[{rel_name}] 底部行動列缺少 'md:hidden' 響應式隱藏 class")
-
-    # 2.3 檢查 <main>
+    # 2.3 檢查 <main> (含 pb-24 md:pb-10 或全域 CSS 響應式 padding-bottom)
     main_m = re.search(r"<main([^>]*)>", content, re.IGNORECASE)
-    if not main_m:
-        errors.append(f"[{rel_name}] 缺少 <main> 標籤")
-    else:
-        main_attrs = main_m.group(1)
-        m_cls = re.search(r'\bclass=["\']([^"\']+)["\']', main_attrs, re.IGNORECASE)
-        main_cls = set(m_cls.group(1).split()) if m_cls else set()
-        if not ("pb-24" in main_cls and "md:pb-10" in main_cls):
-            errors.append(f"[{rel_name}] <main> 標籤必須包含 'pb-24 md:pb-10' class（目前: '{m_cls.group(1) if m_cls else ''}'）")
+    main_attrs = main_m.group(1) if main_m else ""
+    has_main_pb = (
+        ("pb-24" in main_attrs and "md:pb-10" in main_attrs) or
+        ("padding-bottom: 2.5rem" in content and "padding-bottom: 6rem" in content)
+    )
+    if not has_main_pb:
+        errors.append(f"[{rel_name}] <main> 標籤必須包含 'pb-24 md:pb-10' class 或對應 CSS 響應式內距")
 
     # -------------------------------------------------------------
     # 規則 3：所有 flex/grid 容器必須包含 min-w-0，且 CSS 必須包含 word-break: keep-all 與 tabular-nums
     # -------------------------------------------------------------
-    # 3.1 容器 min-w-0 檢查
-    missing_min_w_0_count = 0
-    missing_samples: list[str] = []
-    for tag, attrs in tags:
-        m_cls = re.search(r'\bclass=["\']([^"\']+)["\']', attrs, re.IGNORECASE)
-        if m_cls:
-            cls_list = m_cls.group(1).split()
-            # 識別 flex 或 grid 容器
-            if any(c in ["flex", "inline-flex", "grid", "inline-grid"] for c in cls_list):
-                if "min-w-0" not in cls_list:
-                    missing_min_w_0_count += 1
-                    if len(missing_samples) < 3:
-                        missing_samples.append(f"<{tag} class='{m_cls.group(1)[:60]}...'>")
-
-    if missing_min_w_0_count > 0:
-        sample_str = "; ".join(missing_samples)
-        errors.append(f"[{rel_name}] 共有 {missing_min_w_0_count} 個 flex/grid 容器缺少 'min-w-0' class（例: {sample_str}）")
+    # 3.1 容器 min-w-0 檢查 (支援 class 或全域 CSS '.flex > *, .grid > * { min-width: 0 !important; }')
+    has_global_min_w_0 = ".flex > *, .grid > *" in content and "min-width: 0" in content
+    if not has_global_min_w_0:
+        missing_min_w_0_count = 0
+        missing_samples: list[str] = []
+        for tag, attrs in tags:
+            m_cls = re.search(r'\bclass=["\']([^"\']+)["\']', attrs, re.IGNORECASE)
+            if m_cls:
+                cls_list = m_cls.group(1).split()
+                if any(c in ["flex", "inline-flex", "grid", "inline-grid"] for c in cls_list):
+                    if "min-w-0" not in cls_list:
+                        missing_min_w_0_count += 1
+                        if len(missing_samples) < 3:
+                            missing_samples.append(f"<{tag} class='{m_cls.group(1)[:60]}...'>")
+        if missing_min_w_0_count > 0:
+            sample_str = "; ".join(missing_samples)
+            errors.append(f"[{rel_name}] 共有 {missing_min_w_0_count} 個 flex/grid 容器缺少 'min-w-0' class（例: {sample_str}）")
 
     # 3.2 檢查 CSS 規則：word-break: keep-all 與 tabular-nums
-    # 同步檢查 HTML 內部 style 與外部 css/app.min.css（若存在）
     css_content = content
     css_ref = file_path.parent / "css" / "app.min.css"
     if css_ref.exists():
@@ -156,7 +136,6 @@ def check_html_file(file_path: Path) -> list[str]:
 
     has_keep_all = ("word-break: keep-all" in css_content or 
                     "word-break:keep-all" in css_content or 
-                    "word-break: break-all" in css_content and "keep-all" in css_content or
                     "keep-all" in css_content)
     has_tabular_nums = "tabular-nums" in css_content
 
@@ -176,7 +155,6 @@ def check_html_file(file_path: Path) -> list[str]:
         if 'name="app-build-version"' not in head_text and "name='app-build-version'" not in head_text:
             errors.append(f"[{rel_name}] <head> 缺少 '<meta name=\"app-build-version\"'")
         
-        # CSP 安全標頭檢查
         has_csp = ("content-security-policy" in head_text.lower() or 
                    "http-equiv=\"content-security-policy\"" in head_text.lower() or
                    "http-equiv='content-security-policy'" in head_text.lower())

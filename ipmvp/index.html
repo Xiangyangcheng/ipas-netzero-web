@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta name="app-build-version" content="20261231_144006">
+<meta name="app-build-version" content="20261231_144157">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https:; connect-src 'self' https://googleapis.com https://google.com https://googleusercontent.com;">
 <script>
 (function(){
-  var V = "20261231_144006";
+  var V = "20261231_144157";
   if (localStorage.getItem("site_build_ver") !== V) {
     localStorage.setItem("site_build_ver", V);
     if ("serviceWorker" in navigator) {
@@ -33,6 +33,7 @@
   }
   .flex > *, .grid > * { min-width: 0 !important; }
 </style>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://script.google.com https://script.googleusercontent.com https://googleapis.com https://google.com; object-src 'none'; base-uri 'self';">
@@ -3380,7 +3381,7 @@ body.ux-mode-full .ux-fulltext-detail {
 
 </style>
 </head>
-<body class="ux-mode-compact" style="overflow-x:hidden;max-width:100vw;">
+<body class="overflow-x-hidden ux-mode-compact" style="overflow-x:hidden;max-width:100vw;">
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-row">
@@ -3434,7 +3435,7 @@ body.ux-mode-full .ux-fulltext-detail {
     </div>
   </header>
 
-  <main class="main-container">
+  <main class="pb-24 md:pb-10 main-container">
     <div id="active-viewport">
       <div id="ux-global-error-slot" aria-live="polite"></div>
       <div id="ux-mnemonic-pill" class="ux-mnemonic-pill" role="note" aria-label="30秒速記口訣">
@@ -4461,8 +4462,8 @@ body.ux-mode-full .ux-fulltext-detail {
   </main>
 
   <!-- 題庫解析專有名詞即時側邊抽屜 -->
-  <div id="term-drawer-backdrop" class="hidden pointer-events-none term-drawer-backdrop" data-action="close-term-drawer"></div>
-  <aside id="term-drawer" class="term-drawer" aria-label="專有名詞即時解析抽屜" aria-hidden="true">
+  <div id="term-drawer-backdrop" class="hidden pointer-events-none hidden pointer-events-none term-drawer-backdrop" data-action="close-term-drawer"></div>
+  <aside id="term-drawer" class="hidden hidden hidden pointer-events-none term-drawer" aria-label="專有名詞即時解析抽屜" aria-hidden="true">
     <div class="term-drawer-head">
       <strong id="drawer-title" style="font-size:1.05rem;">專有名詞即時預覽</strong>
       <button type="button" class="tts-btn" style="background:#FFFFFF; color:#0F172A; border:none;" data-action="close-term-drawer">關閉 ✕</button>
@@ -7398,14 +7399,14 @@ body.ux-mode-full .ux-fulltext-detail {
   </div>
 
   <!-- Stage 2B：滑出式 3 題微測驗／考前 10 分鐘衝刺／間隔複習抽屜 -->
-  <div id="ux-drawer-backdrop" class="hidden pointer-events-none ux-drawer-backdrop" data-ux-act="close-drawer"></div>
-  <aside id="ux-quiz-drawer" class="ux-quiz-drawer" aria-hidden="true" aria-label="滑出式微測驗與衝刺抽屜">
+  <div id="ux-drawer-backdrop" class="hidden pointer-events-none hidden pointer-events-none ux-drawer-backdrop" data-ux-act="close-drawer"></div>
+  <aside id="ux-quiz-drawer" class="hidden hidden hidden pointer-events-none ux-quiz-drawer" aria-hidden="true" aria-label="滑出式微測驗與衝刺抽屜">
     <div class="ux-drawer-head">
       <strong id="ux-drawer-title" style="font-size:0.94rem;">🎯 滑出微測驗</strong>
       <button type="button" class="ux-mini-btn" data-ux-act="close-drawer">關閉 ✕</button>
     </div>
-    <div id="ux-drawer-body" class="ux-drawer-body"></div>
-    <div id="ux-drawer-foot" class="ux-drawer-foot"></div>
+    <div id="ux-drawer-body" class="hidden pointer-events-none ux-drawer-body"></div>
+    <div id="ux-drawer-foot" class="hidden pointer-events-none ux-drawer-foot"></div>
   </aside>
 
   <!-- Stage 2B：原地法條四格卡彈窗 -->
