@@ -2063,5 +2063,86 @@
       }
     })();
   </script>
+<!-- KH_FACTORY_WIDGET_START -->
+<section id="kh-factory-cluster" style="max-width:1100px;margin:1.5rem auto 2.5rem auto;padding:0 1rem;">
+  <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:14px;padding:1.25rem;box-shadow:0 4px 12px rgba(15,23,42,0.06);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;border-bottom:1px solid #e2e8f0;padding-bottom:0.75rem;margin-bottom:1rem;">
+      <div>
+        <span style="background:#065f46;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;">實戰情境題組</span>
+        <h3 style="margin:0.4rem 0 0 0;font-size:1.15rem;font-weight:800;color:#0f172a;">🏭 高雄石化／鋼鐵與大型公用系統連貫題組（1 情境 ＋ 3 連貫子題）</h3>
+      </div>
+      <span style="font-size:12px;color:#475569;">點擊展開逐步驗證・零 API 額度消耗</span>
+    </div>
+    <div id="kh-cases-list" style="display:grid;gap:1rem;">載入高雄工業區實務案例中...</div>
+  </div>
+</section>
+<script>
+(function(){
+  var FALLBACK_CASES = [
+    {
+      "case_id": "KH-IND-01",
+      "title": "高雄臨海工業區鋼鐵軋延廠：重油鍋爐改天然氣之基準年重算判定",
+      "summary_3lines": "年基準排放 40,000 tCO2e ｜ 重油改燃天然氣年減排 1,800 tCO2e ｜ 變動比例 4.5%（超過 3% 顯著性門檻）",
+      "sub_questions": [
+        {"q": "1. 該廠將重油鍋爐更換為天然氣鍋爐，依 ISO 14064-1 屬於哪一類變更？", "ans": "製程與燃料結構改變（屬於顯著性門檻評估對象，非單純產量波動）", "trap": "【基線調整條件誤用】"},
+        {"q": "2. 計算本次燃料轉換對基準年排放量的影響百分比為何？是否觸發基準年重算？", "ans": "1,800 / 40,000 = 4.5%（≥ 3% 顯著性門檻，必須重算基準年）", "trap": "【門檻邊界誤判】"},
+        {"q": "3. 若該廠另有單一小型備用發電機年排 150 tCO2e，可否直接排除盤查？", "ans": "150 / 40,000 = 0.375%（< 0.5% 排除門檻，且若全廠累計排除 < 5% 則可排除）", "trap": "【否定詞與例外漏看】"}
+      ]
+    },
+    {
+      "case_id": "KH-IND-02",
+      "title": "高雄林園石化廠：年排 3.2 萬公噸碳費徵收與自主減量計畫試算",
+      "summary_3lines": "年盤查排放 32,000 tCO2e（達 2.5 萬噸起徵門檻） ｜ 免徵額 25,000 噸 ｜ 自主減量達標適用優惠費率",
+      "sub_questions": [
+        {"q": "1. 依《氣候變遷因應法》，該廠年排 3.2 萬公噸是否納入首波碳費徵收對象？", "ans": "是（年排放量達 2.5 萬公噸 CO2e 以上之電力與製造業須繳納碳費）", "trap": "【門檻邊界誤判】"},
+        {"q": "2. 計算應繳碳費時，其「起徵免徵額度」應如何扣除？", "ans": "應計費排放量 = 32,000 - 25,000 = 7,000 tCO2e（可扣除 2.5 萬公噸免徵額）", "trap": "【單位與係數換算陷阱】"},
+        {"q": "3. 若該廠出口鋼鐵／石化產品至歐盟，國內已繳碳費能否全額抵免 EU CBAM 憑證？", "ans": "僅能扣減「實際已支付之有效碳價」，且不得將免費配額或未核定抵換納入扣減", "trap": "【否定詞與例外漏看】"}
+      ]
+    },
+    {
+      "case_id": "KH-IND-03",
+      "title": "高雄前鎮大型電子廠：800 RT 磁浮離心式冰水主機群組 IPMVP 量測與驗證",
+      "summary_3lines": "冰水主機群組改裝變頻與冷卻水塔 ｜ 獨立電表連續量測（Option B） ｜ 外氣濕球溫度為例行調整變數",
+      "sub_questions": [
+        {"q": "1. 針對冰水主機、冷卻水泵與水塔整套系統節能改造，最適合採用哪一項 IPMVP 選項？", "ans": "Option B（Retrofit Isolation: All Parameter Measurement，獨立子電表連續量測全系統耗電）", "trap": "【基線調整條件誤用】"},
+        {"q": "2. 報告期高雄夏季氣溫較基準年偏高 1.5°C，這屬於哪一類基線調整？", "ans": "例行調整（Routine Adjustment，外氣溫濕度屬於預期會隨氣候變動的獨立變數）", "trap": "【基線調整條件誤用】"},
+        {"q": "3. 若報告期該廠擴建一條新無塵室產線並接用同一套冰水系統，應如何處理？", "ans": "非例行調整（Non-Routine Adjustment，因靜態因子／營運規模改變，須重新修正基準線）", "trap": "【法規張冠李戴】"}
+      ]
+    }
+  ];
+
+  function renderCases(cases){
+    var box = document.getElementById("kh-cases-list");
+    if (!box) return;
+    box.innerHTML = cases.map(function(c){
+      var subs = (c.sub_questions || []).map(function(sq){
+        return '<div style="background:#f8fafc;border-left:4px solid #0284c7;padding:0.75rem;border-radius:8px;margin-top:0.6rem;">' +
+          '<div style="font-weight:700;color:#0f172a;margin-bottom:0.35rem;">' + sq.q + '</div>' +
+          '<details style="margin-top:0.25rem;">' +
+            '<summary style="cursor:pointer;color:#0369a1;font-size:13px;font-weight:700;">▶ 點擊解鎖解析與考官陷阱</summary>' +
+            '<div style="margin-top:0.45rem;padding:0.5rem;background:#ecfdf5;border-radius:6px;color:#065f46;font-size:14px;"><strong>✅ 正確解析：</strong>' + sq.ans + '</div>' +
+            '<div style="margin-top:0.35rem;padding:0.4rem 0.5rem;background:#fef2f2;border-radius:6px;color:#b91c1c;font-size:13px;"><strong>⚠️ 考官誘答排雷：</strong>' + sq.trap + '</div>' +
+          '</details>' +
+        '</div>';
+      }).join("");
+      return '<details style="border:1px solid #e2e8f0;border-radius:10px;padding:0.85rem;background:#fff;">' +
+        '<summary style="cursor:pointer;list-style:none;">' +
+          '<div style="font-weight:800;color:#0f172a;font-size:1rem;">' + c.title + '</div>' +
+          '<div style="margin-top:0.35rem;font-size:13px;color:#047857;background:#ecfdf5;padding:4px 10px;border-radius:6px;display:inline-block;">📌 關鍵參數：' + c.summary_3lines + '</div>' +
+        '</summary>' +
+        '<div style="margin-top:0.75rem;">' + subs + '</div>' +
+      '</details>';
+    }).join("");
+  }
+
+  window.addEventListener("DOMContentLoaded", function(){
+    var jsonPath = location.pathname.includes("/ipmvp") ? "../data/kaohsiung_factory_cases.json" : "data/kaohsiung_factory_cases.json";
+    fetch(jsonPath).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      renderCases((d && d.cases) ? d.cases : FALLBACK_CASES);
+    }).catch(function(){ renderCases(FALLBACK_CASES); });
+  });
+})();
+</script>
+<!-- KH_FACTORY_WIDGET_END -->
 </body>
 </html>
