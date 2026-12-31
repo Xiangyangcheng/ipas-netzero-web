@@ -17,11 +17,21 @@
       overflow-x: hidden;
       max-width: 100%;
     }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    [class*="flex"] > *, [class*="grid"] > *, .nz-flex > *, .nz-grid > *,
+    .nz-studio-wrap > *, .nz-module-card > *, .nz-visual-contrast > *,
+    .nz-contrast-grid > *, .nz-case-qcard > *, .nz-reg-card > *,
+    .nz-term-grid > *, .nz-calc-grid > * {
+      min-width: 0;
+    }
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       background-color: #F4F7F6;
       color: #0F172A;
-      font-size: 16px;
+      font-size: clamp(16px, 2vw, 18px);
+      line-height: 1.75;
       font-weight: 600;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
@@ -29,9 +39,16 @@
       text-rendering: optimizeLegibility;
       padding-bottom: 76px;
     }
-    body, p, li, td, th, label, dd, dt, .nz-cjk {
+    body, p, li, td, th, label, dd, dt, div, span, article, section, button, .nz-cjk {
       word-break: keep-all;
-      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+    .nz-tabular-num {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(0.9rem, 3.6vw, 1.35rem);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      min-width: 0;
     }
     body.nz-font-lg {
       font-size: 19px;
@@ -380,6 +397,102 @@
     .nz-bottom-btn:active { background:rgba(255,255,255,0.24); }
     .nz-bottom-split { display:flex; gap:2px; min-height:48px; }
     .nz-bottom-split button { flex:1; min-width:0; min-height:48px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.1); color:#FFF; font-size:11px; font-weight:800; cursor:pointer; }
+
+    /* === v1.0 Upgrades: Error Boundary, Sticky Mnemonic, Soft-Green One-Liner, Kaohsiung Strip, 40px Terms Search, Calc Safeguards === */
+    .nz-global-err-banner { background:#FEF2F2; border:1.5px solid #F87171; border-radius:14px; padding:12px 14px; color:#991B1B; }
+    .nz-err-inner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .nz-err-body { font-size:13px; line-height:1.55; flex:1; min-width:0; }
+    .nz-err-detail { font-size:11.5px; color:#B91C1C; margin-top:4px; font-family:ui-monospace, monospace; }
+    .nz-err-actions { display:flex; flex-wrap:wrap; gap:6px; shrink:0; }
+    .nz-err-inline { background:#FFFBEB; border:1.5px solid #F59E0B; border-radius:12px; padding:14px; color:#78350F; display:flex; flex-direction:column; gap:8px; }
+    .nz-err-title { font-size:13.5px; font-weight:800; }
+    .nz-err-msg { margin:0; font-size:12.5px; }
+
+    .nz-mnemonic-pill {
+      position:sticky; top:68px; z-index:24;
+      background:linear-gradient(90deg, #065F46 0%, #0F766E 100%);
+      color:#ECFDF5; border:1px solid #34D399; border-radius:999px;
+      padding:7px 14px; font-size:13px; font-weight:800; line-height:1.45;
+      box-shadow:0 4px 12px rgba(6, 78, 59, 0.16);
+      max-width:100%;
+    }
+    .nz-oneliner-banner {
+      background:#ECFDF5; border:1px solid #6EE7B7; border-left:4px solid #059669;
+      color:#065F46; border-radius:10px; padding:7px 11px;
+      font-size:13px; font-weight:800; line-height:1.5; max-width:100%;
+    }
+    .nz-kaohsiung-pills { display:flex; flex-wrap:wrap; gap:6px; }
+    .nz-kh-pill {
+      padding:5px 10px; min-height:36px; border-radius:999px;
+      border:1px solid #99F6E4; background:#F0FDFA; color:#0F766E;
+      font-size:11.5px; font-weight:800; cursor:pointer;
+    }
+    .nz-kh-pill.is-active { background:#0F766E; border-color:#0F766E; color:#FFFFFF; }
+    .nz-scenario-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .nz-params-strip { display:flex; flex-direction:column; gap:4px; background:#FFFFFF; border:1px solid #BBF7D0; border-radius:10px; padding:9px 11px; }
+    .nz-param-line { font-size:12.5px; line-height:1.55; color:#0F172A; font-weight:700; }
+    .nz-scenario-full { margin-top:10px; padding-top:10px; border-top:1px dashed #86EFAC; }
+
+    /* Terms Instant Search Toolbox (Zero API, 40px Search Bar, Self-Test Definition Mask) */
+    .nz-terms-box {
+      background:#FFFFFF; border:1px solid #CBD5E1; border-radius:18px;
+      padding:16px; display:flex; flex-direction:column; gap:12px;
+      box-shadow:0 2px 10px rgba(15, 23, 42, 0.04); max-width:100%;
+    }
+    .nz-terms-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .nz-terms-title { margin:0; font-size:1.05rem; font-weight:800; color:#0F172A; }
+    .nz-terms-sub { margin:2px 0 0; font-size:12px; color:#475569; }
+    .nz-terms-search-row { display:flex; align-items:center; gap:8px; max-width:100%; }
+    .nz-term-search-input {
+      width:100%; height:40px; min-height:40px; padding:0 14px;
+      border-radius:10px; border:1.5px solid #94A3B8; background:#F8FAFC;
+      color:#0F172A; font-size:14px; font-weight:600;
+    }
+    .nz-term-search-input:focus { border-color:#0F766E; background:#FFFFFF; }
+    .nz-term-cats { display:flex; flex-wrap:wrap; gap:6px; }
+    .nz-term-cat-pill {
+      padding:5px 11px; min-height:36px; border-radius:999px;
+      border:1px solid #CBD5E1; background:#F8FAFC; color:#334155;
+      font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .nz-term-cat-pill.is-active { background:#0F766E; border-color:#0F766E; color:#FFFFFF; }
+    .nz-term-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+    .nz-term-card {
+      background:#F8FAFC; border:1px solid #CBD5E1; border-radius:14px;
+      padding:12px; display:flex; flex-direction:column; gap:8px;
+    }
+    .nz-term-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+    .nz-term-code { background:#0F172A; color:#FFFFFF; padding:2px 8px; border-radius:6px; font-size:11.5px; font-weight:800; }
+    .nz-term-cat-tag { background:#E0F2FE; color:#0369A1; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .nz-term-title { margin:0; font-size:14px; font-weight:800; color:#0F172A; }
+    .nz-term-def-wrap { cursor:pointer; border-radius:8px; }
+    .nz-term-def { margin:0; font-size:13px; line-height:1.65; color:#334155; transition:filter 0.18s ease, background-color 0.18s ease; }
+    .nz-term-def.is-masked {
+      color:transparent; background:#E2E8F0; border-radius:8px; padding:6px 8px;
+      user-select:none; position:relative;
+    }
+    .nz-term-def.is-masked::after {
+      content:"🙈 抽考遮罩中（點擊揭曉定義）"; color:#475569; font-size:12px; font-weight:800;
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:6px;
+    }
+    .nz-term-def.is-masked.is-revealed { color:#1E293B; background:#FEF9C3; padding:6px 8px; }
+    .nz-term-def.is-masked.is-revealed::after { display:none; }
+    .nz-terms-empty { padding:18px; text-align:center; font-size:13px; color:#64748B; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:12px; }
+
+    /* Calculator Safeguards (padding-top: 24px, factor lock, examiner trap box) */
+    .lab-panel { padding-top: 24px !important; position: relative; }
+    .nz-calc-badge {
+      position:absolute; top:-11px; left:18px; background:#0F766E; color:#FFFFFF;
+      padding:2px 10px; border-radius:999px; font-size:11px; font-weight:800;
+      box-shadow:0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+    .nz-factor-lock-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
+    .nz-factor-input[readonly] { background:#F1F5F9; color:#334155; border-style:dashed; cursor:not-allowed; }
+    .nz-calc-trap-box {
+      background:#FFFBEB; border:1.5px solid #F59E0B; border-radius:12px;
+      padding:10px 12px; font-size:12.5px; line-height:1.6; color:#92400E;
+    }
+    .nz-calc-copy-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col nz-mode-compact">
@@ -399,7 +512,7 @@
         <button type="button" data-nav="home" onclick="switchView('home')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">總覽地圖</button>
         <button type="button" data-nav="labs" onclick="switchView('labs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">計算實驗室</button>
         <button type="button" data-nav="exam" onclick="switchView('exam')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">全庫考點測驗</button>
-        <button type="button" data-nav="refs" onclick="switchView('refs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">官方與趨勢參考</button>
+        <button type="button" data-nav="refs" onclick="switchView('refs')" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-emerald-100 hover:bg-white/10 transition inline-flex items-center">名詞速查與法規</button>
         <a href="ipmvp/" class="px-3 py-2 rounded-lg text-xs font-bold bg-amber-500/90 hover:bg-amber-400 text-slate-950 transition inline-flex items-center gap-1 whitespace-nowrap">IPMVP 694題旗艦館</a>
       </nav>
 
@@ -442,6 +555,7 @@
           <span id="nzMicroCountdown" class="nz-micro-group"></span>
         </div>
         <div class="nz-micro-group">
+          <button type="button" onclick="openTermsToolbox()" class="nz-micro-chip">🔎 名詞秒搜</button>
           <button type="button" id="nzReadingModeBtn" data-nz-action="toggle-reading-mode" aria-pressed="false" class="nz-micro-chip">⚡ 精簡條件模式</button>
           <button type="button" data-nz-action="open-sprint-30" class="nz-micro-chip" style="background:#D97706;border-color:#F59E0B;">⚡ 考前10分30題</button>
         </div>
@@ -460,8 +574,8 @@
         <button type="button" onclick="switchView('exam'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
           <i data-lucide="check-square" class="w-4 h-4 text-sky-300" aria-hidden="true"></i> 全庫考點測驗
         </button>
-        <button type="button" onclick="switchView('refs'); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
-          <i data-lucide="book-open" class="w-4 h-4 text-teal-300" aria-hidden="true"></i> 官方與趨勢參考 (<span class="js-ref-count tabular-nums">18</span> 筆)
+        <button type="button" onclick="openTermsToolbox(); toggleMobileMenu(false)" class="px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-teal-300" aria-hidden="true"></i> 名詞速查與法規 (<span class="js-ref-count tabular-nums">18</span> 筆)
         </button>
         <button type="button" onclick="exportObsidianMarkdown(); toggleMobileMenu(false)" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-left flex items-center gap-2">
           <i data-lucide="download" class="w-4 h-4 text-purple-300" aria-hidden="true"></i> 匯出 Obsidian 筆記
@@ -475,6 +589,9 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7 space-y-6">
+
+    <!-- Global Error Boundary Fallback Notice (Hidden unless error caught) -->
+    <div id="nzGlobalErrorBanner" class="nz-global-err-banner hidden" aria-live="assertive"></div>
 
     <!-- ==================== VIEW: HOME ==================== -->
     <section id="view-home" class="space-y-6">
@@ -661,17 +778,22 @@
       </div>
 
       <!-- Lab 1 -->
-      <div id="lab-panel-1" class="lab-panel bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div id="lab-panel-1" class="lab-panel bg-white rounded-2xl p-5 sm:p-6 pt-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+        <span class="nz-calc-badge">🛡️ 防呆試算｜官方係數鎖定 0.494</span>
         <div class="space-y-4">
           <h3 class="font-bold text-base text-slate-800">電力節電量與碳排放換算器</h3>
           <div class="space-y-3">
             <div>
-              <label for="l1_kwh" class="block text-xs font-semibold text-slate-600 mb-1">年度用電量或節電量 (kWh)</label>
-              <input id="l1_kwh" type="number" value="43200" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
+              <label for="l1_kwh" class="block text-xs font-semibold text-slate-600 mb-1">年度用電量或節電量 (kWh，自動千分位)</label>
+              <input id="l1_kwh" type="text" inputmode="decimal" value="500,000" oninput="calcLab1()" onblur="formatInputThousands(this); calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
             </div>
             <div>
-              <label for="l1_ef" class="block text-xs font-semibold text-slate-600 mb-1">電力排碳係數 (kgCO₂e / kWh)</label>
-              <input id="l1_ef" type="number" step="0.001" value="0.474" oninput="calcLab1()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
+              <label for="l1_ef" class="block text-xs font-semibold text-slate-600 mb-1">電力排碳係數 (kgCO₂e / 度) <span id="l1_ef_badge" class="text-teal-700 font-bold">🔒 0.494（官方鎖定）</span></label>
+              <input id="l1_ef" type="number" step="0.001" value="0.494" readonly oninput="calcLab1()" class="nz-factor-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-teal-500" />
+              <div class="nz-factor-lock-row">
+                <button type="button" id="l1_ef_lockBtn" onclick="toggleFactorLock('l1_ef', 'l1_ef_lockBtn', 'l1_ef_badge', 0.494)" class="nz-mini-btn nz-mini-btn-slate">🔓 解鎖自訂</button>
+                <button type="button" onclick="resetOfficialFactor('l1_ef', 'l1_ef_lockBtn', 'l1_ef_badge', 0.494, calcLab1)" class="nz-mini-btn nz-mini-btn-teal">↺ 還原官方係數</button>
+              </div>
             </div>
             <div>
               <label for="l1_price" class="block text-xs font-semibold text-slate-600 mb-1">電價單價 (元 / kWh，選填)</label>
@@ -685,36 +807,45 @@
             <div class="grid grid-cols-2 gap-3">
               <div class="bg-white p-3 rounded-xl border border-emerald-100">
                 <div class="text-[11px] text-slate-500">排放 / 減碳量 (kgCO₂e)</div>
-                <div id="l1_kg" class="text-lg font-extrabold text-slate-800 mt-0.5 tabular-nums">20,476.8 kgCO₂e</div>
+                <div id="l1_kg" class="nz-tabular-num font-extrabold text-slate-800 mt-0.5">247,000 kgCO₂e</div>
               </div>
               <div class="bg-white p-3 rounded-xl border border-emerald-100">
                 <div class="text-[11px] text-slate-500">排放 / 減碳量 (tCO₂e)</div>
-                <div id="l1_t" class="text-lg font-extrabold text-teal-700 mt-0.5 tabular-nums">20.48 tCO₂e</div>
+                <div id="l1_t" class="nz-tabular-num font-extrabold text-teal-700 mt-0.5">247.00 tCO₂e</div>
               </div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">預估電費金額</div>
-              <div id="l1_cost" class="text-lg font-extrabold text-amber-600 mt-0.5 tabular-nums">NT$ 181,440</div>
+              <div id="l1_cost" class="nz-tabular-num font-extrabold text-amber-600 mt-0.5">NT$ 2,100,000</div>
+            </div>
+            <div class="nz-calc-trap-box">
+              <strong>⚠️ 本題型考官陷阱提示：</strong>【單位與係數換算陷阱】考官常把「忘記 ÷ 1,000（將 kgCO₂e 誤當 tCO₂e）」與「混用不同年度電力排碳係數（0.509 vs 0.494 vs 0.474）」設為高頻誘答！
             </div>
           </div>
-          <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
-            <strong>公式：</strong><span class="eq-scroll-wrap">減碳量 (tCO₂e) = 節電量 (kWh) × 電力排碳係數 (kgCO₂e/度) ÷ 1,000</span>
+          <div class="space-y-2">
+            <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
+              <strong>公式：</strong><span class="eq-scroll-wrap">減碳量 (tCO₂e) = 節電量 (kWh) × 電力排碳係數 (kgCO₂e/度) ÷ 1,000</span>
+            </div>
+            <div class="nz-calc-copy-row">
+              <button type="button" onclick="copyLabMarkdown(1)" class="nz-mini-btn nz-mini-btn-teal">📋 一鍵複製計算過程 Markdown</button>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Lab 2 -->
-      <div id="lab-panel-2" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div id="lab-panel-2" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 pt-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+        <span class="nz-calc-badge">⚙️ 公用設施｜親和定律三次方</span>
         <div class="space-y-4">
           <h3 class="font-bold text-base text-slate-800">冰水主機 COP/EER 與泵浦親和定律</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="l2_cool" class="block text-xs font-semibold text-slate-600 mb-1">製冷量 (kW)</label>
-              <input id="l2_cool" type="number" value="350" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+              <input id="l2_cool" type="text" inputmode="decimal" value="350" oninput="calcLab2()" onblur="formatInputThousands(this); calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
               <label for="l2_pwr" class="block text-xs font-semibold text-slate-600 mb-1">主機耗電 (kW)</label>
-              <input id="l2_pwr" type="number" value="70" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+              <input id="l2_pwr" type="text" inputmode="decimal" value="70" oninput="calcLab2()" onblur="formatInputThousands(this); calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
               <label for="l2_f1" class="block text-xs font-semibold text-slate-600 mb-1">泵浦原頻率 (Hz)</label>
@@ -727,7 +858,7 @@
           </div>
           <div>
             <label for="l2_p1" class="block text-xs font-semibold text-slate-600 mb-1">泵浦原軸功率 P₁ (kW)</label>
-            <input id="l2_p1" type="number" value="30" oninput="calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+            <input id="l2_p1" type="text" inputmode="decimal" value="30" oninput="calcLab2()" onblur="formatInputThousands(this); calcLab2()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
         </div>
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
@@ -735,32 +866,39 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">主機 COP / EER</div>
-              <div id="l2_cop" class="text-base font-extrabold text-teal-700 mt-0.5 tabular-nums">COP 5.00 / EER 4.30</div>
+              <div id="l2_cop" class="nz-tabular-num font-extrabold text-teal-700 mt-0.5">COP 5.00 / EER 4.30</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">親和定律理論功率 P₂</div>
-              <div id="l2_p2" class="text-base font-extrabold text-amber-600 mt-0.5 tabular-nums">15.36 kW (省 48.8%)</div>
+              <div id="l2_p2" class="nz-tabular-num font-extrabold text-amber-600 mt-0.5">15.36 kW (省 48.8%)</div>
             </div>
+          </div>
+          <div class="nz-calc-trap-box">
+            <strong>⚠️ 本題型考官陷阱提示：</strong>【單位與係數換算陷阱】離心泵浦軸功率與頻率「三次方」成正比，切勿誤用一次方（流量）或二次方（揚程）；冰水主機 kWh/RT 則是數值越低越省電！
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100 space-y-1">
             <div class="eq-scroll-wrap"><strong>COP 換算：</strong>EER = COP × 0.86 ｜ kWh/RT = 3.517 ÷ COP</div>
             <div class="eq-scroll-wrap"><strong>三次方定律：</strong>P₂ = P₁ × (N₂ / N₁)³ = P₁ × (f₂ / f₁)³（N ∝ f）</div>
           </div>
+          <div class="nz-calc-copy-row">
+            <button type="button" onclick="copyLabMarkdown(2)" class="nz-mini-btn nz-mini-btn-teal">📋 一鍵複製計算過程 Markdown</button>
+          </div>
         </div>
       </div>
 
       <!-- Lab 3 -->
-      <div id="lab-panel-3" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div id="lab-panel-3" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 pt-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+        <span class="nz-calc-badge">💰 財務評估｜影子碳價內部化</span>
         <div class="space-y-3">
           <h3 class="font-bold text-base text-slate-800">節能專案財務評估 (PP / NPV + 影子碳價)</h3>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="l3_inv" class="block text-xs font-semibold text-slate-600 mb-1">期初投資額 I₀ (萬元)</label>
-              <input id="l3_inv" type="number" value="120" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+              <input id="l3_inv" type="text" inputmode="decimal" value="120" oninput="calcLab3()" onblur="formatInputThousands(this); calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
               <label for="l3_cf" class="block text-xs font-semibold text-slate-600 mb-1">年節省電費 (萬元/年)</label>
-              <input id="l3_cf" type="number" value="35" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+              <input id="l3_cf" type="text" inputmode="decimal" value="35" oninput="calcLab3()" onblur="formatInputThousands(this); calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
               <label for="l3_yr" class="block text-xs font-semibold text-slate-600 mb-1">評估年限 (年)</label>
@@ -772,11 +910,11 @@
             </div>
             <div>
               <label for="l3_co2" class="block text-xs font-semibold text-slate-600 mb-1">年減碳量 (tCO₂e/年)</label>
-              <input id="l3_co2" type="number" value="40" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+              <input id="l3_co2" type="text" inputmode="decimal" value="40" oninput="calcLab3()" onblur="formatInputThousands(this); calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
             <div>
-              <label for="l3_cp" class="block text-xs font-semibold text-slate-600 mb-1">內部影子碳價 (元/tCO₂e)</label>
-              <input id="l3_cp" type="number" value="1500" oninput="calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+              <label for="l3_cp" class="block text-xs font-semibold text-slate-600 mb-1">內部影子碳價 (元/tCO₂e，千分位)</label>
+              <input id="l3_cp" type="text" inputmode="decimal" value="1,500" oninput="calcLab3()" onblur="formatInputThousands(this); calcLab3()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
             </div>
           </div>
         </div>
@@ -785,38 +923,46 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">簡單回收期 (含碳價前)</div>
-              <div id="l3_pp" class="text-base font-extrabold text-slate-800 mt-0.5 tabular-nums">3.43 年</div>
+              <div id="l3_pp" class="nz-tabular-num font-extrabold text-slate-800 mt-0.5">3.43 年</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">含影子碳價回收期</div>
-              <div id="l3_pp_c" class="text-base font-extrabold text-teal-700 mt-0.5 tabular-nums">2.93 年</div>
+              <div id="l3_pp_c" class="nz-tabular-num font-extrabold text-teal-700 mt-0.5">2.93 年</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100 col-span-2">
               <div class="text-[11px] text-slate-500">專案淨現值 NPV（含影子碳價效益）</div>
-              <div id="l3_npv" class="text-xl font-extrabold text-amber-600 mt-0.5 tabular-nums">+57.50 萬元（建議投資）</div>
+              <div id="l3_npv" class="nz-tabular-num font-extrabold text-amber-600 mt-0.5">+57.50 萬元（建議投資）</div>
             </div>
           </div>
-          <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
-            <strong>考點提示：</strong>納入內部影子碳價後，年現金流增加，可縮短回收期並提升 NPV 與 IRR。
+          <div class="nz-calc-trap-box">
+            <strong>⚠️ 本題型考官陷阱提示：</strong>【單位與係數換算陷阱】影子碳價單位為「元/噸」，與投資額「萬元」相加前必先 ÷ 10,000；且影子碳價屬減碳效益（加項）非現金支出，可縮短回收期並提升 NPV！
+          </div>
+          <div class="nz-calc-copy-row">
+            <button type="button" onclick="copyLabMarkdown(3)" class="nz-mini-btn nz-mini-btn-teal">📋 一鍵複製計算過程 Markdown</button>
           </div>
         </div>
       </div>
 
       <!-- Lab 4 -->
-      <div id="lab-panel-4" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div id="lab-panel-4" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 pt-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+        <span class="nz-calc-badge">☀️ 再生能源｜官方係數鎖定 0.494</span>
         <div class="space-y-3">
           <h3 class="font-bold text-base text-slate-800">再生能源容量因數與 T-REC 憑證估算</h3>
           <div>
-            <label for="l4_kw" class="block text-xs font-semibold text-slate-600 mb-1">太陽光電 / 風電裝置容量 (kW)</label>
-            <input id="l4_kw" type="number" value="500" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+            <label for="l4_kw" class="block text-xs font-semibold text-slate-600 mb-1">太陽光電 / 風電裝置容量 (kW，自動千分位)</label>
+            <input id="l4_kw" type="text" inputmode="decimal" value="500" oninput="calcLab4()" onblur="formatInputThousands(this); calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
             <label for="l4_cf" class="block text-xs font-semibold text-slate-600 mb-1">容量因數 Capacity Factor (%)</label>
             <input id="l4_cf" type="number" step="0.5" value="14.5" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
-            <label for="l4_ef" class="block text-xs font-semibold text-slate-600 mb-1">替代電網電力排碳係數 (kgCO₂e/kWh)</label>
-            <input id="l4_ef" type="number" step="0.001" value="0.474" oninput="calcLab4()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+            <label for="l4_ef" class="block text-xs font-semibold text-slate-600 mb-1">替代電網電力排碳係數 (kgCO₂e/kWh) <span id="l4_ef_badge" class="text-teal-700 font-bold">🔒 0.494（官方鎖定）</span></label>
+            <input id="l4_ef" type="number" step="0.001" value="0.494" readonly oninput="calcLab4()" class="nz-factor-input w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+            <div class="nz-factor-lock-row">
+              <button type="button" id="l4_ef_lockBtn" onclick="toggleFactorLock('l4_ef', 'l4_ef_lockBtn', 'l4_ef_badge', 0.494)" class="nz-mini-btn nz-mini-btn-slate">🔓 解鎖自訂</button>
+              <button type="button" onclick="resetOfficialFactor('l4_ef', 'l4_ef_lockBtn', 'l4_ef_badge', 0.494, calcLab4)" class="nz-mini-btn nz-mini-btn-teal">↺ 還原官方係數</button>
+            </div>
           </div>
         </div>
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
@@ -824,34 +970,38 @@
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">年預估發電量</div>
-              <div id="l4_gen" class="text-base font-extrabold text-slate-800 mt-0.5 tabular-nums">694,100 kWh</div>
+              <div id="l4_gen" class="nz-tabular-num font-extrabold text-slate-800 mt-0.5">635,100 kWh</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100">
               <div class="text-[11px] text-slate-500">可核發 T-REC 張數</div>
-              <div id="l4_trec" class="text-base font-extrabold text-teal-700 mt-0.5 tabular-nums">694 張</div>
+              <div id="l4_trec" class="nz-tabular-num font-extrabold text-teal-700 mt-0.5">635 張</div>
             </div>
             <div class="bg-white p-3 rounded-xl border border-emerald-100 col-span-2">
               <div class="text-[11px] text-slate-500">範疇二（市場基礎法）年減碳效益</div>
-              <div id="l4_co2" class="text-lg font-extrabold text-amber-600 mt-0.5 tabular-nums">301.04 tCO₂e / 年</div>
+              <div id="l4_co2" class="nz-tabular-num font-extrabold text-amber-600 mt-0.5">313.74 tCO₂e / 年</div>
             </div>
           </div>
-          <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
-            <strong>規定：</strong>每 1,000 kWh（1 MWh）再生能源發電量可核發 1 張 T-REC 憑證，且須於盤查雙重報導中採市場基礎法認列零排放。
+          <div class="nz-calc-trap-box">
+            <strong>⚠️ 本題型考官陷阱提示：</strong>【單位與係數換算陷阱】容量因數 CF 須先 ÷ 100 再乘 8,760 小時；T-REC 滿 1,000 kWh 採無條件捨去核發 1 張，且售予台電躉購（FIT）者不得重複主張減碳！
+          </div>
+          <div class="nz-calc-copy-row">
+            <button type="button" onclick="copyLabMarkdown(4)" class="nz-mini-btn nz-mini-btn-teal">📋 一鍵複製計算過程 Markdown</button>
           </div>
         </div>
       </div>
 
       <!-- Lab 5 -->
-      <div id="lab-panel-5" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div id="lab-panel-5" class="lab-panel hidden bg-white rounded-2xl p-5 sm:p-6 pt-6 border border-slate-200/80 card-shadow grid grid-cols-1 md:grid-cols-2 gap-6">
+        <span class="nz-calc-badge">🏛️ 台灣碳費｜2.5 萬公噸起徵門檻</span>
         <div class="space-y-3">
           <h3 class="font-bold text-base text-slate-800">台灣碳費徵收與自主減量優惠費率試算</h3>
           <div>
-            <label for="l5_emit" class="block text-xs font-semibold text-slate-600 mb-1">年度盤查應計碳排放量 (tCO₂e)</label>
-            <input id="l5_emit" type="number" value="85000" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+            <label for="l5_emit" class="block text-xs font-semibold text-slate-600 mb-1">年度盤查應計碳排放量 (tCO₂e，自動千分位)</label>
+            <input id="l5_emit" type="text" inputmode="decimal" value="85,000" oninput="calcLab5()" onblur="formatInputThousands(this); calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
             <label for="l5_exempt" class="block text-xs font-semibold text-slate-600 mb-1">起徵免徵額 (tCO₂e，現行 25,000 tCO₂e)</label>
-            <input id="l5_exempt" type="number" value="25000" oninput="calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
+            <input id="l5_exempt" type="text" inputmode="decimal" value="25,000" oninput="calcLab5()" onblur="formatInputThousands(this); calcLab5()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm tabular-nums" />
           </div>
           <div>
             <label for="l5_leak" class="block text-xs font-semibold text-slate-600 mb-1">高碳洩漏風險係數 (未申請填 1.0；申請核准首期 0.2)</label>
@@ -861,21 +1011,27 @@
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-3">
           <div class="text-xs font-bold text-teal-800 uppercase">三種費率情境對照</div>
           <div class="space-y-2">
-            <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center gap-2">
               <span class="text-xs font-semibold text-slate-600">一般費率 (300 元/tCO₂e)</span>
-              <span id="l5_std" class="text-sm font-extrabold text-rose-600 tabular-nums">NT$ 18,000,000</span>
+              <span id="l5_std" class="nz-tabular-num font-extrabold text-rose-600">NT$ 18,000,000</span>
             </div>
-            <div class="bg-white p-3 rounded-xl border border-amber-200 flex justify-between items-center">
+            <div class="bg-white p-3 rounded-xl border border-amber-200 flex justify-between items-center gap-2">
               <span class="text-xs font-semibold text-slate-600">優惠費率 B (100 元/tCO₂e，技術標竿)</span>
-              <span id="l5_b" class="text-sm font-extrabold text-amber-600 tabular-nums">NT$ 6,000,000</span>
+              <span id="l5_b" class="nz-tabular-num font-extrabold text-amber-600">NT$ 6,000,000</span>
             </div>
-            <div class="bg-white p-3 rounded-xl border border-emerald-200 flex justify-between items-center">
+            <div class="bg-white p-3 rounded-xl border border-emerald-200 flex justify-between items-center gap-2">
               <span class="text-xs font-semibold text-slate-600">優惠費率 A (50 元/tCO₂e，行業別/SBTi)</span>
-              <span id="l5_a" class="text-sm font-extrabold text-teal-700 tabular-nums">NT$ 3,000,000</span>
+              <span id="l5_a" class="nz-tabular-num font-extrabold text-teal-700">NT$ 3,000,000</span>
             </div>
+          </div>
+          <div class="nz-calc-trap-box">
+            <strong>⚠️ 本題型考官陷阱提示：</strong>【門檻邊界誤判】非高碳洩漏事業務必先扣除 25,000 tCO₂e 免徵額；惟取得高碳洩漏係數 0.2 者依規不得再重複扣除 2.5 萬噸免徵額，且自主減量未達標將追繳一般費率差額！
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
             <strong>公式：</strong><span class="eq-scroll-wrap">收費排放量 = (年排放量 - 25,000) × 高碳洩漏係數（若適用）</span>
+          </div>
+          <div class="nz-calc-copy-row">
+            <button type="button" onclick="copyLabMarkdown(5)" class="nz-mini-btn nz-mini-btn-teal">📋 一鍵複製計算過程 Markdown</button>
           </div>
         </div>
       </div>
@@ -956,8 +1112,11 @@
     <div id="study-hub-card"></div>
     </section>
 
-    <!-- ==================== VIEW: REFS (官方與趨勢參考 18 筆) ==================== -->
+    <!-- ==================== VIEW: REFS (名詞速查秒搜 + 官方與趨勢參考 18 筆) ==================== -->
     <section id="view-refs" class="hidden space-y-5">
+      <!-- Terms Instant Search Toolbox (Zero API Key, Pre-Indexed, display:none Toggling) -->
+      <div id="nzTermsToolbox" class="nz-terms-box" aria-label="名詞速查表（純本機零 API Key 秒搜）"></div>
+
       <div class="bg-white rounded-2xl p-5 border border-slate-200/80 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -1132,7 +1291,7 @@
 <script src="./js/sync-guard.js"></script>
 <script src="./js/bank-loader.js"></script>
 <script src="./js/study-hub.js?v=20261230.1" defer></script>
-<script src="./js/netzero-ux-engine.js?v=20261231.1" defer></script>
+<script src="./js/netzero-ux-engine.js?v=20261231.2" defer></script>
 <script>
   const SG = window.IpasSyncGuard;
   const BL = window.IpasBankLoader;
@@ -1275,24 +1434,24 @@
 
   // ==================== DATA: 18 OFFICIAL & TREND REFERENCES (CURATED INDEX) ====================
   const REFERENCES_DATA = [
-    { title: 'ISO 14064-1:2018 組織層級溫室氣體盤查', cat: '國際標準', desc: '以類別 1–6 區分直接與間接排放，取代 2006 版，為台灣環境部與金管會盤查核心依據。' },
-    { title: 'ISO 14064-2:2019 專案層級減量與移除', cat: '國際標準', desc: '規範自願減量專案之基線情境設定、額外性與減量量化原則。' },
-    { title: 'ISO 14064-3:2019 查證與確證規範', cat: '國際標準', desc: '定義合理保證與有限保證等級、實質性門檻（通常 5%）與查證程序。' },
-    { title: 'ISO 14067:2018 產品碳足跡 (CFP)', cat: '國際標準', desc: '規範產品生命週期（搖籃到大門 / 搖籃到墳墓）溫室氣體量化與功能單位定義。' },
-    { title: 'ISO 14068-1:2023 碳中和國際標準', cat: '國際標準', desc: '取代 PAS 2060，明定「盤查 → 減量 → 抵換」階梯原則與碳中和宣告要求。' },
-    { title: 'ISO 50001:2018 能源管理系統', cat: '國際標準', desc: 'PDCA 架構、顯著能源使用 (SEU)、能源基線 (EnB) 與能源績效指標 (EnPI)。' },
-    { title: 'ISO 50015 / EVO IPMVP 量測與驗證協定', cat: '國際標準', desc: '選項 A（關鍵參數）、B（全參數）、C（全廠設施）、D（校正模擬）四大節能驗證法。' },
-    { title: '《氣候變遷因應法》與碳費收費辦法', cat: '臺灣法規', desc: '2050 淨零入法；2.5 萬噸起徵門檻；一般費率 300 元、優惠費率 B 100 元、A 50 元。' },
-    { title: '環境部《溫室氣體自願減量專案管理辦法》', cat: '臺灣法規', desc: '規範企業申請減量額度（碳權）之方法學、保守性與監測報告要求。' },
-    { title: '環境部與金管會碳盤查調和與反漂綠指引', cat: '臺灣法規', desc: '允許上市櫃引用環境部範疇一、二查驗結果，範疇三免強制第三方確信。' },
-    { title: '台灣再生能源憑證 (T-REC) 與 CPPA 轉供', cat: '臺灣法規', desc: '1 張 T-REC = 1,000 kWh；支援電證合一與電證分離交易架構。' },
-    { title: '經濟部能源署電力排碳係數公告', cat: '臺灣法規', desc: '用於將企業用電度數 (kWh) 換算為範疇二位置基礎法碳排放量。' },
-    { title: 'SBTi 科學基礎減碳目標倡議 (Net-Zero Standard)', cat: '揭露框架', desc: '要求 1.5°C 減碳路徑，近期目標禁止以碳抵換取代自身減量。' },
-    { title: 'TCFD 氣候相關財務揭露與 IFRS S1 / S2', cat: '揭露框架', desc: '治理、策略、風險管理、指標與目標四大支柱，IFRS S2 已全面接軌台灣永續揭露。' },
-    { title: 'TNFD 自然相關財務揭露 (LEAP 方法學)', cat: '揭露框架', desc: '評估企業營運對生物多樣性與自然資本之依賴與衝擊。' },
-    { title: 'GHG Protocol 範疇二雙重報導與範疇三 15 類別', cat: '揭露框架', desc: '強制同時揭露位置基礎法與市場基礎法，並涵蓋上下游 15 項價值鏈排放。' },
-    { title: '歐盟 CBAM 正式期規則 (2026–2028)', cat: '2026趨勢', desc: '確立 50 公噸年進口豁免門檻、預設值逐年加成 10%/20%/30% 及台灣碳費抵扣。' },
-    { title: '2030 / 2035 台灣國家減碳新目標', cat: '2026趨勢', desc: '重申 2030 年減碳 28%±2%、2035 年減碳 38%±2% 與深度節能百億基金推動。' }
+    { oneLiner: '組織碳盤查分六類，台灣預設營運控制權法', title: 'ISO 14064-1:2018 組織層級溫室氣體盤查', cat: '國際標準', desc: '以類別 1–6 區分直接與間接排放，取代 2006 版，為台灣環境部與金管會盤查核心依據。' },
+    { oneLiner: '規範自願減量專案基線、額外性與量化原則', title: 'ISO 14064-2:2019 專案層級減量與移除', cat: '國際標準', desc: '規範自願減量專案之基線情境設定、額外性與減量量化原則。' },
+    { oneLiner: '第三方查證標準，實質性門檻多為5%', title: 'ISO 14064-3:2019 查證與確證規範', cat: '國際標準', desc: '定義合理保證與有限保證等級、實質性門檻（通常 5%）與查證程序。' },
+    { oneLiner: '量化產品生命週期碳足跡，禁止碳抵換歸零', title: 'ISO 14067:2018 產品碳足跡 (CFP)', cat: '國際標準', desc: '規範產品生命週期（搖籃到大門 / 搖籃到墳墓）溫室氣體量化與功能單位定義。' },
+    { oneLiner: '取代PAS 2060，碳中和必先減量最後抵換', title: 'ISO 14068-1:2023 碳中和國際標準', cat: '國際標準', desc: '取代 PAS 2060，明定「盤查 → 減量 → 抵換」階梯原則與碳中和宣告要求。' },
+    { oneLiner: '管理顯著耗能SEU並建立正規化基線EnB', title: 'ISO 50001:2018 能源管理系統', cat: '國際標準', desc: 'PDCA 架構、顯著能源使用 (SEU)、能源基線 (EnB) 與能源績效指標 (EnPI)。' },
+    { oneLiner: '節能驗證四大選項：A估計B全測C全廠D模擬', title: 'ISO 50015 / EVO IPMVP 量測與驗證協定', cat: '國際標準', desc: '選項 A（關鍵參數）、B（全參數）、C（全廠設施）、D（校正模擬）四大節能驗證法。' },
+    { oneLiner: '2.5萬噸起徵碳費，一般300、優惠100/50元', title: '《氣候變遷因應法》與碳費收費辦法', cat: '臺灣法規', desc: '2050 淨零入法；2.5 萬噸起徵門檻；一般費率 300 元、優惠費率 B 100 元、A 50 元。' },
+    { oneLiner: '申請國內減量額度須具額外性並先註冊', title: '環境部《溫室氣體自願減量專案管理辦法》', cat: '臺灣法規', desc: '規範企業申請減量額度（碳權）之方法學、保守性與監測報告要求。' },
+    { oneLiner: '上市櫃可直接引用環境部查驗，免重複盤查', title: '環境部與金管會碳盤查調和與反漂綠指引', cat: '臺灣法規', desc: '允許上市櫃引用環境部範疇一、二查驗結果，範疇三免強制第三方確信。' },
+    { oneLiner: '每千度綠電核發1張T-REC，讓與以一次為限', title: '台灣再生能源憑證 (T-REC) 與 CPPA 轉供', cat: '臺灣法規', desc: '1 張 T-REC = 1,000 kWh；支援電證合一與電證分離交易架構。' },
+    { oneLiner: '範疇二位置基礎法必用能源署公告排碳係數', title: '經濟部能源署電力排碳係數公告', cat: '臺灣法規', desc: '用於將企業用電度數 (kWh) 換算為範疇二位置基礎法碳排放量。' },
+    { oneLiner: '符合1.5°C路徑，近期減量禁以碳權抵換', title: 'SBTi 科學基礎減碳目標倡議 (Net-Zero Standard)', cat: '揭露框架', desc: '要求 1.5°C 減碳路徑，近期目標禁止以碳抵換取代自身減量。' },
+    { oneLiner: '四大支柱揭露氣候財務風險，2026百億首波', title: 'TCFD 氣候相關財務揭露與 IFRS S1 / S2', cat: '揭露框架', desc: '治理、策略、風險管理、指標與目標四大支柱，IFRS S2 已全面接軌台灣永續揭露。' },
+    { oneLiner: '以LEAP四階段評估自然資本依賴與衝擊', title: 'TNFD 自然相關財務揭露 (LEAP 方法學)', cat: '揭露框架', desc: '評估企業營運對生物多樣性與自然資本之依賴與衝擊。' },
+    { oneLiner: '範疇二必做位置與市場雙重報導，範疇三15類', title: 'GHG Protocol 範疇二雙重報導與範疇三 15 類別', cat: '揭露框架', desc: '強制同時揭露位置基礎法與市場基礎法，並涵蓋上下游 15 項價值鏈排放。' },
+    { oneLiner: '年進口50噸豁免，預設加成10-30%，台碳費可抵', title: '歐盟 CBAM 正式期規則 (2026–2028)', cat: '2026趨勢', desc: '確立 50 公噸年進口豁免門檻、預設值逐年加成 10%/20%/30% 及台灣碳費抵扣。' },
+    { oneLiner: '2030減碳28%±2%、2035減碳38%±2%', title: '2030 / 2035 台灣國家減碳新目標', cat: '2026趨勢', desc: '重申 2030 年減碳 28%±2%、2035 年減碳 38%±2% 與深度節能百億基金推動。' }
   ];
 
   // ==================== 12-MODULE CLASSIFIER & BANK ====================
@@ -2141,7 +2300,68 @@
     }
   }
 
-  // ==================== LABS CALCULATORS ====================
+  // ==================== LABS CALCULATORS (v1.0 SAFEGUARDS) ====================
+  function parseNumVal(id, fallback = 0) {
+    const el = document.getElementById(id);
+    if (!el) return fallback;
+    if (window.NetZeroUX && typeof window.NetZeroUX.parseNumericInput === 'function') {
+      return window.NetZeroUX.parseNumericInput(el.value, fallback);
+    }
+    const cleaned = String(el.value || '').replace(/,/g, '').trim();
+    const n = Number(cleaned);
+    return isFinite(n) && cleaned !== '' ? n : fallback;
+  }
+
+  function formatInputThousands(el) {
+    if (!el) return;
+    const raw = String(el.value || '').replace(/,/g, '').trim();
+    if (!raw) return;
+    if (window.NetZeroUX && typeof window.NetZeroUX.formatThousands === 'function') {
+      const formatted = window.NetZeroUX.formatThousands(raw);
+      if (formatted) el.value = formatted;
+    } else {
+      const parts = raw.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      el.value = parts.join('.');
+    }
+  }
+
+  function toggleFactorLock(inputId, btnId, badgeId, officialVal) {
+    const inp = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    const badge = document.getElementById(badgeId);
+    if (!inp) return;
+    const isLocked = inp.hasAttribute('readonly');
+    if (isLocked) {
+      inp.removeAttribute('readonly');
+      if (btn) btn.textContent = '🔒 鎖定係數';
+      if (badge) badge.textContent = '🔓 已解鎖（自訂係數）';
+      inp.focus();
+      showToast('已解鎖電力排碳係數，可自訂數值（點「還原官方係數」可恢復 0.494）');
+    } else {
+      inp.setAttribute('readonly', 'readonly');
+      if (btn) btn.textContent = '🔓 解鎖自訂';
+      if (badge) badge.textContent = `🔒 ${inp.value || officialVal}（已鎖定）`;
+      showToast('已鎖定電力排碳係數，防止誤觸修改');
+    }
+  }
+
+  function resetOfficialFactor(inputId, btnId, badgeId, officialVal, recalcFn) {
+    const inp = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    const badge = document.getElementById(badgeId);
+    if (inp) {
+      inp.value = String(officialVal);
+      inp.setAttribute('readonly', 'readonly');
+    }
+    if (btn) btn.textContent = '🔓 解鎖自訂';
+    if (badge) badge.textContent = `🔒 ${officialVal}（官方鎖定）`;
+    if (typeof recalcFn === 'function') recalcFn();
+    showToast(`已還原官方電力排碳係數 ${officialVal} kgCO₂e/度 並重新鎖定`);
+  }
+
+  const labCalcSnapshots = {};
+
   function switchLab(num) {
     document.querySelectorAll('.lab-panel').forEach((p, idx) => {
       p.classList.toggle('hidden', idx + 1 !== num);
@@ -2155,23 +2375,35 @@
   }
 
   function calcLab1() {
-    const kwh = Number(document.getElementById('l1_kwh').value) || 0;
-    const ef = Number(document.getElementById('l1_ef').value) || 0;
-    const price = Number(document.getElementById('l1_price').value) || 0;
+    const kwh = parseNumVal('l1_kwh', 0);
+    const ef = parseNumVal('l1_ef', 0.494);
+    const price = parseNumVal('l1_price', 0);
     const kg = kwh * ef;
     const tons = kg / 1000;
     const cost = kwh * price;
     document.getElementById('l1_kg').textContent = `${kg.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} kgCO₂e`;
     document.getElementById('l1_t').textContent = `${tons.toFixed(2)} tCO₂e`;
     document.getElementById('l1_cost').textContent = `NT$ ${Math.round(cost).toLocaleString('zh-TW')}`;
+    labCalcSnapshots[1] = {
+      title: '電力節電量與碳排放換算',
+      inputs: { '年度用電／節電量': `${kwh.toLocaleString('en-US')} kWh`, '電力排碳係數': `${ef} kgCO₂e/度`, '電價單價': `${price} 元/kWh` },
+      formula: '排放／減碳量 (tCO₂e) = 用電度數 (kWh) × 電力排碳係數 (kgCO₂e/度) ÷ 1,000',
+      steps: [
+        `公斤當量 = ${kwh.toLocaleString('en-US')} × ${ef} = ${kg.toLocaleString('en-US', { maximumFractionDigits: 1 })} kgCO₂e`,
+        `公噸當量 = ${kg.toLocaleString('en-US', { maximumFractionDigits: 1 })} ÷ 1,000 = ${tons.toFixed(2)} tCO₂e`,
+        `預估電費 = ${kwh.toLocaleString('en-US')} × ${price} = NT$ ${Math.round(cost).toLocaleString('en-US')}`
+      ],
+      results: { 'kgCO₂e': `${kg.toLocaleString('en-US', { maximumFractionDigits: 1 })} kgCO₂e`, 'tCO₂e': `${tons.toFixed(2)} tCO₂e`, '預估電費': `NT$ ${Math.round(cost).toLocaleString('en-US')}` },
+      trapTip: '切勿忘記 ÷ 1,000 轉為公噸 tCO₂e，並留意題目指定之電力排碳係數年度（0.494 / 0.474）。'
+    };
   }
 
   function calcLab2() {
-    const cool = Number(document.getElementById('l2_cool').value) || 0;
-    const pwr = Number(document.getElementById('l2_pwr').value) || 0;
-    const f1 = Number(document.getElementById('l2_f1').value) || 0;
-    const f2 = Number(document.getElementById('l2_f2').value) || 0;
-    const p1 = Number(document.getElementById('l2_p1').value) || 0;
+    const cool = parseNumVal('l2_cool', 0);
+    const pwr = parseNumVal('l2_pwr', 0);
+    const f1 = parseNumVal('l2_f1', 0);
+    const f2 = parseNumVal('l2_f2', 0);
+    const p1 = parseNumVal('l2_p1', 0);
 
     const cop = pwr > 0 ? cool / pwr : 0;
     const eer = cop * 0.86;
@@ -2180,15 +2412,26 @@
 
     document.getElementById('l2_cop').textContent = `COP ${cop.toFixed(2)} / EER ${eer.toFixed(2)}`;
     document.getElementById('l2_p2').textContent = `${p2.toFixed(2)} kW (省 ${savePct.toFixed(1)}%)`;
+    labCalcSnapshots[2] = {
+      title: '冰水主機 COP/EER 與泵浦親和定律',
+      inputs: { '製冷量': `${cool} kW`, '主機耗電': `${pwr} kW`, '頻率變化': `${f1} Hz ➔ ${f2} Hz`, '原軸功率 P₁': `${p1} kW` },
+      formula: 'EER = COP × 0.86 ｜ P₂ = P₁ × (f₂ / f₁)³',
+      steps: [
+        `COP = ${cool} ÷ ${pwr} = ${cop.toFixed(2)}；EER = ${cop.toFixed(2)} × 0.86 = ${eer.toFixed(2)}`,
+        `P₂ = ${p1} × (${f2} / ${f1})³ = ${p2.toFixed(2)} kW（節能率 ${savePct.toFixed(1)}%）`
+      ],
+      results: { 'COP / EER': `COP ${cop.toFixed(2)} / EER ${eer.toFixed(2)}`, '理論軸功率 P₂': `${p2.toFixed(2)} kW（省 ${savePct.toFixed(1)}%）` },
+      trapTip: '離心泵浦軸功率與頻率三次方成正比，不可誤用一次方（流量）或二次方（揚程）。'
+    };
   }
 
   function calcLab3() {
-    const inv = Number(document.getElementById('l3_inv').value) || 0;
-    const cf = Number(document.getElementById('l3_cf').value) || 0;
-    const yr = Math.max(1, Math.min(30, Number(document.getElementById('l3_yr').value) || 5));
-    const r = (Number(document.getElementById('l3_r').value) || 0) / 100;
-    const co2 = Number(document.getElementById('l3_co2').value) || 0;
-    const cp = Number(document.getElementById('l3_cp').value) || 0;
+    const inv = parseNumVal('l3_inv', 0);
+    const cf = parseNumVal('l3_cf', 0);
+    const yr = Math.max(1, Math.min(30, parseNumVal('l3_yr', 5)));
+    const r = parseNumVal('l3_r', 0) / 100;
+    const co2 = parseNumVal('l3_co2', 0);
+    const cp = parseNumVal('l3_cp', 0);
 
     const carbonBenefitWan = (co2 * cp) / 10000;
     const totalCf = cf + carbonBenefitWan;
@@ -2205,31 +2448,95 @@
     document.getElementById('l3_pp_c').textContent = ppC;
     const npvEl = document.getElementById('l3_npv');
     npvEl.textContent = `${npv >= 0 ? '+' : ''}${npv.toFixed(2)} 萬元（${npv >= 0 ? '建議投資' : '財務不可行'}）`;
-    npvEl.className = npv >= 0 ? 'text-xl font-extrabold text-emerald-700 mt-0.5 tabular-nums' : 'text-xl font-extrabold text-rose-600 mt-0.5 tabular-nums';
+    npvEl.className = npv >= 0 ? 'nz-tabular-num font-extrabold text-emerald-700 mt-0.5' : 'nz-tabular-num font-extrabold text-rose-600 mt-0.5';
+    labCalcSnapshots[3] = {
+      title: '節能專案財務評估 (PP / NPV + 影子碳價)',
+      inputs: { '期初投資 I₀': `${inv} 萬元`, '年省電費': `${cf} 萬元/年`, '年減碳量': `${co2} tCO₂e`, '影子碳價': `${cp.toLocaleString('en-US')} 元/噸`, '折現率 / 年限': `${(r * 100).toFixed(1)}% / ${yr} 年` },
+      formula: '年碳效益(萬) = 減碳量 × 影子碳價 ÷ 10,000 ｜ NPV = Σ[CFₜ/(1+r)ᵗ] - I₀',
+      steps: [
+        `年碳效益 = ${co2} × ${cp.toLocaleString('en-US')} ÷ 10,000 = ${carbonBenefitWan.toFixed(2)} 萬元；總年效益 = ${totalCf.toFixed(2)} 萬元`,
+        `簡單回收期：原 ${pp} ➔ 含影子碳價 ${ppC}`,
+        `淨現值 NPV = ${npv >= 0 ? '+' : ''}${npv.toFixed(2)} 萬元`
+      ],
+      results: { '原回收期': pp, '含碳價回收期': ppC, '專案 NPV': `${npv >= 0 ? '+' : ''}${npv.toFixed(2)} 萬元` },
+      trapTip: '影子碳價由「元」轉「萬元」須 ÷ 10,000，且計為年減碳效益（加項）縮短回收期。'
+    };
   }
 
   function calcLab4() {
-    const kw = Number(document.getElementById('l4_kw').value) || 0;
-    const cf = (Number(document.getElementById('l4_cf').value) || 0) / 100;
-    const ef = Number(document.getElementById('l4_ef').value) || 0;
+    const kw = parseNumVal('l4_kw', 0);
+    const cf = parseNumVal('l4_cf', 0) / 100;
+    const ef = parseNumVal('l4_ef', 0.494);
     const gen = kw * 8760 * cf;
     const trec = Math.floor(gen / 1000);
     const co2 = (gen * ef) / 1000;
     document.getElementById('l4_gen').textContent = `${Math.round(gen).toLocaleString('zh-TW')} kWh`;
     document.getElementById('l4_trec').textContent = `${trec.toLocaleString('zh-TW')} 張`;
     document.getElementById('l4_co2').textContent = `${co2.toFixed(2)} tCO₂e / 年`;
+    labCalcSnapshots[4] = {
+      title: '再生能源容量因數與 T-REC 憑證估算',
+      inputs: { '裝置容量': `${kw.toLocaleString('en-US')} kW`, '容量因數 CF': `${(cf * 100).toFixed(1)}%`, '電力排碳係數': `${ef} kgCO₂e/kWh` },
+      formula: '年發電量 = kW × 8,760 × (CF ÷ 100) ｜ T-REC = ⌊年發電量 ÷ 1,000⌋',
+      steps: [
+        `年發電量 = ${kw.toLocaleString('en-US')} × 8,760 × ${cf.toFixed(4)} = ${Math.round(gen).toLocaleString('en-US')} kWh`,
+        `可核發 T-REC = ⌊${Math.round(gen).toLocaleString('en-US')} ÷ 1,000⌋ = ${trec.toLocaleString('en-US')} 張`,
+        `年減碳效益 = ${Math.round(gen).toLocaleString('en-US')} × ${ef} ÷ 1,000 = ${co2.toFixed(2)} tCO₂e`
+      ],
+      results: { '年發電量': `${Math.round(gen).toLocaleString('en-US')} kWh`, 'T-REC 張數': `${trec.toLocaleString('en-US')} 張`, '年減碳量': `${co2.toFixed(2)} tCO₂e` },
+      trapTip: 'CF 須除以 100；T-REC 無條件捨去滿 1,000 kWh 始核發 1 張；售予台電 FIT 不得重複宣告。'
+    };
   }
 
   function calcLab5() {
-    const emit = Number(document.getElementById('l5_emit').value) || 0;
-    const exempt = Number(document.getElementById('l5_exempt').value) || 0;
+    const emit = parseNumVal('l5_emit', 0);
+    const exempt = parseNumVal('l5_exempt', 0);
     const rawLeak = document.getElementById('l5_leak').value;
     const leak = rawLeak === '' ? 1 : SG.toFiniteNumber(rawLeak, 1);
     const taxable = Math.max(0, emit - exempt) * leak;
 
-    document.getElementById('l5_std').textContent = `NT$ ${Math.round(taxable * 300).toLocaleString('zh-TW')}`;
-    document.getElementById('l5_b').textContent = `NT$ ${Math.round(taxable * 100).toLocaleString('zh-TW')}`;
-    document.getElementById('l5_a').textContent = `NT$ ${Math.round(taxable * 50).toLocaleString('zh-TW')}`;
+    const stdFee = Math.round(taxable * 300);
+    const bFee = Math.round(taxable * 100);
+    const aFee = Math.round(taxable * 50);
+
+    document.getElementById('l5_std').textContent = `NT$ ${stdFee.toLocaleString('zh-TW')}`;
+    document.getElementById('l5_b').textContent = `NT$ ${bFee.toLocaleString('zh-TW')}`;
+    document.getElementById('l5_a').textContent = `NT$ ${aFee.toLocaleString('zh-TW')}`;
+    labCalcSnapshots[5] = {
+      title: '台灣碳費徵收與自主減量優惠費率試算',
+      inputs: { '年度盤查排放量': `${emit.toLocaleString('en-US')} tCO₂e`, '起徵免徵額': `${exempt.toLocaleString('en-US')} tCO₂e`, '高碳洩漏係數': `${leak}` },
+      formula: '收費排放量 = (年排放量 - 免徵額) × 高碳洩漏係數 ｜ 碳費 = 收費排放量 × 適用費率',
+      steps: [
+        `收費排放量 = (${emit.toLocaleString('en-US')} - ${exempt.toLocaleString('en-US')}) × ${leak} = ${taxable.toLocaleString('en-US')} tCO₂e`,
+        `一般費率 (300元) = NT$ ${stdFee.toLocaleString('en-US')}`,
+        `優惠費率 B (100元) = NT$ ${bFee.toLocaleString('en-US')}；優惠費率 A (50元) = NT$ ${aFee.toLocaleString('en-US')}`
+      ],
+      results: { '一般費率 (300元)': `NT$ ${stdFee.toLocaleString('en-US')}`, '優惠費率 B (100元)': `NT$ ${bFee.toLocaleString('en-US')}`, '優惠費率 A (50元)': `NT$ ${aFee.toLocaleString('en-US')}` },
+      trapTip: '非高碳洩漏對象須扣除 25,000 tCO₂e 免徵額；核定高碳洩漏係數 0.2 者依規不得重複扣免徵額。'
+    };
+  }
+
+  function copyLabMarkdown(labNum) {
+    const snap = labCalcSnapshots[labNum];
+    if (!snap) return;
+    if (window.NetZeroUX && typeof window.NetZeroUX.copyCalcMarkdownToClipboard === 'function') {
+      window.NetZeroUX.copyCalcMarkdownToClipboard(snap);
+    } else {
+      const md = `### ${snap.title}\n- 公式：${snap.formula}\n- 考官陷阱：${snap.trapTip}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(() => showToast('已複製計算過程 Markdown！'));
+      }
+    }
+  }
+
+  function openTermsToolbox() {
+    switchView('refs');
+    if (window.NetZeroUX && typeof window.NetZeroUX.renderTermsToolbox === 'function') {
+      window.NetZeroUX.renderTermsToolbox();
+    }
+    setTimeout(() => {
+      const inp = document.getElementById('nzTermSearchInput');
+      if (inp) inp.focus();
+    }, 120);
   }
 
   // ==================== EXAM LOGIC & INSTANT GRADING ====================
@@ -3092,22 +3399,24 @@
 
   // ==================== REFERENCES & EXPORT ====================
   function renderRefs() {
-    const kw = (document.getElementById('refSearchInput').value || '').trim().toLowerCase();
-    const cat = document.getElementById('refCatFilter').value;
+    const kw = (document.getElementById('refSearchInput')?.value || '').trim().toLowerCase();
+    const cat = document.getElementById('refCatFilter')?.value || 'all';
     const filtered = REFERENCES_DATA.filter(r => {
       const matchCat = cat === 'all' || r.cat === cat;
-      const matchKw = !kw || r.title.toLowerCase().includes(kw) || r.desc.toLowerCase().includes(kw);
+      const matchKw = !kw || r.title.toLowerCase().includes(kw) || r.desc.toLowerCase().includes(kw) || (r.oneLiner || '').toLowerCase().includes(kw);
       return matchCat && matchKw;
     });
 
     const refsEl = document.getElementById('refsList');
+    if (!refsEl) return;
     refsEl.innerHTML = filtered.map(r => `
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow space-y-1.5">
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow space-y-2">
+        <div class="nz-oneliner-banner">💡 一句話：${esc(r?.oneLiner || '尚無資料')}</div>
         <div class="flex items-center justify-between gap-2">
-          <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-bold">${esc(r.cat)}</span>
+          <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-bold">${esc(r?.cat || '法規索引')}</span>
         </div>
-        <h3 class="font-bold text-sm text-slate-800">${esc(r.title)}</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">${esc(r.desc)}</p>
+        <h3 class="font-bold text-sm text-slate-800">${esc(r?.title || '尚無資料')}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">${esc(r?.desc || '尚無資料')}</p>
       </div>
     `).join('');
     if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.applySemanticHighlight === 'function') {
@@ -3221,6 +3530,7 @@
     openModuleModal, closeModuleModal, answerInModule, checkMultiInModule,
     fetchMoreForModule, toggleCurrentModuleDone, toggleModuleDoneById, switchLab,
     calcLab1, calcLab2, calcLab3, calcLab4, calcLab5,
+    formatInputThousands, toggleFactorLock, resetOfficialFactor, copyLabMarkdown, openTermsToolbox,
     onExamModuleChange, changeExamPage, filterExam, drillWeakModule, reviewAllWrongQuestions,
     selectAnswer, resetExam, submitAndGradeExam, flushPendingOutbox, startDailyReview, toggleMockTimer, toggleGuess, setErrorReason,
     openGasModal, closeGasModal, saveGasSettings, testGasConnection,
