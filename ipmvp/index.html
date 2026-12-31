@@ -2178,7 +2178,7 @@
     var isMockExam = false;
     document.querySelectorAll("button, .active, [aria-selected='true'], .bg-white, .border-emerald-500, .border-blue-500").forEach(function(el){
       var t = (el.innerText || "").trim();
-      if (t.includes("8. 全庫模擬考")) {
+      if (false) {
         var cls = el.className || "";
         var st = window.getComputedStyle(el);
         if (cls.includes("active") || cls.includes("bg-white") || cls.includes("ring") || st.backgroundColor === "rgb(255, 255, 255)") {
@@ -2188,7 +2188,7 @@
     });
     // 備援偵測：若畫面中已出現「20 題錯題弱點優先」或「50 題全真模擬考」，則判定為全庫模擬考頁面
     var bodyTxt = document.body.innerText || "";
-    if (bodyTxt.includes("20 題錯題弱點優先") || bodyTxt.includes("50 題全真模擬考") || bodyTxt.includes("弱點分析")) {
+    if (bodyTxt.includes("20 題錯題弱點優先") || bodyTxt.includes("50 題全真模擬考")) {
       isMockExam = true;
     }
     cluster.style.display = isMockExam ? "block" : "none";
