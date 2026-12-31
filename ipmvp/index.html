@@ -2219,13 +2219,30 @@ cursor: pointer;
 }
 
 /* =====================================================================
-   Stage 2B Critical Inline CSS Fallback (Offline / Intranet / 360px Zero-Overflow)
+   Stage 2B v1.0 Critical Inline CSS Fallback (Offline / Intranet / 360px Zero-Overflow)
    ===================================================================== */
 html, body {
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
   max-width: 100%;
-  font-size: 16px;
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.75;
+}
+/* Enforce min-w-0 / min-width: 0 on ALL Flex & Grid children to prevent 360px blowouts */
+[class*="flex"] > *, [class*="grid"] > *, .ipmvp-flex > *, .ipmvp-grid > *,
+.grid-2 > *, .ux-pillar-grid > *, .ux-reg-grid > *, .ux-contrast-grid > *,
+.ux-cond-grid > *, .ux-gloss-grid > *, .ux-mvcalc-grid > *, .ux-mvcalc-result-grid > *,
+.ux-calc-topbar > *, .ux-section-hdr > *, .ux-card-footer > *, .min-w-0 {
+  min-width: 0;
+}
+.ipmvp-tabular-num {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  display: inline-block;
+  max-width: 100%;
 }
 body.ux-font-large {
   font-size: 19px;
@@ -3027,6 +3044,308 @@ body.ux-mode-full .ux-fulltext-detail {
   .ux-mob-btn { font-size: 0.68rem; padding: 6px 3px; }
 }
 
+/* ===== v1.0 Sticky 30-Second Mnemonic Pill & Soft-Green One-Liner Banner ===== */
+.ux-mnemonic-pill {
+  position: sticky;
+  top: 0;
+  z-index: 85;
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #ECFDF5 0%, #EFF6FF 100%);
+  border: 1.5px solid #059669;
+  border-radius: 999px;
+  color: #064E3B;
+  font-size: clamp(0.8rem, 1.8vw, 0.92rem);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.12);
+  overflow-wrap: anywhere;
+}
+.ux-oneliner-banner {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-left: 4px solid #059669;
+  color: #065F46;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ===== v1.0 Kaohsiung Factory 3-Line Key Parameter Strip & Collapse Toggle ===== */
+.ux-scen-strip {
+  background: #F0FDF4;
+  border: 1.5px solid #16A34A;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #0F172A;
+}
+.ux-scen-strip-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.ux-scen-strip-line {
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ux-scen-story-full {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px dashed #64748B;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #1E293B;
+}
+.ux-scen-story-full.is-open {
+  display: block;
+}
+
+/* ===== v1.0 Pure Local Zero-API-Key Instant Glossary Search (40px bar + display:none) ===== */
+.ux-gloss-shell {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.ux-gloss-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ux-gloss-search-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 2px solid #0284C7;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+.ux-gloss-search-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+}
+.ux-gloss-mask-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid #7C3AED;
+  background: #F5F3FF;
+  color: #5B21B6;
+  font-weight: 900;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.ux-gloss-mask-btn.active {
+  background: #6D28D9;
+  color: #FFFFFF;
+}
+.ux-gloss-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ux-gloss-pill {
+  appearance: none;
+  border: 1px solid #CBD5E1;
+  background: #F1F5F9;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ux-gloss-pill.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+.ux-gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  .ux-gloss-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ux-gloss-card {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ux-gloss-def {
+  font-size: 0.9rem;
+  color: #1E293B;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: filter 0.18s ease, background 0.18s ease;
+}
+.ux-gloss-def.is-masked {
+  background: #E2E8F0;
+  color: transparent;
+  text-shadow: 0 0 9px rgba(15, 23, 42, 0.55);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+.ux-gloss-def.is-masked::after {
+  content: "👁️ 點擊偷看定義（抽考模式）";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #334155;
+  text-shadow: none;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.ux-gloss-def.is-masked.is-revealed {
+  background: #FFFFFF;
+  color: #1E293B;
+  text-shadow: none;
+  user-select: auto;
+}
+.ux-gloss-def.is-masked.is-revealed::after {
+  display: none;
+}
+
+/* ===== v1.0 M&V Savings & Carbon Calculator Widget (24px Anti-Clipping) ===== */
+.ux-mvcalc-shell {
+  position: relative;
+  background: #FFFFFF;
+  border: 2px solid #0F766E;
+  border-radius: 16px;
+  padding: 24px 18px 18px !important;
+  padding-top: 24px !important;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.1);
+}
+.ux-mvcalc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  .ux-mvcalc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ux-mvcalc-field {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.ux-mvcalc-field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 4px;
+}
+.ux-mvcalc-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1.5px solid #94A3B8;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+.ux-mvcalc-input[readonly] {
+  background: #E2E8F0;
+  color: #334155;
+  cursor: not-allowed;
+}
+.ux-mvcalc-result-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (max-width: 820px) {
+  .ux-mvcalc-result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .ux-mvcalc-result-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ux-mvcalc-kpi {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+.ux-mvcalc-kpi-lbl {
+  font-size: 0.78rem;
+  color: #94A3B8;
+  font-weight: 700;
+}
+.ux-mvcalc-kpi-val {
+  color: #34D399;
+  font-weight: 900;
+  margin-top: 4px;
+}
+.ux-mvcalc-trap-box {
+  margin-top: 12px;
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  border-left: 5px solid #DC2626;
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #991B1B;
+  font-size: 0.9rem;
+}
+
+/* ===== v1.0 Global Error Boundary Safe Banner ===== */
+.ux-error-boundary-banner {
+  background: #FFFBEB;
+  border: 2px solid #D97706;
+  color: #92400E;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
 </style>
 </head>
 <body class="ux-mode-compact">
@@ -3085,6 +3404,10 @@ body.ux-mode-full .ux-fulltext-detail {
 
   <main class="main-container">
     <div id="active-viewport">
+      <div id="ux-global-error-slot" aria-live="polite"></div>
+      <div id="ux-mnemonic-pill" class="ux-mnemonic-pill" role="note" aria-label="30秒速記口訣">
+        <span>🧠 【口訣】A 看關鍵推估，B 全時實測，C 全廠電表，D 模擬校準；±RA 調天氣產能，±NRA 調異動</span>
+      </div>
       <div id="node-cta-top" class="sub-cta-strip" style="display:none;"></div>
     <!-- ==================== 分頁 1：核心概念與考點拆解 ＋ 三層治理 ＋ ESG ＋ 六大主題圖解 ==================== -->
     <section id="tab-infographics" class="tab-panel active">
@@ -3505,6 +3828,7 @@ body.ux-mode-full .ux-fulltext-detail {
         <h2>九大互動式數學公式、空壓泵浦、財務 NPV 與 CUSUM 實驗室</h2>
         <p>拖曳滑桿或輸入工程數值，即時連動泵浦閥門節流 vs 變頻對比、空壓比功率降壓省電、生啤酒杯比例圖、空調 ROI／NPV／CPP 敏感度、SVG CUSUM 累積和與 FSU 統計檢定。</p>
       </div>
+      <div id="ipmvp-mv-calculator-root"></div>
 
       <div class="grid-2">
         <!-- 實驗室 1：相似定律三次方（泵浦閥門節流 vs 變頻器對比） -->
@@ -3837,6 +4161,7 @@ body.ux-mode-full .ux-fulltext-detail {
         <h2>IPMVP ＆ 能源管理全領域專有名詞深度百科（70 大核心詞條・雙向串聯題庫與實驗室）</h2>
         <p>完整涵蓋 IPMVP 四大選項、統計模型與調整、ISO 50001/50015、冷凍空調、空壓、泵浦與電力管理五大領域。支援中英文即時檢索、考點星級篩選、語音朗讀與題庫雙向直連。<a href="glossary.html" style="color:var(--blue-dark); font-weight:800; margin-left:6px;">開啟獨立全頁版百科 ➔</a></p>
       </div>
+      <div id="ipmvp-instant-glossary-root" class="ux-keep-visible"></div>
       <div class="glossary-toolbar">
         <input type="search" id="glossary-search" class="glossary-search" placeholder="輸入中英文關鍵字即時搜尋（例如：CV(RMSE)、COP、相似定律、比功率、EnPI、契約容量...）" aria-label="搜尋專有名詞">
         <div class="pill-row" id="glossary-cats" style="margin-bottom:8px;">
@@ -6172,12 +6497,13 @@ body.ux-mode-full .ux-fulltext-detail {
     function ensureTermUniShell() {
       var panel = document.getElementById('tab-glossary');
       if (!panel || document.getElementById('term-uni-shell')) return;
-      // Hide legacy unpaginated glossary controls/list to prevent double rendering
+      // Hide legacy unpaginated glossary controls/list to prevent double rendering (preserve v1.0 instant glossary)
       Array.from(panel.children).forEach(function (ch) {
-        if (!ch.classList.contains('section-intro')) ch.style.display = 'none';
+        if (!ch.classList.contains('section-intro') && ch.id !== 'ipmvp-instant-glossary-root') ch.style.display = 'none';
       });
       var shell = document.createElement('div');
       shell.id = 'term-uni-shell';
+      if (document.getElementById('ipmvp-instant-glossary-root')) shell.style.display = 'none';
       shell.innerHTML =
         '<div class="uni-search-bar">' +
           '<div class="uni-search-top">' +

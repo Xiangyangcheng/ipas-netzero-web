@@ -1,24 +1,28 @@
 /**
- * IPMVP 國際量測與驗證實戰平台 — Stage 2B UX & Learning Engine (Zero-Build Vanilla JS)
+ * IPMVP 國際量測與驗證實戰平台 — Stage 2B v1.0 UX & Learning Engine (Zero-Build Vanilla JS)
  * 嚴格遵守 netzero-ui-ux-optimizer 規範：
  * - 無外部 CDN、純零建置瀏覽器原生執行、零寫死 API Key
- * - XSS-Safe TextNode + DocumentFragment 語意標色
- * - 五大公用系統四核心模組 + 5 步計算拆解引擎 + 本地 What-If 變形題
- * - Options A/B/C/D 與基線調整三支柱條件矩陣 + 114–117 深度節能四格拆解卡
- * - 3 秒破題雷達 + 五大考官干擾陷阱 + 紅綠對比卡 + 間隔複習(1/3/7/21天、連對2次消警)
+ * - Global Error Boundary (error / unhandledrejection / safeRender / safeGet) + 三層防呆降級
+ * - 1. IndexedDB 0ms -> 2. Background GAS sync (3s AbortController, HTTP 500 safe) -> 3. Static repo JSON/CSV fallback
+ * - requestIdleCallback 背景預載下一單元與計算機模組
+ * - 長文壓縮引擎：頂部 30 秒口訣膠囊 + 全卡「💡 一句話」(<=25字) + 測驗選項嚴控 <=25 中文字
+ * - Options A/B/C/D 三支柱條件矩陣 + 高雄石化／鋼鐵廠冰水主機與空壓機群組 Option B/C + OAT 例行調整
+ * - 純本機零 API Key 百科秒搜 (40px 搜尋列、250ms 防抖、預索引小寫陣列、display:none 零重建、隱藏定義抽考)
+ * - M&V 節能減碳防呆計算機 (padding-top:24px 防裁切、千分位、🔒 0.494 解鎖/還原、考官陷阱提示、一鍵複製 MD)
  * - 純淨 TTS 播放（無多餘前綴）+ 錯題自動語音介入
- * - IndexedDB 離線快取(IPMVPOfflineDB) + 3 秒逾時自動降級純離線 + GAS 聯集 LWW 同步
+ * - UMD 匯出 window.IPMVPUX / window.IPMVP_UX / module.exports 供 verify_web.py 壓力測試
  */
 (function (root) {
   'use strict';
 
-  var ENGINE_VERSION = 'ipmvp-ux-2026.12.v1';
+  var ENGINE_VERSION = 'ipmvp-ux-2026.12.v1.0';
   var IDB_NAME = 'IPMVPOfflineDB';
   var IDB_VERSION = 1;
   var IDB_STORE = 'kv';
   var API_KEY_STORAGE = 'gemini_api_key';
   var API_KEY_IDLE_MS = 15 * 60 * 1000; // 15 minutes idle auto-lock
-  var FETCH_TIMEOUT_MS = 3000;          // 3-second offline fallback
+  var FETCH_TIMEOUT_MS = 3000;          // 3-second AbortController timeout
+  var OFFICIAL_EF_DEFAULT = 0.494;      // 官方電力排碳係數鎖定值 (kgCO2e/kWh)
   var SR_INTERVALS_DAYS = [1, 3, 7, 21];
 
   var DEFAULT_EXAM_FALLBACK = {
@@ -46,7 +50,23 @@
 
   var SUB_TOPIC_ORDER = ['L1_Core', 'L1_Term', 'L2_Case', 'L2_Sys', 'L2_Sprint', 'L3_Math', 'L3_Base'];
 
+  var MV_OPTION_TRAPS = {
+    'Option A': '【法規張冠李戴】Option A 僅可約定非關鍵參數（如固定排程時數）；若裝設人感或調光，時數變關鍵參數，必須改採 Option B！',
+    'Option B': '【基線調整條件誤用】Option B 隔離邊界須含附屬泵塔與乾燥機，且須隨外氣溫度（OAT）或用氣量執行例行調整（±RA）；嚴禁低溫差 ΔT < 2°C 忽略 RSS 誤差！',
+    'Option C': '【門檻邊界誤判】Option C 全廠總表要求預期節電率 ≥ 10%，且月迴歸須同時通過 CV(RMSE) ≤ 15%、NMBE ≤ ±5% 與 R² ≥ 0.75！',
+    'Option D': '【否定詞與例外漏看】Option D 模擬模型絕不可直接套設計參數交差，必以至少 12 個月實測帳單校準至月度 CV(RMSE) ≤ 15%、NMBE ≤ ±5%！'
+  };
+
   // ==================== 1. Pure Testable Helpers (Node + Browser Safe) ====================
+
+  function esc(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function safeJsonParse(str, fallback) {
     if (str === null || str === undefined || str === '') return fallback;
@@ -57,6 +77,332 @@
     } catch (e) {
       return fallback;
     }
+  }
+
+  /**
+   * Safe Optional-Chaining Getter: never throws on null/undefined/primitive
+   */
+  function safeGet(obj, path, fallback) {
+    var fb = (fallback === undefined) ? '尚無資料' : fallback;
+    if (obj === null || obj === undefined) return fb;
+    if (path === null || path === undefined || path === '') return fb;
+    var parts = Array.isArray(path)
+      ? path
+      : String(path).replace(/\[(\d+)\]/g, '.$1').split('.').filter(Boolean);
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur === null || cur === undefined || (typeof cur !== 'object' && typeof cur !== 'function')) {
+        return fb;
+      }
+      cur = cur[parts[i]];
+    }
+    if (cur === null || cur === undefined || cur === '') return fb;
+    return cur;
+  }
+
+  /**
+   * Compress text into <= maxCjk CJK-char plain one-liner (strips raw HTML tags safely)
+   */
+  function compressOneLiner(text, maxCjk) {
+    var limit = Math.max(8, Number(maxCjk) || 25);
+    var raw = String(text === null || text === undefined ? '' : text)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!raw) return '掌握邊界、參數與紅線門檻';
+    var first = raw.split(/[。！？\n；]/)[0].trim() || raw;
+    var cjkCount = 0;
+    var out = '';
+    for (var i = 0; i < first.length; i++) {
+      var ch = first[i];
+      if (/[\u4E00-\u9FFF]/.test(ch)) {
+        if (cjkCount >= limit) break;
+        cjkCount++;
+      }
+      if (out.length >= limit + 16) break;
+      out += ch;
+    }
+    return out.replace(/[，、：:；\s]+$/, '') || '掌握邊界、參數與紅線門檻';
+  }
+
+  /**
+   * Format numbers with thousands commas (e.g. 500000 -> "500,000", 1250000 -> "1,250,000.000")
+   */
+  function formatThousands(val, decimals) {
+    if (val === null || val === undefined || val === '') return '0';
+    var cleaned = String(val).replace(/,/g, '').trim();
+    var num = Number(cleaned);
+    if (!isFinite(num)) return '0';
+    var sign = num < 0 ? '-' : '';
+    var abs = Math.abs(num);
+    var fixed;
+    if (typeof decimals === 'number' && decimals >= 0 && decimals <= 6) {
+      fixed = abs.toFixed(decimals);
+    } else {
+      fixed = String(abs);
+    }
+    var parts = fixed.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return sign + (parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0]);
+  }
+
+  function parseFormattedNumber(val, fallback) {
+    var fb = (typeof fallback === 'number' && isFinite(fallback)) ? fallback : 0;
+    if (val === null || val === undefined || val === '') return fb;
+    var n = Number(String(val).replace(/,/g, '').trim());
+    return isFinite(n) ? n : fb;
+  }
+
+  /**
+   * Pure 20-Item Pagination Helper (Stress-1: 1,000 items -> 50 pages in <1ms)
+   */
+  function paginateItems(items, page, pageSize) {
+    var list = Array.isArray(items) ? items : [];
+    var size = Math.max(1, Number(pageSize) || 20);
+    var totalItems = list.length;
+    var totalPages = Math.max(1, Math.ceil(totalItems / size));
+    var reqPage = Number(page);
+    var safePage = (isFinite(reqPage) && reqPage >= 1) ? Math.min(totalPages, Math.floor(reqPage)) : 1;
+    var startIndex = (safePage - 1) * size;
+    var endIndex = Math.min(totalItems, startIndex + size);
+    return {
+      items: list.slice(startIndex, endIndex),
+      page: safePage,
+      pageSize: size,
+      totalItems: totalItems,
+      totalPages: totalPages,
+      startIndex: startIndex,
+      endIndex: endIndex
+    };
+  }
+
+  /**
+   * Pre-Indexed Lowercase Memory Array Builder for Zero-API-Key Instant Glossary Search
+   */
+  function buildGlossarySearchIndex(terms) {
+    var list = Array.isArray(terms) ? terms : [];
+    var out = new Array(list.length);
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i] || {};
+      var zh = String(t.term_zh || t.title || t.term || '');
+      var en = String(t.term_en || '');
+      var cat = String(t.category || 'IPMVP 核心');
+      var def = String(t.analogy_definition || t.definition || t.desc || '');
+      var formula = String(t.formula_and_unit || t.formula || '');
+      var trap = String(t.exam_trap_and_stars || t.trap || '');
+      var oneLiner = t.one_liner ? compressOneLiner(t.one_liner, 25) : compressOneLiner(def || zh, 25);
+      out[i] = {
+        id: String(t.id || ('T_' + (i + 1))),
+        term_zh: zh,
+        term_en: en,
+        category: cat,
+        oneLiner: oneLiner,
+        definition: def,
+        formula: formula,
+        trap: trap,
+        quizKeyword: String(t.quiz_keyword || zh),
+        labId: String(t.lab_id || ''),
+        searchText: (String(t.id || '') + ' ' + zh + ' ' + en + ' ' + cat + ' ' + def + ' ' + formula + ' ' + trap).toLowerCase(),
+        raw: t
+      };
+    }
+    return out;
+  }
+
+  /**
+   * Pure Instant Search on Pre-Indexed Lowercase Memory Array (Stress-1: 1,000 items < 5ms)
+   */
+  function searchTermsInstant(index, query, category) {
+    var list = Array.isArray(index) ? index : [];
+    var q = String(query === null || query === undefined ? '' : query).trim().toLowerCase();
+    var cat = String(category === null || category === undefined ? 'ALL' : category).trim();
+    var hasCat = (cat !== '' && cat !== 'ALL' && cat !== '全部領域');
+    var results = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item) continue;
+      if (hasCat && String(item.category || '') !== cat) continue;
+      if (q) {
+        var hay = (typeof item.searchText === 'string')
+          ? item.searchText
+          : (String(item.id || '') + ' ' + String(item.term_zh || item.title || item.q || '') + ' ' + String(item.term_en || '') + ' ' + String(item.analogy_definition || item.definition || item.exp || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      results.push(item);
+    }
+    return results;
+  }
+
+  /**
+   * Triple-Layer Crash-Proof Loader (Stress-3):
+   * 1. IndexedDB local cache (0ms) -> 2. Background GAS sync (3s AbortController, HTTP 500 safe) -> 3. Static repo JSON/CSV fallback
+   * Guarantees zero unhandled rejections even on HTTP 500, timeout >3s, network error, or malformed JSON.
+   */
+  function loadWithTripleFallback(opts) {
+    var cfg = opts || {};
+    var timeoutMs = (typeof cfg.timeoutMs === 'number' && cfg.timeoutMs > 0) ? cfg.timeoutMs : FETCH_TIMEOUT_MS;
+    var readCache = typeof cfg.readCache === 'function' ? cfg.readCache : function () { return null; };
+    var fetchGas = typeof cfg.fetchGas === 'function' ? cfg.fetchGas : function () { return Promise.reject(new Error('NO_GAS_FETCHER')); };
+    var readStatic = typeof cfg.readStatic === 'function' ? cfg.readStatic : function () { return null; };
+
+    var errors = [];
+    var cacheData = null;
+
+    function isValidPayload(val) {
+      if (val === null || val === undefined || val === '') return false;
+      if (typeof val === 'string') {
+        var parsed = safeJsonParse(val, null);
+        return isValidPayload(parsed);
+      }
+      if (Array.isArray(val)) return val.length > 0;
+      if (typeof val === 'object') return Object.keys(val).length > 0;
+      return true;
+    }
+
+    function normalizePayload(val) {
+      if (typeof val === 'string') return safeJsonParse(val, null);
+      return val;
+    }
+
+    // Step 1: Layer 1 - Local Cache (0ms)
+    return Promise.resolve()
+      .then(function () { return readCache(); })
+      .then(function (cVal) {
+        var norm = normalizePayload(cVal);
+        if (isValidPayload(norm)) cacheData = norm;
+      })
+      .catch(function (err) {
+        errors.push('CACHE_ERR:' + String((err && err.message) || err));
+      })
+      .then(function () {
+        // Step 2: Layer 2 - GAS Sync with AbortController timeout (default 3000ms)
+        return new Promise(function (resolve) {
+          var settled = false;
+          var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var timer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+              errors.push('GAS_TIMEOUT_' + timeoutMs + 'MS');
+              resolve({ gasOk: false, gasData: null });
+            }
+          }, timeoutMs);
+
+          function finish(resObj) {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              resolve(resObj);
+            }
+          }
+
+          Promise.resolve()
+            .then(function () { return fetchGas(ctrl ? ctrl.signal : undefined); })
+            .then(function (res) {
+              // Handle Fetch Response-like object (including HTTP 500)
+              if (res && typeof res === 'object' && ('ok' in res || 'status' in res)) {
+                var status = Number(res.status || 200);
+                if (res.ok === false || status >= 400) {
+                  errors.push('GAS_HTTP_' + status);
+                  finish({ gasOk: false, gasData: null });
+                  return;
+                }
+                if (typeof res.json === 'function') {
+                  return Promise.resolve(res.json()).then(function (j) {
+                    var normJ = normalizePayload(j);
+                    if (isValidPayload(normJ)) finish({ gasOk: true, gasData: normJ });
+                    else { errors.push('GAS_EMPTY_JSON'); finish({ gasOk: false, gasData: null }); }
+                  }).catch(function (je) {
+                    errors.push('GAS_JSON_ERR:' + String((je && je.message) || je));
+                    finish({ gasOk: false, gasData: null });
+                  });
+                }
+                if (typeof res.text === 'function') {
+                  return Promise.resolve(res.text()).then(function (txt) {
+                    var normT = normalizePayload(txt);
+                    if (isValidPayload(normT)) finish({ gasOk: true, gasData: normT });
+                    else { errors.push('GAS_EMPTY_TEXT'); finish({ gasOk: false, gasData: null }); }
+                  }).catch(function (te) {
+                    errors.push('GAS_TEXT_ERR:' + String((te && te.message) || te));
+                    finish({ gasOk: false, gasData: null });
+                  });
+                }
+              }
+              var normRes = normalizePayload(res);
+              if (isValidPayload(normRes)) {
+                finish({ gasOk: true, gasData: normRes });
+              } else {
+                errors.push('GAS_EMPTY_PAYLOAD');
+                finish({ gasOk: false, gasData: null });
+              }
+            })
+            .catch(function (err) {
+              errors.push('GAS_ERR:' + String((err && err.message) || err));
+              finish({ gasOk: false, gasData: null });
+            });
+        });
+      })
+      .then(function (gasResult) {
+        if (gasResult.gasOk && gasResult.gasData) {
+          var finalGas = gasResult.gasData;
+          // Union-accumulate + LWW merge when both cache & GAS carry progress shape
+          if (cacheData && typeof cacheData === 'object' && typeof finalGas === 'object' &&
+              (Array.isArray(cacheData.readUnits) || Array.isArray(finalGas.readUnits) || cacheData.srPool || finalGas.srPool)) {
+            finalGas = mergeGasSyncProgress(cacheData, finalGas);
+          }
+          return {
+            ok: true,
+            source: 'gas',
+            data: finalGas,
+            cached: cacheData,
+            degraded: false,
+            errors: errors
+          };
+        }
+        // Layer 1 cache hit while GAS failed/timed out
+        if (cacheData) {
+          return {
+            ok: true,
+            source: 'cache',
+            data: cacheData,
+            degraded: true,
+            errors: errors
+          };
+        }
+        // Step 3: Layer 3 - Static repo JSON/CSV fallback
+        return Promise.resolve()
+          .then(function () { return readStatic(); })
+          .then(function (sVal) {
+            var normS = normalizePayload(sVal);
+            if (isValidPayload(normS)) {
+              return {
+                ok: true,
+                source: 'static',
+                data: normS,
+                degraded: true,
+                errors: errors
+              };
+            }
+            errors.push('STATIC_EMPTY');
+            return {
+              ok: true,
+              source: 'fallback',
+              data: DEFAULT_EXAM_FALLBACK,
+              degraded: true,
+              errors: errors
+            };
+          })
+          .catch(function (err) {
+            errors.push('STATIC_ERR:' + String((err && err.message) || err));
+            return {
+              ok: true,
+              source: 'fallback',
+              data: DEFAULT_EXAM_FALLBACK,
+              degraded: true,
+              errors: errors
+            };
+          });
+      });
   }
 
   /**
@@ -105,20 +451,20 @@
       if (diffDays >= 0 && diffDays < minDiffDays) {
         minDiffDays = diffDays;
         nextExam = {
-          name: item.name || 'IPMVP / iPAS 檢定考期',
+          name: safeGet(item, 'name', 'IPMVP / iPAS 檢定考期'),
           exam_date: item.exam_date,
           days_left: diffDays,
-          source: item.source || '官方公告'
+          source: safeGet(item, 'source', '官方公告')
         };
       }
     }
     if (!nextExam) {
       var last = schedule[schedule.length - 1];
       nextExam = {
-        name: (last && last.name) || '116年 IPMVP 與 iPAS 檢定考期',
-        exam_date: (last && last.exam_date) || '2027-05-15',
+        name: safeGet(last, 'name', '116年 IPMVP 與 iPAS 檢定考期'),
+        exam_date: safeGet(last, 'exam_date', '2027-05-15'),
         days_left: 135,
-        source: (last && last.source) || '預設參考考期'
+        source: safeGet(last, 'source', '預設參考考期')
       };
       isFallback = true;
     }
@@ -133,39 +479,69 @@
   }
 
   /**
-   * Boundary Audit 4: Pure 5-Step Calculation Engine State Machine
-   * Mode 'practice': starts at step 1, unlocks progressively up to 5 with progress dots.
-   * Mode 'wrong': expands all 5 steps immediately with 5 distinct color blocks.
+   * Pure 5-Step Calculation Engine State Machine (supports number OR step array)
    */
-  function createCalcStepStateMachine(totalSteps, initialMode) {
-    var total = Math.max(1, Number(totalSteps) || 5);
+  function createCalcStepStateMachine(stepsOrTotal, initialMode) {
+    var stepsArr = Array.isArray(stepsOrTotal) ? stepsOrTotal.slice() : null;
+    var total = stepsArr ? Math.max(1, stepsArr.length) : Math.max(1, Number(stepsOrTotal) || 5);
     var mode = (initialMode === 'wrong') ? 'wrong' : 'practice';
-    return {
+    var state = {
       totalSteps: total,
+      steps: stepsArr || [],
       mode: mode,
       unlockedStep: mode === 'wrong' ? total : 1
     };
+    state.next = function () {
+      if (state.unlockedStep < state.totalSteps) state.unlockedStep += 1;
+      return state;
+    };
+    state.expandAll = function () {
+      state.unlockedStep = state.totalSteps;
+      return state;
+    };
+    state.reset = function () {
+      state.mode = 'practice';
+      state.unlockedStep = 1;
+      return state;
+    };
+    state.setMode = function (m) {
+      if (m === 'wrong') {
+        state.mode = 'wrong';
+        state.unlockedStep = state.totalSteps;
+      } else {
+        state.mode = 'practice';
+        state.unlockedStep = 1;
+      }
+      return state;
+    };
+    state.dots = function () {
+      return formatStepDots(state.unlockedStep, state.totalSteps);
+    };
+    return state;
+  }
+
+  function createCalcStateMachine(steps, initialMode) {
+    return createCalcStepStateMachine(steps, initialMode);
   }
 
   function calcStepNext(state) {
-    var s = Object.assign({}, state);
-    if (s.unlockedStep < s.totalSteps) s.unlockedStep += 1;
+    var s = createCalcStepStateMachine(state && state.steps && state.steps.length ? state.steps : (state && state.totalSteps) || 5, state && state.mode);
+    s.unlockedStep = Math.min(s.totalSteps, ((state && state.unlockedStep) || 1) + 1);
     return s;
   }
 
   function calcStepExpandAll(state) {
-    return Object.assign({}, state, { unlockedStep: state.totalSteps });
+    var s = createCalcStepStateMachine(state && state.steps && state.steps.length ? state.steps : (state && state.totalSteps) || 5, state && state.mode);
+    s.unlockedStep = s.totalSteps;
+    return s;
   }
 
   function calcStepReset(state) {
-    return Object.assign({}, state, { mode: 'practice', unlockedStep: 1 });
+    return createCalcStepStateMachine(state && state.steps && state.steps.length ? state.steps : (state && state.totalSteps) || 5, 'practice');
   }
 
   function calcStepSetMode(state, mode) {
-    if (mode === 'wrong') {
-      return Object.assign({}, state, { mode: 'wrong', unlockedStep: state.totalSteps });
-    }
-    return Object.assign({}, state, { mode: 'practice', unlockedStep: 1 });
+    return createCalcStepStateMachine(state && state.steps && state.steps.length ? state.steps : (state && state.totalSteps) || 5, mode);
   }
 
   function formatStepDots(unlockedStep, totalSteps) {
@@ -179,8 +555,68 @@
   }
 
   /**
+   * Pure M&V Savings & Carbon Calculator Computation + Markdown Export
+   */
+  function computeMvCalc(input) {
+    var st = input || {};
+    var option = MV_OPTION_TRAPS[st.option] ? st.option : 'Option B';
+    var baseKwh = parseFormattedNumber(st.baseKwh, 1250000);
+    var raKwh = parseFormattedNumber(st.raKwh, 50000);
+    var nraKwh = parseFormattedNumber(st.nraKwh, -20000);
+    var repKwh = parseFormattedNumber(st.repKwh, 780000);
+    var efLocked = (st.efLocked !== false);
+    var ef = efLocked ? OFFICIAL_EF_DEFAULT : Math.max(0, parseFormattedNumber(st.ef, OFFICIAL_EF_DEFAULT));
+    var adjBaseKwh = baseKwh + raKwh + nraKwh;
+    var savedKwh = adjBaseKwh - repKwh;
+    var savingPct = adjBaseKwh > 0 ? Number(((savedKwh / adjBaseKwh) * 100).toFixed(2)) : 0;
+    var co2Ton = Number(((savedKwh * ef) / 1000).toFixed(3));
+    return {
+      option: option,
+      baseKwh: baseKwh,
+      raKwh: raKwh,
+      nraKwh: nraKwh,
+      repKwh: repKwh,
+      ef: ef,
+      efLocked: efLocked,
+      adjBaseKwh: adjBaseKwh,
+      savedKwh: savedKwh,
+      savingPct: savingPct,
+      co2Ton: co2Ton,
+      trapTip: MV_OPTION_TRAPS[option]
+    };
+  }
+
+  function copyCalcMarkdown(state) {
+    var c = computeMvCalc(state);
+    var efTag = c.efLocked ? ('🔒 官方鎖定 ' + c.ef.toFixed(3)) : ('🔓 自訂係數 ' + c.ef.toFixed(3));
+    var raSign = c.raKwh >= 0 ? ('+' + formatThousands(c.raKwh)) : formatThousands(c.raKwh);
+    var nraSign = c.nraKwh >= 0 ? ('+' + formatThousands(c.nraKwh)) : formatThousands(c.nraKwh);
+    return [
+      '## IPMVP 避免能耗與減碳計算過程（' + c.option + '）',
+      '',
+      '1. **已知參數**：',
+      '   - 基準期能耗 `E_base` = `' + formatThousands(c.baseKwh) + ' kWh`',
+      '   - 例行調整 `±RA`（外氣 OAT／產能）= `' + raSign + ' kWh`',
+      '   - 非例行調整 `±NRA`（擴建／空置）= `' + nraSign + ' kWh`',
+      '   - 報告期實測能耗 `E_rep` = `' + formatThousands(c.repKwh) + ' kWh`',
+      '   - 電力排碳係數 `EF` = `' + efTag + ' kgCO₂e/kWh`',
+      '2. **公式代入**：',
+      '   - `E_adj = E_base ± RA ± NRA`',
+      '   - `E_save = E_adj − E_rep`',
+      '   - `CO₂e = E_save × EF ÷ 1,000`',
+      '3. **逐步核算結果**：',
+      '   - 調整後基準線 `E_adj` = `' + formatThousands(c.adjBaseKwh) + ' kWh`',
+      '   - 核定避免能耗 `E_save` = `' + formatThousands(c.savedKwh) + ' kWh`（節電率 `' + c.savingPct + '%`）',
+      '   - 年度實質減碳量 = `' + formatThousands(c.co2Ton, 3) + ' tCO₂e`',
+      '4. **本題型考官陷阱提示**：',
+      '   - ' + c.trapTip,
+      ''
+    ].join('\n');
+  }
+
+  /**
    * Local Rule-Based What-If Number Variant Generator (ZERO API Calls)
-   * Generates fresh numerical problems + 5-step verified derivations for all 5 utility systems.
+   * All cloneQuiz options strictly <= 25 CJK characters!
    */
   function generateWhatIfVariant(systemKey, seed) {
     var s = (typeof seed === 'number' && isFinite(seed)) ? Math.abs(Math.floor(seed)) : Math.floor(Math.random() * 10000);
@@ -189,109 +625,115 @@
     }
 
     if (systemKey === 'chiller') {
-      var rt = pick([200, 250, 300, 400, 500], 1);
+      var rt = pick([600, 800, 1000, 1200], 1);
       var oldKwRt = pick([0.85, 0.90, 0.95, 1.02], 2);
       var newKwRt = pick([0.58, 0.62, 0.65, 0.68], 3);
-      var hrs = pick([2400, 3000, 3600, 4000], 4);
-      var ef = 0.466; // 114年台灣電力排碳係數
+      var hrs = pick([3600, 4200, 5000, 6000], 4);
+      var ef = OFFICIAL_EF_DEFAULT;
       var deltaKw = Number(((oldKwRt - newKwRt) * rt).toFixed(2));
       var savedKwh = Math.round(deltaKw * hrs);
-      var savedCo2 = Number(((savedKwh * ef) / 1000).toFixed(2));
+      var savedCo2 = Number(((savedKwh * ef) / 1000).toFixed(3));
       var newCop = Number((3.517 / newKwRt).toFixed(2));
       return {
-        title: '冰水主機汰換高效率變頻磁浮機組（Option B 全系統邊界）',
-        prompt: '某廠房平均冷房負載 ' + rt + ' RT，原定頻主機系統效率 ' + oldKwRt + ' kW/RT，汰換變頻磁浮主機並完成水力平衡後，實測全系統效率降至 ' + newKwRt + ' kW/RT（年運轉 ' + hrs + ' 小時，114 年電力排碳係數 0.466 kgCO₂e/度）。求年節電量、年減碳量與新系統 COP？',
-        answerSummary: '年節電 ' + savedKwh.toLocaleString() + ' 度｜年減碳 ' + savedCo2 + ' 公噸 CO₂e｜新 COP ＝ ' + newCop,
+        title: '高雄石化／鋼鐵廠冰水主機群組改造（Option B 全系統＋OAT 調整）',
+        oneLiner: '全系統邊界實測功率降幅，乘年時數算節電減碳',
+        prompt: '高雄某石化廠大型冰水主機群組平均負載 ' + formatThousands(rt) + ' RT，經外氣溫度（OAT）例行調整後，全系統效率由 ' + oldKwRt + ' 降至 ' + newKwRt + ' kW/RT（年運轉 ' + formatThousands(hrs) + ' 小時，官方電力係數 0.494 kgCO₂e/度）。求年節電量、年減碳量與新 COP？',
+        answerSummary: '年節電 ' + formatThousands(savedKwh) + ' 度｜年減碳 ' + formatThousands(savedCo2, 3) + ' tCO₂e｜新 COP＝' + newCop,
         steps: [
-          { label: 'Step 1: 已知參數', text: '平均負載 L ＝ ' + rt + ' RT；改善前效率 E₁ ＝ ' + oldKwRt + ' kW/RT；改善後全系統效率 E₂ ＝ ' + newKwRt + ' kW/RT；年運轉時數 H ＝ ' + hrs + ' 小時；電力排碳係數 EF ＝ 0.466 kgCO₂e/kWh。' },
-          { label: 'Step 2: 公式代入', eq: 'ΔP = (E₁ − E₂) × RT；E_save = ΔP × H；COP = 3.517 / (kW/RT)；CO₂ = E_save × 0.466 / 1000', text: '先算每小時功率降幅 ΔP，再乘以年運轉時數 H，最後轉換為公噸 CO₂e 與 COP。' },
-          { label: 'Step 3: 逐步拆解', eq: 'ΔP = (' + oldKwRt + ' − ' + newKwRt + ') × ' + rt + ' = ' + deltaKw + ' kW；E_save = ' + deltaKw + ' × ' + hrs + ' = ' + savedKwh.toLocaleString() + ' kWh/yr', text: '新系統 COP ＝ 3.517 ÷ ' + newKwRt + ' ＝ ' + newCop + '；年減碳量 ＝ ' + savedKwh.toLocaleString() + ' × 0.466 ÷ 1000 ＝ ' + savedCo2 + ' tCO₂e。' },
-          { label: 'Step 4: 單位檢核', text: '(kW/RT) × RT ＝ kW；kW × h ＝ kWh（度）；kWh × (kgCO₂e/kWh) ÷ 1000 ＝ 公噸 CO₂e；COP 為無因次（1 RT ＝ 3.517 kW_th）。' },
-          { label: 'Step 5: 易錯陷阱提醒', text: '【基線調整條件誤用】嚴禁只量主機單機 kW！冰水出水重設會讓冰水泵耗電上升，Option B 必須涵蓋「主機＋冰水泵＋冷卻水泵＋水塔」整組耗電，且溫差 ΔT 不得低於 2°C 以免 RSS 誤差超標。' }
+          { label: 'Step 1: 已知參數', text: '負載 L＝' + formatThousands(rt) + ' RT；E₁＝' + oldKwRt + ' kW/RT；E₂＝' + newKwRt + ' kW/RT；年時數 H＝' + formatThousands(hrs) + ' h；EF＝0.494 kgCO₂e/kWh。' },
+          { label: 'Step 2: 公式代入', eq: 'ΔP = (E₁ − E₂) × RT；E_save = ΔP × H；COP = 3.517 / E₂；CO₂ = E_save × 0.494 / 1000', text: '先計算全系統平均功率降幅 ΔP，乘年運轉時數 H，再換算公噸 CO₂e 與 COP。' },
+          { label: 'Step 3: 逐步拆解', eq: 'ΔP = ' + deltaKw + ' kW；E_save = ' + formatThousands(savedKwh) + ' kWh/yr；CO₂ = ' + formatThousands(savedCo2, 3) + ' tCO₂e', text: '新系統 COP＝3.517 ÷ ' + newKwRt + '＝' + newCop + '，全系統年節電 ' + formatThousands(savedKwh) + ' 度。' },
+          { label: 'Step 4: 單位檢核', text: '(kW/RT) × RT＝kW；kW × h＝kWh；kWh × 0.494 ÷ 1,000＝tCO₂e；1 RT＝3.517 kW_th。' },
+          { label: 'Step 5: 易錯陷阱提醒', text: '【基線調整條件誤用】嚴禁只量主機單機！Option B 必含主機＋雙泵＋水塔，且低溫差 ΔT 不得小於 2°C。' }
         ],
         cloneQuiz: {
-          q: '【變形驗算】若該 ' + rt + ' RT 冰水系統效率由 ' + oldKwRt + ' 改善至 ' + newKwRt + ' kW/RT（年運轉 ' + hrs + ' 小時），其年節電量最接近下列何者？',
+          q: '【變形驗算】' + formatThousands(rt) + ' RT 冰水群組效率由 ' + oldKwRt + ' 降至 ' + newKwRt + ' kW/RT（年 ' + formatThousands(hrs) + ' h），年節電量最接近？',
           opts: [
-            savedKwh.toLocaleString() + ' kWh（正確：含全系統邊界）',
-            Math.round(savedKwh * 1.15).toLocaleString() + ' kWh（僅量主機未扣水泵增耗）',
-            Math.round(savedKwh * 0.5).toLocaleString() + ' kWh（誤乘 0.5 熱能上限）',
-            Math.round(deltaKw * 8760).toLocaleString() + ' kWh（誤用全年 8,760 小時滿載）'
+            formatThousands(savedKwh) + ' kWh（全系統邊界）',
+            formatThousands(Math.round(savedKwh * 1.15)) + ' kWh（漏扣水泵增耗）',
+            formatThousands(Math.round(savedKwh * 0.5)) + ' kWh（誤乘熱能上限）',
+            formatThousands(Math.round(deltaKw * 8760)) + ' kWh（誤套滿載時數）'
           ],
           ans: 'A',
-          radar: '關鍵字：kW/RT 差值 × RT × 實際運轉時數；邊界必含雙泵與水塔',
-          basis: 'Option B 全系統邊界實測 ΔkW ＝ ' + deltaKw + ' kW，乘以年運轉 ' + hrs + ' 小時得 ' + savedKwh.toLocaleString() + ' kWh。'
+          oneLiner: 'kW/RT 降幅乘 RT 再乘實際運轉時數',
+          radar: 'kW/RT 差值 × RT × 實際運轉時數；邊界必含雙泵與水塔',
+          basis: '全系統邊界 ΔkW＝' + deltaKw + ' kW，乘 ' + formatThousands(hrs) + ' h 得 ' + formatThousands(savedKwh) + ' kWh。'
         }
       };
     }
 
     if (systemKey === 'air') {
-      var kw = pick([75, 110, 150, 200], 1);
+      var kw = pick([150, 220, 300, 450], 1);
       var pDrop = pick([1.0, 1.5, 2.0], 2);
-      var pctPerBar = 7; // 每降壓 1 kg/cm² 約省電 7%
-      var hrsAir = pick([4000, 5000, 6000, 7200], 3);
-      var cmm = pick([12, 18, 25, 32], 4);
+      var pctPerBar = 7;
+      var hrsAir = pick([5000, 6000, 7200, 8000], 3);
+      var cmm = pick([24, 36, 48, 72], 4);
       var oldSp = Number((kw / cmm).toFixed(2));
       var savPct = Number((pDrop * pctPerBar).toFixed(1));
       var newKw = Number((kw * (1 - savPct / 100)).toFixed(2));
       var newSp = Number((newKw / cmm).toFixed(2));
       var savedKwhAir = Math.round((kw - newKw) * hrsAir);
       return {
-        title: '空壓機抓漏降壓與比功率驗證（Option B 依用氣量調整）',
-        prompt: '工廠空壓系統平均輸入功率 ' + kw + ' kW、實測總產氣量 ' + cmm + ' CMM（Nm³/min），年運轉 ' + hrsAir + ' 小時。經超音波抓漏並將吐氣壓力調降 ' + pDrop + ' kg/cm²（每降 1 kg/cm² 約省電 7%）。求改善前後比功率（kW/CMM）與年節電量？',
-        answerSummary: '比功率由 ' + oldSp + ' 降至 ' + newSp + ' kW/CMM｜年節電 ' + savedKwhAir.toLocaleString() + ' 度',
+        title: '高雄鋼鐵／石化廠空壓機群組降壓比功率驗證（Option B＋OAT/用氣量）',
+        oneLiner: '每降壓 1 kg/cm² 約省電 7%，邊界含乾燥機',
+        prompt: '高雄某鋼鐵廠空壓機群組平均功率 ' + formatThousands(kw) + ' kW、產氣量 ' + cmm + ' CMM，年運轉 ' + formatThousands(hrsAir) + ' 小時。抓漏後吐氣降壓 ' + pDrop + ' kg/cm²（每降 1 kg/cm² 省 7%）。求比功率與年節電量？',
+        answerSummary: '比功率由 ' + oldSp + ' 降至 ' + newSp + ' kW/CMM｜年節電 ' + formatThousands(savedKwhAir) + ' 度',
         steps: [
-          { label: 'Step 1: 已知參數', text: '原功率 P₁ ＝ ' + kw + ' kW；產氣量 Q ＝ ' + cmm + ' CMM；降壓幅度 ΔP ＝ ' + pDrop + ' kg/cm²；經驗省電率 7%/(kg/cm²)；年運轉時數 H ＝ ' + hrsAir + ' 小時。' },
-          { label: 'Step 2: 公式代入', eq: 'SP₁ = P₁ / Q；節電率 = ΔP × 7%；P₂ = P₁ × (1 − 節電率)；E_save = (P₁ − P₂) × H', text: '先以比功率（Specific Power, kW/CMM）建立能源績效指標 EnPI，再計算降壓後功率與年節電量。' },
-          { label: 'Step 3: 逐步拆解', eq: 'SP₁ = ' + kw + '/' + cmm + ' = ' + oldSp + ' kW/CMM；省電率 = ' + pDrop + ' × 7% = ' + savPct + '%；P₂ = ' + newKw + ' kW', text: '改善後比功率 SP₂ ＝ ' + newKw + ' ÷ ' + cmm + ' ＝ ' + newSp + ' kW/CMM；年節電量 ＝ (' + kw + ' − ' + newKw + ') × ' + hrsAir + ' ＝ ' + savedKwhAir.toLocaleString() + ' kWh/yr。' },
-          { label: 'Step 4: 單位檢核', text: '比功率單位 kW/CMM（亦常換算為 kWh/Nm³ ＝ kW/CMM ÷ 60）；流量須經溫壓補償為標準狀態 Nm³/min。' },
-          { label: 'Step 5: 易錯陷阱提醒', text: '【門檻邊界誤判】空壓機 M&V 邊界不得遺漏「乾燥機與後冷卻器」耗電！定頻機卸載空轉仍耗滿載 20%～35% 電力，且須先以停機壓力降法量測洩漏率。' }
+          { label: 'Step 1: 已知參數', text: '原功率 P₁＝' + formatThousands(kw) + ' kW；產氣量 Q＝' + cmm + ' CMM；降壓 ΔP＝' + pDrop + ' kg/cm²；年時數 H＝' + formatThousands(hrsAir) + ' h。' },
+          { label: 'Step 2: 公式代入', eq: 'SP₁ = P₁ / Q；節電率 = ΔP × 7%；P₂ = P₁ × (1 − 節電率)；E_save = (P₁ − P₂) × H', text: '以比功率 kW/CMM 建立 EnPI，並以用氣量 Nm³ 與吸氣 OAT 執行例行調整。' },
+          { label: 'Step 3: 逐步拆解', eq: 'SP₁ = ' + oldSp + ' kW/CMM；省電率 = ' + savPct + '%；P₂ = ' + newKw + ' kW；E_save = ' + formatThousands(savedKwhAir) + ' kWh/yr', text: '改善後比功率 SP₂＝' + newSp + ' kW/CMM，年節電 ' + formatThousands(savedKwhAir) + ' 度。' },
+          { label: 'Step 4: 單位檢核', text: 'kW/CMM 換算 kWh/Nm³ 須除以 60；流量必經溫壓補償為標準狀態 Nm³/min。' },
+          { label: 'Step 5: 易錯陷阱提醒', text: '【門檻邊界誤判】空壓機邊界不得漏測乾燥機與後冷卻器！卸載空轉仍耗滿載 20%～35% 電力。' }
         ],
         cloneQuiz: {
-          q: '【變形驗算】平均功率 ' + kw + ' kW 之空壓機調降吐氣壓力 ' + pDrop + ' kg/cm²（年運轉 ' + hrsAir + ' 小時），推估年節電量最接近何者？',
+          q: '【變形驗算】' + formatThousands(kw) + ' kW 空壓群組降壓 ' + pDrop + ' kg/cm²（年 ' + formatThousands(hrsAir) + ' h），年節電量最接近？',
           opts: [
-            savedKwhAir.toLocaleString() + ' kWh',
-            Math.round(savedKwhAir / 2).toLocaleString() + ' kWh（誤算為 3.5%/bar）',
-            Math.round(kw * hrsAir * 0.35).toLocaleString() + ' kWh（誤套空載耗電比 35%）',
-            Math.round(savedKwhAir * 1.6).toLocaleString() + ' kWh（未依用氣量例行調整）'
+            formatThousands(savedKwhAir) + ' kWh（每 bar 省 7%）',
+            formatThousands(Math.round(savedKwhAir / 2)) + ' kWh（誤算為 3.5%）',
+            formatThousands(Math.round(kw * hrsAir * 0.35)) + ' kWh（誤套空載比）',
+            formatThousands(Math.round(savedKwhAir * 1.6)) + ' kWh（未依用氣調整）'
           ],
           ans: 'A',
-          radar: '關鍵字：降壓 1 kg/cm² ≈ 省電 7% × 原功率 × 運轉時數',
-          basis: '降壓 ' + pDrop + ' kg/cm² 省電 ' + savPct + '%，功率降至 ' + newKw + ' kW，年節電 ' + savedKwhAir.toLocaleString() + ' kWh。'
+          oneLiner: '降壓 1 kg/cm² 省 7%，乘功率與時數',
+          radar: '降壓 1 kg/cm² ≈ 省電 7% × 原功率 × 運轉時數',
+          basis: '降壓 ' + pDrop + ' kg/cm² 省 ' + savPct + '%，新功率 ' + newKw + ' kW，年省 ' + formatThousands(savedKwhAir) + ' kWh。'
         }
       };
     }
 
     if (systemKey === 'boiler') {
-      var fuelYr = pick([180000, 240000, 300000, 420000], 1); // m³ 天然氣/年
-      var dropTemp = pick([40, 60, 80, 100], 2); // 排煙降溫 °C
-      var effGainPct = Number((dropTemp / 20).toFixed(1)); // 每降 20°C 提效 1%
+      var fuelYr = pick([180000, 240000, 300000, 420000], 1);
+      var dropTemp = pick([40, 60, 80, 100], 2);
+      var effGainPct = Number((dropTemp / 20).toFixed(1));
       var baseEff = pick([82, 84, 85], 3);
       var newEff = Number((baseEff + effGainPct).toFixed(1));
-      var fuelSavePct = Number((1 - baseEff / newEff) * 100).toFixed(2);
+      var fuelSavePct = Number(((1 - baseEff / newEff) * 100).toFixed(2));
       var savedFuel = Math.round(fuelYr * (1 - baseEff / newEff));
-      var savedCo2Ng = Number(((savedFuel * 1.879) / 1000).toFixed(2)); // 天然氣排放係數 ~1.879 kgCO2e/m³
+      var savedCo2Ng = Number(((savedFuel * 1.879) / 1000).toFixed(3));
       return {
-        title: '鍋爐加裝省煤器降排煙溫度與燃料轉換驗證（Option B 熱平衡）',
-        prompt: '蒸汽鍋爐原熱效率 ' + baseEff + '%、年天然氣耗量 ' + fuelYr.toLocaleString() + ' m³。加裝省煤器回收煙氣廢熱，使排煙溫度降低 ' + dropTemp + '°C（每降 20°C 熱效率約提升 1%），且維持在酸露點以上。求改善後熱效率、年節省天然氣量與減碳量（天然氣係數 1.879 kgCO₂e/m³）？',
-        answerSummary: '新效率 ' + newEff + '%｜年省天然氣 ' + savedFuel.toLocaleString() + ' m³（' + fuelSavePct + '%）｜年減碳 ' + savedCo2Ng + ' tCO₂e',
+        title: '高雄石化蒸汽鍋爐省煤器與熱平衡驗證（Option B）',
+        oneLiner: '燃料節約率是 1 減原效率除以新效率',
+        prompt: '蒸汽鍋爐原效率 ' + baseEff + '%、年耗天然氣 ' + formatThousands(fuelYr) + ' m³。省煤器降排煙 ' + dropTemp + '°C（每降 20°C 提效 1%）。求新效率、年省氣量與減碳量？',
+        answerSummary: '新效率 ' + newEff + '%｜年省 ' + formatThousands(savedFuel) + ' m³（' + fuelSavePct + '%）｜減碳 ' + formatThousands(savedCo2Ng, 3) + ' tCO₂e',
         steps: [
-          { label: 'Step 1: 已知參數', text: '原鍋爐效率 η₁ ＝ ' + baseEff + '%；排煙降溫 ΔT_flue ＝ ' + dropTemp + '°C；原年用氣量 F₁ ＝ ' + fuelYr.toLocaleString() + ' m³；天然氣排放係數 ＝ 1.879 kgCO₂e/m³。' },
-          { label: 'Step 2: 公式代入', eq: 'Δη = ΔT_flue / 20 × 1%；η₂ = η₁ + Δη；燃料節約率 = 1 − (η₁ / η₂)；ΔF = F₁ × (1 − η₁/η₂)', text: '注意！效率從 η₁ 提升至 η₂，燃料節約率是「1 − η₁/η₂」，不是直接用 Δη！' },
-          { label: 'Step 3: 逐步拆解', eq: 'Δη = ' + dropTemp + '/20 = ' + effGainPct + '%；η₂ = ' + newEff + '%；ΔF = ' + fuelYr.toLocaleString() + ' × (1 − ' + baseEff + '/' + newEff + ') = ' + savedFuel.toLocaleString() + ' m³', text: '年減碳量 ＝ ' + savedFuel.toLocaleString() + ' × 1.879 ÷ 1000 ＝ ' + savedCo2Ng + ' 公噸 CO₂e。' },
-          { label: 'Step 4: 單位檢核', text: 'm³ × (kgCO₂e/m³) ÷ 1000 ＝ tCO₂e；若換算能源管理法節電率，熱能節省折算上限不得逾目標之 50%。' },
-          { label: 'Step 5: 易錯陷阱提醒', text: '【單位與係數換算陷阱】① 效率提升 3% 不等於省燃料 3%（分母為 η₂）；② 冷凝水回收進水溫度升高必須納入熱焓邊界；③ 蒸汽流量計必裝溫壓補償；④ 排煙不可低於酸露點防腐蝕。' }
+          { label: 'Step 1: 已知參數', text: '原效率 η₁＝' + baseEff + '%；排煙降溫 ΔT＝' + dropTemp + '°C；原用氣 F₁＝' + formatThousands(fuelYr) + ' m³；天然氣係數 1.879。' },
+          { label: 'Step 2: 公式代入', eq: 'Δη = ΔT / 20；η₂ = η₁ + Δη；節約率 = 1 − (η₁ / η₂)；ΔF = F₁ × 節約率', text: '固定產汽熱負載時，燃料節約率必以新效率 η₂ 為分母，絕非直接相減！' },
+          { label: 'Step 3: 逐步拆解', eq: 'η₂ = ' + newEff + '%；節約率 = ' + fuelSavePct + '%；ΔF = ' + formatThousands(savedFuel) + ' m³；CO₂ = ' + formatThousands(savedCo2Ng, 3) + ' tCO₂e', text: '年節省天然氣 ' + formatThousands(savedFuel) + ' m³，減碳 ' + formatThousands(savedCo2Ng, 3) + ' tCO₂e。' },
+          { label: 'Step 4: 單位檢核', text: 'm³ × 1.879 ÷ 1,000＝tCO₂e；熱能折算法定節電率上限為目標之 50%。' },
+          { label: 'Step 5: 易錯陷阱提醒', text: '【單位與係數換算陷阱】分母為 η₂；必裝蒸汽溫壓補償與凝結水溫度計，排煙不可低於酸露點。' }
         ],
         cloneQuiz: {
-          q: '【變形驗算】鍋爐效率由 ' + baseEff + '% 提升至 ' + newEff + '%（原年耗氣 ' + fuelYr.toLocaleString() + ' m³），其真實燃料節約率與年節氣量為？',
+          q: '【變形驗算】鍋爐效率由 ' + baseEff + '% 升至 ' + newEff + '%（年耗 ' + formatThousands(fuelYr) + ' m³），真實燃料節約率為？',
           opts: [
-            fuelSavePct + '%｜約 ' + savedFuel.toLocaleString() + ' m³（正確：1 − η₁/η₂）',
-            effGainPct + '%｜約 ' + Math.round(fuelYr * effGainPct / 100).toLocaleString() + ' m³（誤直接乘 Δη）',
-            (effGainPct * 2).toFixed(1) + '%｜約 ' + Math.round(fuelYr * effGainPct * 2 / 100).toLocaleString() + ' m³（高估兩倍）',
-            '無法計算（鍋爐不適用 Option B）'
+            fuelSavePct + '%（1 − η₁/η₂）',
+            effGainPct + '%（誤直接相減）',
+            (effGainPct * 2).toFixed(1) + '%（高估兩倍）',
+            '鍋爐不得採 Option B'
           ],
           ans: 'A',
-          radar: '關鍵字：鍋爐省燃料率 ＝ 1 − (η₁ ÷ η₂)，非單純相減',
-          basis: '由 ' + baseEff + '% 提升至 ' + newEff + '%，燃料節約率 ＝ 1 − ' + baseEff + '/' + newEff + ' ＝ ' + fuelSavePct + '%，年省 ' + savedFuel.toLocaleString() + ' m³。'
+          oneLiner: '燃料節約率為 1 − (η₁ ÷ η₂)',
+          radar: '鍋爐省燃料率 ＝ 1 − (η₁ ÷ η₂)，非單純相減',
+          basis: '1 − ' + baseEff + '/' + newEff + '＝' + fuelSavePct + '%，年省 ' + formatThousands(savedFuel) + ' m³。'
         }
       };
     }
@@ -308,27 +750,29 @@
       var savedKwhPump = Math.round(deltaP * hrsPump);
       var savPctPump = Number(((deltaP / p1) * 100).toFixed(1));
       return {
-        title: '變頻泵浦／風機流體相似定律三次方驗證（Option B 輸入側實測）',
-        prompt: '純閉迴路摩擦阻力循環泵浦，原 60 Hz 滿載耗電 ' + p1 + ' kW。加裝變頻器（效率 ' + vfdEff + '%）並全開出口節流閥，降頻至 ' + f2 + ' Hz 運轉（年運轉 ' + hrsPump + ' 小時）。求變頻器輸入側理論功率、省電率與年節電量？',
-        answerSummary: '新功率 ' + actualP2 + ' kW｜省電率 ' + savPctPump + '%｜年節電 ' + savedKwhPump.toLocaleString() + ' 度',
+        title: '變頻泵浦／風機三次方相似定律驗證（Option B 輸入側實測）',
+        oneLiner: '頻率比三次方除以變頻效率，電表夾輸入側',
+        prompt: '閉迴路循環泵原 60 Hz 耗電 ' + p1 + ' kW，加裝變頻器（效率 ' + vfdEff + '%）全開節流閥降頻至 ' + f2 + ' Hz（年 ' + formatThousands(hrsPump) + ' h）。求輸入側功率與年節電量？',
+        answerSummary: '新功率 ' + actualP2 + ' kW｜省電率 ' + savPctPump + '%｜年節電 ' + formatThousands(savedKwhPump) + ' 度',
         steps: [
-          { label: 'Step 1: 已知參數', text: '原功率 P₁ ＝ ' + p1 + ' kW；原頻率 f₁ ＝ 60 Hz；新頻率 f₂ ＝ ' + f2 + ' Hz；變頻器效率 η_VFD ＝ ' + vfdEff + '%；年運轉時數 H ＝ ' + hrsPump + ' 小時。' },
-          { label: 'Step 2: 公式代入', eq: 'P₂_ideal = P₁ × (f₂ / f₁)³；P₂_in = P₂_ideal / η_VFD；E_save = (P₁ − P₂_in) × H', text: '依相似定律 Q ∝ N、H ∝ N²、P ∝ N³，並除以變頻器效率納入轉換損耗以符合保守原則。' },
-          { label: 'Step 3: 逐步拆解', eq: '(f₂/60)³ = (' + f2 + '/60)³ = ' + Math.pow(ratio, 3).toFixed(4) + '；P₂_in = ' + p1 + ' × ' + Math.pow(ratio, 3).toFixed(4) + ' ÷ ' + (vfdEff / 100).toFixed(2) + ' = ' + actualP2 + ' kW', text: '每小時省電 ' + deltaP + ' kW（省電率 ' + savPctPump + '%），年節電量 ＝ ' + deltaP + ' × ' + hrsPump + ' ＝ ' + savedKwhPump.toLocaleString() + ' kWh/yr。' },
-          { label: 'Step 4: 單位檢核', text: '頻率比無因次；kW ÷ (%) ＝ kW；kW × h ＝ kWh。電表必裝於變頻器「輸入端（Line Side）」採 True RMS 量測。' },
-          { label: 'Step 5: 易錯陷阱提醒', text: '【否定詞與例外漏看】① 若屬高靜壓頭（Static Head）開迴路系統，不得直接套用三次方公式估算節電；② 嚴禁將一般鉤表夾在變頻器輸出端（PWM 波形）估算功率；③ 變頻後未全開原節流閥會大幅折損省電。' }
+          { label: 'Step 1: 已知參數', text: 'P₁＝' + p1 + ' kW；f₁＝60 Hz；f₂＝' + f2 + ' Hz；η_VFD＝' + vfdEff + '%；H＝' + formatThousands(hrsPump) + ' h。' },
+          { label: 'Step 2: 公式代入', eq: 'P₂_in = P₁ × (f₂ / 60)³ ÷ η_VFD；E_save = (P₁ − P₂_in) × H', text: '功率與轉速三次方成正比，並除以變頻器效率計入轉換損耗。' },
+          { label: 'Step 3: 逐步拆解', eq: '(f₂/60)³ = ' + Math.pow(ratio, 3).toFixed(4) + '；P₂_in = ' + actualP2 + ' kW；E_save = ' + formatThousands(savedKwhPump) + ' kWh/yr', text: '省電率 ' + savPctPump + '%，年節電 ' + formatThousands(savedKwhPump) + ' 度。' },
+          { label: 'Step 4: 單位檢核', text: '頻率比無因次；True RMS 電表必裝於變頻器電源輸入端（Line Side）。' },
+          { label: 'Step 5: 易錯陷阱提醒', text: '【否定詞與例外漏看】高靜壓頭系統不得純套三次方；嚴禁於 PWM 輸出端夾一般鉤表。' }
         ],
         cloneQuiz: {
-          q: '【變形驗算】' + p1 + ' kW 閉迴路泵浦由 60 Hz 降頻至 ' + f2 + ' Hz（VFD 效率 ' + vfdEff + '%），其輸入側耗電功率最接近何者？',
+          q: '【變形驗算】' + p1 + ' kW 閉迴路泵降頻至 ' + f2 + ' Hz（VFD 效率 ' + vfdEff + '%），輸入側功率最接近？',
           opts: [
-            actualP2 + ' kW（正確：三次方並計入 VFD 效率）',
-            (p1 * ratio).toFixed(2) + ' kW（誤用一次方流量比）',
-            (p1 * ratio * ratio).toFixed(2) + ' kW（誤用二次方揚程比）',
-            (idealP2 * (vfdEff / 100)).toFixed(2) + ' kW（誤乘而非除以 VFD 效率）'
+            actualP2 + ' kW（三次方除效率）',
+            (p1 * ratio).toFixed(2) + ' kW（誤用一次方）',
+            (p1 * ratio * ratio).toFixed(2) + ' kW（誤用二次方）',
+            (idealP2 * (vfdEff / 100)).toFixed(2) + ' kW（誤乘效率）'
           ],
           ans: 'A',
-          radar: '關鍵字：功率三次方 (f₂/60)³ ÷ η_VFD，電表裝於輸入側',
-          basis: 'P₂_in ＝ ' + p1 + ' × (' + f2 + '/60)³ ÷ ' + (vfdEff / 100).toFixed(2) + ' ＝ ' + actualP2 + ' kW。'
+          oneLiner: '功率三次方除以變頻效率，量測在輸入側',
+          radar: '功率三次方 (f₂/60)³ ÷ η_VFD，電表裝於輸入側',
+          basis: 'P₂_in＝' + p1 + ' × (' + f2 + '/60)³ ÷ ' + (vfdEff / 100).toFixed(2) + '＝' + actualP2 + ' kW。'
         }
       };
     }
@@ -344,27 +788,29 @@
     var coolBonusKwh = Math.round(directKwh / copHvac);
     var totalKwhL = directKwh + coolBonusKwh;
     return {
-      title: '照明 LED 汰換與空調冷房互動效應（Option A 關鍵參數抽樣）',
-      prompt: '空調辦公區共 ' + fixtures + ' 盞燈具（含安定器實測 ' + oldW + ' W 改為 LED ' + newW + ' W），合約約定年點燈 ' + hrsL + ' 小時，空間全年冷房系統平均 COP ＝ ' + copHvac + '。依 Option A 計算照明直接節電量與計入空調冷房互動效應後之總節電量？',
-      answerSummary: '照明直接節電 ' + directKwh.toLocaleString() + ' 度｜互動加分 ' + coolBonusKwh.toLocaleString() + ' 度｜總節電 ' + totalKwhL.toLocaleString() + ' 度',
+      title: '照明 LED 汰換與空調冷房互動效應（Option A 抽樣）',
+      oneLiner: '照明省電加冷房互動加分（直接節電除 COP）',
+      prompt: '空調區 ' + fixtures + ' 盞燈具（含安定器 ' + oldW + ' W 改 ' + newW + ' W），約定年 ' + formatThousands(hrsL) + ' h，空調 COP＝' + copHvac + '。求計入冷房互動後總節電量？',
+      answerSummary: '直接節電 ' + formatThousands(directKwh) + ' 度｜互動加分 ' + formatThousands(coolBonusKwh) + ' 度｜合計 ' + formatThousands(totalKwhL) + ' 度',
       steps: [
-        { label: 'Step 1: 已知參數', text: '燈具數 N ＝ ' + fixtures + ' 盞；單盞功率差 ΔW ＝ ' + oldW + ' − ' + newW + ' ＝ ' + (oldW - newW) + ' W；約定年時數 H ＝ ' + hrsL + ' h；空調 COP ＝ ' + copHvac + '。' },
-        { label: 'Step 2: 公式代入', eq: 'E_light = (N × ΔW / 1000) × H；E_HVAC_bonus = E_light / COP；E_total = E_light + E_HVAC_bonus', text: '照明發熱量減少同步減輕冷房顯熱負載（正向互動效應＝減少熱量 ÷ 空調 COP）。' },
-        { label: 'Step 3: 逐步拆解', eq: 'ΔP = ' + directKw + ' kW；E_light = ' + directKwh.toLocaleString() + ' kWh；E_HVAC = ' + directKwh.toLocaleString() + ' ÷ ' + copHvac + ' = ' + coolBonusKwh.toLocaleString() + ' kWh', text: '含空調正向互動效應總節電量 ＝ ' + directKwh.toLocaleString() + ' ＋ ' + coolBonusKwh.toLocaleString() + ' ＝ ' + totalKwhL.toLocaleString() + ' kWh/yr。' },
-        { label: 'Step 4: 單位檢核', text: 'W ÷ 1000 ＝ kW；kW × h ＝ kWh；抽樣台數採 90/10 法則 n₀ ＝ 68 搭配有限母體修正 FPC ＝ n₀N/(n₀＋N) 無條件進位。' },
-        { label: 'Step 5: 易錯陷阱提醒', text: '【法規張冠李戴】① 改裝前後必測工作面照度（Lux），嚴防拔燈管假節能；② 一旦加裝人感／晝光調光控制，「時數」變為關鍵參數，不得約定，須改採 Option B 實測！' }
+        { label: 'Step 1: 已知參數', text: 'N＝' + fixtures + ' 盞；ΔW＝' + (oldW - newW) + ' W；H＝' + formatThousands(hrsL) + ' h；空調 COP＝' + copHvac + '。' },
+        { label: 'Step 2: 公式代入', eq: 'E_light = (N × ΔW / 1000) × H；E_HVAC = E_light / COP；E_total = E_light + E_HVAC', text: '照明發熱減少同步減輕空調冷房負載，正向互動＝照明節電 ÷ COP。' },
+        { label: 'Step 3: 逐步拆解', eq: 'E_light = ' + formatThousands(directKwh) + ' kWh；E_HVAC = ' + formatThousands(coolBonusKwh) + ' kWh；E_total = ' + formatThousands(totalKwhL) + ' kWh', text: '合計總節電量 ' + formatThousands(totalKwhL) + ' kWh/yr。' },
+        { label: 'Step 4: 單位檢核', text: 'W ÷ 1000＝kW；抽樣採 90/10（n₀＝68＋FPC 無條件進位）。' },
+        { label: 'Step 5: 易錯陷阱提醒', text: '【法規張冠李戴】改裝前後必測照度 Lux；若加裝人感／晝光調光，須改採 Option B 實測時數！' }
       ],
       cloneQuiz: {
-        q: '【變形驗算】' + fixtures + ' 盞燈具各省 ' + (oldW - newW) + ' W（年 ' + hrsL + ' 小時，空調 COP＝' + copHvac + '），計入冷房正向互動效應後之總節電量最接近？',
+        q: '【變形驗算】' + fixtures + ' 盞燈各省 ' + (oldW - newW) + ' W（年 ' + formatThousands(hrsL) + ' h，COP＝' + copHvac + '），含冷房互動總節電為？',
         opts: [
-          totalKwhL.toLocaleString() + ' kWh（照明直接＋冷房互動）',
-          directKwh.toLocaleString() + ' kWh（漏算空調互動效應）',
-          Math.round(directKwh - coolBonusKwh).toLocaleString() + ' kWh（正負號相反）',
-          Math.round(directKwh * copHvac).toLocaleString() + ' kWh（誤乘 COP 而非除以 COP）'
+          formatThousands(totalKwhL) + ' kWh（直接＋互動）',
+          formatThousands(directKwh) + ' kWh（漏算互動）',
+          formatThousands(Math.round(directKwh - coolBonusKwh)) + ' kWh（正負號相反）',
+          formatThousands(Math.round(directKwh * copHvac)) + ' kWh（誤乘 COP）'
         ],
         ans: 'A',
-        radar: '關鍵字：冷房互動效應 ＝ 照明節電量 ÷ 空調 COP（正向加分）',
-        basis: '照明直接節電 ' + directKwh.toLocaleString() + ' kWh，冷房少搬熱量額外省 ' + coolBonusKwh.toLocaleString() + ' kWh，合計 ' + totalKwhL.toLocaleString() + ' kWh。'
+        oneLiner: '總節電＝照明直接節電＋(直接節電 ÷ COP)',
+        radar: '冷房互動效應 ＝ 照明節電量 ÷ 空調 COP（正向加分）',
+        basis: '照明省 ' + formatThousands(directKwh) + ' kWh，冷房少搬熱再省 ' + formatThousands(coolBonusKwh) + ' kWh，共 ' + formatThousands(totalKwhL) + ' kWh。'
       }
     };
   }
@@ -393,15 +839,9 @@
       rec.nextReviewAt = now + SR_INTERVALS_DAYS[0] * 86400000;
     } else {
       rec.consecutiveCorrect += 1;
-      if (rec.consecutiveCorrect >= 2) {
-        rec.cleared = true;
-        rec.stage = Math.min(SR_INTERVALS_DAYS.length - 1, rec.stage + 1);
-        rec.nextReviewAt = now + SR_INTERVALS_DAYS[rec.stage] * 86400000;
-      } else {
-        rec.cleared = false;
-        rec.stage = Math.min(SR_INTERVALS_DAYS.length - 1, rec.stage + 1);
-        rec.nextReviewAt = now + SR_INTERVALS_DAYS[rec.stage] * 86400000;
-      }
+      rec.cleared = rec.consecutiveCorrect >= 2;
+      rec.stage = Math.min(SR_INTERVALS_DAYS.length - 1, rec.stage + 1);
+      rec.nextReviewAt = now + SR_INTERVALS_DAYS[rec.stage] * 86400000;
     }
     return rec;
   }
@@ -409,24 +849,24 @@
   function classifyDistractorTrap(text) {
     var t = String(text || '');
     if (/否定|不得|不含|禁止|例外|並非|不計入|不可/.test(t)) return TRAP_TAGS[3];
-    if (/基線|例行|非例行|NRA|RA|擴建|空置|調整|靜態因子|互動/.test(t)) return TRAP_TAGS[4];
+    if (/基線|例行|非例行|NRA|RA|OAT|擴建|空置|調整|靜態因子|互動/.test(t)) return TRAP_TAGS[4];
     if (/15%|5%|10%|50%|0\.75|800|門檻|紅線|抽樣|68|2\.0/.test(t)) return TRAP_TAGS[2];
-    if (/單位|係數|0\.466|0\.495|kW\/RT|COP|三次方|CMM|熱焓|換算|÷|×/.test(t)) return TRAP_TAGS[1];
+    if (/單位|係數|0\.494|0\.466|0\.495|kW\/RT|COP|三次方|CMM|熱焓|換算|÷|×/.test(t)) return TRAP_TAGS[1];
     return TRAP_TAGS[0];
   }
 
   function formatObsidianMarkdown(payload) {
     var p = payload || {};
     var nowIso = new Date().toISOString().slice(0, 10);
-    var theme = p.theme || '04_IPMVP量測驗證與深度節能';
-    var level = p.level || 'L3_實戰診斷卡';
-    var title = p.title || 'IPMVP 錯題與考點診斷筆記';
-    var unit = p.unit || 'IPMVP';
-    var trap = p.trap || '【基線調整條件誤用】';
-    var radar = p.radar || '先鎖定邊界與獨立變數，再檢核門檻數值';
-    var wrongSide = p.wrongSide || '易混淆誤判或漏看否定詞';
-    var rightSide = p.rightSide || '依 IPMVP Core Concepts 與 ASHRAE 14 門檻執行';
-    var statute = p.statute || 'IPMVP Core Concepts / ASHRAE Guideline 14 / 能源管理法';
+    var theme = safeGet(p, 'theme', '04_IPMVP量測驗證與深度節能');
+    var level = safeGet(p, 'level', 'L3_實戰診斷卡');
+    var title = safeGet(p, 'title', 'IPMVP 錯題與考點診斷筆記');
+    var unit = safeGet(p, 'unit', 'IPMVP');
+    var trap = safeGet(p, 'trap', '【基線調整條件誤用】');
+    var radar = safeGet(p, 'radar', '先鎖定邊界與獨立變數，再檢核門檻數值');
+    var wrongSide = safeGet(p, 'wrongSide', '易混淆誤判或漏看否定詞');
+    var rightSide = safeGet(p, 'rightSide', '依 IPMVP Core Concepts 與 ASHRAE 14 門檻執行');
+    var statute = safeGet(p, 'statute', 'IPMVP Core Concepts / ASHRAE Guideline 14 / 能源管理法');
     return [
       '---',
       'title: "' + String(title).replace(/"/g, '\\"') + '"',
@@ -495,17 +935,534 @@
     };
   }
 
+  // ==================== 2. Static Structured Content Data (v1.0 Compressed & Kaohsiung Cases) ====================
+
+  var CONDITION_MATRIX_DATA = [
+    {
+      id: 'opt-a',
+      badge: 'Option A',
+      color: '#1D4ED8',
+      oneLiner: '實測關鍵參數、約定固定時數，調光改選 B',
+      title: '隔離改造：關鍵參數量測（Retrofit Isolation: Key Parameter）',
+      boundary: '鎖定「單一改裝設備或迴路」隔離邊界（如照明分電盤、定速馬達）；若具跨系統顯熱互動（如空調區 LED），須在計畫書明確計入互動係數。',
+      params: '【實測】關鍵參數（如照明實功 kW，採 90/10 抽樣 n₀=68＋FPC，功率表 ±1%）；【推估／約定】非關鍵參數（如固定排程時數 Hr），嚴禁隨意估算關鍵參數。',
+      redline: '例行調整：較少；非例行調整(NRA)：空間用途或照度標準異動。紅線：改裝前後必測照度(Lux)防偷工減料；加裝人感／晝光調光時，不得採 Option A！',
+      statuteId: 'stat-ipmvp-opt',
+      calcTarget: 'lighting',
+      fullText: '依據 IPMVP Core Concepts 第 4 章：Option A 適用於負載與排程高度穩定之單一 ECM。約定值須具備工程依據（設計規範、歷史紀錄或短期量測），且誤差對總節能量不確定度影響須受控。'
+    },
+    {
+      id: 'opt-b',
+      badge: 'Option B',
+      color: '#047857',
+      oneLiner: '五大公用系統黃金標準：全參數連續實測',
+      title: '隔離改造：全參數量測（Retrofit Isolation: All Parameter）',
+      boundary: '鎖定「完整公用設備子系統」隔離邊界（冰水主機＋雙泵＋水塔；空壓機＋乾燥機；變頻泵浦輸入側），禁止拆散附屬設備製造假節能。',
+      params: '【全參數實測】連續量測所有關鍵與次要變數（True RMS 電表 ±0.5%、流量計 ±1–2%、配對 RTD ±0.1°C、外氣 OAT／露點），零隨意約定值。',
+      redline: '例行調整(±RA)：依冷房負載 RT、外氣溫度 OAT、用氣量 CMM 迴歸校正；非例行調整(±NRA)：擴建或管網改道。紅線：ΔT < 2°C 易致 RSS 飆升；VFD 電表必夾輸入側。',
+      statuteId: 'stat-ashrae14',
+      calcTarget: 'chiller',
+      fullText: 'Option B 為工廠五大公用系統（冰水、空壓、鍋爐、泵浦、變頻風機）之黃金標準。當設備負載隨製程或外氣劇烈變動，或佔全廠用電 < 10% 時，必須採用 Option B。'
+    },
+    {
+      id: 'opt-c',
+      badge: 'Option C',
+      color: '#7C3AED',
+      oneLiner: '全廠總表抓互動，節電率未達 10% 禁用',
+      title: '全設施量測（Whole Facility Utility Meter）',
+      boundary: '鎖定「整棟建築或全廠區主電表／總燃氣表」邊界，自動捕捉多項 ECM 並存時的跨系統互動效應（空調＋照明＋圍殼同時改造）。',
+      params: '【實測】至少 12 個月台電／燃氣總表帳單（或 15 分鐘 AMI 智慧電表）＋ 連續獨立變數（外氣 OAT／CDD／HDD、全廠產量公噸、進駐率）。',
+      redline: '硬門檻：預期全廠節電率須 ≥ 10%（低於 10% 禁止硬套 Option C！）；月度迴歸須過 ASHRAE 14：CV(RMSE) ≤ 15%、NMBE ≤ ±5%、R² ≥ 0.75、|t| ≥ 2.0、FSU < 50%。',
+      statuteId: 'stat-ashrae14',
+      calcTarget: 'chiller',
+      fullText: 'Option C 須持續追蹤全廠靜態因子清冊（樓地板面積、班次、新設產線、機房擴建）。任何靜態因子異動皆須立即觸發非例行調整（NRA），否則總表差額將嚴重失真。'
+    },
+    {
+      id: 'opt-d',
+      badge: 'Option D',
+      color: '#B45309',
+      oneLiner: '新建無基線用物理模擬，必以實測帳單校準',
+      title: '校準模擬（Calibrated Simulation）',
+      boundary: '適用於「新建建築／廠房無歷史基準線」或「深度全棟改建無法分項實測」情境，以 EnergyPlus／eQUEST 建立全設施物理熱能模擬模型。',
+      params: '【實測校準】模型絕不可直接套用設計參數交差，必須以至少 12 個月實測帳單或逐時監測數據反覆校準（Calibration）至符合誤差紅線。',
+      redline: '月度校準紅線：CV(RMSE) ≤ 15%、NMBE ≤ ±5%；逐時校準紅線：CV(RMSE) ≤ 30%、NMBE ≤ ±10%。未經實測校準之模擬報告屬於無效 M&V，不得認列補助！',
+      statuteId: 'stat-iso50015',
+      calcTarget: 'boiler',
+      fullText: 'Option D 建置與校準成本最高，須由具物理建模經驗之 M&V 專業人員操作，並於計畫書完整揭露氣象檔（TMY3）、排程假設與校準殘差表。'
+    },
+    {
+      id: 'adj-ra-nra',
+      badge: '雙重調整 ±RA / ±NRA',
+      color: '#DC2626',
+      oneLiner: 'RA 調天氣產能，NRA 調靜態因子突變',
+      title: '例行調整（±RA）vs. 非例行調整（±NRA）觸發紅線矩陣',
+      boundary: '公式鎖定：避免能耗 ＝ 基準期能耗 ± 例行調整(RA) ± 非例行調整(NRA) − 報告期實測能耗。兩者職責嚴格分離，禁止混算！',
+      params: '【例行調整 ±RA】天天變動之獨立變數（外氣 OAT、CDD/HDD、產量公噸），由迴歸模型自動運算；【非例行調整 ±NRA】原固定靜態因子突變（擴建、空置、班次、新產線）。',
+      redline: '正負號紅線：報告期「新增負載（擴建／新機台）」→ 加回基準線（加回節電）；報告期「空置／停產」→ 自節電量扣減，不得把停產少用的電當作節能！',
+      statuteId: 'stat-deep-energy',
+      calcTarget: 'pump',
+      fullText: '依據 IPMVP Core Concepts 與能源管理法深度節能查核原則：所有 NRA 計算皆須留存獨立工程佐證（設備銘牌、運轉紀錄、分測數據與簽核紀錄），納入報告備查 6 年。'
+    }
+  ];
+
+  var STATUTORY_FOUR_PART_CARDS = [
+    {
+      id: 'stat-deep-energy',
+      oneLiner: '800kW 大用戶年省 1%，萬瓩 1.5%，禁虛報節電',
+      source: '能源管理法 ＆ 114–117 年深度節能推動計畫',
+      target: '契約容量逾 800 kW 能源大用戶；合併契約容量逾 10,000 kW 適用年均節電率 1.5% 目標（一般大用戶 1%）；官方標準計算係數鎖定 0.494（114 年公告 0.466）。',
+      duty: '每年 1 月底前完成年度節電計畫與執行成效申報；熱能節省折算節電量上限不得逾法定目標之 50%；原始量測與憑證保存 6 年。',
+      penalty: '以「削峰填谷／拔燈管降照度／停產空置」虛報物理節電量者，除撤銷補助外，依能源管理法處新台幣 2 萬～10 萬元罰鍰並按次連續處罰！',
+      calcTarget: 'chiller',
+      fullText: '114–117 年深度節能規範強調「實質物理節電」，單純移轉尖離峰用電不得計入法定節電率。ESCO 申請補助與綠色融資時，施工前須簽署 IPMVP 14 項要素 M&V 計畫書。'
+    },
+    {
+      id: 'stat-ashrae14',
+      oneLiner: '月度 CV(RMSE)≤15%、NMBE≤±5%、R²≥0.75',
+      source: 'ASHRAE Guideline 14 ＆ IPMVP 不確定度規範',
+      target: 'Option C/D 迴歸與校準：月資料 CV(RMSE) ≤ 15%、NMBE ≤ ±5%、R² ≥ 0.75；逐時資料 CV(RMSE) ≤ 30%、NMBE ≤ ±10%；|t| ≥ 2.0；FSU < 50%。',
+      duty: '基準期須涵蓋完整運轉週期（12 個月）；報告期自變數不得超出基準期極值 90%–110%；90/10 抽樣基準 n₀＝68 搭配 FPC 無條件進位。',
+      penalty: '任一指標超標（例如 NMBE 接近 0% 但 CV(RMSE) > 15%），基準線模型即遭第三方查驗開立 CAR 退件，不得認列節能量！',
+      calcTarget: 'pump',
+      fullText: 'ASHRAE 14 提醒不可單憑 R² ≥ 0.75 或 NMBE ≈ 0% 就判定合格，須同步檢核 CV(RMSE) 與殘差序列自相關（Autocorrelation），必要時以有效樣本數修正不確定度。'
+    },
+    {
+      id: 'stat-iso50015',
+      oneLiner: '施工前定案計畫書、儀表溯源校準、禁挑數據',
+      source: 'ISO 50015:2014 ＆ ISO 50001:2018 能源績效量測與驗證',
+      target: '適用導入 EnMS 之製造業與建築設施；強制識別佔全廠能耗 ≥ 80% 之重大能源使用設備（SEU），對接 IPMVP 六大原則（準、完、保、一、相、透）。',
+      duty: '施工前定案 M&V 計畫書（含 13/14 項強制要件與 ISO/IEC 17025 儀表校正追溯），建立 EnB 能源基線與正規化 EnPI。',
+      penalty: '嚴禁事後挑選有利區間（Cherry-picking）或未校正儀表即出具報告；通過 ISO 50001 不得豁免《能源管理法》法定申報義務！',
+      calcTarget: 'boiler',
+      fullText: 'ISO 50015 提供憲法級 M&V 原則框架，IPMVP 提供 A/B/C/D 四大實作手冊，兩者結合可將節電量轉化為具銀行可融資性（Bankable）的 ESG 減碳資產。'
+    }
+  ];
+
+  // Five Utilities with Kaohsiung Petrochemical & Steel Factory Cases, 3-line key strip + toggle, ALL opts <= 25 CJK chars
+  var FIVE_UTILITIES_DATA = {
+    chiller: {
+      key: 'chiller',
+      name: '① 高雄石化／鋼鐵冰水主機群組（Chiller Plant）',
+      acronyms: ['[IPMVP]', '[Option B/C]', '[OAT]', '[RA]', '[NRA]', '[kW/RT]', '[RTD]'],
+      oneLiner: '全系統含雙泵水塔，依外氣溫度 OAT 例行調整',
+      conceptSummary: '高雄石化／鋼鐵廠大型冰水主機群組常佔公用電力 30%–50%。M&V 關鍵在鎖定「主機＋冰水泵＋冷卻水泵＋水塔」全系統邊界，並以冷房負載 RT 與外氣溫度（OAT／濕球）建立例行調整（RA）基準線。',
+      contrastWrong: '❌ 僅在主機盤夾電流估算功率、忽略雙泵與水塔增耗；或放任低溫差 ΔT < 2°C 仍宣稱熱量計精準。',
+      contrastRight: '✅ 採 Option B 全系統邊界 True RMS 實功＋配對 RTD（±0.1°C）＋超音波流量計（10D/5D）＋外氣 OAT 迴歸校正，並監控室內 IEQ。',
+      statute: {
+        oneLiner: '冰水邊界必含雙泵水塔，熱量合成誤差須 < 5%',
+        source: 'IPMVP Core Concepts（Option B/C）＆ 能源管理法空調規範',
+        target: '高雄石化／鋼鐵冰水主機群組屬廠內核心 SEU，磁浮變頻改造目標 ≤ 0.65 kW/RT；熱量合成不確定度 u_rel(Q) 建議 < 5%，配對 RTD ≤ ±0.1°C。',
+        duty: '量測邊界含主機、冰水泵、冷卻水泵與水塔；外氣溫度（OAT）與冷房負載納為 RA 獨立變數；流量計上游 10D、下游 5D 滿管直管段。',
+        penalty: '執行冰水出水重設卻漏扣冰水泵暴耗，或全廠占比 < 10% 硬套 Option C 總表，第三方查驗將直接退件！'
+      },
+      scenario: {
+        stripLines: [
+          '🏭 場域：高雄林園石化／鋼鐵廠 2×600 RT 冰水主機群組（原 0.92 ➔ 0.62 kW/RT），佔全廠用電 8.2%',
+          '🌡️ 調整：外氣溫度（OAT）年均上升 1.8°C（例行調整 RA）；報告期新增 25 RT 化驗室負載（非例行 NRA）',
+          '🎯 檢核：Option B/C 邊界鎖定 ➔ OAT 與擴建調整 ➔ 夜間低溫差 ΔT＝1.2°C RSS 誤差檢定'
+        ],
+        story: '【高雄石化／鋼鐵廠大型冰水主機群組（Chiller Plant）實戰情境】高雄臨海工業區某大型石化與鋼鐵複合廠區，24 小時運轉 2 台 600 RT 離心式冰水主機群組（原全系統效率 0.92 kW/RT），本次汰換為變頻磁浮機組並導入「冰水出水溫度重設（7°C ➔ 9°C）」。該冰水主機群組僅佔全廠主變電站總電表用電 8.2%，報告期恰逢高雄夏季酷熱使外氣溫度（OAT）高於基準期 1.8°C，且廠區新增一座 25 RT 恆溫化驗室。',
+        questions: [
+          {
+            stage: '子題 1｜Option B/C 邊界鎖定',
+            q: '本高雄石化廠冰水主機群組佔全廠總用電僅 8.2% 且含出水重設，最合規的 Option 與量測邊界為？',
+            opts: [
+              'Option B，涵蓋主機、雙泵與水塔全系統實測',
+              'Option C，以全廠主變電站總表迴歸估算',
+              'Option A，僅點測主機電流並約定滿載時數',
+              'Option B，僅量測冰水主機單機耗電'
+            ],
+            ans: 'A',
+            oneLiner: '占比低於 10% 禁選 C，出水重設必測全系統',
+            radar: '佔全廠 8.2% < 10% 禁選 C；出水重設必採 Option B 全系統邊界',
+            wrongBasis: '全廠占比低於 10% 若用 Option C 會被煉鋼／石化製程雜訊淹沒；僅量主機則漏算冰水泵三次方增耗。',
+            rightBasis: 'IPMVP Option B 隔離改造全參數量測，鎖定主機＋冰水泵＋冷卻水泵＋水塔完整邊界並監測 IEQ。',
+            statuteId: 'stat-ipmvp-opt'
+          },
+          {
+            stage: '子題 2｜外氣溫度（OAT）RA 與擴建 NRA 判斷',
+            q: '報告期高雄夏季外氣溫度（OAT）升 1.8°C 與新增 25 RT 化驗室，在 IPMVP 中應如何分別調整？',
+            opts: [
+              'OAT 採例行調整 RA；新增化驗室採 +NRA 加回',
+              'OAT 與新增化驗室皆採例行調整 RA 合併算',
+              '新增化驗室採 -NRA，自節電量直接扣減',
+              '皆免調整，直接用去年減今年電表度數'
+            ],
+            ans: 'A',
+            oneLiner: '天氣 OAT 走 RA 迴歸，擴建負載走 +NRA',
+            radar: '外氣 OAT＝獨立變數（RA）；新增化驗室＝靜態因子突變（+NRA 加回）',
+            wrongBasis: '混淆 RA 與 NRA 職責，或把新增負載的正負號搞反（停產空置才扣減，新增擴建要加回基準線）。',
+            rightBasis: 'OAT 透過迴歸模型執行例行調整（RA）；新增 25 RT 固定負載則以 +NRA 加回調整後基準線還原真實節電。',
+            statuteId: 'stat-deep-energy'
+          },
+          {
+            stage: '子題 3｜低溫差 RSS 不確定度與查驗門檻',
+            q: '夜間低載冰水溫差 ΔT 降至 1.2°C，配對 RTD 誤差 ±0.10°C、流量計 ±1.5%，熱量合成誤差判定為？',
+            opts: [
+              '±8.47% 超標（>5%），須檢修旁通並揭露誤差',
+              '±1.60% 合格，因流量計精度已達 ±1.5%',
+              '溫差與流量誤差可抵銷，合成誤差為 0%',
+              '月度 NMBE ≤ ±5% 即可忽略儀表誤差'
+            ],
+            ans: 'A',
+            oneLiner: '低溫差放大分母誤差，RSS 達 8.47% 觸紅線',
+            radar: 'RSS 誤差傳播：√(1.5² + (0.10/1.2×100)²) ＝ 8.47% 遠超 5%',
+            wrongBasis: '誤把絕對溫差誤差 0.10°C 當作 0.10% 相對誤差，忽略低 ΔT 分母效應。',
+            rightBasis: '溫差相對誤差 0.10/1.2 ＝ 8.33%，與流量 1.5% 方和根合成 ±8.47%，觸發低溫差警訊！',
+            statuteId: 'stat-ashrae14'
+          }
+        ]
+      }
+    },
+    air: {
+      key: 'air',
+      name: '② 高雄石化／鋼鐵空壓機群組（Air Compressor Bank）',
+      acronyms: ['[IPMVP]', '[Option B/C]', '[OAT]', '[kW/CMM]', '[RA]', '[NMBE]', '[VFD]'],
+      oneLiner: '邊界含乾燥機，以用氣量與外氣 OAT 建 RA',
+      conceptSummary: '高雄石化／鋼鐵廠大型空壓機群組（Air Compressor Bank）常年 24 小時供氣，核心 EnPI 為比功率（kW/CMM 或 kWh/Nm³）。須鎖定空壓機＋乾燥機邊界，以產線用氣量（Nm³）與吸氣外氣溫度（OAT）執行例行調整（RA）。',
+      contrastWrong: '❌ 只看銘牌馬力估算節電、漏測吸附式乾燥機再生耗電，或未做停機壓力降洩漏測試。',
+      contrastRight: '✅ 採 Option B 連續實測空壓機群組＋乾燥機實功 kW（取樣 ≤ 1 分鐘）、標準流量 Nm³/min、吸氣 OAT 與壓力露點。',
+      statute: {
+        oneLiner: '高頻取樣抓卸載空轉，邊界必整合乾燥機',
+        source: 'IPMVP Option B/C ＆ 114–117 深度節能空壓診斷準則',
+        target: '取樣 ≤ 1 分鐘捕捉定頻卸載空轉（仍耗滿載 20%–35%）；流量計 ±1.5%–2% 換算標準 Nm³/min；壓力露點 ±2°C；進氣 OAT 納為 RA 變數。',
+        duty: '量測邊界整合空壓機群組、後冷卻器與冷凍／吸附式乾燥機；以用氣量與 OAT 建立比功率迴歸基準線。',
+        penalty: '降乾燥機能耗卻未監控壓力露點損壞管線，或未依用氣量正規化即宣稱節電，將遭查驗退件！'
+      },
+      scenario: {
+        stripLines: [
+          '🏭 場域：高雄小港鋼鐵／石化廠 3×150 kW 空壓機群組，改永磁變頻＋抓漏降壓（8.0 ➔ 6.5 kg/cm²）',
+          '🌡️ 調整：產線急單用氣量增 22%＋夏季吸氣外氣溫度（OAT）高 3°C（例行調整 RA）；乾燥機改露點控制',
+          '🎯 檢核：Option B/C 邊界鎖定 ➔ 用氣量/OAT 例行調整 ➔ 月度 CV(RMSE)＝18.4% 紅線判定'
+        ],
+        story: '【高雄石化／鋼鐵廠大型空壓機群組（Air Compressor Bank）實戰情境】高雄小港某鋼鐵與石化製程廠區，原設 3 台 150 kW 定頻螺旋空壓機長期於 8.0 kg/cm² 運轉且管網洩漏率高達 18%。改造導入永磁變頻主機群控、修復 24 處洩漏點並降壓至 6.5 kg/cm²，同時乾燥機切換為露點再生控制。報告期因急單使全廠用氣量上升 22%，且高雄夏季吸氣外氣溫度（OAT）上升 3°C，導致電表總度數反較基準期高 5%。',
+        questions: [
+          {
+            stage: '子題 1｜Option B/C 邊界與必測參數鎖定',
+            q: '本高雄鋼鐵廠空壓機群組含變頻群控、抓漏降壓與乾燥機露點控制，最佳 Option 與邊界為？',
+            opts: [
+              'Option B，全測空壓群組＋乾燥機＋流量露點',
+              'Option A，點測滿載電流並約定運轉時數',
+              'Option C，以全廠總電表扣除煉鋼爐估算',
+              'Option B，僅量主馬達電流免測用氣流量'
+            ],
+            ans: 'A',
+            oneLiner: '動態加卸載必用 Option B，含乾燥機與流量',
+            radar: '動態加卸載＋用氣量與 OAT 波動＝Option B 全測 kW＋Nm³＋露點',
+            wrongBasis: '空壓負載劇烈變動不得採 Option A；全廠有高耗能製程雜訊不宜硬套 Option C；漏測乾燥機違反邊界完整原則。',
+            rightBasis: 'Option B 全參數連續量測完整涵蓋空壓機群組與乾燥機，以 Nm³ 與 OAT 建立比能耗（kWh/Nm³）基準線。',
+            statuteId: 'stat-ipmvp-opt'
+          },
+          {
+            stage: '子題 2｜用氣量與外氣 OAT 例行調整（RA）',
+            q: '報告期用氣量增 22% 且吸氣 OAT 升 3°C，致實測總電量反增 5%，依 IPMVP 應如何判定？',
+            opts: [
+              '代入用氣量與 OAT 做 +RA，核定真實正節電',
+              '今年度數高於去年，直接判定改造失敗',
+              '列為非例行調整 NRA，人工扣除 22% 電費',
+              '剔除急單高峰月份，只挑淡季算節電率'
+            ],
+            ans: 'A',
+            oneLiner: '用氣量與 OAT 屬 RA，增產仍可證實節電',
+            radar: '用氣量與吸氣 OAT＝例行調整 RA；嚴禁事後挑數據',
+            wrongBasis: '直接相減未調整前後電表違背反事實原則；事後剔除高峰月份屬 Cherry-picking 嚴重違規。',
+            rightBasis: '將高用氣量與高 OAT 代入基準線模型執行 +RA，調整後基準線顯著高於實測電量，公正呈現真實節電。',
+            statuteId: 'stat-deep-energy'
+          },
+          {
+            stage: '子題 3｜ASHRAE 14 月度迴歸紅線判定',
+            q: '審查空壓群組月度迴歸模型得 R²＝0.88、NMBE＝+1.2%、CV(RMSE)＝18.4%，判定為何？',
+            opts: [
+              '不合格！CV(RMSE) 逾 15% 紅線須重建模',
+              '合格，因 R² 與 NMBE 兩項已過關',
+              '合格，空壓系統可放寬套用 30% 門檻',
+              '合格，將 18.4% 四捨五入計為 15%'
+            ],
+            ans: 'A',
+            oneLiner: '月度 CV(RMSE)≤15% 為硬紅線，逾限即退件',
+            radar: '月度 CV(RMSE) ≤ 15% 為硬紅線，不得因 R²/NMBE 過關放水',
+            wrongBasis: '門檻邊界誤判！ASHRAE 14 月度模型必須同時通過 CV(RMSE) ≤ 15% 與 NMBE ≤ ±5%。',
+            rightBasis: '月資料 CV(RMSE) 18.4% > 15% 離散度過高，須檢查洩漏異常或補強 OAT／班次變數後重行檢定。',
+            statuteId: 'stat-ashrae14'
+          }
+        ]
+      }
+    },
+    boiler: {
+      key: 'boiler',
+      name: '③ 鍋爐與蒸氣系統（Boiler & Steam）',
+      acronyms: ['[IPMVP]', '[ECM]', '[ISO 50015]', '[RA]', '[NRA]', '[LHV]', '[CO₂e]'],
+      oneLiner: '省燃料率看 1−η₁/η₂，熱能折算上限 50%',
+      conceptSummary: '鍋爐節能橫跨燃料低位熱值（LHV）、燃燒含氧 O₂（天然氣 2%–3%）、省煤器降排煙溫度（每降 20°C 提效 1%，須高於酸露點）及凝結水回收熱焓邊界。',
+      contrastWrong: '❌ 僅測蒸汽流量未加溫壓補償、誤把效率升 4% 當省燃料 4%，或熱能折算逾能管法 50% 上限。',
+      contrastRight: '✅ 採 Option B 能量平衡（燃料表＋溫壓補償蒸汽表＋凝結水溫度＋煙氣 O₂），熱值具 ISO/IEC 17025 佐證。',
+      statute: {
+        oneLiner: '熱能折算法定節電上限 50%，憑證留存 6 年',
+        source: '能源管理法熱能認列規範 ＆ ISO/IEC 17025 熱值查驗',
+        target: '熱能節約折算申報法定節電率上限為目標之 50%；蒸汽渦流流量計含溫壓補償（±1.5%）；燃料熱值具 ISO/IEC 17025 報告。',
+        duty: '熱平衡邊界必納入補給水與凝結水回收溫度；重油轉天然氣依環境部公告係數核算減碳量。',
+        penalty: '無溫壓補償或漏計凝結水熱焓將遭開立 CAR；熱能折算逾 50% 部分不予採計！'
+      },
+      scenario: {
+        stripLines: [
+          '🏭 場域：高雄食品／石化鍋爐重油轉天然氣＋省煤器，排煙降 80°C、熱效率 82% ➔ 86%',
+          '💧 邊界：凝結水回收進水溫度 30°C ➔ 85°C；契約容量 1,200 kW 能源大用戶',
+          '🎯 檢核：熱平衡儀表配置 ➔ 燃料節約率公式 ➔ 熱能折算 50% 法定上限'
+        ],
+        story: '【高雄工業區鍋爐燃燒優化與燃料轉換情境】某契約容量 1,200 kW 工廠將重油鍋爐（熱效率 82%）改造為天然氣低氮燃燒機，加裝省煤器與凝結水回收系統，實測排煙降 80°C、熱效率升至 86%，凝結水溫度由 30°C 升至 85°C，擬申報計入年度法定節電目標並對接 ESG 範疇一減碳。',
+        questions: [
+          {
+            stage: '子題 1｜熱平衡邊界與關鍵儀表配置',
+            q: '本鍋爐改造與凝結水回收案，能量平衡量測邊界與儀表配置何者正確？',
+            opts: [
+              'Option B，燃料＋溫壓補償蒸汽＋進水溫＋煙氣',
+              'Option A，直接套型錄效率差 4% 推估',
+              'Option B，僅量蒸汽壓力免裝溫壓補償',
+              'Option C，以全廠台電總電表推算省氣量'
+            ],
+            ans: 'A',
+            oneLiner: '蒸汽流量必溫壓補償，並量凝結水進水熱焓',
+            radar: '鍋爐 Option B 必備：溫壓補償蒸汽表＋凝結水溫度＋燃料表＋煙氣分析',
+            wrongBasis: '蒸汽密度隨溫壓劇變，無溫壓補償嚴重失真；燃氣節省也不會反映在台電總電表。',
+            rightBasis: '完整熱平衡涵蓋輸入燃料熱值、進水熱焓與輸出蒸汽熱焓，使直接法與間接法相互勾稽。',
+            statuteId: 'stat-iso50015'
+          },
+          {
+            stage: '子題 2｜燃料節約率公式計算',
+            q: '鍋爐熱效率由 82% 提升至 86%（相同產汽熱負載），其正確燃料節約率為？',
+            opts: [
+              '1 − (82% ÷ 86%) ＝ 4.65%',
+              '86% − 82% ＝ 4.00%',
+              '(86% − 82%) ÷ 82% ＝ 4.88%',
+              '80°C ÷ 10 ＝ 8.00%'
+            ],
+            ans: 'A',
+            oneLiner: '分母必為改善後新效率 η₂，得 4.65%',
+            radar: '燃料節約率公式＝ 1 − (η₁ / η₂) ＝ 4.65%',
+            wrongBasis: '單位與係數換算陷阱！固定產汽量下 F₂/F₁ ＝ η₁/η₂，絕非兩效率直接相減。',
+            rightBasis: '由能量守恆 Q＝F₁η₁＝F₂η₂ 推得 (F₁−F₂)/F₁ ＝ 1 − 82/86 ＝ 4.65%。',
+            statuteId: 'stat-iso50015'
+          },
+          {
+            stage: '子題 3｜能管法熱能折算 50% 上限判定',
+            q: '契約容量 1,200 kW 大用戶擬將鍋爐熱能節省抵充「100% 年度法定節電目標」，是否合規？',
+            opts: [
+              '不合規！熱能折算法定節電率上限為 50%',
+              '合規，熱值換算達 1% 即可全額抵充',
+              '不合規，熱能節約完全不得折算申報',
+              '通過 ISO 50001 即可豁免 50% 上限'
+            ],
+            ans: 'A',
+            oneLiner: '熱能折算最多 50%，ISO 50001 不得豁免',
+            radar: '能管法紅線：熱能折算上限 50%；ISO 50001 不可豁免法規',
+            wrongBasis: '門檻邊界誤判與法規張冠李戴！誤以為可 100% 抵充或以驗證標準豁免法遵。',
+            rightBasis: '能源署規範熱能折算上限為目標之 50%，其餘須為實質節電，且熱值與憑證須存 6 年。',
+            statuteId: 'stat-deep-energy'
+          }
+        ]
+      }
+    },
+    lighting: {
+      key: 'lighting',
+      name: '④ 照明與空調互動系統（Lighting & HVAC）',
+      acronyms: ['[IPMVP]', '[Option A]', '[Option B]', '[IEQ]', '[FPC]', '[90/10]', '[COP]'],
+      oneLiner: '固定排程選 A、調光選 B，含空調互動與照度',
+      conceptSummary: '照明汰換為 Option A 經典應用：90/10 抽測實功（含安定器）並約定固定時數；空調區納入冷房正向互動（ΔE_light ÷ COP），且必測工作面照度 Lux。',
+      contrastWrong: '❌ 只看燈管標示瓦數、忽略照度下降，或在加裝人感／晝光調光後仍硬用 Option A 約定時數。',
+      contrastRight: '✅ 90/10（n₀=68＋FPC 進位）抽測實功、測照度驗證 IEQ、計入冷房互動；含調光控制則升級 Option B。',
+      statute: {
+        oneLiner: '抽樣 90/10 採無條件進位，嚴防降照度假節能',
+        source: 'IPMVP Option A 抽樣準則 ＆ CNS 室內照度 IEQ 規範',
+        target: '90/10 基準樣本數 n₀＝68；小母體套 FPC：n＝ceil(68N / (68＋N))；照度計精度 ±4%。',
+        duty: '改裝前後同位置量測工作面照度（Lux）；含人感／晝光調光須加裝點燈記錄器實測時數。',
+        penalty: '以拔燈管、降亮度低於 CNS 照度標準換取省電，屬犧牲服務品質假節能，不予認列！'
+      },
+      scenario: {
+        stripLines: [
+          '🏢 場域：空調辦公棟 N＝200 盞 T8（44W ➔ 18W LED），空調冷房平均 COP＝4.0',
+          '🎛️ 分區：A 區固定上班排程（年 3,000 h）；B 區加裝人感偵測＋晝光自動調光器',
+          '🎯 檢核：A/B 區 Option 選型 ➔ 含冷房互動總節電 ➔ N＝200 盞 90/10 FPC 抽樣數'
+        ],
+        story: '【辦公大樓照明汰換與晝光調光情境】空調辦公大樓共 N＝200 盞傳統 T8 燈具（含安定器實測 44 W），全面改為 LED 燈具（實測 18 W）。A 區維持固定上班排程（約定年 3,000 小時），B 區額外加裝人感偵測與晝光自動調光器；全棟空調平均 COP＝4.0。',
+        questions: [
+          {
+            stage: '子題 1｜A/B 區 Option 選型組合',
+            q: '針對固定排程 A 區與加裝人感／晝光調光 B 區，最適當的 IPMVP 選項組合為？',
+            opts: [
+              'A 區採 Option A；B 區調光須採 Option B',
+              'A、B 兩區皆採 Option A 並估算調光 30%',
+              'A、B 兩區皆須採 Option D 電腦模擬',
+              '僅 B 區須測照度，A 區免測照度'
+            ],
+            ans: 'A',
+            oneLiner: '人感調光讓時數變關鍵參數，必改 Option B',
+            radar: '固定排程選 Option A；人感／晝光調光使時數變關鍵參數 ➔ 必選 Option B',
+            wrongBasis: '法規與選項張冠李戴！人感調光下運轉時數波動大，絕不可任意約定。',
+            rightBasis: '關鍵參數必實測：固定排程照明功率為關鍵（Option A），調光照明則功率與時數皆須實測（Option B）。',
+            statuteId: 'stat-ipmvp-opt'
+          },
+          {
+            stage: '子題 2｜照明直接＋冷房正向互動計算',
+            q: '200 盞燈各省 26 W（年 3,000 h，空調 COP＝4.0），計入冷房正向互動後總年節電量為？',
+            opts: [
+              '19,500 kWh（直接 15,600 ＋互動 3,900）',
+              '15,600 kWh（互動效應必為零）',
+              '11,700 kWh（照明省電反增冷氣耗電）',
+              '62,400 kWh（誤乘 COP 4.0）'
+            ],
+            ans: 'A',
+            oneLiner: '直接節電 15,600 加互動 3,900 共 19,500 度',
+            radar: '直接 200×0.026×3000=15,600；冷房加分 15,600÷4.0=3,900；總 19,500',
+            wrongBasis: '單位與係數換算陷阱！誤乘 COP 或漏算照明減熱對冷房的正向省電貢獻。',
+            rightBasis: '每減少 1 kWh 室內照明發熱，COP=4.0 空調少耗 0.25 kWh，總節電 19,500 kWh。',
+            statuteId: 'stat-deep-energy'
+          },
+          {
+            stage: '子題 3｜90/10 抽樣 FPC 無條件進位',
+            q: '對 N＝200 盞同型燈具採 90/10 抽樣（n₀＝68），套用 FPC 後最少須抽測幾盞？',
+            opts: [
+              '51 盞（50.75 無條件進位）',
+              '50 盞（四捨五入或無條件捨去）',
+              '68 盞（不可使用 FPC 修正）',
+              '20 盞（固定抽 10% 即可）'
+            ],
+            ans: 'A',
+            oneLiner: 'FPC 算得 50.75，保守無條件進位為 51 盞',
+            radar: 'FPC ＝ 68×200/(68+200) ＝ 50.75 ➔ 保守無條件進位＝51 盞',
+            wrongBasis: '門檻邊界誤判！樣本數必須無條件進位（ceil）才能確保達 90/10 精度。',
+            rightBasis: 'n ＝ ceil(68×200 / (68+200)) ＝ ceil(50.746) ＝ 51 盞。',
+            statuteId: 'stat-ashrae14'
+          }
+        ]
+      }
+    },
+    pump: {
+      key: 'pump',
+      name: '⑤ 泵浦與風機系統（Pump & Fan VFD）',
+      acronyms: ['[IPMVP]', '[VFD]', '[BEP]', '[True RMS]', '[RA]', '[NRA]', '[Option B]'],
+      oneLiner: 'VFD 輸入側 True RMS 實測，靜壓頭禁純套三次方',
+      conceptSummary: '離心泵與風機在純摩擦閉迴路遵守三次方相似定律；實務必全開原節流閥、評估固定靜壓頭占比，並於變頻器電源輸入側以 True RMS 實測。',
+      contrastWrong: '❌ 拿三次方公式硬套高靜壓頭揚水系統，或將一般鉤表夾在變頻器輸出側（PWM 波形）量測。',
+      contrastRight: '✅ 採 Option B 於 VFD 電源輸入側（Line Side）True RMS 實測實功（自然納入 VFD 2%–4% 損耗），並現場查驗閥門全開。',
+      statute: {
+        oneLiner: '電表夾輸入側避 PWM 失真，現場查驗防切旁通',
+        source: 'IPMVP Option B（流體變頻）＆ 電力計量準則',
+        target: 'VFD 輸入側三相 True RMS 功率表（±0.5%）；超音波流量計 10D/5D 直管段；含靜壓頭系統嚴禁純套三次方推估。',
+        duty: '現場運轉驗證（OV）確認原節流閥全開、未被切回工頻旁通（Bypass），並核對儀表校準效期。',
+        penalty: '僅憑三次方公式估算高靜壓頭系統，或於 PWM 輸出端量測致高估節電，查驗不予認列！'
+      },
+      scenario: {
+        stripLines: [
+          '🏭 場域：高雄石化冷卻水泵 50 kW（60 ➔ 48 Hz，VFD 效率 97%），原閥門關小 65% 改全開',
+          '📐 水力：開式冷卻水塔系統具 35% 固定靜壓頭（Static Head）',
+          '🎯 檢核：True RMS 電表安裝點 ➔ 靜壓頭對省電率影響 ➔ 現場運轉驗證（OV）'
+        ],
+        story: '【高雄石化冷卻水泵變頻改造情境】高雄某石化廠製程冷卻水泵（50 kW、60 Hz）原採出口閥門關小至 65% 節流控制。改裝變頻器（效率 97%）並全開閥門，降頻至 48 Hz 運轉；該迴路屬開式冷卻水塔系統，含佔總揚程 35% 之固定靜壓頭（Static Head）。',
+        questions: [
+          {
+            stage: '子題 1｜量測邊界與電表位置',
+            q: '本變頻泵浦 M&V 電力表應裝設於何處，且應選用哪一 IPMVP 選項？',
+            opts: [
+              'Option B，True RMS 裝於 VFD 電源輸入側',
+              'Option B，一般鉤表夾於 VFD 馬達輸出側',
+              'Option A，讀面板頻率套三次方換算',
+              'Option C，以廠區總變電站電表扣減'
+            ],
+            ans: 'A',
+            oneLiner: 'True RMS 必裝 VFD 輸入側，含損耗避 PWM 失真',
+            radar: 'VFD 輸入側 True RMS 實測（含損耗＋避開 PWM 失真）＋Option B',
+            wrongBasis: '變頻器輸出側為高頻 PWM 調變波，一般鉤表嚴重失真且漏算 VFD 轉換損耗。',
+            rightBasis: '裝於輸入側之 True RMS 電表精準量得總輸入實功並符合保守原則。',
+            statuteId: 'stat-ipmvp-opt'
+          },
+          {
+            stage: '子題 2｜固定靜壓頭對省電率影響',
+            q: '本迴路含 35% 固定靜壓頭，降頻至 48 Hz 時實際省電率與純摩擦三次方（47.2%）相比如何？',
+            opts: [
+              '明顯低於 47.2%，必以輸入側實測為準',
+              '明顯高於 47.2%，因靜壓頭助推水流',
+              '兩者完全相同，靜壓頭不影響三次方',
+              '降頻至 48 Hz 時泵浦必定完全無水流'
+            ],
+            ans: 'A',
+            oneLiner: '高靜壓頭壓縮三次方省電空間，必以實測為準',
+            radar: '高靜壓頭使實際節電低於三次方理論值，禁止公式取代實測',
+            wrongBasis: '觀念陌生！靜壓頭會墊高揚程需求並壓縮省電空間，純套三次方會嚴重高估。',
+            rightBasis: 'IPMVP 保守原則要求含靜壓頭系統必以電表實測對照流量基準線核定節電。',
+            statuteId: 'stat-ashrae14'
+          },
+          {
+            stage: '子題 3｜現場運轉驗證（OV）查核',
+            q: '即使報表數據完美，IPMVP 仍要求於現場執行哪項關鍵運轉驗證（OV）？',
+            opts: [
+              '查驗閥門全開、未切工頻旁通及校準效期',
+              '線上檢查 R² ≥ 0.75 即可免現場查驗',
+              '只需核對馬達銘牌出廠年份即可',
+              '業主已簽約即可免除現場運轉驗證'
+            ],
+            ans: 'A',
+            oneLiner: 'OV 必親赴現場，防切工頻旁通與重關節流閥',
+            radar: '運轉驗證（OV）必親赴現場：防變頻切旁通、防節流閥未全開',
+            wrongBasis: '否定詞與例外漏看！IPMVP 規定無論報表多完整都必須執行現場運轉驗證。',
+            rightBasis: '防範現場人員誤切回工頻旁通或重關閥門導致節電歸零，屬品質保證核心。',
+            statuteId: 'stat-iso50015'
+          }
+        ]
+      }
+    }
+  };
+
+  var STATUTE_MAP = {};
+  STATUTORY_FOUR_PART_CARDS.forEach(function (c) { STATUTE_MAP[c.id] = c; });
+  STATUTE_MAP['stat-ipmvp-opt'] = {
+    id: 'stat-ipmvp-opt',
+    oneLiner: 'A 關鍵點測、B 全測、C 全廠 ≥10%、D 校準模擬',
+    source: 'IPMVP Core Concepts（Options A / B / C / D 選型準則）',
+    target: 'A（定載定時點測關鍵）｜B（變頻動態隔離全測）｜C（多措施全廠總表且節電率 ≥ 10%）｜D（新建無基線模擬且必以 12 個月實測校準）。',
+    duty: '施工前鎖定選項、邊界、靜態因子清冊與儀表精度，互動效應納入邊界或明確定量估算。',
+    penalty: '全廠節電 < 10% 硬套 Option C、動態調光硬套 Option A、或 Option D 未校準者，查驗直接不予採計！'
+  };
+
+  var FALLBACK_GLOSSARY_CORE = [
+    { id: 'G01', term_zh: 'IPMVP Option A（關鍵參數量測）', term_en: 'Retrofit Isolation: Key Parameter Measurement', category: 'IPMVP 基礎與四大選項', analogy_definition: '量測影響最大的關鍵參數（如燈具實功），其餘固定參數依工程依據約定。', formula_and_unit: 'E_save = ΔkW_measured × Hr_stipulated', exam_trap_and_stars: '★★★★★ 加裝人感／晝光調光不得續用 Option A！' },
+    { id: 'G02', term_zh: 'IPMVP Option B（全參數量測）', term_en: 'Retrofit Isolation: All Parameter Measurement', category: 'IPMVP 基礎與四大選項', analogy_definition: '對冰水、空壓、鍋爐、泵浦等完整子系統連續實測所有關鍵與次要變數。', formula_and_unit: 'E_save = (E_base ± RA ± NRA) − E_rep', exam_trap_and_stars: '★★★★★ 邊界必含雙泵水塔或乾燥機，禁拆散附屬設備！' },
+    { id: 'G03', term_zh: 'IPMVP Option C（全設施量測）', term_en: 'Whole Facility Utility Meter', category: 'IPMVP 基礎與四大選項', analogy_definition: '以全廠台電總表或燃氣總表做多元迴歸，自動捕捉跨系統互動效應。', formula_and_unit: '預期節電率 ≥ 10%；月 CV(RMSE) ≤ 15%', exam_trap_and_stars: '★★★★★ 全廠節電低於 10% 禁止硬套 Option C！' },
+    { id: 'G04', term_zh: '例行調整（±RA）與外氣溫度（OAT）', term_en: 'Routine Adjustment & Outside Air Temperature', category: '統計模型與調整機制', analogy_definition: '以迴歸模型自動校正天天波動的獨立變數（如高雄外氣 OAT、CDD、產量）。', formula_and_unit: 'E_adj = E_base ± RA(OAT, Prod) ± NRA', exam_trap_and_stars: '★★★★★ 報告期自變數不得超出基準期極值 90%–110%！' },
+    { id: 'G05', term_zh: '非例行調整（±NRA）', term_en: 'Non-Routine Adjustment (Static Factor)', category: '統計模型與調整機制', analogy_definition: '針對原本假設固定卻突變的靜態因子（擴建、空置、新產線）獨立修補。', formula_and_unit: '新增負載 +NRA；停產空置 −NRA', exam_trap_and_stars: '★★★★★ 嚴禁把停產或空置少用的電當成節能功勞！' },
+    { id: 'G06', term_zh: 'CV(RMSE) 與 NMBE', term_en: 'ASHRAE Guideline 14 Uncertainty Metrics', category: '統計模型與調整機制', analogy_definition: '衡量迴歸模型離散度與系統偏誤的雙重門檻，月資料須同時過關。', formula_and_unit: '月度 CV(RMSE) ≤ 15%、NMBE ≤ ±5%、R² ≥ 0.75', exam_trap_and_stars: '★★★★★ 不可只看 NMBE ≈ 0% 就放水，必檢核 CV(RMSE)！' }
+  ];
+
+  // ==================== 3. UMD Export (Node vm + Browser Safe) ====================
+
   var api = {
     ENGINE_VERSION: ENGINE_VERSION,
+    OFFICIAL_EF_DEFAULT: OFFICIAL_EF_DEFAULT,
     TRAP_TAGS: TRAP_TAGS,
     SR_INTERVALS_DAYS: SR_INTERVALS_DAYS,
+    CONDITION_MATRIX_DATA: CONDITION_MATRIX_DATA,
+    STATUTORY_FOUR_PART_CARDS: STATUTORY_FOUR_PART_CARDS,
+    FIVE_UTILITIES_DATA: FIVE_UTILITIES_DATA,
+    esc: esc,
+    escapeHtml: esc,
+    safeGet: safeGet,
+    safeJsonParse: safeJsonParse,
+    compressOneLiner: compressOneLiner,
+    formatThousands: formatThousands,
+    parseFormattedNumber: parseFormattedNumber,
+    paginateItems: paginateItems,
+    buildGlossarySearchIndex: buildGlossarySearchIndex,
+    searchTermsInstant: searchTermsInstant,
+    loadWithTripleFallback: loadWithTripleFallback,
     parseOfficialNotices: parseOfficialNotices,
+    createCalcStateMachine: createCalcStateMachine,
     createCalcStepStateMachine: createCalcStepStateMachine,
     calcStepNext: calcStepNext,
     calcStepExpandAll: calcStepExpandAll,
     calcStepReset: calcStepReset,
     calcStepSetMode: calcStepSetMode,
     formatStepDots: formatStepDots,
+    computeMvCalc: computeMvCalc,
+    copyCalcMarkdown: copyCalcMarkdown,
     generateWhatIfVariant: generateWhatIfVariant,
     scheduleSpacedRepetition: scheduleSpacedRepetition,
     classifyDistractorTrap: classifyDistractorTrap,
@@ -519,437 +1476,58 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') {
     return;
   }
+  window.IPMVPUX = api;
   window.IPMVP_UX = api;
 
-  // ==================== 2. Static Structured Content Data ====================
+  // ==================== 4. Global Error Boundary & Safe Render ====================
 
-  var CONDITION_MATRIX_DATA = [
-    {
-      id: 'opt-a',
-      badge: 'Option A',
-      color: '#1D4ED8',
-      title: '隔離改造：關鍵參數量測（Retrofit Isolation: Key Parameter Measurement）',
-      boundary: '鎖定「單一改裝設備或迴路」隔離邊界（如照明分電盤、定速馬達）；若具跨系統顯熱互動（如空調區 LED），須在計畫書明確計入互動係數。',
-      params: '【實測】影響節電最大之關鍵參數（如照明實功 kW，採 90/10 抽樣 n₀=68＋FPC，功率表 ±1%）；【推估／約定】非關鍵參數（如固定排程點燈時數 Hr），嚴禁隨意估算關鍵參數。',
-      redline: '例行調整：通常較少；非例行調整(NRA)：空間用途變更或照度標準變動。紅線：改裝前後必測工作面照度(Lux)防偷工減料；一旦裝設人感／晝光調光，運轉時數即轉為關鍵參數，不得採 Option A！',
-      statuteId: 'stat-ipmvp-opt',
-      calcTarget: 'lighting',
-      fullText: '依據 IPMVP Core Concepts 第 4 章：Option A 適用於負載與運轉排程高度穩定之單一 ECM。約定值（Stipulated Value）必須具備可查驗之工程依據（如設計規範、歷史紀錄或短期量測），且其誤差對總節能量之不確定度影響須維持在可接受門檻內。'
-    },
-    {
-      id: 'opt-b',
-      badge: 'Option B',
-      color: '#047857',
-      title: '隔離改造：全參數量測（Retrofit Isolation: All Parameter Measurement）',
-      boundary: '鎖定「完整公用設備子系統」隔離邊界（如冰水主機＋冰水泵＋冷卻水泵＋水塔；空壓機＋乾燥機；變頻泵浦輸入側），禁止拆散附屬設備製造假節能。',
-      params: '【全參數實測】短期或長期連續量測所有關鍵與次要變數（True RMS 電表 ±0.5%、流量計 ±1–2%、配對 RTD ±0.1°C、壓力／露點計），零隨意約定值。',
-      redline: '例行調整(±RA)：依冷房負載 RT、外氣濕球、產氣量 CMM 或產量迴歸校正；非例行調整(±NRA)：設備容量擴充或管網改道。紅線：低溫差 ΔT < 2°C 易致 RSS 誤差飆升；變頻電表必夾輸入端(Line Side)。',
-      statuteId: 'stat-ashrae14',
-      calcTarget: 'chiller',
-      fullText: 'Option B 為工廠五大公用系統（冰水、空壓、鍋爐、泵浦、變頻風機）之黃金標準。當設備負載隨製程或氣候劇烈變動，或佔全廠總用電比例低於 10% 導致總表雜訊過大時，必須採用 Option B。'
-    },
-    {
-      id: 'opt-c',
-      badge: 'Option C',
-      color: '#7C3AED',
-      title: '全設施量測（Whole Facility Utility Meter）',
-      boundary: '鎖定「整棟建築或全廠區主電表／總燃氣表」邊界，自動捕捉多項 ECM 並存時的跨系統互動效應（空調＋照明＋圍殼同時改造）。',
-      params: '【實測】至少 12 個月台電／燃氣總表帳單（或 15 分鐘 AMI 智慧電表）＋ 連續獨立變數（外氣 CDD/HDD、全廠產量公噸、進駐率）。',
-      redline: '硬門檻：預期全廠節電率須 ≥ 10%（低於 10% 禁止硬套 Option C！）；月度迴歸須過 ASHRAE 14：CV(RMSE) ≤ 15%、NMBE ≤ ±5%、R² ≥ 0.75、|t| ≥ 2.0、FSU < 50%；報告期自變數須落於基準期 90%–110% 區間。',
-      statuteId: 'stat-ashrae14',
-      calcTarget: 'chiller',
-      fullText: 'Option C 須持續追蹤全廠靜態因子清冊（樓地板面積、班次、新設產線、機房擴建）。任何靜態因子異動皆須立即觸發非例行調整（NRA），否則總表差額將嚴重失真。'
-    },
-    {
-      id: 'opt-d',
-      badge: 'Option D',
-      color: '#B45309',
-      title: '校準模擬（Calibrated Simulation）',
-      boundary: '適用於「新建建築／廠房無歷史基準線」或「深度全棟改建無法取得分項實測」情境，以 EnergyPlus／eQUEST 建立全設施物理熱能模擬模型。',
-      params: '【實測校準】模型絕不可直接套用設計參數交差，必須以至少 12 個月實測帳單或逐時監測數據反覆校準（Calibration）至符合誤差紅線。',
-      redline: '月度校準紅線：CV(RMSE) ≤ 15%、NMBE ≤ ±5%；逐時校準紅線：CV(RMSE) ≤ 30%、NMBE ≤ ±10%。未經實測校準之電腦模擬報告屬於無效 M&V，不得認列補助或 ESCO 分潤！',
-      statuteId: 'stat-iso50015',
-      calcTarget: 'boiler',
-      fullText: 'Option D 建置與校準成本最高，須由具豐富物理建模經驗之 M&V 專業人員操作，並於計畫書完整揭露氣象檔（TMY3）、排程假設與校準殘差表。'
-    },
-    {
-      id: 'adj-ra-nra',
-      badge: '雙重調整 ±RA / ±NRA',
-      color: '#DC2626',
-      title: '例行調整（±RA）vs. 非例行調整（±NRA）觸發紅線矩陣',
-      boundary: '公式鎖定：避免能耗 ＝ 基準期能耗 ± 例行調整(RA) ± 非例行調整(NRA) − 報告期實測能耗。兩者職責嚴格分離，禁止混算！',
-      params: '【例行調整 ±RA】處理天天變動之獨立變數（氣溫 CDD/HDD、產量公噸、住房率），由迴歸模型自動運算；【非例行調整 ±NRA】處理原本假設固定之靜態因子突變（擴建、退租空置、班次變更、新增伺服器機房）。',
-      redline: '正負號生死紅線：報告期「新增負載（如新增機台／擴建）」→ 基準線加回或自報告期扣除（加回節電）；報告期「空置／拆除／停產」→ 必須自節電量扣減，不得把停產少用的電當作節能功勞！',
-      statuteId: 'stat-deep-energy',
-      calcTarget: 'pump',
-      fullText: '依據 IPMVP Core Concepts 與能源管理法深度節能查核原則：所有 NRA 計算皆須留存獨立工程佐證（設備銘牌、運轉紀錄、電表分測數據與簽核紀錄），並納入 M&V 報告附錄備查 6 年。'
+  function showErrorBoundaryBanner(contextLabel, err) {
+    var slot = document.getElementById('ux-global-error-slot');
+    if (!slot) return;
+    var msg = safeGet(err, 'message', String(err || '模組載入發生暫時性異常'));
+    slot.innerHTML =
+      '<div class="ux-error-boundary-banner" role="alert">' +
+        '🛡️ <strong>防白屏保護已啟動（' + esc(contextLabel || '系統保護') + '）</strong>：已安全降級顯示本機資料，不影響作答。（' + esc(String(msg).slice(0, 90)) + '）' +
+        ' <button type="button" class="ux-mini-btn" style="margin-left:8px;" data-ux-act="dismiss-error-banner">關閉提示</button>' +
+      '</div>';
+  }
+
+  function safeRender(fn, container, label) {
+    try {
+      return fn();
+    } catch (err) {
+      if (typeof console !== 'undefined' && console.warn) {
+        console.warn('[IPMVP-UX safeRender]', label || 'render', err);
+      }
+      if (container && container.nodeType === 1) {
+        container.innerHTML =
+          '<div class="ux-error-boundary-banner">' +
+            '🛡️ <strong>' + esc(label || '區塊') + '安全降級</strong>：尚無資料或暫時無法渲染，請點擊重新載入或切換分頁。' +
+          '</div>';
+      } else {
+        showErrorBoundaryBanner(label || '頁面渲染', err);
+      }
+      return null;
     }
-  ];
+  }
 
-  var STATUTORY_FOUR_PART_CARDS = [
-    {
-      id: 'stat-deep-energy',
-      source: '能源管理法 ＆ 114–117 年深度節能推動計畫',
-      target: '契約容量逾 800 kW 能源大用戶；企業法人合併契約容量逾 10,000 kW（1 萬瓩）者適用高階年均節電率 1.5% 目標（一般大用戶 1%），114 年電力排碳係數 0.466 kgCO₂e/度。',
-      duty: '每年 1 月底前完成年度節電計畫與執行成效申報；熱能節省折算節電量上限不得超過法定目標之 50%；原始量測與憑證至少保存 6 年。',
-      penalty: '未達法定節電率且未提具體改善計畫，或以「削峰填谷／拔燈管降照度／停產空置」虛報物理節電量者，除撤銷深度節能補助款外，依能源管理法處新台幣 2 萬～10 萬元罰鍰並按次連續處罰！',
-      calcTarget: 'chiller',
-      fullText: '114–117 年深度節能規範強調「實質物理節電」，單純移轉尖離峰用電（僅省電費但總度數不減）不得計入法定節電率。ESCO 專案申請補助與綠色金融融資時，須於施工前完成 IPMVP 14 項要素 M&V 計畫書簽署。'
-    },
-    {
-      id: 'stat-ashrae14',
-      source: 'ASHRAE Guideline 14 ＆ IPMVP 不確定度規範',
-      target: 'Option C 全設施迴歸模型與 Option D 校準模擬：月資料 CV(RMSE) ≤ 15%、樣本外 NMBE ≤ ±5%、R² ≥ 0.75；逐時資料 CV(RMSE) ≤ 30%、NMBE ≤ ±10%；自變數 |t| ≥ 2.0；FSU < 50%（68% 信賴水準）。',
-      duty: '基準期須涵蓋完整運轉週期（通常 12 個月）；報告期自變數不得超出基準期極值 90%–110% 範圍；抽樣依 90/10 法則（n₀ ＝ 68 搭配有限母體修正 FPC 無條件進位）。',
-      penalty: '任一指標超標（例如正負殘差抵銷使 NMBE 接近 0% 但 CV(RMSE) > 15%），該基準線模型即遭第三方查驗機構退件（CAR 不符合事項），不得認列節能量與減碳額度！',
-      calcTarget: 'pump',
-      fullText: 'ASHRAE 14 特別提醒不可單憑 R² ≥ 0.75 或 NMBE ≈ 0% 就判定模型合格，必須同步檢核 CV(RMSE) 與殘差序列自相關（Autocorrelation），必要時採有效樣本數 n\' 修正不確定度。'
-    },
-    {
-      id: 'stat-iso50015',
-      source: 'ISO 50015:2014 ＆ ISO 50001:2018 能源績效量測與驗證',
-      target: '適用導入 EnMS 之製造業與建築設施；強制識別佔全廠能耗 ≥ 80% 之重大能源使用設備（SEU），並對接 IPMVP 六大原則（準、完、保、一、相、透）。',
-      duty: '施工前須定案 M&V 計畫書（涵蓋 13/14 項強制要件與儀表校正追溯 ISO/IEC 17025），儀表須定期校準並建立 EnB（能源基線）與正規化 EnPI（能源績效指標）。',
-      penalty: '嚴禁事後挑選有利區間（Cherry-picking）或未校正儀表即出具報告；通過 ISO 50001 驗證不得豁免《能源管理法》法定申報與查核義務！',
-      calcTarget: 'boiler',
-      fullText: 'ISO 50015 提供憲法級 M&V 原則框架，IPMVP 則提供 A/B/C/D 四大實作選項手冊，兩者結合可將工程節電量轉化為銀行可融資（Bankable）且抗漂綠之 ESG 減碳資產。'
-    }
-  ];
+  function installGlobalErrorBoundary() {
+    if (window._ipmvpErrorBoundaryInstalled) return;
+    window._ipmvpErrorBoundaryInstalled = true;
+    window.addEventListener('error', function (ev) {
+      showErrorBoundaryBanner('執行期保護', (ev && (ev.error || ev.message)) || '未知錯誤');
+    });
+    window.addEventListener('unhandledrejection', function (ev) {
+      showErrorBoundaryBanner('非同步同步降級', (ev && ev.reason) || '離線降級中');
+      if (ev && typeof ev.preventDefault === 'function') {
+        ev.preventDefault();
+      }
+    });
+  }
 
-  var FIVE_UTILITIES_DATA = {
-    chiller: {
-      key: 'chiller',
-      name: '① 冰水主機系統（Chiller & HVAC）',
-      acronyms: ['[IPMVP]', '[ECM]', '[COP/kW/RT]', '[RA]', '[NRA]', '[CV(RMSE)]', '[RTD]'],
-      conceptSummary: '冰水主機是工廠與商辦最大單一耗電設備（常佔全廠 30%–50%）。M&V 核心在於以「全系統邊界」同步掌握冷凍能力（RT）與總耗電（kW），並以平均效率 kW/RT 或 COP 搭配外氣濕球溫度建立基準線。',
-      contrastWrong: '❌ 僅在主機盤夾電流估算功率、忽略冰水泵與冷卻水塔增耗；或放任低溫差 ΔT < 2°C 仍宣稱熱量計精準。',
-      contrastRight: '✅ 採 Option B 全系統邊界（主機＋雙泵＋水塔）True RMS 實功量測＋配對 RTD（±0.1°C）＋超音波流量計（10D/5D），同步監測室內溫濕度 IEQ。',
-      statute: {
-        source: 'IPMVP Core Concepts（Option B）＆ 能源管理法空調能效規範',
-        target: '冰水主機群組屬廠內核心 SEU，磁浮／變頻改造常見效率目標 ≤ 0.65 kW/RT；冰水熱量計合成不確定度 u_rel(Q) 建議 < 5%，配對 RTD 溫差精度 ≤ ±0.1°C。',
-        duty: '量測邊界須包含主機、冰水泵、冷卻水泵與冷卻水塔；流量計上游至少保留 10D、下游 5D 滿管直管段；15 分鐘內同步取樣。',
-        penalty: '若執行「冰水出水溫度重設」僅量主機單機、未扣除冰水泵暴衝耗電或導致室內相對濕度超標（犧牲 IEQ），驗證報告將直接遭退件不予認列！'
-      },
-      scenario: {
-        story: '【半導體封測廠冰水系統改造情境】某 24 小時運轉廠區共有 2 台 400 RT 舊式離心冰水主機（原系統效率 0.92 kW/RT），規劃汰換為變頻磁浮主機並導入「冰水出水溫度重設（7°C ➔ 9°C）」。該冰水系統佔全廠總用電僅 7.5%，報告期適逢無塵室擴建新增 15 RT 製程發熱負載。',
-        questions: [
-          {
-            stage: '子題 1｜量測邊界與 Option 選型',
-            q: '針對本廠冰水改造案（佔全廠總電僅 7.5%，且含出水溫度重設控制），最合規的 IPMVP 選項與量測邊界設計為何？',
-            opts: [
-              '採 Option B，邊界須涵蓋「冰水主機＋冰水泵＋冷卻水泵＋冷卻水塔」全系統實功 kW、冰水流量、配對 RTD 進出水溫差與室內溫濕度 IEQ',
-              '採 Option C 全廠台電總表迴歸，即可最省成本捕捉所有互動效應',
-              '採 Option A 僅於主機電源側點測滿載電流，運轉時數以合約約定 8,760 小時',
-              '採 Option B 但僅量測冰水主機本體耗電，以突顯主機 COP 提升成果'
-            ],
-            ans: 'A',
-            radar: '佔全廠 7.5% < 10% 禁選 C；出水重設必用 Option B 全系統邊界',
-            wrongBasis: '全廠占比低於 10% 若用 Option C 會被製程雜訊淹沒；僅量主機則會漏掉冰水泵三次方增耗與除濕不足陷阱。',
-            rightBasis: 'IPMVP Option B 隔離改造全參數量測，完整納入主機與附屬泵塔互動效應，並以 IEQ 溫濕度把關服務品質。',
-            statuteId: 'stat-ipmvp-opt'
-          },
-          {
-            stage: '子題 2｜基準線調整與節能量計算',
-            q: '承上題，報告期無塵室擴建新增 15 RT 固定製程熱負載，屬於何種調整？且對基準線應如何處理？',
-            opts: [
-              '屬非例行調整（NRA）；因報告期新增靜態負載，應將對應增加之合理耗電「加回調整後基準線」（或自報告期實測扣除）以還原真實節電',
-              '屬例行調整（RA）；直接放進外氣濕球溫度迴歸即可自動修正',
-              '屬非例行調整（NRA）；應從節電量中扣減該新增負載耗電',
-              '不需任何調整，直接以去年主機電表減今年主機電表即可'
-            ],
-            ans: 'A',
-            radar: '廠房擴建＝靜態因子突變＝NRA；新增負載加回基準線',
-            wrongBasis: '混淆 RA 與 NRA，或把新增負載的正負號搞反（空置減產才扣節電，新增擴建要加回節電）。',
-            rightBasis: 'IPMVP 雙重調整鐵律：擴建屬靜態因子異動須執行 +NRA，避免擴建多耗的電錯誤吃掉節能績效。',
-            statuteId: 'stat-deep-energy'
-          },
-          {
-            stage: '子題 3｜申報與不確定度查驗門檻判斷',
-            q: '夜間低載時冰水進出水溫差 ΔT 降至 1.2°C，配對 RTD 溫差誤差 ±0.10°C、流量計誤差 ±1.5%，請問此時熱量合成不確定度 u_rel(Q) 與查驗判定為何？',
-            opts: [
-              'u_rel(Q) ≈ ±8.47%（超過 5% 警訊紅線），屬低溫差誤差放大，須檢修旁通閥或升級高精度配對 RTD 並於報告揭露不確定度',
-              'u_rel(Q) ≈ ±1.60%（合格），因流量計精度已達 ±1.5%',
-              '溫差誤差可與流量誤差正負抵銷，故合成誤差為 0%',
-              '只要月度 NMBE ≤ ±5%，即可完全忽略感測器量測不確定度'
-            ],
-            ans: 'A',
-            radar: 'RSS 誤差傳播：√(1.5² + (0.10/1.2×100)²) ＝ 8.47% 遠超 5%',
-            wrongBasis: '誤把絕對溫差誤差 0.10°C 直接當作 0.10% 相對誤差，忽略低 ΔT 當分母造成的劇烈放大。',
-            rightBasis: '溫差相對誤差 ＝ 0.10/1.2 ＝ 8.33%，與流量誤差 1.5% 採方和根合成得 ±8.47%，觸發低溫差警訊！',
-            statuteId: 'stat-ashrae14'
-          }
-        ]
-      }
-    },
-    air: {
-      key: 'air',
-      name: '② 空壓機系統（Air Compressor）',
-      acronyms: ['[IPMVP]', '[ECM]', '[kW/CMM]', '[RA]', '[NRA]', '[NMBE]', '[VFD]'],
-      conceptSummary: '壓縮空氣是工廠最昂貴的二次能源（效率常低於 15%）。核心指標為比功率（kW/CMM 或 kWh/Nm³），節能三大槓桿為「超音波抓漏 → 降壓（每降 1 kg/cm² 省 6%–7%）→ 高低壓分離與永磁變頻群控」。',
-      contrastWrong: '❌ 只看空壓機銘牌馬力換算節電、漏測乾燥機耗電，或未以停機壓力降法實測洩漏率即宣稱抓漏成效。',
-      contrastRight: '✅ 採 Option B 連續實測空壓機＋乾燥機實功 kW（取樣 ≤ 1 分鐘捕捉加卸載）與標準流量 Nm³/min，並監測壓力露點維持製程品質。',
-      statute: {
-        source: 'IPMVP Option B ＆ 114–117 深度節能空壓診斷準則',
-        target: '高頻取樣 ≤ 1 分鐘捕捉定頻卸載空轉（仍耗滿載 20%–35% 電力）；流量計精度 ±1.5%–2% 且須換算標準狀態 Nm³/min；壓力露點精度 ±2°C。',
-        duty: '量測邊界須整合空壓機、後冷卻器與冷凍／吸附式乾燥機；以總用氣量（Nm³）作為例行調整自變數建立基準線比功率曲線。',
-        penalty: '若降低乾燥機再生能耗卻未監控壓力露點導致管路積水損壞製程設備，或僅降壓未依產線實際用氣量正規化，將不符 IPMVP 一致性原則！'
-      },
-      scenario: {
-        story: '【金屬加工廠空壓系統改造情境】某廠原配置 2 台 110 kW 定頻螺旋空壓機，長期在 8.0 kg/cm² 運轉且夜間洩漏嚴重。經導入 1 台永磁變頻主機、修復 18 處洩漏點並將系統壓力降至 6.5 kg/cm²，同時乾燥機切換為露點控制再生模式。報告期因接獲急單，產線用氣量較基準期增加 22%。',
-        questions: [
-          {
-            stage: '子題 1｜量測邊界與 Option 選型',
-            q: '本空壓改造同時涉及變頻主機、抓漏降壓與乾燥機露點控制，應採用何種 IPMVP 選項與必測參數組合？',
-            opts: [
-              'Option B：連續量測「空壓機＋乾燥機」總實功 kW（≤ 1 分鐘取樣）、總管標準流量 Nm³/min、吐氣壓力與壓力露點',
-              'Option A：點測一次滿載功率，其餘以年運轉 6,000 小時約定',
-              'Option D：免裝流量計，直接以軟體模擬壓縮機排氣量',
-              'Option B：僅量空壓機主馬達電流，不需量測總管用氣量與露點'
-            ],
-            ans: 'A',
-            radar: '動態加卸載＋用氣量波動＝Option B 全測 kW＋Nm³＋露點',
-            wrongBasis: '空壓負載劇烈變動不得採 Option A 約定；不量流量就無法隨用氣量調整基準線；不測露點無法確保乾燥品質。',
-            rightBasis: 'Option B 全參數連續量測完整涵蓋主機與乾燥機邊界，以 Nm³ 建立比能耗（kWh/Nm³）基準線。',
-            statuteId: 'stat-ipmvp-opt'
-          },
-          {
-            stage: '子題 2｜基準線調整與節能量計算',
-            q: '報告期因訂單增加導致用氣量上升 22%，電表實測總度數反而比去年高 5%，IPMVP 應如何判定？',
-            opts: [
-              '將報告期高用氣量代入基準線迴歸（+RA 例行調整），算得調整後基準線大幅高於實測電量，仍可核定真實正節能量',
-              '因今年電表度數高於去年，直接判定本次改造失敗、節能量為負值',
-              '把訂單增加列為非例行調整（NRA），人工扣除 22% 電費',
-              '剔除訂單高峰月份，只挑淡季月份計算節電率'
-            ],
-            ans: 'A',
-            radar: '產量／用氣量變動＝例行調整 RA；禁事後挑數據',
-            wrongBasis: '直接比較未調整前後電表（違背反事實定義）或事後挑數據（Cherry-picking 違背透明與完整性原則）。',
-            rightBasis: '用氣量屬天天波動的獨立變數，透過例行調整（RA）即可在增產情境下公正呈現真實比功率下降與節電成果。',
-            statuteId: 'stat-deep-energy'
-          },
-          {
-            stage: '子題 3｜申報與不確定度查驗門檻判斷',
-            q: '查驗人員審查本案空壓迴歸模型時，發現該月度模型 R² ＝ 0.88、NMBE ＝ +1.2%、但 CV(RMSE) ＝ 18.4%，請問應如何判定？',
-            opts: [
-              '不合格（FAIL）！因月度 CV(RMSE) 超過 ASHRAE 14 之 15% 紅線，須檢查是否遺漏洩漏異常或改用高頻分群建模',
-              '合格（PASS），因 R² > 0.75 且 NMBE 在 ±5% 以內，兩項過關即可',
-              '合格（PASS），因空壓系統可放寬套用逐時 30% 門檻',
-              '合格（PASS），將 18.4% 四捨五入計為 15% 即可結案'
-            ],
-            ans: 'A',
-            radar: '月度 CV(RMSE) ≤ 15% 為硬紅線，不得因 R²/NMBE 合格而放水',
-            wrongBasis: '門檻邊界誤判！ASHRAE 14 月度模型必須同時通過 CV(RMSE) ≤ 15% 與 NMBE ≤ ±5%，缺一不可。',
-            rightBasis: '月資料 CV(RMSE) 18.4% > 15% 屬模型離散度過高，須補強獨立變數或檢查系統異常後重行檢定。',
-            statuteId: 'stat-ashrae14'
-          }
-        ]
-      }
-    },
-    boiler: {
-      key: 'boiler',
-      name: '③ 鍋爐與蒸氣系統（Boiler & Steam）',
-      acronyms: ['[IPMVP]', '[ECM]', '[ISO 50015]', '[RA]', '[NRA]', '[LHV]', '[CO₂e]'],
-      conceptSummary: '鍋爐節能橫跨燃料熱值（低位熱值 LHV）、燃燒過剩空氣率（天然氣目標含氧 O₂ 2%–3%）、省煤器降排煙溫度（每降 20°C 效率升 1%，不得低於酸露點）及 90°C 凝結水回收熱焓邊界。',
-      contrastWrong: '❌ 僅測蒸汽流量未加溫壓補償、誤把效率提升 2% 當成省燃料 2%，或將熱能折算節電超過能源管理法 50% 上限。',
-      contrastRight: '✅ 採 Option B 能量平衡（直接法測燃料與溫壓補償蒸汽流量＋凝結水進水熱焓；間接法以氧化鋯 O₂ 與排煙溫度驗證），熱值須依 ISO/IEC 17025 檢驗。',
-      statute: {
-        source: '能源管理法熱能認列規範 ＆ ISO/IEC 17025 熱值查驗',
-        target: '熱能節約量折算申報法定節電率時，上限不得逾目標之 50%；蒸汽渦流流量計須含溫壓補償（±1.5%）；燃料低位熱值須具 ISO/IEC 17025 佐證。',
-        duty: '建立鍋爐熱平衡邊界時必納入補給水與凝結水回收溫度（熱焓增量）；燃料由重油轉天然氣時須依環境部公告熱值與排碳係數計算減碳量。',
-        penalty: '若無溫壓補償或漏計凝結水熱焓，將導致熱效率虛增遭第三方查驗開立 CAR；超額認列熱能折算逾 50% 部分不予採計！'
-      },
-      scenario: {
-        story: '【食品加工廠鍋爐燃燒優化與燃料轉換情境】某廠將舊式重油鍋爐（熱效率 82%）改造為天然氣低氮燃燒機並加裝省煤器與凝結水回收系統，實測排煙溫度下降 80°C、熱效率提升至 86%，且凝結水回收溫度由 30°C 升至 85°C。該廠欲將熱能節約量申報計入年度法定節電績效並對接 ESG 範疇一減碳。',
-        questions: [
-          {
-            stage: '子題 1｜量測邊界與 Option 選型',
-            q: '針對本鍋爐改造與凝結水回收案，能量平衡量測邊界與關鍵儀表配置何者正確？',
-            opts: [
-              '採 Option B，納入燃料流量表、含溫壓補償之蒸汽流量計、凝結水／補給水溫度計及煙氣 O₂／排煙溫度分析儀',
-              '採 Option A，只看鍋爐原廠型錄效率 86% 減 82% 推估省氣量',
-              '採 Option B，但只量蒸汽壓力與管徑，免裝溫度壓力補償',
-              '採 Option C，直接看全廠台電總電表變化推算天然氣節省量'
-            ],
-            ans: 'A',
-            radar: '鍋爐 Option B 必備：溫壓補償蒸汽表＋凝結水溫度＋燃料表＋煙氣分析',
-            wrongBasis: '蒸汽密度隨溫壓劇烈變動，無溫壓補償將嚴重失真；且燃氣節省不會反映在台電總電表。',
-            rightBasis: '完整熱平衡邊界涵蓋輸入燃料熱值、進水熱焓（含凝結水回收）與輸出蒸汽熱焓，確保直接法與間接法相互勾稽。',
-            statuteId: 'stat-iso50015'
-          },
-          {
-            stage: '子題 2｜基準線調整與節能量計算',
-            q: '該鍋爐熱效率由 82% 提升至 86%（相同產汽熱負載下），其燃料節約率應如何正確計算？',
-            opts: [
-              '1 − (82% ÷ 86%) ＝ 4.65%（以改善後效率為分母計算相對省燃料比）',
-              '86% − 82% ＝ 4.00%（直接兩效率相減）',
-              '(86% − 82%) ÷ 82% ＝ 4.88%（誤以改善前效率為分母）',
-              '80°C ÷ 10 ＝ 8.00%'
-            ],
-            ans: 'A',
-            radar: '燃料節約率公式＝ 1 − (η₁ / η₂) ＝ 4.65%',
-            wrongBasis: '單位與係數換算陷阱！固定產汽量 Q 下，F₂/F₁ ＝ η₁/η₂，故節約率必為 1 − η₁/η₂。',
-            rightBasis: '由能量守恆 Q ＝ F₁η₁ ＝ F₂η₂ 推得 (F₁ − F₂)/F₁ ＝ 1 − 82/86 ＝ 4.65%。',
-            statuteId: 'stat-iso50015'
-          },
-          {
-            stage: '子題 3｜申報與不確定度查驗門檻判斷',
-            q: '該廠為契約容量 1,200 kW 能源大用戶，擬將本次鍋爐熱能節省全數折算用來抵充「100% 年度法定節電率目標」，請問依台灣能源管理法是否合規？',
-            opts: [
-              '不合規！熱能節約量折算認列法定節電率設有 50% 上限，其餘至少 50% 仍須來自電力系統實質節電',
-              '完全合規，只要總熱值換算大於 1% 即可 100% 抵充',
-              '不合規，熱能節約完全不得折算計入法定節電率',
-              '只要廠內通過 ISO 50001 即可豁免 50% 上限限制'
-            ],
-            ans: 'A',
-            radar: '能管法紅線：熱能折算上限 50%；ISO 50001 不可豁免法規',
-            wrongBasis: '門檻邊界誤判與法規張冠李戴！誤以為熱能可 100% 抵充或 ISO 50001 可豁免法遵。',
-            rightBasis: '依經濟部能源署大用戶節電申報規範，熱能折算節電上限為目標之 50%，且須具 ISO/IEC 17025 熱值與原始憑證保存 6 年。',
-            statuteId: 'stat-deep-energy'
-          }
-        ]
-      }
-    },
-    pump: {
-      key: 'pump',
-      name: '⑤ 泵浦與風機系統（Pump & Fan VFD）',
-      acronyms: ['[IPMVP]', '[VFD]', '[BEP]', '[True RMS]', '[RA]', '[NRA]', '[Option B]'],
-      conceptSummary: '離心式泵浦與風機在純摩擦阻力系統遵守流體相似定律（Q ∝ N、H ∝ N²、P ∝ N³），降頻 20% 理論軸功率剩 51.2%。實務須全開原節流閥門、確認靜壓頭（Static Head）占比並於變頻器輸入側實測。',
-      contrastWrong: '❌ 直接拿 (f₂/60)³ 套進高靜壓頭揚水系統當實測節電；或把一般鉤表夾在變頻器輸出側（PWM 波形）估算功率。',
-      contrastRight: '✅ 採 Option B 在變頻器「電源輸入側（Line Side）」以 True RMS 電表連續實測實功（自然納入 VFD 2%–4% 損耗），搭配流量計與壓差表校核 BEP 效率點。',
-      statute: {
-        source: 'IPMVP Option B（流體變頻）＆ 電力諧波／計量準則',
-        target: 'VFD 輸入端三相 True RMS 功率表（±0.5%，含諧波 THD 檢核）；超音波流量計須滿足 10D/5D 直管段；含靜壓頭系統嚴禁純套三次方推估。',
-        duty: '改裝變頻後須實地查驗原節流出口閥是否全開、確認變頻器未被現場人員切回工頻旁通（Bypass），並監控馬達最低頻率與溫升保護。',
-        penalty: '若僅憑三次方公式估算高靜壓頭系統節電，或於 PWM 輸出端量測導致數據嚴重高估，查驗將判定違背保守性與精確性原則而遭退件！'
-      },
-      scenario: {
-        story: '【石化冷卻水泵變頻改造情境】某製程冷卻水泵（50 kW、60 Hz）原採出口閥門關小至 65% 節流控制。改裝變頻器（效率 97%）並將出口閥門全開，依製程流量需求降頻至 48 Hz 運轉。現場檢視發現該迴路屬開式冷卻水塔系統，具有佔總揚程 35% 的固定靜壓頭（Static Head）。',
-        questions: [
-          {
-            stage: '子題 1｜量測邊界與 Option 選型',
-            q: '本變頻泵浦 M&V 電力表應裝設於何處，且應選用哪一 IPMVP 選項？',
-            opts: [
-              'Option B，將三相 True RMS 功率分析儀裝於變頻器「電源輸入側（Line Side）」，並同步量測流量與揚程壓差',
-              'Option B，將一般交流鉤表夾於變頻器「馬達輸出側（Load Side）」即可',
-              'Option A，直接讀取變頻器面板頻率，以 (48/60)³ 換算當作實測功率',
-              'Option C，以廠區總變電站電表扣減計算此 50 kW 泵浦節電'
-            ],
-            ans: 'A',
-            radar: 'VFD 輸入側 True RMS 實測（含損耗＋避開 PWM 失真）＋Option B',
-            wrongBasis: '變頻器輸出側為高頻 PWM 調變波，一般鉤表會嚴重失真，且漏算變頻器本身 2%–4% 轉換損耗。',
-            rightBasis: '裝於變頻器輸入側之 True RMS 電表可精準量得總輸入實功並符合保守原則，同步檢核電力諧波 THD。',
-            statuteId: 'stat-ipmvp-opt'
-          },
-          {
-            stage: '子題 2｜基準線調整與節能量計算',
-            q: '因本迴路含 35% 固定靜壓頭，降頻至 48 Hz（80% 轉速）時，實際省電率與純摩擦理論三次方（省 47.2%）相比會如何？',
-            opts: [
-              '實際省電率會明顯「低於」47.2%，因系統須克服固定靜壓頭使工作點偏離相似曲線，必以電表實測值為準',
-              '實際省電率會「高於」47.2%，因靜壓頭有助推動水流',
-              '兩者完全相同，靜壓頭不影響相似定律三次方',
-              '降頻至 48 Hz 時泵浦必定完全無水流'
-            ],
-            ans: 'A',
-            radar: '高靜壓頭使實際節電低於三次方理論值，禁止公式取代實測',
-            wrongBasis: '觀念陌生！高靜壓頭會墊高最低運轉頻率並壓縮三次方省電空間，直接套公式會嚴重高估節能量。',
-            rightBasis: 'IPMVP 保守原則與工程物理要求：含靜壓頭系統必以輸入側電表實測實功對照流量基準線核定節電。',
-            statuteId: 'stat-ashrae14'
-          },
-          {
-            stage: '子題 3｜申報與不確定度查驗門檻判斷',
-            q: '加拿大 BAS 實務教訓與 IPMVP 現場查驗規定，即使報表數據完美，仍須於現場執行哪項關鍵查核？',
-            opts: [
-              '實地查驗原節流閥是否全開、確認變頻器未遭人為切換至工頻旁通（Bypass），並核對儀表校準有效日期',
-              '只需線上檢視 Excel 報表之 R² 是否 ≥ 0.75 即可免現場查驗',
-              '只需檢查馬達銘牌出廠年份即可',
-              '若業主已簽署合約即可免除現場運轉驗證（Operational Verification）'
-            ],
-            ans: 'A',
-            radar: '運轉驗證（OV）必親赴現場：防變頻切旁通、防節流閥未全開',
-            wrongBasis: '否定詞與例外漏看！IPMVP 明確要求無論報表多完整都必須執行現場運轉驗證（OV）。',
-            rightBasis: '防範現場操作人員因誤報警切回工頻旁通或重關閥門導致節電歸零，屬於 M&V 品質保證核心要件。',
-            statuteId: 'stat-iso50015'
-          }
-        ]
-      }
-    },
-    lighting: {
-      key: 'lighting',
-      name: '④ 照明與空調互動系統（Lighting & HVAC）',
-      acronyms: ['[IPMVP]', '[Option A]', '[Option B]', '[IEQ]', '[FPC]', '[90/10]', '[COP]'],
-      conceptSummary: '照明汰換為 Option A 最經典應用：抽樣實測改裝前後「實功 kW（含安定器／驅動器）」並約定固定點燈時數；位於空調區時須評估減少發熱帶來之冷房正向互動效應，且必測作業面照度（Lux）防偷工減料。',
-      contrastWrong: '❌ 只看燈管標示瓦數不測安定器、忽略工作面照度下降，或在導入人感／晝光調光後仍硬用 Option A 約定運轉時數。',
-      contrastRight: '✅ 依 90/10 法則（n₀=68＋FPC 無條件進位）抽測實功 kW、以 JIS Class AA 照度計驗證 IEQ、納入冷房互動效應（ΔE_light / COP）；若含調光控制則升級 Option B 實測時數。',
-      statute: {
-        source: 'IPMVP Option A 抽樣準則 ＆ CNS 室內照度 IEQ 規範',
-        target: '90% 信賴水準／±10% 相對精度下無限母體基準樣本數 n₀ ＝ 68（CV=0.5）；小母體套用 FPC：n ＝ ceil(68N / (68＋N))；照度計精度 ±4%。',
-        duty: '改裝前後於同位置、同條件實測工作面照度（Lux）佐證服務品質一致；含人感或晝光調光時須加裝點燈記錄器量測真實運轉時數。',
-        penalty: '以「拔燈管、降亮度」低於 CNS 工作照度標準所換取之省電，屬犧牲服務品質的假節能，不符 IPMVP 規範且查驗不予認列！'
-      },
-      scenario: {
-        story: '【辦公大樓照明汰換與晝光調光情境】某空調辦公大樓共有 N ＝ 200 盞傳統 T8 螢光燈具（含安定器實測 44 W），全面改為高效率 LED 燈具（實測 18 W），其中 A 區維持固定上班排程（約定年 3,000 小時），B 區額外加裝「人感偵測＋晝光自動調光器」。全棟空調冷房平均 COP ＝ 4.0。',
-        questions: [
-          {
-            stage: '子題 1｜量測邊界與 Option 選型',
-            q: '針對固定排程的 A 區與加裝人感／晝光調光的 B 區，最適當的 IPMVP 選項組合為何？',
-            opts: [
-              'A 區採 Option A（抽樣實測功率、約定時數）；B 區因調光使運轉時數／負載變為關鍵參數，須採 Option B 連續實測功率與時數',
-              'A、B 兩區皆可採 Option A，並由廠商自行估算調光省電 30%',
-              'A、B 兩區皆須採 Option D 電腦熱模擬',
-              '僅 B 區需要量測照度，A 區不需量測照度'
-            ],
-            ans: 'A',
-            radar: '固定排程選 Option A；人感／晝光調光使時數變關鍵參數 ➔ 必選 Option B',
-            wrongBasis: '法規與選項張冠李戴！人感調光下運轉時數波動大且直接決定節電量，絕不可任意約定。',
-            rightBasis: 'IPMVP 明訂關鍵參數必須實測：固定排程照明功率為關鍵參數（Option A），調光照明則功率與時數皆須實測（Option B）。',
-            statuteId: 'stat-ipmvp-opt'
-          },
-          {
-            stage: '子題 2｜基準線調整與節能量計算',
-            q: '若全部 200 盞燈具（單盞省 26 W，年 3,000 小時）皆位於 COP ＝ 4.0 之冷房空調區，計入正向冷房互動效應後之總年節電量為？',
-            opts: [
-              '19,500 kWh（照明直接 15,600 kWh ＋ 冷房互動 3,900 kWh）',
-              '15,600 kWh（僅計照明直接節電，互動效應必為零）',
-              '11,700 kWh（15,600 − 3,900，照明省電反增冷氣耗電）',
-              '62,400 kWh（15,600 × 4.0）'
-            ],
-            ans: 'A',
-            radar: '直接 200×0.026×3000=15,600；冷房加分 15,600÷4.0=3,900；總 19,500',
-            wrongBasis: '單位與係數換算陷阱！誤乘 COP 或漏算照明減熱對冷房的正向省電貢獻。',
-            rightBasis: '每減少 1 kWh 室內照明發熱，COP=4.0 的空調少耗 0.25 kWh，故總節電 ＝ 15,600 × (1 + 1/4) ＝ 19,500 kWh。',
-            statuteId: 'stat-deep-energy'
-          },
-          {
-            stage: '子題 3｜申報與不確定度查驗門檻判斷',
-            q: '對本大樓 N ＝ 200 盞同型燈具執行 90/10 抽樣（基準 n₀ ＝ 68），套用有限母體修正（FPC）後最少須抽測幾盞？',
-            opts: [
-              '51 盞（68 × 200 ÷ (68 ＋ 200) ＝ 50.75，無條件進位為 51 盞）',
-              '50 盞（四捨五入或無條件捨去）',
-              '68 盞（不可使用 FPC 修正）',
-              '20 盞（固定抽 10% 即可）'
-            ],
-            ans: 'A',
-            radar: 'FPC ＝ 68×200/(68+200) ＝ 50.75 ➔ 保守無條件進位＝51 盞',
-            wrongBasis: '門檻邊界誤判！樣本數計算必須「無條件進位（ceil）」才能保證達 90/10 精度，不可捨去為 50。',
-            rightBasis: 'n ＝ ceil(n₀N / (n₀ + N)) ＝ ceil(13600 / 268) ＝ ceil(50.746) ＝ 51 盞。',
-            statuteId: 'stat-ashrae14'
-          }
-        ]
-      }
-    }
-  };
+  api.safeRender = safeRender;
 
-  var STATUTE_MAP = {};
-  STATUTORY_FOUR_PART_CARDS.forEach(function (c) { STATUTE_MAP[c.id] = c; });
-  STATUTE_MAP['stat-ipmvp-opt'] = {
-    id: 'stat-ipmvp-opt',
-    source: 'IPMVP Core Concepts（Options A / B / C / D 選型準則）',
-    target: 'A（定載定時點測關鍵參數）｜B（變頻動態隔離全測）｜C（多措施全廠總表且節電率 ≥ 10%）｜D（新建無基線模擬且必以 12 個月實測校準）。',
-    duty: '施工前須鎖定選項、邊界、靜態因子清冊與儀表精度，並將互動效應納入邊界或於計畫書明確定量估算。',
-    penalty: '全廠節電 < 10% 硬套 Option C、動態調光硬套 Option A、或 Option D 未實測校準者，查驗直接不予採計！'
-  };
-
-  // ==================== 3. IndexedDB Offline Cache + 3s Timeout Fetch ====================
+  // ==================== 5. IndexedDB Offline Cache + 3s AbortController Fetch ====================
 
   function openIdb() {
     return new Promise(function (resolve, reject) {
@@ -1002,43 +1580,11 @@
     }).catch(function () { return false; });
   }
 
-  function fetchWithTimeout(url, timeoutMs) {
-    var ms = timeoutMs || FETCH_TIMEOUT_MS;
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
-    return new Promise(function (resolve, reject) {
-      var done = false;
-      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var timer = setTimeout(function () {
-        if (!done) {
-          done = true;
-          if (ctrl) { try { ctrl.abort(); } catch (e) {} }
-          reject(new Error('FETCH_TIMEOUT_' + ms + 'MS'));
-        }
-      }, ms);
-      fetch(url, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' })
-        .then(function (res) {
-          clearTimeout(timer);
-          if (!done) {
-            done = true;
-            if (!res.ok) reject(new Error('HTTP_' + res.status));
-            else resolve(res);
-          }
-        })
-        .catch(function (err) {
-          clearTimeout(timer);
-          if (!done) {
-            done = true;
-            reject(err);
-          }
-        });
-    });
-  }
-
-  // ==================== 4. XSS-Safe TextNode + DocumentFragment Semantic Highlighter ====================
+  // ==================== 6. XSS-Safe TextNode + DocumentFragment Semantic Highlighter ====================
 
   var HL_NEG_RE = /(不包含|不得|不允許|不逾|不予採計|嚴禁|禁止|不可|並非|不計入|切忌)/g;
-  var HL_ACR_RE = /\b(IPMVP|ECM|CV\(RMSE\)|NMBE|ASHRAE\s*14|ISO\s*50001|ISO\s*50015|ISO\/IEC\s*17025|COP|kW\/RT|kWh\/Nm³|kW\/CMM|EnPI|EnB|SEU|FSU|VFD|RTD|BAS|IEQ|SRSS|FPC|CUSUM|T-REC|ESCO|NRA|RA|BEP|M&V|LHV|CAR)\b/g;
-  var HL_NUM_RE = /(±?\d+(?:\.\d+)?(?:\s*%|\s*kW\/RT|\s*kW|\s*RT|\s*°C|\s*Hz|\s*kg\/cm²|\s*m³|\s*小時|\s*年|\s*盞)|\b(?:0\.466|0\.495|0\.509|0\.601|0\.75|90\/10|n₀\s*[=＝]\s*68|800\s*kW|10,000\s*kW|114–117)\b)/g;
+  var HL_ACR_RE = /\b(IPMVP|ECM|CV\(RMSE\)|NMBE|ASHRAE\s*14|ISO\s*50001|ISO\s*50015|ISO\/IEC\s*17025|COP|kW\/RT|kWh\/Nm³|kW\/CMM|EnPI|EnB|SEU|FSU|VFD|RTD|BAS|IEQ|SRSS|FPC|CUSUM|T-REC|ESCO|NRA|RA|OAT|BEP|M&V|LHV|CAR)\b/g;
+  var HL_NUM_RE = /(±?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*%|\s*kW\/RT|\s*kW|\s*RT|\s*°C|\s*Hz|\s*kg\/cm²|\s*m³|\s*小時|\s*年|\s*盞)|\b(?:0\.494|0\.466|0\.495|0\.509|0\.601|0\.75|90\/10|n₀\s*[=＝]\s*68|800\s*kW|10,000\s*kW|114–117)\b)/g;
 
   function buildCombinedHighlightRegex() {
     return new RegExp(
@@ -1057,7 +1603,7 @@
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         var p = node.parentElement;
         while (p && p !== rootEl) {
-          if (skipTags[p.tagName] || p.classList.contains('hl-neg') || p.classList.contains('hl-num') || p.classList.contains('hl-acronym') || p.classList.contains('ux-no-hl')) {
+          if (skipTags[p.tagName] || p.classList.contains('hl-neg') || p.classList.contains('hl-num') || p.classList.contains('hl-acronym') || p.classList.contains('ux-no-hl') || p.classList.contains('ipmvp-tabular-num')) {
             return NodeFilter.FILTER_REJECT;
           }
           p = p.parentElement;
@@ -1106,7 +1652,7 @@
     });
   }
 
-  // ==================== 5. Pure TTS (No Extra Prefix) + Wrong-Answer Audio ====================
+  // ==================== 7. Pure TTS (No Extra Prefix) + Wrong-Answer Audio ====================
 
   function isAudioModeEnabled() {
     try { return localStorage.getItem('ipmvp_ux_audio_mode') !== '0'; } catch (e) { return true; }
@@ -1137,10 +1683,10 @@
     speakPure(parts.join('。'));
   }
 
-  // ==================== 6. Persistent State, API Key Idle Auto-Lock & GAS Sync ====================
+  // ==================== 8. Persistent State, API Key Idle Auto-Lock & Triple-Layer Sync ====================
 
   var STATE = {
-    readingMode: 'compact', // 'compact' | 'full'
+    readingMode: 'compact',
     fontLarge: false,
     offlineMode: false,
     noticesInfo: parseOfficialNotices(null),
@@ -1151,6 +1697,21 @@
     calcMachines: {},
     calcVariants: {},
     scenarioAnswers: {},
+    scenarioExpanded: {},
+    glossarySearchIndex: [],
+    glossaryCategory: 'ALL',
+    glossaryQuery: '',
+    glossaryMaskMode: false,
+    glossaryRendered: false,
+    mvCalc: {
+      option: 'Option B',
+      baseKwh: 1250000,
+      raKwh: 50000,
+      nraKwh: -20000,
+      repKwh: 780000,
+      ef: OFFICIAL_EF_DEFAULT,
+      efLocked: true
+    },
     drawer: { open: false, title: '', items: [], idx: 0, answers: {}, isSprint: false },
     gearSearch: { query: '', page: 1, pageSize: 20 },
     apiKeyLocked: false,
@@ -1205,7 +1766,6 @@
     if (!isCorrect) st[qid].wrongs += 1;
     try { localStorage.setItem('ipmvp_wrong_stats_v2', JSON.stringify(st)); } catch (e) {}
 
-    // Spaced repetition update
     if (!isCorrect || STATE.srPool[qid]) {
       STATE.srPool[qid] = scheduleSpacedRepetition(STATE.srPool[qid], isCorrect, Date.now());
       if (meta && meta.q) STATE.srPool[qid].q = meta.q;
@@ -1213,7 +1773,6 @@
       saveLocalUxState();
     }
 
-    // 3-Strike Gentle 30-second Brake per unit
     var uKey = unit || 'L1_Core';
     if (!isCorrect) {
       STATE.unitErrorStreak[uKey] = (STATE.unitErrorStreak[uKey] || 0) + 1;
@@ -1263,7 +1822,7 @@
 
   function checkApiKeyIdleLock() {
     var hasKey = false;
-    try { hasKey = !!localStorage.getItem('gemini_api_key'); } catch (e) {}
+    try { hasKey = !!localStorage.getItem(API_KEY_STORAGE); } catch (e) {}
     if (!hasKey) {
       STATE.apiKeyLocked = false;
       updateApiKeyStatusUi();
@@ -1281,7 +1840,7 @@
     var badge = document.getElementById('ux-key-status-badge');
     if (!badge) return;
     var saved = '';
-    try { saved = localStorage.getItem('gemini_api_key') || ''; } catch (e) {}
+    try { saved = localStorage.getItem(API_KEY_STORAGE) || ''; } catch (e) {}
     if (!saved) {
       badge.textContent = '未設定金鑰（離線規則引擎運作中）';
       badge.style.background = '#E2E8F0';
@@ -1320,29 +1879,33 @@
       srPool: STATE.srPool,
       wrongStats: getWrongStatsLocal()
     };
-    if (statusEl) statusEl.textContent = '同步中（3 秒逾時自動降級純離線）...';
-    fetchWithTimeout(gasUrl, FETCH_TIMEOUT_MS)
-      .then(function (r) { return r.json(); })
-      .then(function (remote) {
-        var merged = mergeGasSyncProgress(payload, remote);
-        STATE.readUnits = merged.readUnits;
-        STATE.srPool = merged.srPool;
-        try { localStorage.setItem('ipmvp_wrong_stats_v2', JSON.stringify(merged.wrongStats)); } catch (e) {}
-        saveLocalUxState();
-        updateMicroDashboard();
+    if (statusEl) statusEl.textContent = '同步中（3 秒逾時或 HTTP 500 自動降級純離線）...';
+
+    loadWithTripleFallback({
+      timeoutMs: FETCH_TIMEOUT_MS,
+      readCache: function () { return idbGet('ux_progress').then(function (c) { return mergeGasSyncProgress(payload, c || {}); }); },
+      fetchGas: function (signal) {
+        return fetch(gasUrl, { signal: signal, cache: 'no-store' });
+      },
+      readStatic: function () { return payload; }
+    }).then(function (res) {
+      var merged = mergeGasSyncProgress(payload, res && res.data ? res.data : {});
+      STATE.readUnits = merged.readUnits;
+      STATE.srPool = merged.srPool;
+      try { localStorage.setItem('ipmvp_wrong_stats_v2', JSON.stringify(merged.wrongStats)); } catch (e) {}
+      saveLocalUxState();
+      if (res && res.source === 'gas') {
+        STATE.offlineMode = false;
         if (statusEl) statusEl.textContent = '✅ 已完成聯集累積＋Last-Write-Wins 雙向合併！';
-      })
-      .catch(function () {
+      } else {
         STATE.offlineMode = true;
-        updateMicroDashboard();
-        if (statusEl) statusEl.textContent = '📡 3 秒逾時或離線：已自動降級為純離線模式，進度安全留存於 IndexedDB。';
-      });
+        if (statusEl) statusEl.textContent = '📡 GAS 逾時或離線（已安全降級）：進度安全留存於 IndexedDB。';
+      }
+      updateMicroDashboard();
+    });
   }
 
-  // ==================== 7. Official Notices Loader (3s Timeout + IndexedDB Cache Bust) ====================
-
   function initOfflineAndNotices() {
-    // Cache version bust check
     idbGet('cache_version').then(function (ver) {
       if (ver && ver !== ENGINE_VERSION) {
         return idbClearAll().then(function () { return idbSet('cache_version', ENGINE_VERSION); });
@@ -1350,40 +1913,46 @@
       if (!ver) return idbSet('cache_version', ENGINE_VERSION);
     });
 
-    if (location.protocol === 'file:') {
-      STATE.offlineMode = true;
-      STATE.noticesInfo = parseOfficialNotices(null);
+    // Triple-Layer Loading: 1. IndexedDB (0ms) -> 2. Network/GAS (3s AbortController) -> 3. Static repo JSON fallback
+    loadWithTripleFallback({
+      timeoutMs: FETCH_TIMEOUT_MS,
+      readCache: function () { return idbGet('official_notices_raw'); },
+      fetchGas: function (signal) {
+        if (location.protocol === 'file:') return Promise.reject(new Error('FILE_PROTOCOL'));
+        return fetch('../data/official_notices.json?v=' + encodeURIComponent(ENGINE_VERSION), { signal: signal, cache: 'no-store' });
+      },
+      readStatic: function () { return DEFAULT_EXAM_FALLBACK; }
+    }).then(function (res) {
+      STATE.offlineMode = !!(res && res.degraded);
+      var rawData = res && res.data ? res.data : null;
+      if (res && res.source === 'gas' && rawData) {
+        idbSet('official_notices_raw', rawData);
+      }
+      STATE.noticesInfo = parseOfficialNotices(rawData);
       updateMicroDashboard();
-      return;
-    }
-
-    fetchWithTimeout('../data/official_notices.json?v=' + encodeURIComponent(ENGINE_VERSION), FETCH_TIMEOUT_MS)
-      .then(function (res) { return res.text(); })
-      .then(function (txt) {
-        STATE.offlineMode = false;
-        STATE.noticesInfo = parseOfficialNotices(txt);
-        idbSet('official_notices_raw', txt);
-        updateMicroDashboard();
-      })
-      .catch(function () {
-        STATE.offlineMode = true;
-        idbGet('official_notices_raw').then(function (cached) {
-          STATE.noticesInfo = parseOfficialNotices(cached);
-          updateMicroDashboard();
-        });
-      });
+    });
   }
 
-  // ==================== 8. HTML Escape & Toast Helpers ====================
+  // ==================== 9. Idle Prefetch (requestIdleCallback + setTimeout fallback) ====================
 
-  function esc(str) {
-    return String(str === null || str === undefined ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+  function scheduleIdlePrefetch() {
+    var ric = (typeof window.requestIdleCallback === 'function')
+      ? window.requestIdleCallback
+      : function (cb) { return setTimeout(cb, 650); };
+    ric(function () {
+      try {
+        // Pre-warm glossary search index & next utility What-If + calc machine
+        ensureGlossaryIndex();
+        var keys = Object.keys(FIVE_UTILITIES_DATA);
+        var nextIdx = (keys.indexOf(STATE.activeUtility) + 1) % keys.length;
+        ensureUtilityState(keys[nextIdx]);
+        // Pre-warm M&V calculator state
+        computeMvCalc(STATE.mvCalc);
+      } catch (e) { /* non-blocking idle prefetch */ }
+    });
   }
+
+  // ==================== 10. Toast & Clipboard Helpers ====================
 
   function showToast(msg) {
     var t = document.getElementById('ux-toast');
@@ -1415,7 +1984,7 @@
     document.body.removeChild(ta);
   }
 
-  // ==================== 9. Top Micro-Dashboard & Reading Mode Rendering ====================
+  // ==================== 11. Top Micro-Dashboard & Reading Mode ====================
 
   function getActiveSpacedRepetitionDueCount() {
     var now = Date.now();
@@ -1448,8 +2017,8 @@
 
     var info = STATE.noticesInfo || parseOfficialNotices(null);
     if (examEl && info.next_exam) {
-      examEl.textContent = '⏳ 考期倒數 ' + info.next_exam.days_left + ' 天（' + info.next_exam.exam_date + '）';
-      examEl.title = info.next_exam.name + '｜資料更新：' + info.updated_at;
+      examEl.textContent = '⏳ 考期倒數 ' + safeGet(info, 'next_exam.days_left', 0) + ' 天（' + safeGet(info, 'next_exam.exam_date', '尚無資料') + '）';
+      examEl.title = safeGet(info, 'next_exam.name', '') + '｜資料更新：' + safeGet(info, 'updated_at', '');
     }
 
     var dueCnt = getActiveSpacedRepetitionDueCount();
@@ -1476,75 +2045,79 @@
     if (btn) btn.textContent = STATE.fontLarge ? 'A 19px' : 'A 16px';
   }
 
-  // ==================== 10. Render Options A/B/C/D Condition Matrix & 4-Part Statutory Cards ====================
+  // ==================== 12. Render Options A/B/C/D Condition Matrix & 4-Part Statutory Cards ====================
 
   function renderConditionMatrixSection() {
     var rootEl = document.getElementById('ipmvp-condition-matrix-root');
     if (!rootEl) return;
 
-    var matrixHtml = CONDITION_MATRIX_DATA.map(function (c) {
-      return '<article class="ux-cond-card" style="--accent:' + c.color + ';">' +
-        '<div class="ux-cond-head">' +
-          '<span class="ux-cond-badge" style="background:' + c.color + ';">' + esc(c.badge) + '</span>' +
-          '<h4>' + esc(c.title) + '</h4>' +
-        '</div>' +
-        '<div class="ux-pillar-grid">' +
-          '<div class="ux-pillar"><strong>① 量測邊界鎖定</strong><p>' + esc(c.boundary) + '</p></div>' +
-          '<div class="ux-pillar"><strong>② 實測／推估參數對照</strong><p>' + esc(c.params) + '</p></div>' +
-          '<div class="ux-pillar is-redline"><strong>③ 例行／非例行基線調整觸發紅線</strong><p>' + esc(c.redline) + '</p></div>' +
-        '</div>' +
-        '<div class="ux-fulltext-detail"><strong>📖 完整條文與技術推導：</strong>' + esc(c.fullText) + '</div>' +
-        '<div class="ux-card-footer">' +
-          '<button type="button" class="ux-xref-pill calc" data-ux-act="jump-calc" data-sys="' + esc(c.calcTarget) + '">[相關計算] 5步實戰拆解 ➔</button>' +
-          '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(c.statuteId) + '">[相關法條] 四格規範卡</button>' +
-          '<button type="button" class="ux-xref-pill quiz" data-ux-act="open-drawer-unit" data-unit="L1_Core">🎯 滑出 3 題小測</button>' +
-          '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(c.title) + '" data-unit="L1_Core" data-basis="' + esc(c.redline) + '">📋 Obsidian</button>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-
-    var statHtml = STATUTORY_FOUR_PART_CARDS.map(function (st) {
-      return '<article class="reg-4part-card" data-statute-id="' + esc(st.id) + '">' +
-        '<div class="reg-b1-source">📜 ' + esc(st.source) + '</div>' +
-        '<div class="reg-b2-target"><strong>🎯 適用對象與門檻：</strong>' + esc(st.target) + '</div>' +
-        '<div class="reg-b3-duty"><strong>📋 法定義務與時限：</strong>' + esc(st.duty) + '</div>' +
-        '<div class="reg-b4-penalty"><strong>🚨 罰則／驗證退件紅線：</strong>' + esc(st.penalty) + '</div>' +
-        '<div class="ux-fulltext-detail"><strong>📖 完整法規補充說明：</strong>' + esc(st.fullText) + '</div>' +
-        '<div class="ux-card-footer">' +
-          '<button type="button" class="ux-xref-pill calc" data-ux-act="jump-calc" data-sys="' + esc(st.calcTarget) + '">[相關計算] 範例驗算 ➔</button>' +
-          '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(st.id) + '">[相關法條] 獨立聚焦檢視</button>' +
-          '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(st.source) + '" data-unit="L1_Core" data-basis="' + esc(st.target + ' ' + st.penalty) + '">📋 Obsidian</button>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-
-    rootEl.innerHTML =
-      '<div class="ux-section-shell">' +
-        '<div class="ux-section-hdr">' +
-          '<div>' +
-            '<span class="ux-kicker">條件矩陣引擎・三支柱拆解</span>' +
-            '<h3>Options A / B / C / D 與雙重基線調整（±RA / ±NRA）條件矩陣卡</h3>' +
+    safeRender(function () {
+      var matrixHtml = CONDITION_MATRIX_DATA.map(function (c) {
+        return '<article class="ux-cond-card" style="--accent:' + c.color + ';">' +
+          '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(c, 'oneLiner', '鎖定邊界、參數與紅線')) + '</div>' +
+          '<div class="ux-cond-head">' +
+            '<span class="ux-cond-badge" style="background:' + c.color + ';">' + esc(c.badge) + '</span>' +
+            '<h4>' + esc(c.title) + '</h4>' +
           '</div>' +
-          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-            '<button type="button" class="ux-mini-btn" data-ux-act="open-drawer-unit" data-unit="L1_Core">🎯 本區 3 題微測驗</button>' +
-            '<button type="button" class="ux-mini-btn" data-ux-act="start-sprint30">⚡ 考前 10 分鐘 30 題</button>' +
+          '<div class="ux-pillar-grid">' +
+            '<div class="ux-pillar"><strong>① 量測邊界鎖定</strong><p>' + esc(c.boundary) + '</p></div>' +
+            '<div class="ux-pillar"><strong>② 實測／推估參數對照</strong><p>' + esc(c.params) + '</p></div>' +
+            '<div class="ux-pillar is-redline"><strong>③ 例行／非例行基線調整觸發紅線</strong><p>' + esc(c.redline) + '</p></div>' +
           '</div>' +
-        '</div>' +
-        '<div class="eq-scroll-wrap ux-formula-ribbon"><strong>核心公式速查：</strong><code>E_save = (E_base ± RA ± NRA) − E_rep</code> ｜ <code>COP = 3.517 / (kW/RT)</code> ｜ <code>CV(RMSE) ≤ 15%</code> ｜ <code>NMBE ≤ ±5%</code> ｜ <code>114年 EF = 0.466 kgCO₂e/度</code></div>' +
-        '<div class="ux-cond-grid">' + matrixHtml + '</div>' +
-        '<div class="ux-section-hdr" style="margin-top:20px;">' +
-          '<div>' +
-            '<span class="ux-kicker" style="background:#14532D;">法規四格拆解卡・114–117 深度節能規範</span>' +
-            '<h3>深度節能、ASHRAE 14 統計紅線與 ISO 50015 四格法規要點卡</h3>' +
+          '<div class="ux-fulltext-detail"><strong>📖 完整條文與技術推導：</strong>' + esc(c.fullText) + '</div>' +
+          '<div class="ux-card-footer">' +
+            '<button type="button" class="ux-xref-pill calc" data-ux-act="jump-calc" data-sys="' + esc(c.calcTarget) + '">[相關計算] 5步實戰拆解 ➔</button>' +
+            '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(c.statuteId) + '">[相關法條] 四格規範卡</button>' +
+            '<button type="button" class="ux-xref-pill quiz" data-ux-act="open-drawer-unit" data-unit="L1_Core">🎯 滑出 3 題小測</button>' +
+            '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(c.title) + '" data-unit="L1_Core" data-basis="' + esc(c.redline) + '">📋 Obsidian</button>' +
           '</div>' +
-        '</div>' +
-        '<div class="ux-reg-grid">' + statHtml + '</div>' +
-      '</div>';
+        '</article>';
+      }).join('');
 
-    applySemanticHighlight(rootEl);
+      var statHtml = STATUTORY_FOUR_PART_CARDS.map(function (st) {
+        return '<article class="reg-4part-card" data-statute-id="' + esc(st.id) + '">' +
+          '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(st, 'oneLiner', '遵守法定節電與查驗紅線')) + '</div>' +
+          '<div class="reg-b1-source">📜 ' + esc(st.source) + '</div>' +
+          '<div class="reg-b2-target"><strong>🎯 適用對象與門檻：</strong>' + esc(st.target) + '</div>' +
+          '<div class="reg-b3-duty"><strong>📋 法定義務與時限：</strong>' + esc(st.duty) + '</div>' +
+          '<div class="reg-b4-penalty"><strong>🚨 罰則／驗證退件紅線：</strong>' + esc(st.penalty) + '</div>' +
+          '<div class="ux-fulltext-detail"><strong>📖 完整法規補充說明：</strong>' + esc(st.fullText) + '</div>' +
+          '<div class="ux-card-footer">' +
+            '<button type="button" class="ux-xref-pill calc" data-ux-act="jump-calc" data-sys="' + esc(st.calcTarget) + '">[相關計算] 範例驗算 ➔</button>' +
+            '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(st.id) + '">[相關法條] 獨立聚焦檢視</button>' +
+            '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(st.source) + '" data-unit="L1_Core" data-basis="' + esc(st.target + ' ' + st.penalty) + '">📋 Obsidian</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      rootEl.innerHTML =
+        '<div class="ux-section-shell">' +
+          '<div class="ux-section-hdr">' +
+            '<div>' +
+              '<span class="ux-kicker">條件矩陣引擎・三支柱拆解</span>' +
+              '<h3>Options A / B / C / D 與雙重基線調整（±RA / ±NRA）條件矩陣卡</h3>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+              '<button type="button" class="ux-mini-btn" data-ux-act="open-drawer-unit" data-unit="L1_Core">🎯 本區 3 題微測驗</button>' +
+              '<button type="button" class="ux-mini-btn" data-ux-act="start-sprint30">⚡ 考前 10 分鐘 30 題</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="eq-scroll-wrap ux-formula-ribbon"><strong>核心公式速查：</strong><code>E_save = (E_base ± RA ± NRA) − E_rep</code> ｜ <code>COP = 3.517 / (kW/RT)</code> ｜ <code>CV(RMSE) ≤ 15%</code> ｜ <code>NMBE ≤ ±5%</code> ｜ <code>官方 EF = 0.494 kgCO₂e/度</code></div>' +
+          '<div class="ux-cond-grid">' + matrixHtml + '</div>' +
+          '<div class="ux-section-hdr" style="margin-top:20px;">' +
+            '<div>' +
+              '<span class="ux-kicker" style="background:#14532D;">法規四格拆解卡・114–117 深度節能規範</span>' +
+              '<h3>深度節能、ASHRAE 14 統計紅線與 ISO 50015 四格法規要點卡</h3>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ux-reg-grid">' + statHtml + '</div>' +
+        '</div>';
+
+      applySemanticHighlight(rootEl);
+    }, rootEl, '條件矩陣與法規四格卡');
   }
 
-  // ==================== 11. Render Five Utility System Cases (4 Core Learning Modules) ====================
+  // ==================== 13. Render Five Utility System Cases (Kaohsiung Petrochemical & Steel) ====================
 
   function ensureUtilityState(sysKey) {
     if (!STATE.calcMachines[sysKey]) {
@@ -1558,164 +2131,399 @@
   function renderFiveUtilitiesPanel(sysKey) {
     var rootEl = document.getElementById('ipmvp-five-utilities-root');
     if (!rootEl) return;
-    var key = FIVE_UTILITIES_DATA[sysKey] ? sysKey : 'chiller';
-    STATE.activeUtility = key;
-    ensureUtilityState(key);
 
-    var u = FIVE_UTILITIES_DATA[key];
-    var mach = STATE.calcMachines[key];
-    var calc = STATE.calcVariants[key];
+    safeRender(function () {
+      var key = FIVE_UTILITIES_DATA[sysKey] ? sysKey : 'chiller';
+      STATE.activeUtility = key;
+      ensureUtilityState(key);
 
-    var pillsHtml = Object.keys(FIVE_UTILITIES_DATA).map(function (k) {
-      var item = FIVE_UTILITIES_DATA[k];
-      return '<button type="button" class="ux-util-tab' + (k === key ? ' active' : '') + '" data-ux-act="select-utility" data-sys="' + k + '">' + esc(item.name) + '</button>';
-    }).join('');
+      var u = FIVE_UTILITIES_DATA[key];
+      var mach = STATE.calcMachines[key];
+      var calc = STATE.calcVariants[key];
+      var storyOpen = !!STATE.scenarioExpanded[key];
 
-    var acroHtml = u.acronyms.map(function (a) {
-      return '<span class="hl-acronym">' + esc(a) + '</span>';
-    }).join(' ');
-
-    var stepColors = ['step-c1', 'step-c2', 'step-c3', 'step-c4', 'step-c5'];
-    var stepsHtml = calc.steps.map(function (st, idx) {
-      var isShown = (mach.mode === 'wrong') || (idx < mach.unlockedStep);
-      var eqHtml = st.eq ? '<div class="eq-scroll-wrap ux-step-eq"><code>' + esc(st.eq) + '</code></div>' : '';
-      return '<div class="ux-calc-step ' + stepColors[idx % 5] + (isShown ? ' unlocked' : ' locked') + (mach.mode === 'wrong' ? ' wrong-mode' : '') + '">' +
-        '<div class="ux-step-hdr">' +
-          '<span class="ux-step-tag">' + esc(st.label) + '</span>' +
-          (isShown ? '<span class="ux-step-st">已展開</span>' : '<span class="ux-step-st">🔒 待解鎖</span>') +
-        '</div>' +
-        (isShown ? (eqHtml + '<p class="ux-step-body">' + esc(st.text) + '</p>') : '<p class="ux-step-locked-hint">點擊「解鎖下一步」或按鍵盤 Space 鍵逐步推導…</p>') +
-      '</div>';
-    }).join('');
-
-    var letters = ['A', 'B', 'C', 'D'];
-    var scenHtml = u.scenario.questions.map(function (sq, qi) {
-      var qKey = key + '_q' + qi;
-      var chosen = STATE.scenarioAnswers[qKey];
-      var isCorrect = chosen === sq.ans;
-      var optsHtml = sq.opts.map(function (optText, oi) {
-        var L = letters[oi];
-        var cls = 'ux-q-opt';
-        var trapTagHtml = '';
-        if (chosen) {
-          if (L === sq.ans) cls += ' correct';
-          else if (L === chosen && L !== sq.ans) cls += ' wrong';
-          if (L !== sq.ans) {
-            trapTagHtml = ' <span class="ux-trap-pill">' + esc(classifyDistractorTrap(optText)) + '</span>';
-          }
-        }
-        return '<button type="button" class="' + cls + '" data-ux-act="answer-scen" data-sys="' + key + '" data-qi="' + qi + '" data-ans="' + L + '">(' + L + ') ' + esc(optText) + trapTagHtml + '</button>';
+      var pillsHtml = Object.keys(FIVE_UTILITIES_DATA).map(function (k) {
+        var item = FIVE_UTILITIES_DATA[k];
+        return '<button type="button" class="ux-util-tab' + (k === key ? ' active' : '') + '" data-ux-act="select-utility" data-sys="' + k + '">' + esc(item.name) + '</button>';
       }).join('');
 
-      var diagHtml = '';
-      if (chosen) {
-        var errTagsHtml = ERROR_REASON_TAGS.map(function (rt) {
-          var activeTag = (STATE.srPool[qKey] && STATE.srPool[qKey].reasonTag === rt) ? ' active' : '';
-          return '<button type="button" class="ux-err-tag' + activeTag + '" data-ux-act="tag-reason" data-qid="' + qKey + '" data-reason="' + esc(rt) + '">' + esc(rt) + '</button>';
+      var acroHtml = u.acronyms.map(function (a) {
+        return '<span class="hl-acronym">' + esc(a) + '</span>';
+      }).join(' ');
+
+      var stepColors = ['step-c1', 'step-c2', 'step-c3', 'step-c4', 'step-c5'];
+      var stepsHtml = calc.steps.map(function (st, idx) {
+        var isShown = (mach.mode === 'wrong') || (idx < mach.unlockedStep);
+        var eqHtml = st.eq ? '<div class="eq-scroll-wrap ux-step-eq"><code>' + esc(st.eq) + '</code></div>' : '';
+        return '<div class="ux-calc-step ' + stepColors[idx % 5] + (isShown ? ' unlocked' : ' locked') + (mach.mode === 'wrong' ? ' wrong-mode' : '') + '">' +
+          '<div class="ux-step-hdr">' +
+            '<span class="ux-step-tag">' + esc(st.label) + '</span>' +
+            (isShown ? '<span class="ux-step-st">已展開</span>' : '<span class="ux-step-st">🔒 待解鎖</span>') +
+          '</div>' +
+          (isShown ? (eqHtml + '<p class="ux-step-body">' + esc(st.text) + '</p>') : '<p class="ux-step-locked-hint">點擊「解鎖下一步」或按鍵盤 Space 鍵逐步推導…</p>') +
+        '</div>';
+      }).join('');
+
+      var stripLines = Array.isArray(u.scenario.stripLines) ? u.scenario.stripLines : [u.scenario.story];
+      var stripHtml = stripLines.map(function (line) {
+        return '<div class="ux-scen-strip-line">' + esc(line) + '</div>';
+      }).join('');
+
+      var letters = ['A', 'B', 'C', 'D'];
+      var scenHtml = u.scenario.questions.map(function (sq, qi) {
+        var qKey = key + '_q' + qi;
+        var chosen = STATE.scenarioAnswers[qKey];
+        var isCorrect = chosen === sq.ans;
+        var optsHtml = sq.opts.map(function (optText, oi) {
+          var L = letters[oi];
+          var cls = 'ux-q-opt';
+          var trapTagHtml = '';
+          if (chosen) {
+            if (L === sq.ans) cls += ' correct';
+            else if (L === chosen && L !== sq.ans) cls += ' wrong';
+            if (L !== sq.ans) {
+              trapTagHtml = ' <span class="ux-trap-pill">' + esc(classifyDistractorTrap(optText)) + '</span>';
+            }
+          }
+          return '<button type="button" class="' + cls + '" data-ux-act="answer-scen" data-sys="' + key + '" data-qi="' + qi + '" data-ans="' + L + '">(' + L + ') ' + esc(optText) + trapTagHtml + '</button>';
         }).join('');
 
-        diagHtml =
-          '<div class="ux-diag-panel">' +
-            '<div class="ux-radar-banner">⚡ <strong>3 秒破題關鍵雷達：</strong>' + esc(sq.radar) + '</div>' +
+        var diagHtml = '';
+        if (chosen) {
+          var errTagsHtml = ERROR_REASON_TAGS.map(function (rt) {
+            var activeTag = (STATE.srPool[qKey] && STATE.srPool[qKey].reasonTag === rt) ? ' active' : '';
+            return '<button type="button" class="ux-err-tag' + activeTag + '" data-ux-act="tag-reason" data-qid="' + qKey + '" data-reason="' + esc(rt) + '">' + esc(rt) + '</button>';
+          }).join('');
+
+          diagHtml =
+            '<div class="ux-diag-panel">' +
+              '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(sq, 'oneLiner', compressOneLiner(sq.radar, 25))) + '</div>' +
+              '<div class="ux-radar-banner">⚡ <strong>3 秒破題關鍵雷達：</strong>' + esc(sq.radar) + '</div>' +
+              '<div class="ux-contrast-grid">' +
+                '<div class="ux-contrast-red"><strong>❌ 考官陷阱與誤算（' + esc(classifyDistractorTrap(sq.wrongBasis)) + '）</strong><p>' + esc(sq.wrongBasis) + '</p></div>' +
+                '<div class="ux-contrast-green"><strong>✅ 正確答案 (' + sq.ans + ') 與法規／工程依據</strong><p>' + esc(sq.rightBasis) + '</p></div>' +
+              '</div>' +
+              (!isCorrect
+                ? '<div class="ux-err-row"><span>🏷️ 錯因自標（已排入 1d➔3d➔7d➔21d 間隔複習，連對 2 次消警）：</span>' + errTagsHtml + '</div>'
+                : '<div style="font-size:0.84rem; font-weight:800; color:#15803D; margin-top:6px;">✅ 本子題答對！已更新精熟度統計。</div>') +
+              '<div class="ux-card-footer">' +
+                '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(sq.statuteId) + '">📜 原地查看法條卡</button>' +
+                '<button type="button" class="ux-xref-pill calc" data-ux-act="open-clone" data-sys="' + key + '">🎲 立即練 1 題變形題</button>' +
+                '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(u.name + ' - ' + sq.stage) + '" data-unit="L2_Sys" data-radar="' + esc(sq.radar) + '" data-wrong="' + esc(sq.wrongBasis) + '" data-basis="' + esc(sq.rightBasis) + '">📋 匯出 Obsidian MD</button>' +
+                '<button type="button" class="ux-xref-pill tts" data-ux-act="speak-clean" data-text="' + esc('正確答案 ' + sq.ans + '。' + sq.radar + '。' + sq.rightBasis) + '">🔊 朗讀依據</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        return '<div class="ux-scen-q">' +
+          '<div class="ux-scen-q-hdr"><span class="ux-scen-badge">' + esc(sq.stage) + '</span></div>' +
+          '<p class="ux-scen-stem">' + esc(sq.q) + '</p>' +
+          '<div class="ux-q-opts">' + optsHtml + '</div>' +
+          diagHtml +
+        '</div>';
+      }).join('');
+
+      rootEl.innerHTML =
+        '<div class="ux-section-shell" id="ux-five-util-shell">' +
+          '<div class="ux-section-hdr">' +
+            '<div>' +
+              '<span class="ux-kicker" style="background:#0F766E;">高雄石化／鋼鐵工廠實戰・五大公用系統四核心模組</span>' +
+              '<h3>' + esc(u.name) + '（觀念 × 四格法規 × 5 步計算 × 3 行參數情境）</h3>' +
+            '</div>' +
+            '<button type="button" class="ux-mini-btn" data-ux-act="open-drawer-unit" data-unit="L2_Sys">🎯 滑出 L2_Sys 3 題小測</button>' +
+          '</div>' +
+          '<div class="ux-util-tabs">' + pillsHtml + '</div>' +
+
+          '<div class="ux-module-box">' +
+            '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(u, 'oneLiner', compressOneLiner(u.conceptSummary, 25))) + '</div>' +
+            '<h4 class="ux-mod-title">模組 1｜主題觀念與關鍵縮寫</h4>' +
+            '<div class="ux-acro-row">' + acroHtml + '</div>' +
+            '<p style="margin:8px 0 12px;">' + esc(u.conceptSummary) + '</p>' +
             '<div class="ux-contrast-grid">' +
-              '<div class="ux-contrast-red"><strong>❌ 考官陷阱與誤算（' + esc(classifyDistractorTrap(sq.wrongBasis)) + '）</strong><p>' + esc(sq.wrongBasis) + '</p></div>' +
-              '<div class="ux-contrast-green"><strong>✅ 正確答案 (' + sq.ans + ') 與法規／工程依據</strong><p>' + esc(sq.rightBasis) + '</p></div>' +
+              '<div class="ux-contrast-red"><strong>常見現場／考場誤區</strong><p>' + esc(u.contrastWrong) + '</p></div>' +
+              '<div class="ux-contrast-green"><strong>IPMVP 標準正確作法</strong><p>' + esc(u.contrastRight) + '</p></div>' +
             '</div>' +
-            (!isCorrect
-              ? '<div class="ux-err-row"><span>🏷️ 錯因自標（已排入 1d➔3d➔7d➔21d 間隔複習，連對 2 次消警）：</span>' + errTagsHtml + '</div>'
-              : '<div style="font-size:0.84rem; font-weight:800; color:#15803D; margin-top:6px;">✅ 本子題答對！已更新精熟度統計。</div>') +
+          '</div>' +
+
+          '<div class="ux-module-box">' +
+            '<h4 class="ux-mod-title">模組 2｜法規／規範要點（四格拆解卡）</h4>' +
+            '<article class="reg-4part-card">' +
+              '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(u, 'statute.oneLiner', '鎖定公用系統邊界與儀表紅線')) + '</div>' +
+              '<div class="reg-b1-source">📜 ' + esc(u.statute.source) + '</div>' +
+              '<div class="reg-b2-target"><strong>🎯 適用對象與門檻：</strong>' + esc(u.statute.target) + '</div>' +
+              '<div class="reg-b3-duty"><strong>📋 法定義務與時限：</strong>' + esc(u.statute.duty) + '</div>' +
+              '<div class="reg-b4-penalty"><strong>🚨 罰則／M&amp;V 退件紅線：</strong>' + esc(u.statute.penalty) + '</div>' +
+            '</article>' +
             '<div class="ux-card-footer">' +
-              '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(sq.statuteId) + '">📜 原地查看法條卡</button>' +
-              '<button type="button" class="ux-xref-pill calc" data-ux-act="open-clone" data-sys="' + key + '">🎲 立即練 1 題變形題</button>' +
-              '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(u.name + ' - ' + sq.stage) + '" data-unit="L2_Sys" data-radar="' + esc(sq.radar) + '" data-wrong="' + esc(sq.wrongBasis) + '" data-basis="' + esc(sq.rightBasis) + '">📋 匯出 Obsidian MD</button>' +
-              '<button type="button" class="ux-xref-pill tts" data-ux-act="speak-clean" data-text="' + esc('正確答案 ' + sq.ans + '。' + sq.radar + '。' + sq.rightBasis) + '">🔊 朗讀依據</button>' +
-            '</div>' +
-          '</div>';
-      }
-
-      return '<div class="ux-scen-q">' +
-        '<div class="ux-scen-q-hdr"><span class="ux-scen-badge">' + esc(sq.stage) + '</span></div>' +
-        '<p class="ux-scen-stem">' + esc(sq.q) + '</p>' +
-        '<div class="ux-q-opts">' + optsHtml + '</div>' +
-        diagHtml +
-      '</div>';
-    }).join('');
-
-    rootEl.innerHTML =
-      '<div class="ux-section-shell" id="ux-five-util-shell">' +
-        '<div class="ux-section-hdr">' +
-          '<div>' +
-            '<span class="ux-kicker" style="background:#0F766E;">五大公用系統實戰・四核心學習模組</span>' +
-            '<h3>' + esc(u.name) + '（觀念 × 四格法規 × 5 步計算 One by One × 1+3 工廠情境）</h3>' +
-          '</div>' +
-          '<button type="button" class="ux-mini-btn" data-ux-act="open-drawer-unit" data-unit="L2_Sys">🎯 滑出 L2_Sys 3 題小測</button>' +
-        '</div>' +
-        '<div class="ux-util-tabs">' + pillsHtml + '</div>' +
-
-        '<!-- 模組 1：主題觀念 -->' +
-        '<div class="ux-module-box">' +
-          '<h4 class="ux-mod-title">模組 1｜主題觀念與關鍵縮寫</h4>' +
-          '<div class="ux-acro-row">' + acroHtml + '</div>' +
-          '<p style="margin:8px 0 12px;">' + esc(u.conceptSummary) + '</p>' +
-          '<div class="ux-contrast-grid">' +
-            '<div class="ux-contrast-red"><strong>常見現場／考場誤區</strong><p>' + esc(u.contrastWrong) + '</p></div>' +
-            '<div class="ux-contrast-green"><strong>IPMVP 標準正確作法</strong><p>' + esc(u.contrastRight) + '</p></div>' +
-          '</div>' +
-        '</div>' +
-
-        '<!-- 模組 2：法規／規範要點（四格拆解卡） -->' +
-        '<div class="ux-module-box">' +
-          '<h4 class="ux-mod-title">模組 2｜法規／規範要點（四格拆解卡）</h4>' +
-          '<article class="reg-4part-card">' +
-            '<div class="reg-b1-source">📜 ' + esc(u.statute.source) + '</div>' +
-            '<div class="reg-b2-target"><strong>🎯 適用對象與門檻：</strong>' + esc(u.statute.target) + '</div>' +
-            '<div class="reg-b3-duty"><strong>📋 法定義務與時限：</strong>' + esc(u.statute.duty) + '</div>' +
-            '<div class="reg-b4-penalty"><strong>🚨 罰則／M&amp;V 退件紅線：</strong>' + esc(u.statute.penalty) + '</div>' +
-          '</article>' +
-          '<div class="ux-card-footer">' +
-            '<button type="button" class="ux-xref-pill calc" data-ux-act="scroll-to-calc">[相關計算] 立即演練 5 步拆解 ↓</button>' +
-            '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="stat-deep-energy">[相關法條] 114–117 深度節能規範</button>' +
-          '</div>' +
-        '</div>' +
-
-        '<!-- 模組 3：計算題 One by One（5 步拆解引擎 + 本地 What-If 生成器） -->' +
-        '<div class="ux-module-box" id="ux-calc-engine-box">' +
-          '<div class="ux-calc-topbar">' +
-            '<h4 class="ux-mod-title" style="margin:0;">模組 3｜計算題 One by One（5 步拆解引擎）</h4>' +
-            '<div class="ux-calc-mode-pills">' +
-              '<button type="button" class="ux-mini-btn' + (mach.mode === 'practice' ? ' active' : '') + '" data-ux-act="calc-mode" data-sys="' + key + '" data-mode="practice">🎯 練習模式（逐步解鎖）</button>' +
-              '<button type="button" class="ux-mini-btn' + (mach.mode === 'wrong' ? ' active' : '') + '" data-ux-act="calc-mode" data-sys="' + key + '" data-mode="wrong">🚨 錯題檢討模式（全展五色塊）</button>' +
-              '<button type="button" class="ux-mini-btn is-whatif" data-ux-act="calc-whatif" data-sys="' + key + '">🎲 What-If 變形題（零 API）</button>' +
+              '<button type="button" class="ux-xref-pill calc" data-ux-act="scroll-to-calc">[相關計算] 立即演練 5 步拆解 ↓</button>' +
+              '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="stat-deep-energy">[相關法條] 114–117 深度節能規範</button>' +
             '</div>' +
           '</div>' +
-          '<div class="ux-calc-prompt">' +
-            '<strong>' + esc(calc.title) + '</strong>' +
-            '<p style="margin:6px 0 0;">' + esc(calc.prompt) + '</p>' +
-          '</div>' +
-          '<div class="ux-calc-ctrl-row">' +
-            '<span class="ux-dots-badge" id="ux-calc-dots">進度：' + formatStepDots(mach.unlockedStep, 5) + ' (' + mach.unlockedStep + '/5)</span>' +
-            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-              '<button type="button" class="ux-btn-unlock" data-ux-act="calc-next" data-sys="' + key + '"' + (mach.unlockedStep >= 5 ? ' disabled' : '') + '>🔓 解鎖下一步（Space）</button>' +
-              '<button type="button" class="ux-mini-btn" data-ux-act="calc-expand" data-sys="' + key + '">全部展開</button>' +
-              '<button type="button" class="ux-mini-btn" data-ux-act="calc-reset" data-sys="' + key + '">重設</button>' +
+
+          '<div class="ux-module-box" id="ux-calc-engine-box">' +
+            '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(calc, 'oneLiner', '五步逐步推導與單位檢核')) + '</div>' +
+            '<div class="ux-calc-topbar">' +
+              '<h4 class="ux-mod-title" style="margin:0;">模組 3｜計算題 One by One（5 步拆解引擎）</h4>' +
+              '<div class="ux-calc-mode-pills">' +
+                '<button type="button" class="ux-mini-btn' + (mach.mode === 'practice' ? ' active' : '') + '" data-ux-act="calc-mode" data-sys="' + key + '" data-mode="practice">🎯 練習模式（逐步解鎖）</button>' +
+                '<button type="button" class="ux-mini-btn' + (mach.mode === 'wrong' ? ' active' : '') + '" data-ux-act="calc-mode" data-sys="' + key + '" data-mode="wrong">🚨 錯題檢討模式（全展五色塊）</button>' +
+                '<button type="button" class="ux-mini-btn is-whatif" data-ux-act="calc-whatif" data-sys="' + key + '">🎲 What-If 變形題（零 API）</button>' +
+              '</div>' +
             '</div>' +
+            '<div class="ux-calc-prompt">' +
+              '<strong>' + esc(calc.title) + '</strong>' +
+              '<p style="margin:6px 0 0;">' + esc(calc.prompt) + '</p>' +
+            '</div>' +
+            '<div class="ux-calc-ctrl-row">' +
+              '<span class="ux-dots-badge" id="ux-calc-dots">進度：' + formatStepDots(mach.unlockedStep, 5) + ' (' + mach.unlockedStep + '/5)</span>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<button type="button" class="ux-btn-unlock" data-ux-act="calc-next" data-sys="' + key + '"' + (mach.unlockedStep >= 5 ? ' disabled' : '') + '>🔓 解鎖下一步（Space）</button>' +
+                '<button type="button" class="ux-mini-btn" data-ux-act="calc-expand" data-sys="' + key + '">全部展開</button>' +
+                '<button type="button" class="ux-mini-btn" data-ux-act="calc-reset" data-sys="' + key + '">重設</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ux-calc-steps">' + stepsHtml + '</div>' +
+            (mach.unlockedStep >= 5 ? '<div class="ux-calc-final-ans">✅ <strong>最終核定解答：</strong><span class="ipmvp-tabular-num">' + esc(calc.answerSummary) + '</span></div>' : '') +
           '</div>' +
-          '<div class="ux-calc-steps">' + stepsHtml + '</div>' +
-          (mach.unlockedStep >= 5 ? '<div class="ux-calc-final-ans">✅ <strong>最終核定解答：</strong>' + esc(calc.answerSummary) + '</div>' : '') +
-        '</div>' +
 
-        '<!-- 模組 4：情境分析應用（1 工廠情境 ＋ 3 連貫子題） -->' +
-        '<div class="ux-module-box">' +
-          '<h4 class="ux-mod-title">模組 4｜情境分析應用（1 工廠情境 ＋ 3 連貫子題）</h4>' +
-          '<div class="ux-scen-story">' + esc(u.scenario.story) + '</div>' +
-          '<div class="ux-scen-list">' + scenHtml + '</div>' +
-        '</div>' +
-      '</div>';
+          '<div class="ux-module-box">' +
+            '<h4 class="ux-mod-title">模組 4｜情境分析應用：高雄工廠案例（預設 3 行關鍵參數 ＋ 3 連貫子題）</h4>' +
+            '<div class="ux-scen-strip">' +
+              '<div class="ux-scen-strip-lines">' + stripHtml + '</div>' +
+              '<button type="button" class="ux-mini-btn" data-ux-act="toggle-scen-story" data-sys="' + key + '">' + (storyOpen ? '▲ 收合完整情境' : '▼ 展開完整情境') + '</button>' +
+              '<div class="ux-scen-story-full' + (storyOpen ? ' is-open' : '') + '">' + esc(u.scenario.story) + '</div>' +
+            '</div>' +
+            '<div class="ux-scen-list">' + scenHtml + '</div>' +
+          '</div>' +
+        '</div>';
 
-    applySemanticHighlight(rootEl);
+      applySemanticHighlight(rootEl);
+    }, rootEl, '五大公用系統實戰模組');
   }
 
-  // ==================== 12. Slide-Over Quiz Drawer, 10-Min Pre-Exam Sprint & Clone Quiz ====================
+  // ==================== 14. Pure Local Zero-API-Key Instant Glossary Search (40px + display:none) ====================
+
+  function ensureGlossaryIndex() {
+    var raw = (Array.isArray(window.IPMVP_GLOSSARY) && window.IPMVP_GLOSSARY.length)
+      ? window.IPMVP_GLOSSARY
+      : FALLBACK_GLOSSARY_CORE;
+    if (!STATE.glossarySearchIndex.length || STATE.glossarySearchIndex.length !== raw.length) {
+      STATE.glossarySearchIndex = buildGlossarySearchIndex(raw);
+      STATE.glossaryRendered = false;
+    }
+    return STATE.glossarySearchIndex;
+  }
+
+  function renderInstantGlossaryOnce() {
+    var rootEl = document.getElementById('ipmvp-instant-glossary-root');
+    if (!rootEl) return;
+
+    safeRender(function () {
+      var idxList = ensureGlossaryIndex();
+      if (STATE.glossaryRendered && document.getElementById('ux-gloss-grid')) {
+        applyInstantGlossaryFilter();
+        return;
+      }
+
+      // Collect unique categories
+      var cats = ['ALL'];
+      var seen = { ALL: 1 };
+      for (var i = 0; i < idxList.length; i++) {
+        var c = idxList[i].category;
+        if (c && !seen[c]) { seen[c] = 1; cats.push(c); }
+      }
+
+      var pillsHtml = cats.map(function (cat) {
+        var label = (cat === 'ALL') ? ('全部領域（' + idxList.length + '）') : cat;
+        var active = (STATE.glossaryCategory === cat) ? ' active' : '';
+        return '<button type="button" class="ux-gloss-pill' + active + '" data-ux-act="gloss-cat" data-cat="' + esc(cat) + '">' + esc(label) + '</button>';
+      }).join('');
+
+      var cardsHtml = idxList.map(function (item) {
+        return '<article class="ux-gloss-card" data-gid="' + esc(item.id) + '">' +
+          '<div class="ux-oneliner-banner">💡 一句話：' + esc(item.oneLiner) + '</div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+            '<div style="min-width:0;">' +
+              '<span class="tag-blue" style="font-size:0.74rem; padding:2px 8px;">' + esc(item.category) + '</span>' +
+              '<h4 style="margin:4px 0 2px; font-size:1.02rem; color:#0F172A;">' + esc(item.term_zh) + '</h4>' +
+              '<div style="font-size:0.8rem; color:#475569; font-weight:700;">' + esc(item.term_en) + '</div>' +
+            '</div>' +
+            '<button type="button" class="ux-mini-btn" data-ux-act="speak-clean" data-text="' + esc(item.term_zh + '。' + item.definition) + '">🔊 朗讀</button>' +
+          '</div>' +
+          '<p class="ux-gloss-def' + (STATE.glossaryMaskMode ? ' is-masked' : '') + '" data-ux-act="reveal-gloss-def">' + esc(item.definition || '尚無資料') + '</p>' +
+          (item.formula ? '<div class="formula-box" style="margin-top:2px; font-size:0.85rem;"><strong>公式與單位：</strong>' + esc(item.formula) + '</div>' : '') +
+          (item.trap ? '<div class="key-kpi-highlight" style="margin-top:2px; font-size:0.84rem;">🚨 ' + esc(item.trap) + '</div>' : '') +
+        '</article>';
+      }).join('');
+
+      rootEl.innerHTML =
+        '<div class="ux-gloss-shell">' +
+          '<div class="ux-gloss-bar-row">' +
+            '<input type="search" id="ux-gloss-search-input" class="ux-gloss-search-input" value="' + esc(STATE.glossaryQuery) + '" placeholder="⚡ 純本機零 API Key 百科秒搜（250ms 防抖・例如：Option B、OAT、CV(RMSE)、COP、比功率）..." aria-label="純本機百科秒搜" />' +
+            '<button type="button" id="ux-gloss-mask-btn" class="ux-gloss-mask-btn' + (STATE.glossaryMaskMode ? ' active' : '') + '" data-ux-act="toggle-gloss-mask">' + (STATE.glossaryMaskMode ? '👁️ 抽考遮罩：開啟中' : '🙈 隱藏定義抽考') + '</button>' +
+            '<span id="ux-gloss-count" style="font-size:0.84rem; font-weight:900; color:#0369A1; white-space:nowrap;">顯示 ' + idxList.length + ' / ' + idxList.length + ' 筆</span>' +
+          '</div>' +
+          '<div class="ux-gloss-pills" id="ux-gloss-pills">' + pillsHtml + '</div>' +
+          '<div class="ux-gloss-grid" id="ux-gloss-grid">' + cardsHtml + '</div>' +
+          '<div id="ux-gloss-empty" style="display:none; padding:18px; text-align:center; color:#64748B; font-weight:800;">查無符合關鍵字的詞條，請嘗試其他關鍵字或切換全部領域。</div>' +
+        '</div>';
+
+      STATE.glossaryRendered = true;
+      // Hide legacy duplicate glossary toolbar/list inside #tab-glossary cleanly
+      var tabG = document.getElementById('tab-glossary');
+      if (tabG) {
+        var oldTb = tabG.querySelector('.glossary-toolbar');
+        var oldMt = document.getElementById('glossary-mount');
+        var oldUni = document.getElementById('term-uni-shell');
+        if (oldTb) oldTb.style.display = 'none';
+        if (oldMt) oldMt.style.display = 'none';
+        if (oldUni) oldUni.style.display = 'none';
+      }
+      applySemanticHighlight(rootEl);
+      applyInstantGlossaryFilter();
+    }, rootEl, '純本機百科秒搜');
+  }
+
+  /**
+   * Zero DOM-Thrashing Visibility Toggle using display: none on pre-rendered cards
+   */
+  function applyInstantGlossaryFilter() {
+    var grid = document.getElementById('ux-gloss-grid');
+    if (!grid) return;
+    var idxList = ensureGlossaryIndex();
+    var matched = searchTermsInstant(idxList, STATE.glossaryQuery, STATE.glossaryCategory);
+    var matchSet = {};
+    for (var i = 0; i < matched.length; i++) {
+      matchSet[matched[i].id] = true;
+    }
+
+    var cards = grid.children;
+    for (var j = 0; j < cards.length; j++) {
+      var card = cards[j];
+      var gid = card.getAttribute('data-gid');
+      card.style.display = matchSet[gid] ? '' : 'none';
+    }
+
+    var cntEl = document.getElementById('ux-gloss-count');
+    if (cntEl) cntEl.textContent = '顯示 ' + matched.length + ' / ' + idxList.length + ' 筆';
+    var emptyEl = document.getElementById('ux-gloss-empty');
+    if (emptyEl) emptyEl.style.display = matched.length === 0 ? 'block' : 'none';
+  }
+
+  function applyGlossaryMaskState() {
+    var grid = document.getElementById('ux-gloss-grid');
+    var btn = document.getElementById('ux-gloss-mask-btn');
+    if (btn) {
+      btn.classList.toggle('active', STATE.glossaryMaskMode);
+      btn.textContent = STATE.glossaryMaskMode ? '👁️ 抽考遮罩：開啟中' : '🙈 隱藏定義抽考';
+    }
+    if (!grid) return;
+    var defs = grid.querySelectorAll('.ux-gloss-def');
+    for (var i = 0; i < defs.length; i++) {
+      defs[i].classList.toggle('is-masked', STATE.glossaryMaskMode);
+      defs[i].classList.remove('is-revealed');
+    }
+  }
+
+  // ==================== 15. M&V Savings & Carbon Calculator Safeguard Widget ====================
+
+  function renderMvCalculatorWidget() {
+    var rootEl = document.getElementById('ipmvp-mv-calculator-root');
+    if (!rootEl) return;
+
+    safeRender(function () {
+      var c = computeMvCalc(STATE.mvCalc);
+      var optBtns = ['Option A', 'Option B', 'Option C', 'Option D'].map(function (opt) {
+        return '<button type="button" class="ux-mini-btn' + (c.option === opt ? ' active' : '') + '" data-ux-act="mvcalc-opt" data-opt="' + opt + '">' + opt + '</button>';
+      }).join('');
+
+      rootEl.innerHTML =
+        '<div class="ux-mvcalc-shell">' +
+          '<div class="ux-oneliner-banner">💡 一句話：避免能耗等於調整後基線減實測，係數鎖定 0.494</div>' +
+          '<div class="ux-section-hdr">' +
+            '<div>' +
+              '<span class="ux-kicker" style="background:#0F766E;">計算機防呆・M&amp;V 避免能耗與減碳核算器</span>' +
+              '<h3>IPMVP 節能量與碳排防呆計算機（千分位格式化 × 官方係數鎖定）</h3>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' + optBtns + '</div>' +
+          '</div>' +
+
+          '<div class="ux-mvcalc-grid">' +
+            '<div class="ux-mvcalc-field">' +
+              '<label for="ux-mvcalc-base">① 基準期能耗 E_base（kWh，自動千分位）</label>' +
+              '<input type="text" inputmode="decimal" id="ux-mvcalc-base" class="ux-mvcalc-input" value="' + esc(formatThousands(c.baseKwh)) + '" />' +
+            '</div>' +
+            '<div class="ux-mvcalc-field">' +
+              '<label for="ux-mvcalc-ra">② 例行調整 ±RA（kWh，外氣 OAT／產能）</label>' +
+              '<input type="text" inputmode="decimal" id="ux-mvcalc-ra" class="ux-mvcalc-input" value="' + esc(formatThousands(c.raKwh)) + '" />' +
+            '</div>' +
+            '<div class="ux-mvcalc-field">' +
+              '<label for="ux-mvcalc-nra">③ 非例行調整 ±NRA（kWh，新增負載＋／空置−）</label>' +
+              '<input type="text" inputmode="decimal" id="ux-mvcalc-nra" class="ux-mvcalc-input" value="' + esc(formatThousands(c.nraKwh)) + '" />' +
+            '</div>' +
+            '<div class="ux-mvcalc-field">' +
+              '<label for="ux-mvcalc-rep">④ 報告期實測能耗 E_rep（kWh）</label>' +
+              '<input type="text" inputmode="decimal" id="ux-mvcalc-rep" class="ux-mvcalc-input" value="' + esc(formatThousands(c.repKwh)) + '" />' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="ux-mvcalc-field" style="margin-top:12px;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">' +
+              '<label for="ux-mvcalc-ef" style="margin:0;">⑤ 官方電力排碳係數 EF（kgCO₂e/kWh）：<strong id="ux-mvcalc-ef-badge">' + (c.efLocked ? '🔒 0.494（官方鎖定）' : '🔓 自訂係數中') + '</strong></label>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<button type="button" class="ux-mini-btn" id="ux-mvcalc-unlock-btn" data-ux-act="mvcalc-toggle-ef">' + (c.efLocked ? '🔓 解鎖自訂' : '🔒 重新鎖定') + '</button>' +
+                '<button type="button" class="ux-mini-btn" data-ux-act="mvcalc-reset-ef">↺ 還原官方係數</button>' +
+              '</div>' +
+            '</div>' +
+            '<input type="number" step="0.001" min="0" max="2" id="ux-mvcalc-ef" class="ux-mvcalc-input" value="' + c.ef.toFixed(3) + '"' + (c.efLocked ? ' readonly' : '') + ' />' +
+          '</div>' +
+
+          '<div class="ux-mvcalc-result-grid">' +
+            '<div class="ux-mvcalc-kpi">' +
+              '<div class="ux-mvcalc-kpi-lbl">調整後基準線 E_adj</div>' +
+              '<div class="ux-mvcalc-kpi-val ipmvp-tabular-num" id="ux-mvcalc-out-adj">' + esc(formatThousands(c.adjBaseKwh)) + ' kWh</div>' +
+            '</div>' +
+            '<div class="ux-mvcalc-kpi">' +
+              '<div class="ux-mvcalc-kpi-lbl">避免能耗 E_save</div>' +
+              '<div class="ux-mvcalc-kpi-val ipmvp-tabular-num" id="ux-mvcalc-out-save">' + esc(formatThousands(c.savedKwh)) + ' kWh</div>' +
+            '</div>' +
+            '<div class="ux-mvcalc-kpi">' +
+              '<div class="ux-mvcalc-kpi-lbl">實質節電率</div>' +
+              '<div class="ux-mvcalc-kpi-val ipmvp-tabular-num" id="ux-mvcalc-out-pct">' + c.savingPct + '%</div>' +
+            '</div>' +
+            '<div class="ux-mvcalc-kpi">' +
+              '<div class="ux-mvcalc-kpi-lbl">年度實質減碳量</div>' +
+              '<div class="ux-mvcalc-kpi-val ipmvp-tabular-num" id="ux-mvcalc-out-co2">' + esc(formatThousands(c.co2Ton, 3)) + ' tCO₂e</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="ux-mvcalc-trap-box" id="ux-mvcalc-trap">' +
+            '<strong>🚨 本題型考官陷阱提示（' + esc(c.option) + '）：</strong>' + esc(c.trapTip) +
+          '</div>' +
+
+          '<div class="ux-card-footer" style="margin-top:12px;">' +
+            '<button type="button" class="ux-mini-btn active" data-ux-act="mvcalc-copy-md">📋 一鍵複製計算過程 Markdown</button>' +
+            '<button type="button" class="ux-mini-btn" data-ux-act="mvcalc-demo-500k">⚡ 帶入範例（500,000 kWh 節電）</button>' +
+          '</div>' +
+        '</div>';
+    }, rootEl, 'M&V 節能減碳防呆計算機');
+  }
+
+  function refreshMvCalcOutputsOnly() {
+    var c = computeMvCalc(STATE.mvCalc);
+    var adjEl = document.getElementById('ux-mvcalc-out-adj');
+    var savEl = document.getElementById('ux-mvcalc-out-save');
+    var pctEl = document.getElementById('ux-mvcalc-out-pct');
+    var co2El = document.getElementById('ux-mvcalc-out-co2');
+    var trapEl = document.getElementById('ux-mvcalc-trap');
+    if (adjEl) adjEl.textContent = formatThousands(c.adjBaseKwh) + ' kWh';
+    if (savEl) savEl.textContent = formatThousands(c.savedKwh) + ' kWh';
+    if (pctEl) pctEl.textContent = c.savingPct + '%';
+    if (co2El) co2El.textContent = formatThousands(c.co2Ton, 3) + ' tCO₂e';
+    if (trapEl) trapEl.innerHTML = '<strong>🚨 本題型考官陷阱提示（' + esc(c.option) + '）：</strong>' + esc(c.trapTip);
+  }
+
+  // ==================== 16. Slide-Over Quiz Drawer, 10-Min Sprint & Clone Quiz ====================
 
   function getQuestionPoolAll() {
     if (window.IPMVP_CACHE && Array.isArray(window.IPMVP_CACHE.ALL) && window.IPMVP_CACHE.ALL.length) {
@@ -1724,7 +2532,6 @@
     if (Array.isArray(window.IPMVP_QUESTIONS) && window.IPMVP_QUESTIONS.length) {
       return window.IPMVP_QUESTIONS;
     }
-    // Fallback to built-in 15 scenario questions so offline/empty bundle still works smoothly
     var fallback = [];
     Object.keys(FIVE_UTILITIES_DATA).forEach(function (k) {
       var u = FIVE_UTILITIES_DATA[k];
@@ -1736,6 +2543,7 @@
           opts: sq.opts,
           ans: sq.ans,
           exp: sq.rightBasis + '\n考官陷阱：' + sq.wrongBasis,
+          oneLiner: sq.oneLiner,
           radar: sq.radar,
           statuteId: sq.statuteId
         });
@@ -1754,31 +2562,34 @@
   }
 
   function extractRadarFromExp(qObj) {
-    if (qObj.radar) return qObj.radar;
-    var exp = String(qObj.exp || qObj.explanation || '');
+    if (qObj && qObj.radar) return qObj.radar;
+    var exp = String(safeGet(qObj, 'exp', safeGet(qObj, 'explanation', '')));
     var first = exp.split(/[。\n]/)[0] || '';
     return first.slice(0, 48) || '鎖定量測邊界、獨立變數與 ASHRAE 14 / 深度節能門檻';
   }
 
   function normalizeQuestionItem(raw) {
-    var opts = Array.isArray(raw.opts) ? raw.opts : [raw.optionA, raw.optionB, raw.optionC, raw.optionD].filter(Boolean);
-    var ans = raw.ans || raw.answer || 'A';
-    var exp = raw.exp || raw.explanation || '';
+    var r = raw || {};
+    var opts = Array.isArray(r.opts) ? r.opts : [r.optionA, r.optionB, r.optionC, r.optionD].filter(Boolean);
+    var ans = r.ans || r.answer || 'A';
+    var exp = r.exp || r.explanation || '';
     var flagged = false;
     var tags = (STATE.noticesInfo && STATE.noticesInfo.flagged_question_tags) || [];
-    var blob = String((raw.q || raw.question || '') + ' ' + exp);
+    var blob = String((r.q || r.question || '') + ' ' + exp);
     for (var i = 0; i < tags.length; i++) {
       if (tags[i] && blob.indexOf(tags[i]) !== -1) { flagged = true; break; }
     }
+    var radar = extractRadarFromExp(r);
     return {
-      id: raw.id || ('Q_' + Math.random().toString(36).slice(2, 7)),
-      unit: raw.unit || 'L1_Core',
-      q: raw.q || raw.question || '',
+      id: r.id || ('Q_' + Math.random().toString(36).slice(2, 7)),
+      unit: r.unit || 'L1_Core',
+      q: r.q || r.question || '尚無資料',
       opts: opts,
       ans: ans,
       exp: exp,
-      radar: extractRadarFromExp(raw),
-      statuteId: raw.statuteId || 'stat-ashrae14',
+      oneLiner: r.oneLiner ? compressOneLiner(r.oneLiner, 25) : compressOneLiner(radar, 25),
+      radar: radar,
+      statuteId: r.statuteId || 'stat-ashrae14',
       lawUpdated: flagged
     };
   }
@@ -1828,7 +2639,6 @@
   function startPreExamSprint30() {
     var all = getQuestionPoolAll();
     var st = getWrongStatsLocal();
-    // Rank units by error rate and grab top 20% weak units + law-updated items
     var unitRates = {};
     all.forEach(function (q) {
       var u = q.unit || 'L1_Core';
@@ -1891,78 +2701,81 @@
     var footEl = document.getElementById('ux-drawer-foot');
     if (!bodyEl) return;
 
-    var d = STATE.drawer;
-    var item = d.items[d.idx];
-    if (!item) return;
-    if (titleEl) titleEl.textContent = d.title + '（' + (d.idx + 1) + '/' + d.items.length + '）';
+    safeRender(function () {
+      var d = STATE.drawer;
+      var item = d.items[d.idx];
+      if (!item) return;
+      if (titleEl) titleEl.textContent = d.title + '（' + (d.idx + 1) + '/' + d.items.length + '）';
 
-    var chosen = d.answers[item.id];
-    var isCorrect = chosen === item.ans;
-    var letters = ['A', 'B', 'C', 'D'];
-    var optsHtml = item.opts.map(function (txt, oi) {
-      var L = letters[oi];
-      var cls = 'ux-q-opt';
-      var trapHtml = '';
-      if (chosen) {
-        if (L === item.ans) cls += ' correct';
-        else if (L === chosen && L !== item.ans) cls += ' wrong';
-        if (L !== item.ans) {
-          trapHtml = ' <span class="ux-trap-pill">' + esc(classifyDistractorTrap(txt)) + '</span>';
+      var chosen = d.answers[item.id];
+      var isCorrect = chosen === item.ans;
+      var letters = ['A', 'B', 'C', 'D'];
+      var optsHtml = item.opts.map(function (txt, oi) {
+        var L = letters[oi];
+        var cls = 'ux-q-opt';
+        var trapHtml = '';
+        if (chosen) {
+          if (L === item.ans) cls += ' correct';
+          else if (L === chosen && L !== item.ans) cls += ' wrong';
+          if (L !== item.ans) {
+            trapHtml = ' <span class="ux-trap-pill">' + esc(classifyDistractorTrap(txt)) + '</span>';
+          }
         }
-      }
-      return '<button type="button" class="' + cls + '" data-ux-act="drawer-pick" data-ans="' + L + '">(' + L + ') ' + esc(txt) + trapHtml + '</button>';
-    }).join('');
-
-    var diagHtml = '';
-    if (chosen) {
-      var trapTag = classifyDistractorTrap(item.exp || item.q);
-      var errBtns = ERROR_REASON_TAGS.map(function (rt) {
-        var active = (STATE.srPool[item.id] && STATE.srPool[item.id].reasonTag === rt) ? ' active' : '';
-        return '<button type="button" class="ux-err-tag' + active + '" data-ux-act="tag-reason" data-qid="' + esc(item.id) + '" data-reason="' + esc(rt) + '">' + esc(rt) + '</button>';
+        return '<button type="button" class="' + cls + '" data-ux-act="drawer-pick" data-ans="' + L + '">(' + L + ') ' + esc(txt) + trapHtml + '</button>';
       }).join('');
-      var srInfo = STATE.srPool[item.id];
-      var srBadge = srInfo
-        ? (srInfo.cleared ? '🟢 已連對 2 次，紅警解除' : '🔴 間隔複習中（連對 ' + srInfo.consecutiveCorrect + '/2 次消警）')
-        : '';
 
-      diagHtml =
-        '<div class="ux-diag-panel">' +
-          '<div class="ux-radar-banner">⚡ <strong>3 秒破題關鍵雷達：</strong>' + esc(item.radar) + '</div>' +
-          '<div class="ux-contrast-grid">' +
-            '<div class="ux-contrast-red"><strong>❌ 考官干擾陷阱（' + esc(trapTag) + '）</strong><p>' + (isCorrect ? '您已成功避開考官常見干擾項！' : '您選擇了 (' + esc(chosen) + ')，請留意題幹否定詞、單位換算或邊界條件。') + '</p></div>' +
-            '<div class="ux-contrast-green"><strong>✅ 正確答案 (' + esc(item.ans) + ') 與法規依據</strong><p>' + esc(item.exp || item.radar) + '</p></div>' +
-          '</div>' +
-          (srBadge ? '<div style="font-size:0.82rem; font-weight:800; margin-top:6px; color:#0F172A;">' + srBadge + '</div>' : '') +
-          (!isCorrect ? '<div class="ux-err-row"><span>🏷️ 錯因速標：</span>' + errBtns + '</div>' : '') +
-          '<div class="ux-card-footer">' +
-            '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(item.statuteId) + '">📜 原地查看法條卡</button>' +
-            '<button type="button" class="ux-xref-pill calc" data-ux-act="open-clone" data-sys="' + esc(STATE.activeUtility) + '">🎲 練 1 題變形題</button>' +
-            '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(item.id + ' 錯題診斷') + '" data-unit="' + esc(item.unit) + '" data-radar="' + esc(item.radar) + '" data-basis="' + esc(item.exp) + '">📋 Obsidian</button>' +
-            '<button type="button" class="ux-xref-pill tts" data-ux-act="speak-clean" data-text="' + esc('正確答案 ' + item.ans + '。' + item.radar + '。' + (item.exp || '').slice(0, 140)) + '">🔊 朗讀</button>' +
-          '</div>' +
-        '</div>';
-    }
+      var diagHtml = '';
+      if (chosen) {
+        var trapTag = classifyDistractorTrap(item.exp || item.q);
+        var errBtns = ERROR_REASON_TAGS.map(function (rt) {
+          var active = (STATE.srPool[item.id] && STATE.srPool[item.id].reasonTag === rt) ? ' active' : '';
+          return '<button type="button" class="ux-err-tag' + active + '" data-ux-act="tag-reason" data-qid="' + esc(item.id) + '" data-reason="' + esc(rt) + '">' + esc(rt) + '</button>';
+        }).join('');
+        var srInfo = STATE.srPool[item.id];
+        var srBadge = srInfo
+          ? (srInfo.cleared ? '🟢 已連對 2 次，紅警解除' : '🔴 間隔複習中（連對 ' + srInfo.consecutiveCorrect + '/2 次消警）')
+          : '';
 
-    bodyEl.innerHTML =
-      '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;">' +
-        '<span class="ux-scen-badge">' + esc(item.id) + '｜' + esc(item.unit) + '</span>' +
-        (item.lawUpdated ? '<span class="ux-law-warn-pill">⚠️ 法規已更新，待重審</span>' : '') +
-      '</div>' +
-      '<p class="ux-scen-stem">' + esc(item.q) + '</p>' +
-      '<div class="ux-q-opts">' + optsHtml + '</div>' +
-      diagHtml;
+        diagHtml =
+          '<div class="ux-diag-panel">' +
+            '<div class="ux-oneliner-banner">💡 一句話：' + esc(item.oneLiner) + '</div>' +
+            '<div class="ux-radar-banner">⚡ <strong>3 秒破題關鍵雷達：</strong>' + esc(item.radar) + '</div>' +
+            '<div class="ux-contrast-grid">' +
+              '<div class="ux-contrast-red"><strong>❌ 考官干擾陷阱（' + esc(trapTag) + '）</strong><p>' + (isCorrect ? '您已成功避開考官常見干擾項！' : '您選擇了 (' + esc(chosen) + ')，請留意題幹否定詞、單位換算或邊界條件。') + '</p></div>' +
+              '<div class="ux-contrast-green"><strong>✅ 正確答案 (' + esc(item.ans) + ') 與法規依據</strong><p>' + esc(item.exp || item.radar) + '</p></div>' +
+            '</div>' +
+            (srBadge ? '<div style="font-size:0.82rem; font-weight:800; margin-top:6px; color:#0F172A;">' + srBadge + '</div>' : '') +
+            (!isCorrect ? '<div class="ux-err-row"><span>🏷️ 錯因速標：</span>' + errBtns + '</div>' : '') +
+            '<div class="ux-card-footer">' +
+              '<button type="button" class="ux-xref-pill law" data-ux-act="open-statute" data-statute="' + esc(item.statuteId) + '">📜 原地查看法條卡</button>' +
+              '<button type="button" class="ux-xref-pill calc" data-ux-act="open-clone" data-sys="' + esc(STATE.activeUtility) + '">🎲 練 1 題變形題</button>' +
+              '<button type="button" class="ux-xref-pill md" data-ux-act="export-md-card" data-title="' + esc(item.id + ' 錯題診斷') + '" data-unit="' + esc(item.unit) + '" data-radar="' + esc(item.radar) + '" data-basis="' + esc(item.exp) + '">📋 Obsidian</button>' +
+              '<button type="button" class="ux-xref-pill tts" data-ux-act="speak-clean" data-text="' + esc('正確答案 ' + item.ans + '。' + item.radar + '。' + (item.exp || '').slice(0, 140)) + '">🔊 朗讀</button>' +
+            '</div>' +
+          '</div>';
+      }
 
-    if (footEl) {
-      footEl.innerHTML =
-        '<button type="button" class="ux-mini-btn" data-ux-act="drawer-prev"' + (d.idx <= 0 ? ' disabled' : '') + '>◀ 上一題</button>' +
-        '<span style="font-size:0.84rem; font-weight:800; color:#334155;">按鍵盤 1–4 快速選答</span>' +
-        '<button type="button" class="ux-mini-btn active" data-ux-act="drawer-next"' + (d.idx >= d.items.length - 1 ? ' disabled' : '') + '>下一題 ▶</button>';
-    }
+      bodyEl.innerHTML =
+        '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;">' +
+          '<span class="ux-scen-badge">' + esc(item.id) + '｜' + esc(item.unit) + '</span>' +
+          (item.lawUpdated ? '<span class="ux-law-warn-pill">⚠️ 法規已更新，待重審</span>' : '') +
+        '</div>' +
+        '<p class="ux-scen-stem">' + esc(item.q) + '</p>' +
+        '<div class="ux-q-opts">' + optsHtml + '</div>' +
+        diagHtml;
 
-    applySemanticHighlight(bodyEl);
+      if (footEl) {
+        footEl.innerHTML =
+          '<button type="button" class="ux-mini-btn" data-ux-act="drawer-prev"' + (d.idx <= 0 ? ' disabled' : '') + '>◀ 上一題</button>' +
+          '<span style="font-size:0.84rem; font-weight:800; color:#334155;">按鍵盤 1–4 快速選答</span>' +
+          '<button type="button" class="ux-mini-btn active" data-ux-act="drawer-next"' + (d.idx >= d.items.length - 1 ? ' disabled' : '') + '>下一題 ▶</button>';
+      }
+
+      applySemanticHighlight(bodyEl);
+    }, bodyEl, '滑出微測驗');
   }
 
-  // ==================== 13. Gear Modal (API Key Auto-Lock/Burn + 250ms Debounced 20-Item Search) ====================
+  // ==================== 17. Gear Modal (API Key Auto-Lock/Burn + 250ms Debounced 20-Item Search) ====================
 
   function openGearModal() {
     var m = document.getElementById('ux-gear-modal');
@@ -1995,7 +2808,7 @@
 
     var q = (STATE.gearSearch.query || '').trim().toLowerCase();
     var allQ = getQuestionPoolAll();
-    var allG = Array.isArray(window.IPMVP_GLOSSARY) ? window.IPMVP_GLOSSARY : [];
+    var allG = ensureGlossaryIndex();
     var combined = [];
 
     allQ.forEach(function (item) {
@@ -2005,23 +2818,19 @@
       }
     });
     allG.forEach(function (g) {
-      var text = String((g.term_zh || '') + ' ' + (g.term_en || '') + ' ' + (g.analogy_definition || '')).toLowerCase();
-      if (!q || text.indexOf(q) !== -1) {
-        combined.push({ kind: '詞條', id: g.id, unit: g.category || '百科', title: (g.term_zh || '') + ' — ' + (g.analogy_definition || '') });
+      if (!q || g.searchText.indexOf(q) !== -1) {
+        combined.push({ kind: '詞條', id: g.id, unit: g.category, title: g.term_zh + ' — ' + g.oneLiner });
       }
     });
 
-    var pageSize = 20;
-    var totalPages = Math.max(1, Math.ceil(combined.length / pageSize));
-    if (STATE.gearSearch.page > totalPages) STATE.gearSearch.page = totalPages;
-    var start = (STATE.gearSearch.page - 1) * pageSize;
-    var slice = combined.slice(start, start + pageSize);
+    var pg = paginateItems(combined, STATE.gearSearch.page, 20);
+    STATE.gearSearch.page = pg.page;
 
-    if (cntEl) cntEl.textContent = '共 ' + combined.length + ' 筆（每頁 20 筆）';
-    if (!slice.length) {
+    if (cntEl) cntEl.textContent = '共 ' + pg.totalItems + ' 筆（每頁 20 筆）';
+    if (!pg.items.length) {
       listEl.innerHTML = '<div style="padding:12px; text-align:center; color:#64748B;">查無符合關鍵字項目</div>';
     } else {
-      listEl.innerHTML = slice.map(function (row) {
+      listEl.innerHTML = pg.items.map(function (row) {
         return '<div class="ux-search-row">' +
           '<span class="ux-search-kind">' + esc(row.kind) + '</span>' +
           '<div class="ux-search-text"><strong>' + esc(row.id) + '</strong> ' + esc(row.title.slice(0, 90)) + '</div>' +
@@ -2033,13 +2842,13 @@
     }
     if (pagerEl) {
       pagerEl.innerHTML =
-        '<button type="button" class="ux-mini-btn" data-ux-act="gear-pg" data-pg="' + (STATE.gearSearch.page - 1) + '"' + (STATE.gearSearch.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
-        '<span style="font-size:0.82rem; font-weight:800;">第 ' + STATE.gearSearch.page + ' / ' + totalPages + ' 頁</span>' +
-        '<button type="button" class="ux-mini-btn" data-ux-act="gear-pg" data-pg="' + (STATE.gearSearch.page + 1) + '"' + (STATE.gearSearch.page >= totalPages ? ' disabled' : '') + '>下一頁</button>';
+        '<button type="button" class="ux-mini-btn" data-ux-act="gear-pg" data-pg="' + (pg.page - 1) + '"' + (pg.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+        '<span style="font-size:0.82rem; font-weight:800;">第 ' + pg.page + ' / ' + pg.totalPages + ' 頁</span>' +
+        '<button type="button" class="ux-mini-btn" data-ux-act="gear-pg" data-pg="' + (pg.page + 1) + '"' + (pg.page >= pg.totalPages ? ' disabled' : '') + '>下一頁</button>';
     }
   }
 
-  // ==================== 14. In-Place Statute Popover ====================
+  // ==================== 18. In-Place Statute Popover ====================
 
   function openStatutePopover(statuteId) {
     var st = STATUTE_MAP[statuteId] || STATUTORY_FOUR_PART_CARDS[0];
@@ -2049,6 +2858,7 @@
     if (body) {
       body.innerHTML =
         '<article class="reg-4part-card" style="margin:0;">' +
+          '<div class="ux-oneliner-banner">💡 一句話：' + esc(safeGet(st, 'oneLiner', '鎖定邊界、門檻與退件紅線')) + '</div>' +
           '<div class="reg-b1-source">📜 ' + esc(st.source) + '</div>' +
           '<div class="reg-b2-target"><strong>🎯 適用對象與門檻：</strong>' + esc(st.target) + '</div>' +
           '<div class="reg-b3-duty"><strong>📋 法定義務與時限：</strong>' + esc(st.duty) + '</div>' +
@@ -2067,15 +2877,18 @@
     pop.setAttribute('aria-hidden', 'true');
   }
 
-  // ==================== 15. Hook Existing Navigation & Quiz Safely (Non-Destructive) ====================
+  // ==================== 19. Hook Existing Navigation & Quiz Safely (Non-Destructive) ====================
 
   function hookExistingFunctionsSafely() {
-    // Non-destructively observe selectSubTopic & renderSysDiagram without altering their logic
     if (typeof window.selectSubTopic === 'function' && !window.selectSubTopic._uxWrapped) {
       var origSelectSub = window.selectSubTopic;
       var wrappedSub = function (subId) {
         var ret = origSelectSub.apply(this, arguments);
-        try { markUnitRead(subId); } catch (e) {}
+        try {
+          markUnitRead(subId);
+          if (subId === 'L1_Term') renderInstantGlossaryOnce();
+          if (subId === 'L3_Math') renderMvCalculatorWidget();
+        } catch (e) {}
         return ret;
       };
       wrappedSub._uxWrapped = true;
@@ -2093,7 +2906,6 @@
       window.renderSysDiagram = wrappedSys;
     }
 
-    // Observe existing quiz clicks inside #active-viewport for wrong-answer audio cue & SR enrollment
     var vp = document.getElementById('active-viewport');
     if (vp && !vp._uxAudioHooked) {
       vp._uxAudioHooked = true;
@@ -2132,10 +2944,11 @@
     }
   }
 
-  // ==================== 16. Single Parent Event Delegation + Keyboard Shortcuts ====================
+  // ==================== 20. Single Parent Event Delegation + Keyboard Shortcuts ====================
 
   function bindGlobalEvents() {
-    var searchTimer = null;
+    var gearSearchTimer = null;
+    var glossSearchTimer = null;
 
     document.addEventListener('click', function (ev) {
       touchApiKeyActivity();
@@ -2147,6 +2960,9 @@
         openGearModal();
       } else if (act === 'close-gear') {
         closeGearModal();
+      } else if (act === 'dismiss-error-banner') {
+        var slot = document.getElementById('ux-global-error-slot');
+        if (slot) slot.innerHTML = '';
       } else if (act === 'set-reading-mode') {
         STATE.readingMode = btn.getAttribute('data-mode') === 'full' ? 'full' : 'compact';
         applyReadingMode();
@@ -2155,7 +2971,7 @@
         var inp = document.getElementById('ux-gemini-key-input');
         var val = inp ? inp.value.trim() : '';
         if (val) {
-          try { localStorage.setItem('gemini_api_key', val); } catch (e) {}
+          try { localStorage.setItem(API_KEY_STORAGE, val); } catch (e) {}
           STATE.apiKeyLocked = false;
           STATE.apiKeyLastActive = Date.now();
           inp.value = '';
@@ -2178,6 +2994,10 @@
         var sKey = btn.getAttribute('data-sys') || 'chiller';
         if (typeof window.renderSysDiagram === 'function') window.renderSysDiagram(sKey);
         else renderFiveUtilitiesPanel(sKey);
+      } else if (act === 'toggle-scen-story') {
+        var tsKey = btn.getAttribute('data-sys') || STATE.activeUtility;
+        STATE.scenarioExpanded[tsKey] = !STATE.scenarioExpanded[tsKey];
+        renderFiveUtilitiesPanel(tsKey);
       } else if (act === 'jump-calc') {
         var targetSys = btn.getAttribute('data-sys') || 'chiller';
         if (typeof window.selectSubTopic === 'function') window.selectSubTopic('L2_Sys');
@@ -2232,6 +3052,40 @@
           speakWrongAnswerCue('正確答案 ' + sq.ans, sq.radar, sq.rightBasis);
         }
         renderFiveUtilitiesPanel(aSys);
+      } else if (act === 'gloss-cat') {
+        STATE.glossaryCategory = btn.getAttribute('data-cat') || 'ALL';
+        var pills = document.querySelectorAll('#ux-gloss-pills .ux-gloss-pill');
+        for (var pi = 0; pi < pills.length; pi++) {
+          pills[pi].classList.toggle('active', pills[pi].getAttribute('data-cat') === STATE.glossaryCategory);
+        }
+        applyInstantGlossaryFilter();
+      } else if (act === 'toggle-gloss-mask') {
+        STATE.glossaryMaskMode = !STATE.glossaryMaskMode;
+        applyGlossaryMaskState();
+      } else if (act === 'reveal-gloss-def') {
+        if (btn.classList.contains('is-masked')) {
+          btn.classList.toggle('is-revealed');
+        }
+      } else if (act === 'mvcalc-opt') {
+        STATE.mvCalc.option = btn.getAttribute('data-opt') || 'Option B';
+        renderMvCalculatorWidget();
+      } else if (act === 'mvcalc-toggle-ef') {
+        STATE.mvCalc.efLocked = !STATE.mvCalc.efLocked;
+        renderMvCalculatorWidget();
+      } else if (act === 'mvcalc-reset-ef') {
+        STATE.mvCalc.ef = OFFICIAL_EF_DEFAULT;
+        STATE.mvCalc.efLocked = true;
+        renderMvCalculatorWidget();
+        showToast('↺ 已還原官方電力排碳係數 🔒 0.494 kgCO₂e/kWh');
+      } else if (act === 'mvcalc-demo-500k') {
+        STATE.mvCalc.baseKwh = 1250000;
+        STATE.mvCalc.raKwh = 50000;
+        STATE.mvCalc.nraKwh = -20000;
+        STATE.mvCalc.repKwh = 780000;
+        renderMvCalculatorWidget();
+      } else if (act === 'mvcalc-copy-md') {
+        var mdCalc = copyCalcMarkdown(STATE.mvCalc);
+        copyToClipboard(mdCalc, '📋 已複製 M&V 計算過程 Markdown！');
       } else if (act === 'open-statute') {
         openStatutePopover(btn.getAttribute('data-statute'));
       } else if (act === 'close-statute') {
@@ -2331,17 +3185,50 @@
       }
     });
 
-    // 250ms debounced search inside Gear Modal + audio toggle
+    // 250ms debounced search (Gear Modal + Pure Local Instant Glossary Search) & live M&V calculator inputs
     document.addEventListener('input', function (ev) {
       touchApiKeyActivity();
-      if (ev.target && ev.target.id === 'ux-gear-search-input') {
-        clearTimeout(searchTimer);
-        var val = ev.target.value;
-        searchTimer = setTimeout(function () {
-          STATE.gearSearch.query = val;
+      var t = ev.target;
+      if (!t) return;
+      if (t.id === 'ux-gear-search-input') {
+        clearTimeout(gearSearchTimer);
+        var valG = t.value;
+        gearSearchTimer = setTimeout(function () {
+          STATE.gearSearch.query = valG;
           STATE.gearSearch.page = 1;
           renderGearSearchResults();
         }, 250);
+      } else if (t.id === 'ux-gloss-search-input') {
+        clearTimeout(glossSearchTimer);
+        var valGl = t.value;
+        glossSearchTimer = setTimeout(function () {
+          STATE.glossaryQuery = valGl;
+          applyInstantGlossaryFilter();
+        }, 250);
+      } else if (t.id === 'ux-mvcalc-base') {
+        STATE.mvCalc.baseKwh = parseFormattedNumber(t.value, 0);
+        refreshMvCalcOutputsOnly();
+      } else if (t.id === 'ux-mvcalc-ra') {
+        STATE.mvCalc.raKwh = parseFormattedNumber(t.value, 0);
+        refreshMvCalcOutputsOnly();
+      } else if (t.id === 'ux-mvcalc-nra') {
+        STATE.mvCalc.nraKwh = parseFormattedNumber(t.value, 0);
+        refreshMvCalcOutputsOnly();
+      } else if (t.id === 'ux-mvcalc-rep') {
+        STATE.mvCalc.repKwh = parseFormattedNumber(t.value, 0);
+        refreshMvCalcOutputsOnly();
+      } else if (t.id === 'ux-mvcalc-ef' && !STATE.mvCalc.efLocked) {
+        STATE.mvCalc.ef = Math.max(0, parseFormattedNumber(t.value, OFFICIAL_EF_DEFAULT));
+        refreshMvCalcOutputsOnly();
+      }
+    });
+
+    // Auto-format thousands commas on calculator blur
+    document.addEventListener('focusout', function (ev) {
+      var t = ev.target;
+      if (!t) return;
+      if (t.id === 'ux-mvcalc-base' || t.id === 'ux-mvcalc-ra' || t.id === 'ux-mvcalc-nra' || t.id === 'ux-mvcalc-rep') {
+        t.value = formatThousands(parseFormattedNumber(t.value, 0));
       }
     });
 
@@ -2390,19 +3277,23 @@
     });
   }
 
-  // ==================== 17. Bootstrap ====================
+  // ==================== 21. Bootstrap ====================
 
   function boot() {
+    installGlobalErrorBoundary();
     loadLocalUxState();
     applyReadingMode();
     applyFontScale();
     hookExistingFunctionsSafely();
     renderConditionMatrixSection();
     renderFiveUtilitiesPanel('chiller');
+    renderMvCalculatorWidget();
+    renderInstantGlossaryOnce();
     updateMicroDashboard();
     updateApiKeyStatusUi();
     bindGlobalEvents();
     initOfflineAndNotices();
+    scheduleIdlePrefetch();
 
     // Check API key idle auto-lock every 30s
     STATE.apiKeyTimerId = setInterval(checkApiKeyIdleLock, 30000);
