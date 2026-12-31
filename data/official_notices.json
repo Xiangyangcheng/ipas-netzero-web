@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-31T11:02:03+08:00",
+  "timezone": "Asia/Taipei",
+  "sync_meta": {
+    "last_run_mode": "default_seed",
+    "max_gemini_calls": 3,
+    "gemini_calls_used": 0,
+    "sources_total": 6,
+    "sources_ok": 6,
+    "sources_failed": 0,
+    "archived_count": 0
+  },
+  "exam_schedule": {
+    "ipas_intermediate": {
+      "id": "ipas_intermediate",
+      "name": "經濟部 iPAS 淨零碳規劃管理師（中級）",
+      "roc_year": 115,
+      "session": "115 年度考期基準（含 116 年度第 1 梯次銜接）",
+      "registration_start": "2027-02-01",
+      "registration_deadline": "2027-04-15",
+      "exam_date": "2027-05-15",
+      "source_url": "https://www.ipas.org.tw/",
+      "calibrated_from_notice": null,
+      "sessions": [
+        {
+          "label": "115 年第 1 梯次（中級）",
+          "roc_year": 115,
+          "registration_start": "2026-02-02",
+          "registration_deadline": "2026-04-10",
+          "exam_date": "2026-05-16"
+        },
+        {
+          "label": "115 年第 2 梯次（中級）",
+          "roc_year": 115,
+          "registration_start": "2026-05-18",
+          "registration_deadline": "2026-07-17",
+          "exam_date": "2026-08-22"
+        },
+        {
+          "label": "115 年第 3 梯次（中級）",
+          "roc_year": 115,
+          "registration_start": "2026-08-24",
+          "registration_deadline": "2026-10-16",
+          "exam_date": "2026-11-14"
+        },
+        {
+          "label": "116 年第 1 梯次（中級）",
+          "roc_year": 116,
+          "registration_start": "2027-02-01",
+          "registration_deadline": "2027-04-15",
+          "exam_date": "2027-05-15"
+        }
+      ]
+    },
+    "ipmvp_cmvp": {
+      "id": "ipmvp_cmvp",
+      "name": "EVO IPMVP / CMVP 國際量測與驗證專業人員",
+      "roc_year": 115,
+      "session": "115 年度認證基準（含 116 年度春季班銜接）",
+      "registration_start": "2027-03-15",
+      "registration_deadline": "2027-05-10",
+      "exam_date": "2027-06-12",
+      "source_url": "https://evo-world.org/",
+      "calibrated_from_notice": null,
+      "sessions": [
+        {
+          "label": "115 年春季班（IPMVP / CMVP）",
+          "roc_year": 115,
+          "registration_start": "2026-03-01",
+          "registration_deadline": "2026-05-08",
+          "exam_date": "2026-06-13"
+        },
+        {
+          "label": "115 年秋季班（IPMVP / CMVP）",
+          "roc_year": 115,
+          "registration_start": "2026-08-15",
+          "registration_deadline": "2026-10-20",
+          "exam_date": "2026-11-21"
+        },
+        {
+          "label": "116 年春季班（IPMVP / CMVP）",
+          "roc_year": 116,
+          "registration_start": "2027-03-15",
+          "registration_deadline": "2027-05-10",
+          "exam_date": "2027-06-12"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "ipas",
+      "name": "經濟部產發署 iPAS 淨零碳規劃管理師",
+      "short_name": "iPAS 淨零",
+      "url": "https://www.ipas.org.tw/",
+      "platform": "ipas",
+      "category": "exam_and_curriculum"
+    },
+    {
+      "id": "cca",
+      "name": "環境部氣候變遷署 CCA",
+      "short_name": "環境部 CCA",
+      "url": "https://www.cca.gov.tw/",
+      "platform": "ipas",
+      "category": "climate_regulation"
+    },
+    {
+      "id": "taise",
+      "name": "台灣永續能源研究基金會 TAISE",
+      "short_name": "TAISE",
+      "url": "https://taise.org.tw/",
+      "platform": "both",
+      "category": "sustainability_standard"
+    },
+    {
+      "id": "tgff",
+      "name": "綠色金融行動方案 / 永續金融 TGFF",
+      "short_name": "永續金融 TGFF",
+      "url": "https://esg.fsc.gov.tw/",
+      "platform": "ipas",
+      "category": "sustainable_finance"
+    },
+    {
+      "id": "moeaea",
+      "name": "經濟部能源署 Energy Admin",
+      "short_name": "經濟部能源署",
+      "url": "https://www.moeaea.gov.tw/",
+      "platform": "both",
+      "category": "energy_regulation"
+    },
+    {
+      "id": "evo",
+      "name": "EVO（IPMVP 國際量測與驗證組織）",
+      "short_name": "EVO / IPMVP",
+      "url": "https://evo-world.org/",
+      "platform": "ipmvp",
+      "category": "mv_protocol"
+    }
+  ],
+  "source_snapshots": {
+    "ipas": {
+      "source_id": "ipas",
+      "source_name": "經濟部產發署 iPAS 淨零碳規劃管理師",
+      "url": "https://www.ipas.org.tw/",
+      "content_sha256": "53f19c6aad8d43b86c31b8fd953b8e3a30b2ef685bf6bede912672c26456f1e1",
+      "last_ok_at": "2026-12-31T11:02:03+08:00",
+      "last_excerpt": "經濟部產發署 iPAS 淨零碳規劃管理師 官方公告基準快取。",
+      "circuit_state": "CLOSED"
+    },
+    "cca": {
+      "source_id": "cca",
+      "source_name": "環境部氣候變遷署 CCA",
+      "url": "https://www.cca.gov.tw/",
+      "content_sha256": "ec95fe4b8284993ae17e8d3aca895a25012500ef13fbf25aa86de5a64cf47e63",
+      "last_ok_at": "2026-12-31T11:02:03+08:00",
+      "last_excerpt": "環境部氣候變遷署 CCA 官方公告基準快取。",
+      "circuit_state": "CLOSED"
+    },
+    "taise": {
+      "source_id": "taise",
+      "source_name": "台灣永續能源研究基金會 TAISE",
+      "url": "https://taise.org.tw/",
+      "content_sha256": "ad555e237ee4dbf2ce6717acb518c2c00113fcea5d618af60fe775e202707692",
+      "last_ok_at": "2026-12-31T11:02:03+08:00",
+      "last_excerpt": "台灣永續能源研究基金會 TAISE 官方公告基準快取。",
+      "circuit_state": "CLOSED"
+    },
+    "tgff": {
+      "source_id": "tgff",
+      "source_name": "綠色金融行動方案 / 永續金融 TGFF",
+      "url": "https://esg.fsc.gov.tw/",
+      "content_sha256": "5ce41d3b748ce2fd457031bc2d9880a709cbd2350df764d490a5046c53d9b186",
+      "last_ok_at": "2026-12-31T11:02:03+08:00",
+      "last_excerpt": "綠色金融行動方案 / 永續金融 TGFF 官方公告基準快取。",
+      "circuit_state": "CLOSED"
+    },
+    "moeaea": {
+      "source_id": "moeaea",
+      "source_name": "經濟部能源署 Energy Admin",
+      "url": "https://www.moeaea.gov.tw/",
+      "content_sha256": "4b30d275bd4ee9584050d01eeee5478c337562984c101ddd63e011b4f1d36683",
+      "last_ok_at": "2026-12-31T11:02:03+08:00",
+      "last_excerpt": "經濟部能源署 Energy Admin 官方公告基準快取。",
+      "circuit_state": "CLOSED"
+    },
+    "evo": {
+      "source_id": "evo",
+      "source_name": "EVO（IPMVP 國際量測與驗證組織）",
+      "url": "https://evo-world.org/",
+      "content_sha256": "862bef7c9af6b146beb8a09786d7cc299b670037706713776828d8b9eb5ee3ad",
+      "last_ok_at": "2026-12-31T11:02:03+08:00",
+      "last_excerpt": "EVO（IPMVP 國際量測與驗證組織） 官方公告基準快取。",
+      "circuit_state": "CLOSED"
+    }
+  },
+  "notices": [
+    {
+      "id": "ipas-115-schedule-baseline",
+      "source_id": "ipas",
+      "source_name": "經濟部產發署 iPAS 淨零碳規劃管理師",
+      "platform": "ipas",
+      "title": "115 年度 iPAS 淨零碳規劃管理師（中級）簡章與測驗梯次基準公告",
+      "url": "https://www.ipas.org.tw/",
+      "published_at": "2026-11-15T09:00:00+08:00",
+      "detected_at": "2026-12-31T10:00:00+08:00",
+      "content_hash": "690fea999571c19f6e5d0da634c69c44563d84147bd1875cf6a8ce56df1ffa5d",
+      "matched_domain_keywords": [
+        "淨零",
+        "碳規劃",
+        "iPAS"
+      ],
+      "matched_action_keywords": [
+        "簡章",
+        "測驗",
+        "梯次",
+        "公告"
+      ],
+      "summary_lines": [
+        "115 年度 iPAS 淨零碳規劃管理師中級規劃三梯次測驗，並銜接 116 年度春季梯次簡章。",
+        "評鑑重點涵蓋節能減碳技術實務與碳管理制度實務，包含 ISO 14064-1、ISO 14067 與國內碳費制度。",
+        "請留意考前 30 日與報名截止前 7 日倒數提醒，並以官網最新簡章為最終依據。"
+      ],
+      "summary_engine": "rule_based_seed",
+      "impact_stars": 4,
+      "review_flag": null,
+      "affected_units": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "diff": {
+        "status": "baseline",
+        "old_excerpt": "",
+        "new_excerpt": "115 年度 iPAS 淨零碳規劃管理師中級考期基準與評鑑大綱。"
+      }
+    },
+    {
+      "id": "cca-115-carbon-fee-baseline",
+      "source_id": "cca",
+      "source_name": "環境部氣候變遷署 CCA",
+      "platform": "ipas",
+      "title": "環境部氣候變遷署碳費收費辦法、自主減量計畫與溫室氣體盤查登錄規範追蹤",
+      "url": "https://www.cca.gov.tw/",
+      "published_at": "2026-10-15T09:00:00+08:00",
+      "detected_at": "2026-12-31T10:00:00+08:00",
+      "content_hash": "81a863420d4ce70ce4a6dd140c95fbf01d45d844d0f40f3f68025665ab1f57ef",
+      "matched_domain_keywords": [
+        "碳費",
+        "溫室氣體",
+        "盤查",
+        "氣候變遷"
+      ],
+      "matched_action_keywords": [
+        "辦法",
+        "徵收",
+        "費率",
+        "公告"
+      ],
+      "summary_lines": [
+        "年排放量達 2.5 萬公噸 CO2e 以上之事業為盤查登錄與碳費徵收核心對象。",
+        "符合自主減量計畫指定目標者得申請優惠費率，未依規定期限申報或繳納將面臨罰鍰與加徵利息。",
+        "題庫涉及碳費費率、起徵門檻與減量額度折抵比例時，須同步核對最新子法修正。"
+      ],
+      "summary_engine": "rule_based_seed",
+      "impact_stars": 5,
+      "review_flag": "⚠️ 法規已更新，待重審",
+      "affected_units": [
+        "M02",
+        "M03",
+        "M04",
+        "M06"
+      ],
+      "diff": {
+        "status": "baseline",
+        "old_excerpt": "",
+        "new_excerpt": "碳費徵收門檻 2.5 萬公噸 CO2e、自主減量計畫優惠費率與盤查查驗規範。"
+      }
+    },
+    {
+      "id": "moeaea-115-ef-and-energy-baseline",
+      "source_id": "moeaea",
+      "source_name": "經濟部能源署 Energy Admin",
+      "platform": "both",
+      "title": "經濟部能源署電力排碳係數更新與 114–117 年深度節能推動計畫規範",
+      "url": "https://www.moeaea.gov.tw/",
+      "published_at": "2026-09-20T09:00:00+08:00",
+      "detected_at": "2026-12-31T10:00:00+08:00",
+      "content_hash": "a366712122cf7ef5c4930f8e4464bd3d3f3203963a71ac7c8f1422ad87c1a89e",
+      "matched_domain_keywords": [
+        "電力排碳係數",
+        "深度節能",
+        "能源管理"
+      ],
+      "matched_action_keywords": [
+        "更新",
+        "公告",
+        "係數"
+      ],
+      "summary_lines": [
+        "年度電力排碳係數變動直接影響範疇二外購電力排放計算與節能減碳效益換算。",
+        "契約容量 800 kW 以上能源大用戶須依能源管理法申報年度節電率與執行深度節能改善。",
+        "ESCO 專案與補助申請均須採用符合 IPMVP 量測與驗證標準之基線調整佐證。"
+      ],
+      "summary_engine": "rule_based_seed",
+      "impact_stars": 5,
+      "review_flag": "⚠️ 法規已更新，待重審",
+      "affected_units": [
+        "M05",
+        "M11",
+        "M12",
+        "IPMVP-Chiller",
+        "IPMVP-Boiler"
+      ],
+      "diff": {
+        "status": "baseline",
+        "old_excerpt": "",
+        "new_excerpt": "電力排碳係數公告與 800 kW 能源大用戶深度節能 M&V 申報規範。"
+      }
+    },
+    {
+      "id": "evo-ipmvp-core-concepts-baseline",
+      "source_id": "evo",
+      "source_name": "EVO（IPMVP 國際量測與驗證組織）",
+      "platform": "ipmvp",
+      "title": "EVO IPMVP Core Concepts 與 CMVP 國際認證量測驗證準則追蹤",
+      "url": "https://evo-world.org/",
+      "published_at": "2026-08-18T09:00:00+08:00",
+      "detected_at": "2026-12-31T10:00:00+08:00",
+      "content_hash": "b4df88134d809e1594022f642fba68224fba1b1c684bf8531610f3e322df7dbf",
+      "matched_domain_keywords": [
+        "IPMVP",
+        "CMVP",
+        "EVO",
+        "Baseline"
+      ],
+      "matched_action_keywords": [
+        "edition",
+        "certification",
+        "標準",
+        "更新"
+      ],
+      "summary_lines": [
+        "IPMVP Core Concepts 規範 Options A/B/C/D 量測邊界、例行調整（RA）與非例行調整（NRA）原則。",
+        "迴歸基線模型須檢核 R²、CV(RMSE) 與 NMBE 統計不確定度指標，避免誤判節能量。",
+        "CMVP 認證考試大綱若調整名詞或統計門檻，將同步標記相關計算題與情境題組。"
+      ],
+      "summary_engine": "rule_based_seed",
+      "impact_stars": 4,
+      "review_flag": null,
+      "affected_units": [
+        "IPMVP-Options",
+        "IPMVP-Baseline",
+        "IPMVP-Uncertainty"
+      ],
+      "diff": {
+        "status": "baseline",
+        "old_excerpt": "",
+        "new_excerpt": "EVO IPMVP Core Concepts Options A/B/C/D 與基線統計檢定標準。"
+      }
+    }
+  ],
+  "flagged_question_tags": [
+    {
+      "notice_id": "ipas-115-schedule-baseline",
+      "source_id": "ipas",
+      "platform": "ipas",
+      "badge": "⚠️ 法規已更新，待重審",
+      "title": "115 年度 iPAS 淨零碳規劃管理師（中級）簡章與測驗梯次基準公告",
+      "affected_units": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "affected_keywords": [
+        "淨零",
+        "碳規劃",
+        "iPAS"
+      ],
+      "impact_stars": 4,
+      "flagged_at": "2026-12-31T10:00:00+08:00"
+    },
+    {
+      "notice_id": "cca-115-carbon-fee-baseline",
+      "source_id": "cca",
+      "platform": "ipas",
+      "badge": "⚠️ 法規已更新，待重審",
+      "title": "環境部氣候變遷署碳費收費辦法、自主減量計畫與溫室氣體盤查登錄規範追蹤",
+      "affected_units": [
+        "M02",
+        "M03",
+        "M04",
+        "M06"
+      ],
+      "affected_keywords": [
+        "碳費",
+        "溫室氣體",
+        "盤查",
+        "氣候變遷"
+      ],
+      "impact_stars": 5,
+      "flagged_at": "2026-12-31T10:00:00+08:00"
+    },
+    {
+      "notice_id": "moeaea-115-ef-and-energy-baseline",
+      "source_id": "moeaea",
+      "platform": "both",
+      "badge": "⚠️ 法規已更新，待重審",
+      "title": "經濟部能源署電力排碳係數更新與 114–117 年深度節能推動計畫規範",
+      "affected_units": [
+        "M05",
+        "M11",
+        "M12",
+        "IPMVP-Chiller",
+        "IPMVP-Boiler"
+      ],
+      "affected_keywords": [
+        "電力排碳係數",
+        "深度節能",
+        "能源管理"
+      ],
+      "impact_stars": 5,
+      "flagged_at": "2026-12-31T10:00:00+08:00"
+    },
+    {
+      "notice_id": "evo-ipmvp-core-concepts-baseline",
+      "source_id": "evo",
+      "platform": "ipmvp",
+      "badge": "⚠️ 法規已更新，待重審",
+      "title": "EVO IPMVP Core Concepts 與 CMVP 國際認證量測驗證準則追蹤",
+      "affected_units": [
+        "IPMVP-Options",
+        "IPMVP-Baseline",
+        "IPMVP-Uncertainty"
+      ],
+      "affected_keywords": [
+        "IPMVP",
+        "CMVP",
+        "EVO",
+        "Baseline"
+      ],
+      "impact_stars": 4,
+      "flagged_at": "2026-12-31T10:00:00+08:00"
+    }
+  ],
+  "failed_sources": []
+}

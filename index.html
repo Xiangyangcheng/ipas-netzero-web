@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://script.google.com https://script.googleusercontent.com https://googleapis.com https://google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>淨零碳規劃管理進階培訓｜115 年 iPAS 中級互動學習網</title>
   <link rel="stylesheet" href="./css/app.min.css" />
   <style>
@@ -12,11 +13,48 @@
       --brand-light: #0F766E;
       --accent-amber: #D98A1B;
     }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     body {
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       background-color: #F4F7F6;
-      color: #1E293B;
+      color: #0F172A;
+      font-size: 16px;
+      font-weight: 600;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      padding-bottom: 76px;
+    }
+    body, p, li, td, th, label, dd, dt, .nz-cjk {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    body.nz-font-lg {
+      font-size: 19px;
+    }
+    body.nz-font-lg p, body.nz-font-lg li, body.nz-font-lg .nz-plain-def, body.nz-font-lg .nz-case-qstem {
+      font-size: 1.06rem;
+      line-height: 1.75;
+    }
+    body.nz-mode-compact .nz-full-only { display: none !important; }
+    body.nz-mode-full .nz-full-only { display: block; }
+    .eq-scroll-wrap {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #0F172A;
     }
     .hero-gradient {
       background: linear-gradient(135deg, #052E2B 0%, #095851 52%, #116D65 100%);
@@ -46,26 +84,13 @@
       color: #FFFFFF;
       border-color: rgba(255, 255, 255, 0.35);
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    button,
-    select,
-    input[type="text"],
-    input[type="number"],
-    input[type="url"] {
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    button, select, input[type="text"], input[type="number"], input[type="url"], input[type="password"] {
       min-height: 44px;
     }
-    button {
-      min-width: 44px;
-    }
+    button { min-width: 44px; }
     :where(button, a, input, select, textarea, [tabindex]):focus-visible {
       outline: 3px solid #0F766E;
       outline-offset: 2px;
@@ -84,27 +109,280 @@
         scroll-behavior: auto !important;
       }
     }
-  
-/* === 高清晰加粗易讀強化（全裝置描述文字清晰可見） === */
-body {
-  font-weight: 600;
-  color: #0F172A;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-500 {
-  font-weight: 600 !important;
-  color: #1E293B;
-}
-.bg-slate-900 p, .bg-emerald-900 p, .bg-blue-900 p, header p, footer p,
-[class*='from-emerald-'] p, [class*='from-slate-'] p, [class*='bg-gradient-'] p {
-  color: inherit;
-}
+    p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-500 {
+      font-weight: 600 !important;
+      color: #1E293B;
+    }
+    .bg-slate-900 p, .bg-emerald-900 p, .bg-blue-900 p, header p, footer p,
+    [class*='from-emerald-'] p, [class*='from-slate-'] p, [class*='bg-gradient-'] p {
+      color: inherit;
+    }
 
-</style>
+    /* === Critical Inline CSS Fallback: Micro-Dashboard, 4 Modules, 4-Part Reg, 5-Step Calc, Contrast, Drawers, Thumb Bar === */
+    .nz-micro-bar {
+      background: #042F2E;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: #ECFDF5;
+      font-size: 12px;
+    }
+    .nz-micro-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nz-micro-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+    .nz-micro-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 32px;
+      cursor: pointer;
+    }
+    .nz-badge-info { display:inline-block; padding:2px 8px; border-radius:999px; background:#0F766E; color:#FFF; font-weight:700; font-size:11px; }
+    .nz-badge-warn { display:inline-block; padding:2px 8px; border-radius:999px; background:#D97706; color:#FFF; font-weight:700; font-size:11px; }
+    .nz-badge-urgent { display:inline-block; padding:2px 8px; border-radius:999px; background:#EA580C; color:#FFF; font-weight:800; font-size:11px; }
+    .nz-badge-danger { display:inline-block; padding:2px 8px; border-radius:999px; background:#DC2626; color:#FFF; font-weight:800; font-size:11px; }
+    .nz-badge-offline { display:inline-block; padding:2px 8px; border-radius:999px; background:#475569; color:#F8FAFC; font-weight:700; font-size:11px; }
+
+    /* Unit Studio & 4 Modules */
+    .nz-studio-wrap {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .nz-studio-header { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .nz-studio-eyebrow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:12px; color:#0F766E; font-weight:700; }
+    .nz-unit-pill { background:#0F766E; color:#FFF; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800; }
+    .nz-studio-title { margin:4px 0 0; font-size:1.15rem; font-weight:800; color:#0F172A; }
+    .nz-studio-controls { display:flex; flex-wrap:wrap; gap:6px; }
+    .nz-ctrl-btn {
+      padding: 6px 12px; border-radius: 10px; border: 1px solid #CBD5E1;
+      background: #F8FAFC; color: #0F172A; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .nz-ctrl-btn.is-done { background: #059669; border-color: #059669; color: #FFF; }
+    .nz-ctrl-btn.nz-ctrl-accent { background: #0F766E; border-color: #0F766E; color: #FFF; }
+    .nz-unit-pills-row { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:6px; padding-bottom:4px; max-width:100%; }
+    .nz-tab-pill {
+      flex: 0 0 auto; padding: 6px 12px; border-radius: 10px; border: 1px solid #CBD5E1;
+      background: #F8FAFC; color: #334155; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .nz-tab-pill.is-done { border-color: #10B981; background: #ECFDF5; color: #065F46; }
+    .nz-tab-pill.is-active { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
+
+    .nz-module-card {
+      border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px;
+      background: #F8FAFC; display: flex; flex-direction: column; gap: 10px;
+      max-width: 100%; box-sizing: border-box;
+    }
+    .nz-mod-hd { display:flex; align-items:center; gap:8px; }
+    .nz-mod-hd-wrap { flex-wrap:wrap; justify-content:space-between; }
+    .nz-mod-hd-left { display:flex; align-items:center; gap:8px; }
+    .nz-mod-hd h3 { margin:0; font-size:1rem; font-weight:800; color:#0F172A; }
+    .nz-mod-num {
+      display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px;
+      border-radius:8px; background:#0F766E; color:#FFF; font-size:12px; font-weight:800; flex-shrink:0;
+    }
+    .nz-plain-def { margin:0; font-size:0.92rem; line-height:1.65; color:#1E293B; }
+    .nz-acronym-list { display:flex; flex-wrap:wrap; gap:6px; }
+    .nz-acronym-chip {
+      display:inline-block; padding:4px 10px; border-radius:999px;
+      background:#ECFDF5; border:1px solid #6EE7B7; color:#065F46; font-size:12px; font-weight:700;
+    }
+    .nz-visual-contrast { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+    .nz-vc-col { background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:10px 12px; }
+    .nz-vc-title { font-size:13px; font-weight:800; color:#0F766E; margin-bottom:6px; }
+    .nz-vc-col ul { margin:0; padding-left:18px; font-size:12.5px; line-height:1.6; }
+    .nz-full-block {
+      background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; padding:10px 12px;
+      font-size:13px; line-height:1.65; color:#78350F;
+    }
+
+    /* Four-Part Regulatory Card */
+    .nz-reg-card { display:flex; flex-direction:column; gap:8px; max-width:100%; }
+    .nz-reg-b1 { background:#065F46; color:#FFFFFF; padding:9px 12px; border-radius:10px; font-size:13px; font-weight:800; }
+    .nz-reg-b2 { background:#FFFFFF; border:1.5px solid #93C5FD; padding:10px 12px; border-radius:10px; font-size:13px; color:#0F172A; }
+    .nz-reg-b3 { background:#F1F5F9; border:1px solid #CBD5E1; padding:10px 12px; border-radius:10px; font-size:13px; color:#1E293B; }
+    .nz-reg-b4 { background:#FEF2F2; border:1.5px solid #FCA5A5; padding:10px 12px; border-radius:10px; font-size:13px; color:#991B1B; }
+
+    /* Semantic Highlighting (TreeWalker) */
+    .nz-hl-neg { color:#DC2626 !important; font-weight:800 !important; text-decoration:underline; text-decoration-color:#FCA5A5; }
+    .nz-hl-num { color:#2563EB !important; font-weight:800 !important; }
+    .nz-hl-term {
+      display:inline-block; padding:0 6px; margin:0 1px; border-radius:999px;
+      background:#ECFDF5; border:1px solid #34D399; color:#059669 !important; font-weight:800; font-size:0.9em;
+    }
+
+    /* Cross-Link Pills & Pulse */
+    .nz-card-footer { display:flex; flex-wrap:wrap; gap:8px; padding-top:4px; border-top:1px dashed #CBD5E1; }
+    .nz-xlink-pill {
+      padding:6px 12px; border-radius:999px; background:#ECFEFF; border:1px solid #67E8F9;
+      color:#0E7490; font-size:12px; font-weight:800; cursor:pointer;
+    }
+    @keyframes nzPulseRing { 0% { box-shadow:0 0 0 0 rgba(15,118,110,0.45); } 100% { box-shadow:0 0 0 12px rgba(15,118,110,0); } }
+    .nz-pulse-target { animation: nzPulseRing 0.9s ease-out 2; border-color: #0F766E !important; }
+
+    /* 5-Step Calculation Engine */
+    .nz-calc-mode-bar { display:flex; flex-wrap:wrap; gap:6px; }
+    .nz-calc-problem-box { background:#FFFFFF; border:1px solid #CBD5E1; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .nz-calc-ptitle { font-size:13.5px; font-weight:800; color:#0F766E; }
+    .nz-calc-prompt { margin:0; font-size:13px; line-height:1.65; color:#0F172A; }
+    .nz-calc-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+    .nz-step-dots { font-size:16px; letter-spacing:3px; color:#0F766E; font-weight:800; }
+    .nz-calc-btns { display:flex; flex-wrap:wrap; gap:6px; }
+    .nz-calc-steps-list { display:flex; flex-direction:column; gap:8px; }
+    .nz-calc-step { background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:10px 12px; }
+    .nz-calc-step.is-locked { opacity:0.65; background:#F1F5F9; }
+    .nz-calc-step.is-review-color.nz-step-1 { background:#EFF6FF; border-color:#93C5FD; }
+    .nz-calc-step.is-review-color.nz-step-2 { background:#EEF2FF; border-color:#A5B4FC; }
+    .nz-calc-step.is-review-color.nz-step-3 { background:#ECFDF5; border-color:#6EE7B7; }
+    .nz-calc-step.is-review-color.nz-step-4 { background:#FFFBEB; border-color:#FCD34D; }
+    .nz-calc-step.is-review-color.nz-step-5 { background:#FFF1F2; border-color:#FDA4AF; }
+    .nz-step-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; }
+    .nz-step-badge { font-size:12.5px; font-weight:800; color:#0F172A; }
+    .nz-step-state { font-size:11px; color:#64748B; font-weight:700; }
+    .nz-step-text { margin:0; font-size:13px; line-height:1.6; color:#1E293B; }
+    .nz-step-locked-hint { margin:0; font-size:12px; color:#64748B; }
+
+    /* Factory Case Study Cluster & Examiner Remediation */
+    .nz-factory-scenario { background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:12px; padding:12px; }
+    .nz-scenario-badge { font-size:12.5px; font-weight:800; color:#166534; margin-bottom:4px; }
+    .nz-factory-scenario p { margin:0; font-size:13px; line-height:1.65; color:#0F172A; }
+    .nz-case-qlist { display:flex; flex-direction:column; gap:12px; }
+    .nz-case-qcard, .nz-drawer-qcard { background:#FFFFFF; border:1px solid #CBD5E1; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+    .nz-case-qhead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
+    .nz-case-step-tag { background:#0F766E; color:#FFF; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800; }
+    .nz-case-qid { font-size:11px; color:#64748B; font-weight:700; }
+    .nz-case-qstem { margin:0; font-size:13.5px; font-weight:700; color:#0F172A; line-height:1.6; }
+    .nz-opt-grid { display:grid; grid-template-columns:1fr; gap:6px; }
+    .nz-opt-btn {
+      width:100%; text-align:left; padding:10px 12px; border-radius:10px;
+      border:1px solid #CBD5E1; background:#FFFFFF; color:#1E293B;
+      font-size:13px; font-weight:600; display:flex; align-items:flex-start; gap:8px; cursor:pointer;
+    }
+    .nz-opt-btn.is-correct { background:#ECFDF5; border-color:#10B981; color:#065F46; }
+    .nz-opt-btn.is-wrong { background:#FEF2F2; border-color:#EF4444; color:#991B1B; }
+    .nz-opt-btn.is-muted { opacity:0.65; }
+    .nz-opt-key { font-weight:800; flex-shrink:0; }
+    .nz-opt-trap { display:inline-block; margin-left:4px; padding:1px 6px; border-radius:6px; background:#FEE2E2; color:#B91C1C; font-size:11px; font-weight:800; }
+    .nz-kbd-hint { color:#64748B; font-weight:600; font-size:10px; }
+
+    .nz-remediation-box, .nz-correct-box { border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .nz-correct-box { background:#ECFDF5; border:1px solid #6EE7B7; }
+    .nz-remediation-box { background:#FFFBEB; border:1px solid #FDE68A; }
+    .nz-radar-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#0F172A; color:#F8FAFC; padding:6px 10px; border-radius:8px; font-size:12px; }
+    .nz-radar-title { font-weight:800; color:#FDE047; }
+    .nz-radar-chip { background:#1E293B; border:1px solid #38BDF8; color:#E0F2FE; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .nz-contrast-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px; }
+    .nz-contrast-red { background:#FEF2F2; border:1.5px solid #F87171; border-radius:10px; padding:10px; }
+    .nz-contrast-green { background:#ECFDF5; border:1.5px solid #34D399; border-radius:10px; padding:10px; }
+    .nz-contrast-hd { font-size:12px; font-weight:800; margin-bottom:4px; }
+    .nz-contrast-red .nz-contrast-hd { color:#991B1B; }
+    .nz-contrast-green .nz-contrast-hd { color:#065F46; }
+    .nz-trap-pill { display:inline-block; padding:2px 8px; border-radius:6px; background:#DC2626; color:#FFF; font-size:11px; font-weight:800; margin-bottom:6px; }
+    .nz-contrast-body { margin:0; font-size:12.5px; line-height:1.55; color:#1E293B; }
+    .nz-remedy-actions, .nz-reason-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .nz-reason-label { font-size:11.5px; font-weight:800; color:#991B1B; }
+    .nz-reason-chip { padding:4px 10px; min-height:36px; border-radius:999px; border:1px solid #CBD5E1; background:#FFF; color:#334155; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .nz-reason-chip.is-active { background:#DC2626; border-color:#DC2626; color:#FFF; }
+    .nz-clone-box { background:#EFF6FF; border:1.5px solid #60A5FA; border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .nz-clone-hd { font-size:12px; font-weight:800; color:#1D4ED8; }
+    .nz-clone-q, .nz-clone-exp { margin:0; font-size:12.5px; color:#0F172A; }
+
+    /* Mini Buttons */
+    .nz-mini-btn { padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; border:1px solid transparent; cursor:pointer; }
+    .nz-mini-btn:disabled { opacity:0.45; cursor:not-allowed; }
+    .nz-mini-btn-teal { background:#0F766E; color:#FFF; }
+    .nz-mini-btn-amber { background:#D97706; color:#FFF; }
+    .nz-mini-btn-rose { background:#DC2626; color:#FFF; }
+    .nz-mini-btn-slate { background:#E2E8F0; color:#1E293B; border-color:#CBD5E1; }
+
+    /* Drawers, Popovers & Modals (No unguarded fixed width > 360px!) */
+    .nz-chapter-drawer {
+      position:fixed; top:0; left:0; bottom:0; width:min(320px, 90vw); max-width:100%;
+      z-index:60; background:#FFFFFF; border-right:1px solid #CBD5E1;
+      box-shadow:6px 0 24px rgba(15,23,42,0.18); display:flex; flex-direction:column;
+    }
+    .nz-side-head { background:#074642; color:#FFF; padding:14px; display:flex; justify-content:space-between; align-items:center; }
+    .nz-side-progress-box { padding:12px 14px; background:#F0FDFA; border-bottom:1px solid #CCFBF1; }
+    .nz-side-progress-track { width:100%; height:10px; border-radius:999px; background:#CBD5E1; overflow:hidden; margin-top:6px; }
+    .nz-side-progress-fill { height:100%; width:0%; background:#0F766E; transition:width 0.25s ease; }
+    .nz-side-list { flex:1; overflow-y:auto; padding:10px; display:flex; flex-direction:column; gap:6px; }
+    .nz-side-item { display:flex; align-items:center; gap:6px; border:1px solid #E2E8F0; border-radius:10px; padding:4px; background:#FFF; }
+    .nz-side-item.is-active { border-color:#0F766E; background:#F0FDFA; }
+    .nz-side-item.is-done { border-color:#6EE7B7; }
+    .nz-side-select { flex:1; text-align:left; background:transparent; border:none; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#0F172A; cursor:pointer; }
+    .nz-side-code { background:#0F766E; color:#FFF; padding:2px 6px; border-radius:6px; font-size:11px; flex-shrink:0; }
+    .nz-side-check { width:36px; min-width:36px; min-height:36px; border-radius:8px; border:1px solid #CBD5E1; background:#F8FAFC; font-weight:800; cursor:pointer; }
+    .nz-side-check.checked { background:#059669; border-color:#059669; color:#FFF; }
+
+    .nz-drawer-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.52); z-index:65; }
+    .nz-quiz-drawer {
+      position:fixed; top:0; right:0; bottom:0; width:min(480px, 100vw); max-width:100%;
+      z-index:70; background:#F8FAFC; box-shadow:-8px 0 28px rgba(15,23,42,0.22);
+      display:flex; flex-direction:column;
+    }
+    .nz-drawer-head { background:#074642; color:#FFF; padding:14px 16px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+    .nz-drawer-title { font-size:15px; font-weight:800; }
+    .nz-drawer-sub { font-size:11.5px; color:#A7F3D0; margin-top:2px; }
+    .nz-drawer-body { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px; }
+    .nz-pop-close { background:rgba(255,255,255,0.18); color:#FFF; border:none; border-radius:8px; width:40px; min-width:40px; min-height:40px; font-size:16px; font-weight:800; cursor:pointer; }
+
+    .nz-statute-popover { position:fixed; inset:0; z-index:75; background:rgba(15,23,42,0.5); display:flex; align-items:center; justify-content:center; padding:16px; }
+    .nz-popover-card { background:#FFF; border-radius:16px; max-width:560px; width:100%; padding:14px; box-shadow:0 20px 40px rgba(15,23,42,0.3); }
+    .nz-popover-hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:800; color:#0F172A; }
+    .nz-popover-hd .nz-pop-close { background:#E2E8F0; color:#0F172A; }
+
+    .nz-brake-banner { position:fixed; inset:0; z-index:80; background:rgba(15,23,42,0.65); display:flex; align-items:center; justify-content:center; padding:16px; }
+    .nz-brake-card { background:#FFF; border:2px solid #D97706; border-radius:16px; max-width:520px; width:100%; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .nz-brake-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:800; color:#92400E; }
+    .nz-brake-timer { background:#FEF3C7; color:#B45309; padding:4px 10px; border-radius:999px; font-weight:800; }
+    .nz-brake-body { margin:0; font-size:13px; line-height:1.6; color:#1E293B; }
+
+    /* Mobile Bottom Thumb Action Bar (min-height: 48px) */
+    .nz-bottom-bar {
+      position:fixed; left:0; right:0; bottom:0; z-index:55;
+      background:#073B37; border-top:1px solid rgba(255,255,255,0.18);
+      min-height:54px; padding:4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+      display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:4px;
+      box-shadow:0 -4px 16px rgba(15,23,42,0.2);
+    }
+    .nz-bottom-btn {
+      min-height:48px; min-width:0; padding:4px 4px; border-radius:10px;
+      border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.1);
+      color:#FFFFFF; font-size:11px; font-weight:800; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:2px; cursor:pointer; line-height:1.15;
+    }
+    .nz-bottom-btn:active { background:rgba(255,255,255,0.24); }
+    .nz-bottom-split { display:flex; gap:2px; min-height:48px; }
+    .nz-bottom-split button { flex:1; min-width:0; min-height:48px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.1); color:#FFF; font-size:11px; font-weight:800; cursor:pointer; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col nz-mode-compact">
 
   <!-- Top Navbar -->
   <header class="nav-gradient text-white sticky top-0 z-40 shadow-md">
@@ -126,18 +404,47 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       </nav>
 
       <!-- Right Actions -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" data-nz-action="toggle-sidebar" title="展開/收合章節進度抽屜" aria-label="章節進度抽屜" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
+          <span>☰</span>
+          <span class="hidden sm:inline">章節</span>
+        </button>
+        <button type="button" data-nz-action="open-apikey-modal" title="本機 API Key 安全鎖與銷毀設定" aria-label="API 金鑰安全設定" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
+          <span id="nzApiKeyDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span class="hidden sm:inline">金鑰</span>
+        </button>
         <button type="button" onclick="exportObsidianMarkdown()" title="匯出 Obsidian Markdown 學習筆記" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
           <i data-lucide="download" class="w-4 h-4 text-purple-200" aria-hidden="true"></i>
           <span>匯出筆記</span>
         </button>
-        <button type="button" onclick="openGasModal()" title="GAS 試算表後端連線設定" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
+        <button type="button" onclick="openGasModal()" title="GAS 試算表後端連線設定" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
           <span id="gasStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span>GAS 連線</span>
+          <span>GAS</span>
         </button>
         <button type="button" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="開啟功能選單" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden w-11 h-11 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition">
           <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
+      </div>
+    </div>
+
+    <!-- Top Micro-Dashboard Bar -->
+    <div id="nzMicroDashboard" class="nz-micro-bar" aria-label="備考狀態微儀表板">
+      <div class="nz-micro-inner">
+        <div class="nz-micro-group">
+          <button type="button" data-nz-action="toggle-sidebar" class="nz-micro-chip">
+            <span>📚</span>
+            <span id="nzMicroReadText" class="tabular-nums">已讀 0/12</span>
+          </button>
+          <span class="nz-micro-chip" style="cursor:default;">
+            <span>🎯</span>
+            <span id="nzMicroMasteryText" class="tabular-nums">精熟度 0%</span>
+          </span>
+          <span id="nzMicroCountdown" class="nz-micro-group"></span>
+        </div>
+        <div class="nz-micro-group">
+          <button type="button" id="nzReadingModeBtn" data-nz-action="toggle-reading-mode" aria-pressed="false" class="nz-micro-chip">⚡ 精簡條件模式</button>
+          <button type="button" data-nz-action="open-sprint-30" class="nz-micro-chip" style="background:#D97706;border-color:#F59E0B;">⚡ 考前10分30題</button>
+        </div>
       </div>
     </div>
 
@@ -262,6 +569,9 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
           </div>
         </div>
       </div>
+
+      <!-- ==================== FOUR CORE LEARNING MODULES STUDIO ==================== -->
+      <section id="nzUnitStudioSection" class="nz-studio-wrap" aria-label="單元四大核心學習模組"></section>
 
       <!-- 6-Session 12-Module Curriculum -->
       <div id="curriculumSection" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 card-shadow space-y-4">
@@ -388,7 +698,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
-            <strong>公式：</strong>減碳量 (tCO₂e) = 節電量 (kWh) × 電力排碳係數 ÷ 1,000
+            <strong>公式：</strong><span class="eq-scroll-wrap">減碳量 (tCO₂e) = 節電量 (kWh) × 電力排碳係數 (kgCO₂e/度) ÷ 1,000</span>
           </div>
         </div>
       </div>
@@ -433,8 +743,8 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100 space-y-1">
-            <div><strong>COP 換算：</strong>EER (kcal/(h·W)) = COP × 0.86</div>
-            <div><strong>三次方定律：</strong>P₂ = P₁ × (N₂ / N₁)³ = P₁ × (f₂ / f₁)³（因轉速 N ∝ 頻率 f）</div>
+            <div class="eq-scroll-wrap"><strong>COP 換算：</strong>EER = COP × 0.86 ｜ kWh/RT = 3.517 ÷ COP</div>
+            <div class="eq-scroll-wrap"><strong>三次方定律：</strong>P₂ = P₁ × (N₂ / N₁)³ = P₁ × (f₂ / f₁)³（N ∝ f）</div>
           </div>
         </div>
       </div>
@@ -565,7 +875,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
             </div>
           </div>
           <div class="text-xs text-slate-600 bg-white/80 p-3 rounded-xl border border-emerald-100">
-            <strong>公式：</strong>收費排放量 = (年排放量 - 25,000) × 高碳洩漏係數（若適用）
+            <strong>公式：</strong><span class="eq-scroll-wrap">收費排放量 = (年排放量 - 25,000) × 高碳洩漏係數（若適用）</span>
           </div>
         </div>
       </div>
@@ -589,6 +899,9 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
             <option value="ipas">只抽 IPAS中級</option>
             <option value="ipmvp">只抽 IPMVP</option>
           </select>
+          <button type="button" data-nz-action="open-sprint-30" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <span>⚡ 考前 10 分鐘 30 題弱點衝刺</span>
+          </button>
           <button type="button" onclick="startDailyReview()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
             <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
             <span>今日 15 題複習</span>
@@ -606,25 +919,30 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
         </div>
       </div>
 
-      <!-- Exam Filter & Progress Bar -->
-      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="filterExam('all')" data-efilter="all" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white">全部題庫</button>
-          <button type="button" onclick="filterExam('考科一')" data-efilter="考科一" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科一</button>
-          <button type="button" onclick="filterExam('考科二')" data-efilter="考科二" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科二</button>
-          <button type="button" onclick="filterExam('IPMVP')" data-efilter="IPMVP" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">IPMVP 專區</button>
-          <button type="button" onclick="filterExam('srs')" data-efilter="srs" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">待複習佇列</button>
-          <button type="button" onclick="filterExam('wrong')" data-efilter="wrong" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">只看錯題</button>
-          <select id="examModuleFilter" aria-label="依 M01 至 M12 單元篩選試題" onchange="onExamModuleChange()" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
-            <option value="all">全部 12 單元</option>
-          </select>
+      <!-- Exam Filter, Debounced Search & Progress Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="examSearchInput" type="text" aria-label="搜尋題庫題幹、題號或法規關鍵字（250ms 防抖）" placeholder="🔍 搜尋題號、關鍵字（如 CBAM、2.5萬、COP、選項B...，250ms 防抖）" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500" />
         </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span id="examScoreLive" class="text-xs font-bold text-slate-700 tabular-nums">作答進度：0 題｜尚未交卷</span>
-          <button type="button" data-submit-exam="true" onclick="submitAndGradeExam()" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
-            <i data-lucide="check-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
-            <span>交卷並批改</span>
-          </button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="filterExam('all')" data-efilter="all" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-teal-700 text-white">全部題庫</button>
+            <button type="button" onclick="filterExam('考科一')" data-efilter="考科一" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科一</button>
+            <button type="button" onclick="filterExam('考科二')" data-efilter="考科二" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">考科二</button>
+            <button type="button" onclick="filterExam('IPMVP')" data-efilter="IPMVP" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">IPMVP 專區</button>
+            <button type="button" onclick="filterExam('srs')" data-efilter="srs" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">待複習佇列</button>
+            <button type="button" onclick="filterExam('wrong')" data-efilter="wrong" class="efilter-btn px-3 py-2 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">只看錯題</button>
+            <select id="examModuleFilter" aria-label="依 M01 至 M12 單元篩選試題" onchange="onExamModuleChange()" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+              <option value="all">全部 12 單元</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="examScoreLive" class="text-xs font-bold text-slate-700 tabular-nums">作答進度：0 題｜尚未交卷</span>
+            <button type="button" data-submit-exam="true" onclick="submitAndGradeExam()" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="check-square" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>交卷並批改</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -739,8 +1057,73 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
     </div>
   </div>
 
+  <!-- ==================== COLLAPSIBLE LEFT CHAPTER PROGRESS DRAWER (DEFAULT COLLAPSED) ==================== -->
+  <aside id="nzChapterDrawer" class="nz-chapter-drawer hidden" aria-label="章節學習進度抽屜">
+    <div class="nz-side-head">
+      <strong style="font-size:14px;">📚 章節進度與快速導覽</strong>
+      <button type="button" data-nz-action="toggle-sidebar" aria-label="收合章節抽屜" class="nz-pop-close">✕</button>
+    </div>
+    <div class="nz-side-progress-box">
+      <div id="nzSidebarProgressText" class="tabular-nums" style="font-size:12.5px;font-weight:800;color:#0F766E;">已讀章節數：0 / 12（0%）</div>
+      <div class="nz-side-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="整體已讀章節進度">
+        <div id="nzSidebarProgressBar" class="nz-side-progress-fill"></div>
+      </div>
+    </div>
+    <div id="nzSidebarChapterList" class="nz-side-list"></div>
+  </aside>
+
+  <!-- ==================== SLIDE-OVER QUIZ DRAWER (3-Q MICRO-QUIZ / 30-Q SPRINT) ==================== -->
+  <div id="nzDrawerBackdrop" data-nz-action="close-quiz-drawer" class="nz-drawer-backdrop hidden"></div>
+  <aside id="nzQuizDrawer" class="nz-quiz-drawer hidden" role="dialog" aria-modal="true" aria-label="滑出式隨堂微測驗抽屜"></aside>
+
+  <!-- ==================== IN-PLACE STATUTE POPOVER ==================== -->
+  <div id="nzStatutePopover" class="nz-statute-popover hidden"></div>
+
+  <!-- ==================== 3-STRIKE 30-SECOND BRAKE BANNER ==================== -->
+  <div id="nzBrakeBanner" class="nz-brake-banner hidden" role="alertdialog" aria-modal="true" aria-label="連錯 3 題重點複習煞車"></div>
+
+  <!-- ==================== API KEY VAULT MODAL (IDLE AUTO-LOCK & ONE-CLICK BURN) ==================== -->
+  <div id="nzApiKeyModal" role="dialog" aria-modal="true" aria-labelledby="nzApiKeyTitle" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="nav-gradient text-white px-5 py-4 flex items-center justify-between gap-2">
+        <h3 id="nzApiKeyTitle" class="font-bold text-base">🔐 本機 API Key 安全保險箱（零硬編碼）</h3>
+        <button type="button" data-nz-action="close-apikey-modal" aria-label="關閉金鑰設定視窗" class="nz-pop-close">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          所有計算題 What-If 變形與 30 題衝刺均採<strong>本地零 API 規則引擎</strong>運行。若您需於瀏覽器本機暫存個人 Gemini API Key（存於 <code>localStorage['gemini_api_key']</code>），本頁強制啟用 CSP 白名單與 <strong>15 分鐘無操作自動鎖定</strong>，並支援隨時一鍵銷毀。
+        </p>
+        <div id="nzApiKeyStatus" class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">未設定（純本地零 API 模式運行中）</div>
+        <div>
+          <label for="nzApiKeyInput" class="block font-semibold text-slate-700 mb-1">個人 Gemini API Key（僅存本機，絕不寫入程式碼）</label>
+          <input id="nzApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="貼上您的本機金鑰..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs" />
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" data-nz-action="burn-apikey" class="nz-mini-btn nz-mini-btn-rose">🔥 一鍵銷毀金鑰</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-nz-action="lock-apikey" class="nz-mini-btn nz-mini-btn-slate">🔒 立即鎖定</button>
+            <button type="button" data-nz-action="unlock-apikey" class="nz-mini-btn nz-mini-btn-amber">🔓 解鎖</button>
+            <button type="button" data-nz-action="save-apikey" class="nz-mini-btn nz-mini-btn-teal">儲存本機</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM THUMB ACTION BAR (min-height: 48px) ==================== -->
+  <nav id="nzBottomBar" class="nz-bottom-bar" aria-label="單手拇指快捷操作列">
+    <div class="nz-bottom-split">
+      <button type="button" data-nz-action="prev-unit" aria-label="上一章">◀章</button>
+      <button type="button" data-nz-action="next-unit" aria-label="下一章">章▶</button>
+    </div>
+    <button type="button" data-nz-action="calc-next" class="nz-bottom-btn"><span>🔓</span><span>解鎖下一步</span></button>
+    <button type="button" id="nzBottomFontBtn" data-nz-action="toggle-font-size" class="nz-bottom-btn"><span>Aa</span><span>字體 16px</span></button>
+    <button type="button" data-nz-action="open-quiz-drawer" class="nz-bottom-btn" style="background:#0F766E;"><span>📝</span><span>隨堂測驗</span></button>
+    <button type="button" data-nz-action="copy-obsidian" class="nz-bottom-btn"><span>📋</span><span>複製 MD</span></button>
+  </nav>
+
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
     <span id="toastText"></span>
   </div>
 
@@ -749,6 +1132,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
 <script src="./js/sync-guard.js"></script>
 <script src="./js/bank-loader.js"></script>
 <script src="./js/study-hub.js?v=20261230.1" defer></script>
+<script src="./js/netzero-ux-engine.js?v=20261231.1" defer></script>
 <script>
   const SG = window.IpasSyncGuard;
   const BL = window.IpasBankLoader;
@@ -949,7 +1333,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
   const STORAGE_KEY = 'ipas_netzero_v7_state';
   const ANSWER_STORAGE_VERSION = 2;
   const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbx0LGkPpZokHyxgpFxd0FbdWFmT-9I0yn9GhapOczYe6j5_89hjSakcX76OU9kDDtBP/exec';
-  const ERROR_REASONS = ['定義不熟', '法規版本', '公式選錯', '單位換算', '題幹漏讀'];
+  const ERROR_REASONS = ['看漏否定詞', '單位換算錯', '門檻混淆', '觀念陌生', '公式選錯', '法規版本'];
 
   function normalizeAnswerRawToKeys(rawInput) {
     if (rawInput === null || rawInput === undefined) return [];
@@ -1090,8 +1474,9 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
     wrongQuestionIds: [],  // 輕量錯題 ID 紀錄（不存完整題幹）
     bankVersion: BL ? BL.getBankVersion() : 'offline-fallback',
     examGuesses: {},       // { qId: true } — 沒把握/猜的
-    errorReasons: {},      // { qId: '公式選錯' }
-    srsMap: {},            // { qId: { streak: 0, nextReviewAt: ms } }
+    errorReasons: {},      // { qId: '單位換算錯' }
+    srsMap: {},            // { qId: { streak, stage, consecutiveCorrect, redAlert, nextReviewAt, updatedAt } }
+    updatedAt: Date.now(),
     dailyIds: null,        // [qId, ...] when in 15-Q daily review mode
     mockTimerActive: false,
     mockRemainingSec: 5400,
@@ -1118,6 +1503,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
     sessionFilter: 'all',
     examFilter: 'all',
     examModuleFilter: 'all',
+    examSearchQuery: '',
     examPage: 1,
     examPageSize: 20,
     currentModalModuleId: null
@@ -1505,7 +1891,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       </div>
       <div class="space-y-1.5">
         <div class="text-xs font-bold text-slate-600">必考核心公式與檢核點</div>
-        ${module.formulas.map(f => `<div class="px-3 py-1.5 rounded-lg bg-slate-100 font-mono text-[11px] text-slate-800">${esc(f)}</div>`).join('')}
+        ${module.formulas.map(f => `<div class="eq-scroll-wrap text-[11px]">${esc(f)}</div>`).join('')}
       </div>
       <div class="flex flex-wrap gap-1.5">
         ${module.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold"># ${esc(t)}</span>`).join('')}
@@ -1532,6 +1918,14 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
 
     openAccessibleModal(document.getElementById('moduleModal'), document.getElementById('mmCloseBtn'));
     if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
+    if (window.NetZeroUXEngine) {
+      if (typeof window.NetZeroUXEngine.applySemanticHighlight === 'function') {
+        window.NetZeroUXEngine.applySemanticHighlight(document.getElementById('mmBody'));
+      }
+      if (typeof window.NetZeroUXEngine.renderUnitStudio === 'function') {
+        window.NetZeroUXEngine.renderUnitStudio(modId);
+      }
+    }
     if (needsShardLoad && !state.loadingModules[modId]) {
       ensureModuleLoaded(modId, { silent: false }).then(() => {
         populateModuleFilterDropdown();
@@ -1655,19 +2049,28 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
     }
   }
 
-  function toggleCurrentModuleDone() {
-    const id = state.currentModalModuleId;
+  function toggleModuleDoneById(id, silent) {
     if (!id) return;
     const idx = state.completedModules.indexOf(id);
     if (idx >= 0) {
       state.completedModules.splice(idx, 1);
-      showToast('已取消單元完成標記');
+      if (!silent) showToast(`已取消 ${id} 單元完成標記`);
     } else {
       state.completedModules.push(id);
-      showToast('太棒了！已記錄單元完成進度');
+      if (!silent) showToast(`太棒了！已記錄 ${id} 單元完成進度`);
     }
+    state.updatedAt = Date.now();
     saveState();
     renderSessions();
+    if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.syncProgressUI === 'function') {
+      window.NetZeroUXEngine.syncProgressUI();
+    }
+  }
+
+  function toggleCurrentModuleDone() {
+    const id = state.currentModalModuleId;
+    if (!id) return;
+    toggleModuleDoneById(id, false);
     openModuleModal(id);
   }
 
@@ -1732,6 +2135,9 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       } else {
         liveEl.textContent = `作答進度：${answered} 題｜已載入 ${loadedQ} / 索引 ${totalDisplay} 題${outboxHint}`;
       }
+    }
+    if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.syncProgressUI === 'function') {
+      window.NetZeroUXEngine.syncProgressUI();
     }
   }
 
@@ -1934,14 +2340,21 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
   }
 
   function updateSrsForQuestion(qId, isCorrect, isGuess) {
+    if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.updateSrsEbbinghaus === 'function') {
+      window.NetZeroUXEngine.updateSrsEbbinghaus(state.srsMap, qId, isCorrect, isGuess, Date.now());
+      return;
+    }
     const dayMs = 86400000;
-    const cur = state.srsMap[qId] || { streak: 0, nextReviewAt: 0 };
+    const intervals = [1, 3, 7, 21];
+    const cur = state.srsMap[qId] || { streak: 0, stage: 0, consecutiveCorrect: 0, redAlert: false, nextReviewAt: 0 };
     if (!isCorrect || isGuess) {
-      state.srsMap[qId] = { streak: 0, nextReviewAt: Date.now() + dayMs };
+      state.srsMap[qId] = { streak: 0, stage: 0, consecutiveCorrect: 0, redAlert: true, intervalDays: 1, nextReviewAt: Date.now() + dayMs, updatedAt: Date.now() };
     } else {
-      const nextStreak = cur.streak + 1;
-      const days = nextStreak === 1 ? 3 : (nextStreak === 2 ? 7 : 15);
-      state.srsMap[qId] = { streak: nextStreak, nextReviewAt: Date.now() + days * dayMs };
+      const nextConsec = (cur.consecutiveCorrect || 0) + 1;
+      const stillRed = cur.redAlert ? (nextConsec < 2) : false;
+      const nextStage = Math.min(intervals.length - 1, (cur.stage || 0) + (stillRed ? 0 : 1));
+      const days = stillRed ? 1 : intervals[nextStage];
+      state.srsMap[qId] = { streak: (cur.streak || 0) + 1, stage: nextStage, consecutiveCorrect: nextConsec, redAlert: stillRed, intervalDays: days, nextReviewAt: Date.now() + days * dayMs, updatedAt: Date.now() };
     }
   }
 
@@ -2008,7 +2421,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       list = list.filter(q => q.track === 'IPMVP' || String(q.id).startsWith('IPMVP'));
     } else if (state.examFilter === 'srs') {
       const now = Date.now();
-      list = list.filter(q => state.srsMap[q.id] && state.srsMap[q.id].nextReviewAt <= now);
+      list = list.filter(q => state.srsMap[q.id] && (state.srsMap[q.id].redAlert || state.srsMap[q.id].nextReviewAt <= now));
     } else if (state.examFilter === 'wrong') {
       list = list.filter(q => {
         const ua = getUserAnsArray(q);
@@ -2018,6 +2431,14 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
 
     if (state.examModuleFilter && state.examModuleFilter !== 'all') {
       list = list.filter(q => inferModuleId(q) === state.examModuleFilter);
+    }
+
+    const qSearch = (state.examSearchQuery || '').trim().toLowerCase();
+    if (qSearch) {
+      list = list.filter(q => {
+        const blob = `${q.id || ''} ${q.unit || ''} ${q.question || ''} ${q.explanation || ''}`.toLowerCase();
+        return blob.includes(qSearch);
+      });
     }
 
     if (list.length === 0) {
@@ -2048,6 +2469,8 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       </div>
     `;
 
+    const ux = window.NetZeroUXEngine || null;
+
     container.innerHTML = pagerHtml + pageItems.map((q, idx) => {
       const multi = isMultiQuestion(q);
       const qId = normId(q.id, '');
@@ -2057,6 +2480,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       const isAnswered = uaArr.length > 0;
       const showGrade = state.examSubmitted && isAnswered;
       const isCorrect = showGrade && isAnswerCorrect(q, uaArr);
+      const srsEntry = state.srsMap[qId];
 
       const optionsHtml = ['A', 'B', 'C', 'D'].map(key => {
         const text = (q.options && q.options[key]) ? q.options[key] : '';
@@ -2075,8 +2499,11 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
           }
         }
 
+        const trapBadge = (state.examSubmitted && !targetArr.includes(key) && ux && typeof ux.classifyTrapTag === 'function')
+          ? ` <span class="nz-opt-trap">${esc(ux.classifyTrapTag(q, key))}</span>`
+          : '';
         const iconText = multi ? (picked ? '☑' : '☐') : `${key}.`;
-        const bodyText = multi ? `${key}. ${esc(text)}` : esc(text);
+        const bodyText = multi ? `${key}. ${esc(text)}${trapBadge}` : `${esc(text)}${trapBadge}`;
 
         return `
           <button type="button" onclick="selectAnswer('${escJs(qId)}', '${key}')" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${optStyle}">
@@ -2086,6 +2513,30 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
         `;
       }).join('');
 
+      let submittedExplainHtml = '';
+      if (state.examSubmitted) {
+        if (!isCorrect && isAnswered && ux && typeof ux.buildWrongContrastHtml === 'function') {
+          submittedExplainHtml = ux.buildWrongContrastHtml(q, uaArr[0] || 'A', modId, 'exam');
+        } else {
+          const radarList = (ux && typeof ux.extractRadarKeywords === 'function') ? ux.extractRadarKeywords(q) : ['核心考點', '單位與門檻'];
+          submittedExplainHtml = `
+            <div class="mt-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-2">
+              <div class="nz-radar-bar">
+                <span class="nz-radar-title">🎯 3 秒破題關鍵字雷達：</span>
+                ${radarList.map(kw => `<span class="nz-radar-chip">${esc(kw)}</span>`).join('')}
+              </div>
+              <div><strong class="text-teal-800">解析：</strong>${esc(q.explanation || '請參閱對應單元規範。')}</div>
+              ${!isCorrect ? `
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200">
+                  <span class="text-[11px] font-bold text-rose-700">錯因標籤：</span>
+                  ${ERROR_REASONS.map(r => `<button type="button" onclick="setErrorReason('${escJs(qId)}', '${escJs(r)}')" class="px-2.5 py-2 rounded-md text-xs font-semibold border ${state.errorReasons[qId] === r ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-300'}">${esc(r)}</button>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+      }
+
       return `
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 card-shadow space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2094,6 +2545,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
               <span class="px-2 py-0.5 rounded-md ${multi ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'bg-slate-100 text-slate-700'} text-[11px] font-bold">${multi ? '複選題' : '單選題'}</span>
               <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold tabular-nums">${esc(modId)}</span>
               <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-semibold">${esc(q.unit || q.subject)}</span>
+              ${srsEntry && srsEntry.redAlert ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 border border-rose-300 text-[10px] font-bold">🔴 紅燈重測（需連對 2 次，目前 ${srsEntry.consecutiveCorrect || 0}/2）</span>` : ''}
             </div>
             ${state.examSubmitted
               ? (isAnswered
@@ -2111,21 +2563,14 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
               查看 ${esc(modId)} 單元原理與公式 →
             </button>
           </div>
-          ${state.examSubmitted ? `
-            <div class="mt-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-2">
-              <div><strong class="text-teal-800">解析：</strong>${esc(q.explanation || '請參閱對應單元規範。')}</div>
-              ${!isCorrect ? `
-                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200">
-                  <span class="text-[11px] font-bold text-rose-700">錯因標籤：</span>
-                  ${ERROR_REASONS.map(r => `<button type="button" onclick="setErrorReason('${escJs(qId)}', '${escJs(r)}')" class="px-2.5 py-2 rounded-md text-xs font-semibold border ${state.errorReasons[qId] === r ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-300'}">${esc(r)}</button>`).join('')}
-                </div>
-              ` : ''}
-            </div>
-          ` : ''}
+          ${submittedExplainHtml}
         </div>
       `;
     }).join('') + pagerHtml + bottomSubmitHtml;
 
+    if (ux && typeof ux.applySemanticHighlight === 'function') {
+      ux.applySemanticHighlight(container);
+    }
     updateKPIs();
   }
 
@@ -2567,6 +3012,15 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
         state.gasLoading = false;
         state.moduleBank = buildLocalModuleBank(shuffled);
         if (data.byModuleCounts) state.byModuleCounts = data.byModuleCounts;
+        if (data.remoteProgress && window.NetZeroUXEngine && typeof window.NetZeroUXEngine.mergeGasProgress === 'function') {
+          const merged = window.NetZeroUXEngine.mergeGasProgress(state, data.remoteProgress);
+          state.completedModules = merged.completedModules;
+          state.wrongQuestionIds = merged.wrongQuestionIds;
+          state.srsMap = merged.srsMap;
+          state.errorReasons = merged.errorReasons;
+          state.updatedAt = merged.updatedAt;
+          saveState();
+        }
         const countSummary = data.counts && data.counts.total
           ? `總題庫 ${data.counts.total} 題（IPAS中級 ${data.counts.ipas || 0} + IPMVP ${data.counts.ipmvp || 0}），100% 分類至 M01–M12，目前載入 `
           : '100% 分類至 M01–M12，目前載入 ';
@@ -2646,7 +3100,8 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       return matchCat && matchKw;
     });
 
-    document.getElementById('refsList').innerHTML = filtered.map(r => `
+    const refsEl = document.getElementById('refsList');
+    refsEl.innerHTML = filtered.map(r => `
       <div class="bg-white rounded-2xl p-4 border border-slate-200/80 card-shadow space-y-1.5">
         <div class="flex items-center justify-between gap-2">
           <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-bold">${esc(r.cat)}</span>
@@ -2655,6 +3110,9 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
         <p class="text-xs text-slate-600 leading-relaxed">${esc(r.desc)}</p>
       </div>
     `).join('');
+    if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.applySemanticHighlight === 'function') {
+      window.NetZeroUXEngine.applySemanticHighlight(refsEl);
+    }
   }
 
   function exportObsidianMarkdown() {
@@ -2664,16 +3122,20 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
 
     const md = [
       '---',
-      'tags: [iPAS中級, 淨零碳規劃管理, IPMVP]',
+      'title: "淨零碳規劃管理進階培訓學習紀錄（115 年 iPAS 中級）"',
+      'vault_theme: "04-淨零碳規劃與永續治理"',
+      'taxonomy_level: "L3-實務應用"',
+      'ipas_level: "中級"',
+      'tags: [iPAS中級, 淨零碳規劃管理, IPMVP, 考官陷阱整理]',
       `updated: ${new Date().toISOString().slice(0, 10)}`,
-      `completed_modules: ${state.completedModules.length}/12`,
+      `completed_modules: "${state.completedModules.length}/12"`,
       '---',
       '# 淨零碳規劃管理進階培訓學習紀錄',
       '',
       '## 已完成單元',
       ...(doneNames.length ? doneNames : ['- [ ] 尚未完成單元']),
       '',
-      '## 錯題紀錄',
+      '## 錯題紀錄（艾賓浩斯重測池）',
       ...state.questions
         .filter(q => {
           const ua = getUserAnsArray(q);
@@ -2692,7 +3154,7 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast('已匯出 Obsidian Markdown 筆記');
+      showToast('已匯出 Obsidian Vault Markdown 筆記（7 主題／5 層級格式）');
     } catch (e) {
       showToast('匯出失敗，請檢查瀏覽器權限');
     } finally {
@@ -2714,16 +3176,55 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
     toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
   }
 
-  // ==================== GLOBAL EXPORTS & INIT ====================
+  // ==================== GLOBAL EXPORTS, BRIDGE & INIT ====================
+  window.__IPAS_APP_BRIDGE__ = {
+    getState: () => state,
+    toggleModuleDone: (modId) => toggleModuleDoneById(modId, false),
+    recordSrsAnswer: (qId, isCorrect, isGuess) => {
+      updateSrsForQuestion(qId, isCorrect, Boolean(isGuess));
+      const set = new Set(state.wrongQuestionIds || []);
+      const srs = state.srsMap[qId];
+      if (!isCorrect) set.add(String(qId));
+      else if (srs && srs.redAlert === false && (srs.consecutiveCorrect || 0) >= 2) set.delete(String(qId));
+      state.wrongQuestionIds = Array.from(set).slice(0, 500);
+      state.updatedAt = Date.now();
+      saveState();
+      updateKPIs();
+    },
+    setErrorReason: (qId, reason) => {
+      state.errorReasons[qId] = reason;
+      state.updatedAt = Date.now();
+      saveState();
+    },
+    setExamSearch: (kw) => {
+      state.examSearchQuery = String(kw || '');
+      state.examPage = 1;
+      renderExam();
+    },
+    mergeRemoteProgress: (remoteProg) => {
+      if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.mergeGasProgress === 'function') {
+        const merged = window.NetZeroUXEngine.mergeGasProgress(state, remoteProg);
+        state.completedModules = merged.completedModules;
+        state.wrongQuestionIds = merged.wrongQuestionIds;
+        state.srsMap = merged.srsMap;
+        state.errorReasons = merged.errorReasons;
+        state.updatedAt = merged.updatedAt;
+        saveState();
+        renderSessions();
+        updateKPIs();
+      }
+    }
+  };
+
   Object.assign(window, {
     switchView, toggleMobileMenu, scrollToCurriculum, filterSessions,
     openModuleModal, closeModuleModal, answerInModule, checkMultiInModule,
-    fetchMoreForModule, toggleCurrentModuleDone, switchLab,
+    fetchMoreForModule, toggleCurrentModuleDone, toggleModuleDoneById, switchLab,
     calcLab1, calcLab2, calcLab3, calcLab4, calcLab5,
     onExamModuleChange, changeExamPage, filterExam, drillWeakModule, reviewAllWrongQuestions,
     selectAnswer, resetExam, submitAndGradeExam, flushPendingOutbox, startDailyReview, toggleMockTimer, toggleGuess, setErrorReason,
     openGasModal, closeGasModal, saveGasSettings, testGasConnection,
-    fetchQuestionsFromGas, renderRefs, exportObsidianMarkdown
+    fetchQuestionsFromGas, renderRefs, exportObsidianMarkdown, showToast
   });
 
   function syncStaticCounts() {
@@ -2769,6 +3270,9 @@ p, li, td, label, .text-slate-600, .text-slate-500, .text-gray-600, .text-gray-5
         srcEl.textContent = `離線分片就緒（版本 ${state.bankVersion}，索引 ${getManifestTotalCount()} 題，按需載入）`;
       }
       if (typeof window.renderInlineIcons === 'function') window.renderInlineIcons();
+      if (window.NetZeroUXEngine && typeof window.NetZeroUXEngine.syncProgressUI === 'function') {
+        window.NetZeroUXEngine.syncProgressUI();
+      }
       window.addEventListener('online', () => { flushPendingOutbox(false, true); });
       window.addEventListener('pagehide', stopMockTimerIfActive);
       // 啟動背景補發改採 0–5 秒隨機抖動，避免多人同時重連撞上 GAS 併發上限
