@@ -1,0 +1,16 @@
+{
+  "status": "LOCKED_PRODUCTION_V3",
+  "lockedAt": "2026-12-30",
+  "platform": "IPMVP 國際量測與驗證實戰平台",
+  "architecture": "single-page-3-tier",
+  "topicsCount": 8,
+  "questionBaseline": 800,
+  "csvRows": 822,
+  "glossaryCount": 70,
+  "layoutRules": {
+    "searchBarHiddenZeroFootprint": true,
+    "noRedundantTopicButtons": true,
+    "globalErrorShield": true,
+    "overflowXHidden": true
+  }
+}
