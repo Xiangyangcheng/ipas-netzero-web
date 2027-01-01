@@ -662,7 +662,7 @@
     }
 
     /* 互動陷阱題測驗彈窗 */
-    .trap-modal-backdrop {
+    .trap-mask-free-container {
       display: none;
       position: fixed;
       inset: 0;
@@ -673,7 +673,7 @@
       padding: 14px;
     }
 
-    .trap-modal-backdrop.open {
+    .trap-mask-free-container.open {
       display: flex;
     }
 
@@ -856,7 +856,7 @@ strong, b, th, h1, h2, h3, h4 {
     <section id="cards-mount" class="grid-2" aria-live="polite"></section>
 
     <!-- 互動考官陷阱題測驗彈窗 -->
-    <div id="trap-modal-backdrop" class="trap-modal-backdrop" data-action="close-trap-backdrop">
+    <div id="trap-mask-free-container" class="trap-mask-free-container" data-action="close-trap-backdrop">
       <div class="trap-modal" role="dialog" aria-modal="true" aria-labelledby="trap-modal-title">
         <div class="trap-modal-head">
           <strong id="trap-modal-title" style="font-size:1.02rem;">考官陷阱實戰挑戰</strong>
@@ -983,7 +983,7 @@ strong, b, th, h1, h2, h3, h4 {
       activeTrapQid = qid;
       trapSelectedOpt = '';
       renderTrapModal(q);
-      document.getElementById('trap-modal-backdrop').classList.add('open');
+      document.getElementById('trap-mask-free-container').classList.add('open');
     }
 
     function renderTrapModal(q) {
@@ -1167,10 +1167,10 @@ strong, b, th, h1, h2, h3, h4 {
         var eq = QUESTIONS.find(function (x) { return x.id === activeTrapQid; });
         if (eq) speakZh(eq.explanation);
       } else if (action === 'close-trap-modal') {
-        document.getElementById('trap-modal-backdrop').classList.remove('open');
+        document.getElementById('trap-mask-free-container').classList.remove('open');
       } else if (action === 'close-trap-backdrop') {
-        if (ev.target.id === 'trap-modal-backdrop') {
-          document.getElementById('trap-modal-backdrop').classList.remove('open');
+        if (ev.target.id === 'trap-mask-free-container') {
+          document.getElementById('trap-mask-free-container').classList.remove('open');
         }
       } else if (action === 'search-rel') {
         var term = btn.getAttribute('data-term') || '';

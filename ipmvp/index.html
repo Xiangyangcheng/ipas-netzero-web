@@ -432,7 +432,7 @@
     }
 
     /* API Key 設定 Modal */
-    .gemini-modal-backdrop {
+    .gemini-mask-free-container {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.5);
@@ -443,7 +443,7 @@
       padding: 16px;
     }
 
-    .gemini-modal-backdrop[hidden] {
+    .gemini-mask-free-container[hidden] {
       display: none;
     }
 
@@ -1033,6 +1033,10 @@
   </header>
 
   <main class="app-main" style="padding-top: 12px;">
+<div style="background:#f0fdfa;border:2px solid #0f766e;border-radius:10px;padding:12px 18px;margin:12px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+  <span style="font-weight:800;color:#115e59;">新增實戰工具：五大公用系統 &amp; IPMVP &amp; 碳費互動公式計算白卡</span>
+  <a href="./utilities_ipmvp_calc.html" style="background:#0f766e;color:#ffffff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;">立即開啟計算白卡</a>
+</div>
     <section class="global-search-bar" style="display:none !important; height:0 !important; margin:0 !important; padding:0 !important; overflow:hidden !important;" aria-hidden="true"></section>
 
     <div class="tree-breadcrumb" id="treeBreadcrumb" aria-label="目前樹狀學習路徑">
@@ -1053,7 +1057,7 @@
     <section id="tier3Container" class="tier-section tier3-wrapper" aria-live="polite" hidden></section>
   </main>
 
-  <div id="toolsDrawerModal" class="gemini-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="toolsDrawerTitle">
+  <div id="toolsDrawerModal" class="gemini-mask-free-container" hidden role="dialog" aria-modal="true" aria-labelledby="toolsDrawerTitle">
     <div class="gemini-modal" style="max-width: 560px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h3 id="toolsDrawerTitle" style="margin:0;">⚙️ 全域搜尋與 Gemini 工具設定</h3>
@@ -1078,7 +1082,7 @@
     </div>
   </div>
 
-  <div id="geminiKeyModal" class="gemini-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="geminiKeyModalTitle">
+  <div id="geminiKeyModal" class="gemini-mask-free-container" hidden role="dialog" aria-modal="true" aria-labelledby="geminiKeyModalTitle">
     <div class="gemini-modal">
       <h3 id="geminiKeyModalTitle">🔑 Gemini API Key 設定（僅存於本機瀏覽器）</h3>
       <p>儲存於 <code>localStorage['gemini_api_key']</code>，供 AI 導師診斷報告直連 Gemini 模型使用，不會上傳至任何第三方伺服器。</p>

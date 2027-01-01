@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPAS 淨零中級 & IPMVP 互動公式計算白卡</title>
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --card: #ffffff;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent-bg: #f0fdfa;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .micro-dashboard {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .matrix-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .matrix-btn.active {
+    border-color: var(--primary);
+    background: var(--accent-bg);
+    color: var(--primary-dark);
+  }
+  .full-white-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-top: 0;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--accent-bg);
+    padding-bottom: 8px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .input-group {
+    margin-bottom: 14px;
+  }
+  .input-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .calc-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .result-box {
+    background: var(--accent-bg);
+    border-left: 5px solid var(--primary);
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .trap-box {
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn-border);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="micro-dashboard">
+  <span>iPAS 淨零中級 &amp; IPMVP 互動計算白卡</span>
+  <span>三階無遮罩架構 | 考試實戰版</span>
+</header>
+
+<nav class="matrix-grid" aria-label="計算模組選擇">
+  <button class="matrix-btn active" onclick="switchTab('chiller', this)">1. 冰水主機 COP 與 kW/RT</button>
+  <button class="matrix-btn" onclick="switchTab('affinity', this)">2. 風機與泵浦相似律（三次方）</button>
+  <button class="matrix-btn" onclick="switchTab('ipmvp', this)">3. IPMVP 非例行性調整節能量</button>
+  <button class="matrix-btn" onclick="switchTab('carbon', this)">4. 台灣碳費自主減量試算</button>
+</nav>
+
+<main class="full-white-card">
+  <!-- 模組 1：冰水主機 -->
+  <section id="panel-chiller" class="panel active">
+    <h2 class="section-title">模組一：冰水主機效率換算（kW/RT 與 COP）</h2>
+    <div class="two-col">
+      <div>
+        <div class="input-group">
+          <label for="rt-val">冷凍能力（RT）</label>
+          <input type="number" id="rt-val" value="300" step="1">
+        </div>
+        <div class="input-group">
+          <label for="kw-val">主機實測輸入電功率（kW）</label>
+          <input type="number" id="kw-val" value="210" step="0.1">
+        </div>
+        <button class="calc-btn" onclick="calcChiller()">立即計算效率指標</button>
+      </div>
+      <div>
+        <div class="result-box" id="res-chiller">
+          <strong>逐步計算結果：</strong><br>
+          1. kW/RT = 210 ÷ 300 = <strong>0.700 kW/RT</strong><br>
+          2. COP = 3.517 ÷ 0.700 = <strong>5.024</strong>
+        </div>
+        <div class="trap-box">
+          <strong>考官高頻陷阱提示：</strong><br>
+          kW/RT 數值越低代表越省電；COP 數值越高代表越省電。兩者換算常數為 3.517，切勿直接取倒數忘記乘上 3.517。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模組 2：相似律 -->
+  <section id="panel-affinity" class="panel">
+    <h2 class="section-title">模組二：流體機械相似律（變頻降速功耗計算）</h2>
+    <div class="two-col">
+      <div>
+        <div class="input-group">
+          <label for="orig-kw">原始滿載消耗功率（kW）</label>
+          <input type="number" id="orig-kw" value="50" step="0.1">
+        </div>
+        <div class="input-group">
+          <label for="speed-ratio">變頻後轉速百分比（%）</label>
+          <input type="number" id="speed-ratio" value="80" step="1">
+        </div>
+        <button class="calc-btn" onclick="calcAffinity()">立即計算變頻功耗</button>
+      </div>
+      <div>
+        <div class="result-box" id="res-affinity">
+          <strong>逐步計算結果：</strong><br>
+          1. 轉速比 = 80 ÷ 100 = 0.80<br>
+          2. 功率比 = 0.80 ^ 3 = 0.512<br>
+          3. 新消耗功率 = 50 × 0.512 = <strong>25.60 kW</strong>（節省 24.40 kW）
+        </div>
+        <div class="trap-box">
+          <strong>考官高頻陷阱提示：</strong><br>
+          流量與轉速一次方成正比；揚程與轉速二次方成正比；軸功率與轉速「三次方」成正比。題目問「新功率」或「節省功率」務必看清楚。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模組 3：IPMVP -->
+  <section id="panel-ipmvp" class="panel">
+    <h2 class="section-title">模組三：IPMVP 節能量與非例行性調整（NRA）</h2>
+    <div class="two-col">
+      <div>
+        <div class="input-group">
+          <label for="base-kwh">基準線期間能耗（kWh）</label>
+          <input type="number" id="base-kwh" value="1200000" step="100">
+        </div>
+        <div class="input-group">
+報告期實測能耗（kWh）
+報告期新增產線額外用電（kWh，若減少設備請填負數）
+立即計算調整後節電量
+
+
+
+逐步計算結果：
+
+調整後節電量 = 1200000 − 980000 + 60000 = 280000 kWh
+
+
+考官高頻陷阱提示：
+
+報告期若「新增設備或產線」，會使報告期實測電費變高，必須「加回」調整量才不會低估節能成效。
+
+
+模組四：台灣碳費收費排放量與優惠費率試算
+
+
+全廠年排放量（公噸 CO2e）
+免徵額度（公噸 CO2e，一般為 25000）
+適用費率（元/公噸，一般 300 / 優惠 100 或 50）
+立即計算應繳碳費
+
+
+
+逐步計算結果：
+
+1. 收費排放量 = 45000 − 25000 = 20000 公噸 CO2e
+
+2. 應繳碳費 = 20000 × 100 = 2000000 元
+
+
+考官高頻陷阱提示：
+
+計算應繳碳費前，務必先確認該廠是否適用扣除 25000 公噸免徵額度（起徵門檻扣除規定）。
+
+
+
+function switchTab(id, btn) {
+document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+document.querySelectorAll('.matrix-btn').forEach(b => b.classList.remove('active'));
+document.getElementById('panel-' + id).classList.add('active');
+btn.classList.add('active');
+}
+function calcChiller() {
+const rt = parseFloat(document.getElementById('rt-val').value) || 0;
+const kw = parseFloat(document.getElementById('kw-val').value) || 0;
+if (rt <= 0 || kw <= 0) return;
+const kwPerRt = kw / rt;
+const cop = 3.517 / kwPerRt;
+document.getElementById('res-chiller').innerHTML =
+'逐步計算結果：
+' +
+'1. kW/RT = ' + kw + ' ÷ ' + rt + ' = ' + kwPerRt.toFixed(3) + ' kW/RT
+' +
+'2. COP = 3.517 ÷ ' + kwPerRt.toFixed(3) + ' = ' + cop.toFixed(3) + '';
+}
+function calcAffinity() {
+const orig = parseFloat(document.getElementById('orig-kw').value) || 0;
+const pct = parseFloat(document.getElementById('speed-ratio').value) || 0;
+const ratio = pct / 100;
+const pRatio = Math.pow(ratio, 3);
+const newKw = orig * pRatio;
+const saved = orig - newKw;
+document.getElementById('res-affinity').innerHTML =
+'逐步計算結果：
+' +
+'1. 轉速比 = ' + pct + ' ÷ 100 = ' + ratio.toFixed(2) + '
+' +
+'2. 功率比 = ' + ratio.toFixed(2) + ' ^ 3 = ' + pRatio.toFixed(3) + '
+' +
+'3. 新消耗功率 = ' + orig + ' × ' + pRatio.toFixed(3) + ' = ' + newKw.toFixed(2) + ' kW（節省 ' + saved.toFixed(2) + ' kW）';
+}
+function calcIpmvp() {
+const base = parseFloat(document.getElementById('base-kwh').value) || 0;
+const rep = parseFloat(document.getElementById('rep-kwh').value) || 0;
+const nra = parseFloat(document.getElementById('nra-kwh').value) || 0;
+const saved = base - rep + nra;
+document.getElementById('res-ipmvp').innerHTML =
+'逐步計算結果：
+' +
+'調整後節電量 = ' + base + ' − ' + rep + ' + (' + nra + ') = ' + saved + ' kWh';
+}
+function calcCarbon() {
+const emit = parseFloat(document.getElementById('emit-ton').value) || 0;
+const free = parseFloat(document.getElementById('free-ton').value) || 0;
+const rate = parseFloat(document.getElementById('fee-rate').value) || 0;
+const taxable = Math.max(0, emit - free);
+const total = taxable * rate;
+document.getElementById('res-carbon').innerHTML =
+'逐步計算結果：
+' +
+'1. 收費排放量 = ' + emit + ' − ' + free + ' = ' + taxable + ' 公噸 CO2e
+' +
+'2. 應繳碳費 = ' + taxable + ' × ' + rate + ' = ' + total + ' 元';
+}
+
+
