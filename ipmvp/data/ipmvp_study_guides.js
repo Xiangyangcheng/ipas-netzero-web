@@ -420,7 +420,7 @@
 
       out.innerHTML = [
         '<div class="sg-svg-box">',
-        '  <svg viewBox="0 0 460 88" role="img" aria-label="90/10 抽樣與 FPC 省下台數視覺化條">',
+        '  <svg viewBox="0 0 500 88" role="img" aria-label="90/10 抽樣與 FPC 省下台數視覺化條">',
         '    <text x="8" y="23" font-size="11" font-weight="700" fill="#475569">無限母體基準 n0</text>',
         '    <rect x="135" y="10" width="250" height="16" rx="4" fill="#F1F5F9"></rect>',
         '    <rect x="135" y="10" width="' + wN0.toFixed(1) + '" height="16" rx="4" fill="#94A3B8"></rect>',
@@ -553,9 +553,9 @@
         '    <text x="' + ((amberEndX + 430) / 2).toFixed(1) + '" y="32" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">5.0°C 綠區</text>',
         '    <line x1="30" y1="114" x2="430" y2="114" stroke="#94A3B8" stroke-width="1.2"></line>',
         '    <polyline fill="none" stroke="#1E3A8A" stroke-width="2.5" points="' + errCurvePts.join(' ') + '"></polyline>',
-        '    <line x1="' + desX.toFixed(1) + '" y1="18" x2="' + desX.toFixed(1) + '" y2="114" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="4,3"></line>',
+        '    <line x1="' + desX.toFixed(1) + '" y1="38" x2="' + desX.toFixed(1) + '" y2="114" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="4,3"></line>',
         '    <text x="' + desX.toFixed(1) + '" y="128" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">設計 ' + fmt(designDt, 1) + '°C (' + fmt(designRelErr, 1) + '%)</text>',
-        '    <line x1="' + curX.toFixed(1) + '" y1="18" x2="' + curX.toFixed(1) + '" y2="114" stroke="' + zoneColor + '" stroke-width="2"></line>',
+        '    <line x1="' + curX.toFixed(1) + '" y1="38" x2="' + curX.toFixed(1) + '" y2="114" stroke="' + zoneColor + '" stroke-width="2"></line>',
         '    <circle cx="' + curX.toFixed(1) + '" cy="' + curErrY.toFixed(1) + '" r="6" fill="' + zoneColor + '" stroke="#FFFFFF" stroke-width="2"></circle>',
         '    <text x="230" y="147" font-size="11" font-weight="800" fill="' + zoneColor + '" text-anchor="middle">目前實測溫差 ' + fmt(actualDt, 1) + '°C ➔ 誤差 ' + fmt(actualRelErr, 1) + '%（' + zoneText + '）</text>',
         '  </svg>',
@@ -615,7 +615,7 @@
         '    <polyline fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4,4" points="' + linearPts.join(' ') + '"></polyline>',
         '    <polyline fill="none" stroke="#2563EB" stroke-width="3" points="' + cubicPts.join(' ') + '"></polyline>',
         '    <circle cx="' + ref80X.toFixed(1) + '" cy="' + ref80Y.toFixed(1) + '" r="4.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"></circle>',
-        '    <text x="' + (ref80X - 4).toFixed(1) + '" y="' + (ref80Y + 15).toFixed(1) + '" font-size="9.5" font-weight="800" fill="#B45309" text-anchor="middle">80% 轉速＝省電 48.8%</text>',
+        '    <text x="' + (ref80X + 10).toFixed(1) + '" y="' + (ref80Y + 26).toFixed(1) + '" font-size="9.5" font-weight="800" fill="#B45309" text-anchor="start">80% 轉速＝省電 48.8%</text>',
         '    <line x1="' + curSpdX.toFixed(1) + '" y1="26" x2="' + curSpdX.toFixed(1) + '" y2="134" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="3,2"></line>',
         '    <circle cx="' + curSpdX.toFixed(1) + '" cy="' + curSpdY.toFixed(1) + '" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"></circle>',
         '    <text x="52" y="16" font-size="10" font-weight="700" fill="#2563EB">藍色實線：軸功率三次方曲線 ｜ 灰虛線：流量一次方</text>',
@@ -1792,12 +1792,21 @@
         }
       });
 
+      var sgRafPending = false;
+      var sgPendingCalcEl = null;
       var onCalcInput = function (evt) {
         var target = evt.target;
         if (!target || !target.closest) return;
         var calcEl = target.closest('[data-sg-calc]');
         if (calcEl && container.contains(calcEl)) {
-          runCalc(calcEl);
+          sgPendingCalcEl = calcEl;
+          if (sgRafPending) return;
+          sgRafPending = true;
+          var sched = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : function (fn) { fn(); };
+          sched(function () {
+            sgRafPending = false;
+            if (sgPendingCalcEl) runCalc(sgPendingCalcEl);
+          });
         }
       };
 
