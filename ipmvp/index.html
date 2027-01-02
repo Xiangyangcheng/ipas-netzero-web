@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
   <title>IPMVP 國際量測與驗證實戰平台｜三階樹狀研讀・百科・題庫</title>
   <script>
     (function () {
@@ -954,6 +955,48 @@
       background: var(--red-100);
       color: var(--red-700);
     }
+
+    /* 網頁切換效能與雙欄費曼卡片樣式 */
+    .tier-section, .sg-accordion-item { contain: layout style; }
+    .sg-svg-box svg { shape-rendering: geometricPrecision; contain: layout style paint; }
+    .feynman-dual-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .feynman-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .feynman-dual-grid { grid-template-columns: 1fr; gap: 12px; }
+    }
+    .feynman-col-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+    .feynman-sem {
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.6;
+      border: 1.5px solid;
+      word-break: break-word;
+    }
+    .feynman-sem-red { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .feynman-sem-blue { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .feynman-sem-green { background: #f0fdf4; border-color: #86efac; color: #15803d; }
   </style>
 </head>
 <body>
@@ -1041,7 +1084,7 @@
           type="search"
           id="globalSearchInput"
           class="global-search-input"
-          placeholder="全局搜尋關鍵字（如 CV(RMSE)、800 kW、影子價格、碳費、綠氫、Option C）..."
+          placeholder="搜尋關鍵字（如 CV(RMSE)、800 kW、Option C）"
           autocomplete="off"
         >
         <button type="button" id="globalSearchClearBtn" class="global-search-clear" hidden>清除</button>
@@ -1050,6 +1093,9 @@
         <span id="globalSearchStats" class="global-search-stats" hidden></span>
         <button type="button" id="notebookBridgeBtn" class="btn-notebook" title="複製當前主題重點與追問 Prompt 並開啟 NotebookLM">📓 串接 Gemini Notebook 深度追問</button>
         <button type="button" id="geminiKeyBtn" class="btn-gemini-key" title="設定本機 Gemini API Key（localStorage）">🔑 Gemini API Key 設定</button>
+        <a href="blueprint_deck.html" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">📘 工程藍圖教學簡報</a>
+        <a href="https://ipas-image-question-assistant-288859162862.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">📸 圖卡解析出題助理</a>
+        <a href="https://ipas-ipmvp-smart-quiz-288859162862.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">☁️ Firebase 雙端同步版</a>
       </div>
     </div>
   </div>
@@ -1069,8 +1115,8 @@
 
   <!-- 載入順序嚴格規定（UTF-8 無 BOM） -->
   <script src="data/ipmvp_bundle.js?v=20261230.9"></script>
-  <script src="data/ipmvp_study_guides.js?v=20261230.9"></script>
-  <script src="js/ipmvp_quiz_engine.js?v=20261230.9"></script>
+  <script src="data/ipmvp_study_guides.js?v=20270102.1"></script>
+  <script src="js/ipmvp_quiz_engine.js?v=20270102.1"></script>
 
   <script>
     (function () {
@@ -1596,6 +1642,51 @@
         }
       }
 
+      var FEYNMAN_CARDS = {
+        T1: {
+          analogy: '節能量看不到也摸不著，就像比較「裝變頻冷氣後的實際用電」與「如果沒裝冷氣的平行宇宙用電（調整後基準線）」之間的差額。',
+          svg: '<svg viewBox="0 0 360 96" style="width:100%;max-width:380px;display:block;margin:8px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;"><line x1="24" y1="78" x2="336" y2="78" stroke="#94a3b8" stroke-width="1.5"/><line x1="24" y1="26" x2="336" y2="26" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4"/><line x1="24" y1="26" x2="140" y2="26" stroke="#0f172a" stroke-width="2.5"/><polyline fill="none" stroke="#16a34a" stroke-width="3" points="140,26 185,56 336,56"/><text x="235" y="18" font-size="11" font-weight="800" fill="#dc2626" text-anchor="middle">平行宇宙調整後基準線</text><text x="235" y="48" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">節能量 ＝ 兩線差額</text></svg>',
+          red: '法規紅線：《能源管理法》＞ 800 kW 大用戶須設能管員；削峰填谷只省電費，不等於 IPMVP 物理節電量（kWh）。',
+          blue: '核心公式：節能量 等於 基準線能耗 減 報告期能耗 加或減 例行與非例行調整量。',
+          green: '記憶口訣：ESCO 補助基準線報告 30 日內、完工報告 45 日內提交；審查權重佔 20%。'
+        },
+        T2: {
+          analogy: 'Option A 像只量「車速」其餘用估算；Option B 像裝全套行車電腦全程實測；Option C 像看全廠台電總電表；Option D 像用電腦 3D 模擬蓋虛擬工廠。',
+          svg: '<svg viewBox="0 0 360 96" style="width:100%;max-width:380px;display:block;margin:8px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;"><rect x="10" y="18" width="78" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="49" y="44" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">Option A</text><text x="49" y="62" font-size="10" fill="#1e3a8a" text-anchor="middle">關鍵實測</text><rect x="97" y="18" width="78" height="60" rx="8" fill="#f0fdf4" stroke="#86efac"/><text x="136" y="44" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">Option B</text><text x="136" y="62" font-size="10" fill="#166534" text-anchor="middle">全參數實測</text><rect x="184" y="18" width="78" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/><text x="223" y="44" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">Option C</text><text x="223" y="62" font-size="10" fill="#7f1d1d" text-anchor="middle">總表 ≥10%</text><rect x="271" y="18" width="78" height="60" rx="8" fill="#fffbeb" stroke="#fcd34d"/><text x="310" y="44" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">Option D</text><text x="310" y="62" font-size="10" fill="#92400e" text-anchor="middle">校準模擬</text></svg>',
+          red: '法規紅線：Option C 全廠電表法要求節電量須大於或等於全廠總用電 10%，否則雜訊會蓋過訊號。',
+          blue: '核心公式：Option A 僅實測變異大之關鍵參數，固定班表時數可採約定值（Stipulated Values）。',
+          green: '記憶口訣：固定照明選 A、變頻與冰機選 B、全廠綜合節能選 C、新建無基線選 D。'
+        },
+        T3: {
+          analogy: 'M&V 計畫書就像蓋房子前的施工藍圖，先說好儀表何時校正、精確度（射箭密集）與準確度（命中紅心），嚴禁蓋完才事後挑好看的數據（Cherry-picking）。',
+          svg: '<svg viewBox="0 0 360 96" style="width:100%;max-width:380px;display:block;margin:8px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;"><rect x="14" y="18" width="102" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="65" y="44" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">ISO 50001</text><text x="65" y="62" font-size="10" fill="#1e3a8a" text-anchor="middle">EnMS 管理架構</text><rect x="129" y="18" width="102" height="60" rx="8" fill="#f0fdf4" stroke="#86efac"/><text x="180" y="44" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">ISO 50006</text><text x="180" y="62" font-size="10" fill="#166534" text-anchor="middle">EnB 基線指標</text><rect x="244" y="18" width="102" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/><text x="295" y="44" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">ISO 50015</text><text x="295" y="62" font-size="10" fill="#7f1d1d" text-anchor="middle">M&amp;V 驗證原則</text></svg>',
+          red: '法規紅線：M&V 總預算應控制在年節能收益 10% 以內；嚴禁事後挑數據（Cherry-picking）。',
+          blue: '核心公式：精確度（Precision）＝ 重複量測集中程度；準確度（Accuracy）＝ 接近真實值程度。',
+          green: '記憶口訣：三大國際標準分工：「50001 管系統、50006 定基線、50015 做驗證」。'
+        },
+        T4: {
+          analogy: 'CV(RMSE) 就像每次模考分數離平均線的「離散晃動程度」（要 ≤ 15%）；NMBE 則是「總體有沒有偏高或偏低」（±5% 內），避免正負相抵欺騙自己。',
+          svg: '<svg viewBox="0 0 360 96" style="width:100%;max-width:380px;display:block;margin:8px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;"><rect x="14" y="18" width="104" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="66" y="44" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">R 平方 ≥ 0.75</text><text x="66" y="62" font-size="10" fill="#1e3a8a" text-anchor="middle">模型解釋力</text><rect x="128" y="18" width="104" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/><text x="180" y="44" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">CV(RMSE) ≤ 15%</text><text x="180" y="62" font-size="10" fill="#7f1d1d" text-anchor="middle">月數據離散門檻</text><rect x="242" y="18" width="104" height="60" rx="8" fill="#f0fdf4" stroke="#86efac"/><text x="294" y="44" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">NMBE ±5% 內</text><text x="294" y="62" font-size="10" fill="#166534" text-anchor="middle">總體偏差門檻</text></svg>',
+          red: '法規紅線：雙重調整串聯範疇二減碳計算時，電力排碳係數（0.466 kg/度）公斤換公噸務必除以 1,000。',
+          blue: '核心公式：90/10 抽樣基準數 n0 等於 68；有限母體修正 n 等於 (n0 乘 N) 除以 (n0 加 N 減 1)。',
+          green: '記憶口訣：A 類不確定度來自統計抽樣隨機誤差，B 類來自儀表規格書精度誤差，用 RSS 平方和開根號合成。'
+        },
+        T5: {
+          analogy: '外氣溫度天天變屬於「例行調整」；但如果工廠中途蓋了新產線或拆除舊倉庫（靜態因子改變），就必須啟動「非例行調整（NRA）」修正基準線。',
+          svg: '<svg viewBox="0 0 360 96" style="width:100%;max-width:380px;display:block;margin:8px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;"><rect x="20" y="18" width="145" height="60" rx="8" fill="#f0fdf4" stroke="#86efac"/><text x="92" y="44" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">新增產線／負載</text><text x="92" y="62" font-size="10" fill="#166534" text-anchor="middle">從節電量加回（＋）</text><rect x="195" y="18" width="145" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/><text x="267" y="44" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">空置／拆除設備</text><text x="267" y="62" font-size="10" fill="#7f1d1d" text-anchor="middle">從節電量扣減（－）</text></svg>',
+          red: '法規紅線：NRA 正負號絕不可顛倒！新增負載要加回基準線，空置停產拆除要從基準線扣減。',
+          blue: '核心公式：調整後基準線 等於 迴歸預測基準線 加 新增負載 減 空置拆除負載。',
+          green: '記憶口訣：數據缺失須依計畫書規範內插補值，不可直接當零或隨意刪除異常值。'
+        },
+        T6: {
+          analogy: '騎腳踏車頂風速度降到 0.8 倍，風阻掉到 0.512 倍（三次方省電 48.8%）；而冰水溫差太小（1.5°C）就像用一般體溫計量極微小溫差，誤差會被 RSS 放大！',
+          svg: '<svg viewBox="0 0 360 96" style="width:100%;max-width:380px;display:block;margin:8px auto 0;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px;"><rect x="12" y="18" width="104" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="64" y="44" font-size="11" font-weight="800" fill="#1d4ed8" text-anchor="middle">冰水主機</text><text x="64" y="62" font-size="10" fill="#1e3a8a" text-anchor="middle">出水升 1°C 省 2-3%</text><rect x="128" y="18" width="104" height="60" rx="8" fill="#f0fdf4" stroke="#86efac"/><text x="180" y="44" font-size="11" font-weight="800" fill="#15803d" text-anchor="middle">泵浦變頻</text><text x="180" y="62" font-size="10" fill="#166534" text-anchor="middle">轉速 80% 省 48.8%</text><rect x="244" y="18" width="104" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/><text x="296" y="44" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">空壓系統</text><text x="296" y="62" font-size="10" fill="#7f1d1d" text-anchor="middle">降壓 1 kg 省 6-8%</text></svg>',
+          red: '法規紅線：三相電力分析儀量測 CT 箭頭須指向負載端（裝反變負值）；用電大戶 ≥ 5,000 kW 須建置 10% 綠電。',
+          blue: '核心公式：COP 等於 3.517 除以 kW/RT；壓縮空氣比功率 等於 功率(kW) 除以 風量(CMM)。',
+          green: '記憶口訣：冷凝器水垢達 1 mm 耗電增 10% 以上；空壓管路洩漏常見佔 15%–30%。'
+        }
+      };
+
       function renderStudyGuideTopic(topicId) {
         var guides = window.IPMVP_STUDY_GUIDES || {};
         var guide = guides[topicId];
@@ -1604,6 +1695,25 @@
           tier2Container.innerHTML =
             '<div class="status-box error">找不到主題 ' + escapeHtml(topicId) + ' 的研讀指南資料（window.IPMVP_STUDY_GUIDES）。</div>';
         } else {
+          var fc = FEYNMAN_CARDS[topicId];
+          var feynmanHtml = fc ? (
+            '<div class="feynman-dual-card">' +
+              '<div class="feynman-dual-grid">' +
+                '<div class="feynman-col-box">' +
+                  '<div style="font-size:13.5px;font-weight:800;color:#064e3b;margin-bottom:8px;">💡 左欄｜生活化費曼類比與圖解</div>' +
+                  '<div>' + escapeHtml(fc.analogy) + '</div>' +
+                  fc.svg +
+                '</div>' +
+                '<div class="feynman-col-box">' +
+                  '<div style="font-size:13.5px;font-weight:800;color:#064e3b;margin-bottom:8px;">🎯 右欄｜高頻考點與法規語意色塊</div>' +
+                  '<div class="feynman-sem feynman-sem-red">🔴 ' + escapeHtml(fc.red) + '</div>' +
+                  '<div class="feynman-sem feynman-sem-blue">🔵 ' + escapeHtml(fc.blue) + '</div>' +
+                  '<div class="feynman-sem feynman-sem-green">🟢 ' + escapeHtml(fc.green) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          ) : '';
+
           var accordions = Array.isArray(guide.accordions) ? guide.accordions : [];
           var accHtml = accordions.map(function (acc, idx) {
             var isOpen = Boolean(acc.defaultOpen);
@@ -1638,6 +1748,7 @@
                 '<button type="button" class="btn-outline" data-acc-collapse-all>全部收合</button>' +
               '</div>' +
             '</div>' +
+            feynmanHtml +
             '<div class="accordion-list">' + accHtml + '</div>';
 
           if (window.SG_HELPERS && typeof window.SG_HELPERS.bind === 'function') {

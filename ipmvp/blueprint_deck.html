@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPAS 淨零（中級）× IPMVP 實務教學簡報｜工程藍圖版</title>
+  <style>
+    :root {
+      --bp-bg: #0a192f;
+      --bp-card: #112240;
+      --bp-panel: #172a46;
+      --bp-grid: rgba(56, 189, 248, 0.08);
+      --bp-line: rgba(56, 189, 248, 0.28);
+      --bp-ink: #f8fafc;
+      --bp-muted: #cbd5e1;
+      --bp-cyan: #38bdf8;
+      --bp-amber: #fbbf24;
+      --bp-green: #4ade80;
+      --bp-red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+      background-color: var(--bp-bg);
+      background-image:
+        linear-gradient(var(--bp-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--bp-ink);
+      font-family: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .deck-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hud-bar {
+      background: rgba(17, 34, 64, 0.92);
+      border: 1.5px solid var(--bp-line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hud-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--bp-cyan);
+      letter-spacing: 0.4px;
+    }
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      border: 1.5px solid var(--bp-line);
+      background: var(--bp-panel);
+      color: var(--bp-ink);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--bp-cyan); }
+    .btn-accent { background: var(--bp-amber); color: #0f172a; border-color: var(--bp-amber); }
+    .btn-cyan { background: var(--bp-cyan); color: #0a192f; border-color: var(--bp-cyan); }
+
+    .slide-stage {
+      background: rgba(17, 34, 64, 0.95);
+      border: 2px solid var(--bp-line);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      flex: 1;
+    }
+    @media (max-width: 640px) {
+      .slide-stage { padding: 16px 14px; }
+    }
+    .slide-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--bp-cyan);
+      border: 1px solid var(--bp-line);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .slide-h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight: 900;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .slide-sub {
+      margin: 0 0 18px;
+      font-size: clamp(14px, 2vw, 17px);
+      color: var(--bp-muted);
+      font-weight: 600;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .bp-box {
+      background: var(--bp-panel);
+      border: 1.5px solid var(--bp-line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .bp-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bp-cyan);
+    }
+    .bp-red { border-color: rgba(248, 113, 113, 0.55); background: rgba(127, 29, 29, 0.25); }
+    .bp-green { border-color: rgba(74, 222, 128, 0.55); background: rgba(20, 83, 45, 0.25); }
+    .bp-amber { border-color: rgba(251, 191, 36, 0.55); background: rgba(120, 53, 15, 0.25); }
+    .stars { color: var(--bp-amber); font-weight: 900; letter-spacing: 1px; }
+
+    table.bp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .bp-table th, .bp-table td {
+      border: 1px solid var(--bp-line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .bp-table th {
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .bp-svg {
+      width: 100%;
+      max-width: 680px;
+      display: block;
+      margin: 10px auto 0;
+      background: #0b1e38;
+      border: 1px solid var(--bp-line);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .speaker-panel {
+      display: none;
+      background: #071324;
+      border: 2px solid var(--bp-amber);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .speaker-panel.open { display: block; }
+    .speaker-panel h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--bp-amber);
+    }
+    .speaker-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+    .dots-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .dot-btn {
+      min-width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--bp-line);
+      background: var(--bp-card);
+      color: var(--bp-muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dot-btn.active {
+      background: var(--bp-cyan);
+      color: #0a192f;
+      border-color: var(--bp-cyan);
+    }
+    .quiz-reveal {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(20, 83, 45, 0.35);
+      border: 1px solid var(--bp-green);
+      font-size: 14px;
+    }
+    .quiz-reveal.open { display: block; }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bp-panel);
+      border: 1px solid var(--bp-line);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <header class="hud-bar">
+      <div class="hud-title">BLUEPRINT DECK｜iPAS 淨零（中級）× IPMVP 實務教學（10 頁）</div>
+      <div class="hud-controls">
+        <span id="slideCounter" style="font-size:13px;font-weight:800;color:#fbbf24;">第 1 / 10 頁</span>
+        <button type="button" class="btn" id="btnPrev">← 上一頁</button>
+        <button type="button" class="btn btn-cyan" id="btnNext">下一頁 →</button>
+        <button type="button" class="btn btn-accent" id="btnNotes">🎙️ 演講者視圖 (N)</button>
+      </div>
+    </header>
+
+    <main id="slideStage" class="slide-stage" aria-live="polite"></main>
+
+    <section id="speakerPanel" class="speaker-panel" aria-label="演講者視圖逐字稿">
+      <h4>🎙️ 演講者視圖逐字稿（按 N 鍵可快速切換顯示）</h4>
+      <p id="speakerText" class="speaker-text"></p>
+    </section>
+
+    <nav class="dots-bar" id="dotsBar" aria-label="簡報頁碼導覽"></nav>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        eyebrow: 'SLIDE 01｜COVER BLUEPRINT',
+        title: 'iPAS 淨零碳規劃管理師（中級）× IPMVP 節能績效量測',
+        sub: '主軸：IPMVP 選項 A 與選項 B 邊界差異、基準線調整計算與工廠減碳實務',
+        html: `
+          <div class="grid-2">
+            <div class="bp-box">
+              <h3>🎯 適用對象</h3>
+              <p>工廠環安衛（ESH）人員、能源管理員、永續專責人員及 iPAS 中級應試學員。</p>
+            </div>
+            <div class="bp-box bp-amber">
+              <h3>⚡ 本課程三大目標</h3>
+              <p>1. 秒懂 Option A / B 邊界拆解<br>2. 算對基準線調整與三次方節電<br>3. 避開考官五大高頻誘答陷阱</p>
+            </div>
+          </div>
+          <svg class="bp-svg" viewBox="0 0 600 130" role="img" aria-label="工程藍圖三層核心架構">
+            <rect x="20" y="24" width="160" height="82" rx="10" fill="#172a46" stroke="#38bdf8" stroke-width="2"/>
+            <text x="100" y="58" font-size="14" font-weight="800" fill="#38bdf8" text-anchor="middle">1. 界定邊界</text>
+            <text x="100" y="82" font-size="12" fill="#e2e8f0" text-anchor="middle">Option A / B / Scope 1-3</text>
+            <text x="205" y="70" font-size="22" font-weight="900" fill="#fbbf24" text-anchor="middle">➔</text>
+            <rect x="230" y="24" width="160" height="82" rx="10" fill="#172a46" stroke="#4ade80" stroke-width="2"/>
+            <text x="310" y="58" font-size="14" font-weight="800" fill="#4ade80" text-anchor="middle">2. 量化計算</text>
+            <text x="310" y="82" font-size="12" fill="#e2e8f0" text-anchor="middle">基準線調整 × 排放係數</text>
+            <text x="415" y="70" font-size="22" font-weight="900" fill="#fbbf24" text-anchor="middle">➔</text>
+            <rect x="440" y="24" width="140" height="82" rx="10" fill="#172a46" stroke="#f87171" stroke-width="2"/>
+            <text x="510" y="58" font-size="14" font-weight="800" fill="#f87171" text-anchor="middle">3. 查驗防雷</text>
+            <text x="510" y="82" font-size="12" fill="#e2e8f0" text-anchor="middle">避開五大誘答陷阱</text>
+          </svg>
+        `,
+        note: '各位工廠的環安衛與永續夥伴大家好！今天這堂 10 頁實戰簡報，我們用工程藍圖的拆解邏輯，把 iPAS 中級最容易失分的 IPMVP 選項 A、B 邊界差異、基準線調整計算，以及範疇一二三判別一次打通。'
+      },
+      {
+        eyebrow: 'SLIDE 02｜KEYWORD RADAR ★★★★★',
+        title: '核心關鍵字雷達 <span class="stars">★★★★★</span>',
+        sub: '考前必背 5 個核心專有名詞與「3 秒記憶口訣」',
+        html: `
+          <div class="grid-2">
+            <div class="bp-box">
+              <h3>1. Option A（改裝隔離：關鍵參數實測） <span class="stars">★★★★★</span></h3>
+              <p><strong>3秒口訣</strong>：「抓大放小」— 實測變異最大的關鍵參數，其餘（如固定班表時數）採約定值估算。</p>
+            </div>
+            <div class="bp-box">
+              <h3>2. Option B（改裝隔離：全參數實測） <span class="stars">★★★★★</span></h3>
+              <p><strong>3秒口訣</strong>：「全部裝表」— 邊界內所有參數連續或定期實測，適合變頻器、冰機負載波動設備。</p>
+            </div>
+            <div class="bp-box bp-amber">
+              <h3>3. 反事實基準線（Baseline） <span class="stars">★★★★★</span></h3>
+              <p><strong>3秒口訣</strong>：「平行宇宙」— 假如當初沒裝節能設備，在相同天氣與產量下原本會用掉多少電。</p>
+            </div>
+            <div class="bp-box bp-red">
+              <h3>4. 例行調整 vs. 非例行調整（NRA） <span class="stars">★★★★★</span></h3>
+              <p><strong>3秒口訣</strong>：「天天變是例行（氣溫/產量）；改結構是 NRA（擴廠/換班制/拆設備）」。</p>
+            </div>
+          </div>
+          <div class="bp-box bp-green" style="margin-top:14px;">
+            <h3>5. 組織邊界與範疇一／二／三 <span class="stars">★★★★☆</span></h3>
+            <p><strong>3秒口訣</strong>：「廠內自燒是 1、外購電熱是 2、供應鏈與製程外包全算 3」。</p>
+          </div>
+        `,
+        note: '這五個關鍵字在考場上至少佔了 30 分以上。請特別記住：看到「固定排程、抽樣燈具」秒選 Option A；看到「變頻器、負載隨時在跳」秒選 Option B；看到「新增產線或拆除舊線」一定要做非例行調整 NRA。'
+      },
+      {
+        eyebrow: 'SLIDE 03｜DEFINITION & FEYNMAN ANALOGY',
+        title: '標準定義與白話費曼類比 <span class="stars">★★★★★</span>',
+        sub: '從 ISO 50015 / IPMVP 官方公式，拆解為工廠日常聽得懂的比喻',
+        html: `
+          <div class="grid-2">
+            <div class="bp-box">
+              <h3>📘 ISO / IPMVP 官方標準定義</h3>
+              <p>節能量無法直接被電表量測，必須透過「調整後基準線能耗」減去「報告期實測能耗」取得（反事實原則）。</p>
+              <p style="color:#38bdf8;font-weight:800;">公式：節能量 ＝ 基準線能耗 － 報告期能耗 ± 例行調整 ± 非例行調整</p>
+            </div>
+            <div class="bp-box bp-green">
+              <h3>🏭 工廠日常白話費曼類比</h3>
+              <p>就像工廠裡那台老舊空壓機換了變頻馬達：我們不能只看「這個月電費單比去年少」，因為今年訂單多了兩成、夏天也比較熱！</p>
+              <p><strong>真正公平的算法</strong>是：先推算「今年訂單這麼多、天氣這麼熱，如果還用舊馬達會耗多少電（平行宇宙）」，再減掉新變頻馬達實際用電！</p>
+            </div>
+          </div>
+        `,
+        note: '很多學員會誤以為節能量就是「今年電費減去年電費」，這在考試一定會掉進陷阱！因為產量和外氣溫度每年不同，所以 IPMVP 才需要「例行調整」把兩年拉到同一條起跑線再比較。'
+      },
+      {
+        eyebrow: 'SLIDE 04｜BOUNDARY COMPARISON ★★★★★',
+        title: 'IPMVP 四大選項與 Option A / B 邊界圖解 <span class="stars">★★★★★</span>',
+        sub: '對比 Option A 與 Option B 的量測邊界、約定值規則與法規門檻',
+        html: `
+          <table class="bp-table">
+            <thead>
+              <tr>
+                <th>選項</th>
+                <th>量測邊界</th>
+                <th>參數處理方式</th>
+                <th>典型工廠應用與法規紅線</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#38bdf8;">Option A</strong></td>
+                <td>改裝設備隔離邊界</td>
+                <td>關鍵參數實測 ＋ 其餘參數合理估算（約定值）</td>
+                <td>固定班表 LED 燈具汰換、定速定載小馬達</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#4ade80;">Option B</strong></td>
+                <td>改裝設備隔離邊界</td>
+                <td>邊界內<strong>全部參數</strong>連續或定期實測（不估算）</td>
+                <td>變頻空壓機、變頻冰水泵、冰水主機群（負載變化大）</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#fbbf24;">Option C</strong></td>
+                <td>全廠／全建築總電表</td>
+                <td>以 12 個月以上歷史數據做線性迴歸模型</td>
+                <td>多項綜合改善，且<strong>節電率須 ≥ 全廠 10%</strong></td>
+              </tr>
+              <tr>
+                <td><strong style="color:#f87171;">Option D</strong></td>
+                <td>全設施或系統邊界</td>
+                <td>電腦動態模擬（eQUEST / EnergyPlus）＋ 實測校準</td>
+                <td>新建廠房或無歷史基準期數據之場域</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="bp-box bp-amber" style="margin-top:12px;">
+            <strong>法規延伸（台灣《能源管理法》）</strong>：契約容量超過 <strong>800 kW</strong> 能源大用戶須設能管員並執行年節電率 1% 目標；申請 ESCO 補助計畫須由 M&amp;V 工程師簽證。
+          </div>
+        `,
+        note: '這張表是今天的核心！Option A 和 Option B 的邊界一樣都是「改裝隔離」，只量被改造的那幾台設備；差別只在 Option A 允許部分穩定參數用估算，Option B 必須全部實測。而 Option C 則把邊界放大到整座工廠的台電總表。'
+      },
+      {
+        eyebrow: 'SLIDE 05｜FORMULAS & UNITS ★★★★★',
+        title: '核心計算公式與單位拆解 <span class="stars">★★★★★</span>',
+        sub: '全形運算符清晰拆解：物理意義 ＋ 高頻單位陷阱紅線',
+        html: `
+          <div class="grid-2">
+            <div class="bp-box">
+              <h3>1. 變頻親和定律（三次方）</h3>
+              <p><span style="color:#38bdf8;">理論軸功率</span> ＝ <span style="color:#fbbf24;">原功率 (kW)</span> × (<span style="color:#4ade80;">新轉速 ÷ 原轉速</span>) × (<span style="color:#4ade80;">新轉速 ÷ 原轉速</span>) × (<span style="color:#4ade80;">新轉速 ÷ 原轉速</span>)</p>
+              <p style="color:#f87171;">⚠ 實測輸入功率須再乘以（1 ＋ 變頻器附加損耗%）！</p>
+            </div>
+            <div class="bp-box">
+              <h3>2. 基準線調整與碳排換算</h3>
+              <p><span style="color:#38bdf8;">節電度數 (kWh)</span> ＝ （調整後基準線 － 報告期實測）</p>
+              <p><span style="color:#4ade80;">年減碳量 (公噸 CO2e)</span> ＝ 節電度數 × 電力排碳係數 ÷ <strong style="color:#f87171;">1,000</strong></p>
+            </div>
+          </div>
+          <div class="bp-box bp-red" style="margin-top:14px;">
+            <h3>🚨 單位換算三大紅線</h3>
+            <p>① 電力排碳係數單位是「公斤/度」，題目問「公噸」時<strong>一定要除以 1,000</strong>！<br>
+               ② 1 張再生能源憑證（T-REC）＝ 1,000 度（1 MWh）。<br>
+               ③ 1 冷凍噸（RT）≈ 3.517 kW（COP ＝ 3.517 ÷ kW/RT）。</p>
+          </div>
+        `,
+        note: '計算題最冤枉的失分就是單位！大家在考場上算完節電度數乘以 0.494 之後，數字是「公斤」，看到選項有 235,144 和 235.14 時，一定要檢查題目問的是公噸還是公斤，記得除以 1,000！'
+      },
+      {
+        eyebrow: 'SLIDE 06｜SCOPE 1 / 2 / 3 DECISION TREE ★★★★☆',
+        title: '範疇一、二、三（Scope 1 / 2 / 3）精準判別樹 <span class="stars">★★★★☆</span>',
+        sub: '以工廠製程、外購電力、冷媒逸散與上下游運輸為例',
+        html: `
+          <div class="grid-3">
+            <div class="bp-box bp-red">
+              <h3>🔴 Scope 1 直接排放</h3>
+              <p>公司擁有或控制之排放源：<br>• 鍋爐燃燒重油／天然氣<br>• 廠內公務車／柴油堆高機<br>• 空調冰機／製程<strong>冷媒逸散</strong></p>
+            </div>
+            <div class="bp-box bp-amber">
+              <h3>🟡 Scope 2 能源間接</h3>
+              <p>外購供自用之能源：<br>• 向台電外購電力（電表度數）<br>• 外購蒸汽、熱水或冷能<br>• <strong>雙重報告</strong>：地點別 vs 市場別</p>
+            </div>
+            <div class="bp-box bp-green">
+              <h3>🟢 Scope 3 其他間接</h3>
+              <p>價值鏈上下游 15 類別：<br>• 原物料採購與上下游運輸<br>• 員工通勤與商務差旅<br>• <strong>高耗能製程外包</strong></p>
+            </div>
+          </div>
+          <div class="bp-box" style="margin-top:14px;">
+            <strong>📌 判別口訣</strong>：先問「排放發生在誰的煙囪／設備？」自己廠內燒或漏（冷媒）➔ <strong>Scope 1</strong>；買電／買蒸汽 ➔ <strong>Scope 2</strong>；外包給別人或運輸 ➔ <strong>Scope 3</strong>。
+          </div>
+        `,
+        note: '特別提醒工廠的環安衛同仁：冰水主機填充 R-134a 或 R-410a 冷媒的逸散排放，雖然沒有煙囪，但它屬於我們控制的設備直接逸散，所以一定要算進 Scope 1！而把電鍍製程外包出去，也不能算減碳，要誠實轉列 Scope 3。'
+      },
+      {
+        eyebrow: 'SLIDE 07｜FACTORY CASE DRILL (1 SCENARIO + 3 QUESTIONS)',
+        title: '工廠實務案例演練（1 情境 ＋ 3 題組） <span class="stars">★★★★★</span>',
+        sub: '情境：某電子廠將 80 kW 定速水泵加裝變頻器降至 1,200 RPM（原 1,500 RPM），年運轉 5,000 小時，實測輸入功率比理論軸功率高出 10% 變頻損耗；電力排碳係數 0.494 kg/度；同時今年訂單成長擴產。',
+        html: `
+          <div class="bp-box" style="margin-bottom:10px;">
+            <strong>題組 1（邊界選擇）</strong>：本案因製程流量隨訂單變動，須連續量測水泵功率與流量，應選用 IPMVP Option A 還是 Option B？
+            <button type="button" class="btn" style="margin-left:8px;" onclick="toggleAns('ans1')">查看解析</button>
+            <div id="ans1" class="quiz-reveal">✅ <strong>正解：Option B</strong>。因流量與負載隨時波動，邊界內全參數須連續實測，不可用固定約定值估算。</div>
+          </div>
+          <div class="bp-box" style="margin-bottom:10px;">
+            <strong>題組 2（節電量與減碳計算）</strong>：請問該水泵每年實測節電量（kWh）與年減碳量（公噸 CO2e）各為何？
+            <button type="button" class="btn" style="margin-left:8px;" onclick="toggleAns('ans2')">查看解析</button>
+            <div id="ans2" class="quiz-reveal">✅ <strong>正解：174,720 kWh；減碳 86.31 公噸</strong>。<br>算式：轉速比 ＝ 1,200 ÷ 1,500 ＝ 0.8 ➔ 理論功率 ＝ 80 × 0.8 × 0.8 × 0.8 ＝ 40.96 kW ➔ 含 10% 損耗實測 ＝ 40.96 × 1.10 ＝ 45.056 kW ➔ 年節電 ＝ (80 － 45.056) × 5,000 ＝ 174,720 kWh ➔ 年減碳 ＝ 174,720 × 0.494 ÷ 1,000 ＝ 86.31 公噸。</div>
+          </div>
+          <div class="bp-box">
+            <strong>題組 3（基準年與調整）</strong>：今年因訂單成長導致自有產線擴產，是否應重算組織碳盤查基準年？在 M&amp;V 中應如何處理？
+            <button type="button" class="btn" style="margin-left:8px;" onclick="toggleAns('ans3')">查看解析</button>
+            <div id="ans3" class="quiz-reveal">✅ <strong>正解：不重算組織基準年</strong>（有機成長不重算）；在 M&amp;V 中以產量作為獨立變數進行<strong>例行調整（Routine Adjustment）</strong>。</div>
+          </div>
+        `,
+        note: '這三連環題組把我們今天教的內容全部串在一起：第 1 題考 Option B 邊界；第 2 題考三次方加 10% 變頻損耗，以及除以 1,000 換公噸；第 3 題考有機成長不重算基準年，但在 M&V 要做例行產量調整。大家可以點開按鈕帶著學員一步步算。'
+      },
+      {
+        eyebrow: 'SLIDE 08｜EXAMINER TRAPS ★★★★★',
+        title: '考官視角：五大誘答陷阱拆解 <span class="stars">★★★★★</span>',
+        sub: '看穿命題委員設計錯誤選項的 5 種固定套路',
+        html: `
+          <div class="grid-2">
+            <div class="bp-box bp-red">
+              <h3>1. 單位／數量級陷阱</h3>
+              <p>誘答設計：故意放一個沒除以 1,000（把公斤當公噸）或沒換萬元的數字。</p>
+            </div>
+            <div class="bp-box bp-red">
+              <h3>2. 次方與邊界漏項陷阱</h3>
+              <p>誘答設計：三次方誤算成平方、漏加變頻 10% 損耗、冰水系統漏算附屬泵浦。</p>
+            </div>
+            <div class="bp-box bp-amber">
+              <h3>3. 基準年與 NRA 正負號反轉</h3>
+              <p>誘答設計：把「有機擴產」拿去重算基準年；或把「新增產線」從基準線扣減（正確應加回基準線）。</p>
+            </div>
+            <div class="bp-box bp-amber">
+              <h3>4. 法規門檻張冠李戴</h3>
+              <p>誘答設計：混淆能管法大用戶（＞800 kW）、再生能源大戶（≥5,000 kW）與 Option C（≥10%）。</p>
+            </div>
+          </div>
+          <div class="bp-box" style="margin-top:12px;">
+            <h3>5. 偷換概念：省電費 ≠ 物理節電量</h3>
+            <p>誘答設計：利用離尖峰時間電價（削峰填谷）省下的電費，假冒成 IPMVP 物理節電度數（kWh）。</p>
+          </div>
+        `,
+        note: '命題委員在寫四個選項時，絕對不會亂編數字，而是把「忘記除以一千」、「用成平方」、「漏算 10% 損耗」直接放進 B、C、D 當誘答選項。只要先用 3 秒鐘掃過這五類陷阱，答對率立刻拉高。'
+      },
+      {
+        eyebrow: 'SLIDE 09｜3-MIN FINAL CHECKLIST',
+        title: '考前 3 分鐘高頻總複習清單 <span class="stars">★★★★★</span>',
+        sub: '進考場前快速點擊勾選，確保最容易失分的 6 條紅線全數到位',
+        html: `
+          <label class="chk-item"><input type="checkbox"/> <span>1. Option A（部分實測＋約定值）vs Option B（全參數連續實測）vs Option C（總表 ≥ 10%）。</span></label>
+          <label class="chk-item"><input type="checkbox"/> <span>2. 變頻風機／泵浦功率與轉速「三次方」成正比，且須計入變頻器附加損耗。</span></label>
+          <label class="chk-item"><input type="checkbox"/> <span>3. 碳排放計算：公斤換公噸務必「除以 1,000」；碳費改善前後皆扣 25,000 噸免徵額。</span></label>
+          <label class="chk-item"><input type="checkbox"/> <span>4. 有機擴產／減產不重算基準年；併購或高耗能製程外包達門檻須重算並轉 Scope 3。</span></label>
+          <label class="chk-item"><input type="checkbox"/> <span>5. 削峰填谷移轉負載只省「電費」，不等於 IPMVP 物理節電量（kWh）。</span></label>
+          <label class="chk-item"><input type="checkbox"/> <span>6. 冰水低溫差（如 1.5°C）會讓雙溫度計 RSS 合成誤差急劇放大，須用精密 RTD。</span></label>
+        `,
+        note: '這六條就是進考場前最後三分鐘的護身符。大家可以實際在平板或手機上逐條勾選，確認每一條都能在三秒內說出原因。'
+      },
+      {
+        eyebrow: 'SLIDE 10｜SUMMARY & NEXT ACTION',
+        title: '總結與課後行動建議',
+        sub: '從課堂聽懂到考場拿分：三步驟線上雙端實戰閉環',
+        html: `
+          <div class="grid-3">
+            <div class="bp-box">
+              <h3>Step 1｜費曼圖卡複習</h3>
+              <p>登入線上平台，拖曳「泵浦三次方」、「碳費對比」與「冰水低溫差 SVG」滑桿建立直覺。</p>
+            </div>
+            <div class="bp-box bp-amber">
+              <h3>Step 2｜10 分鐘弱點衝刺</h3>
+              <p>啟動平台「⚡ 10 分鐘高頻弱點衝刺」，利用逐步解鎖提示練熟計算題步驟。</p>
+            </div>
+            <div class="bp-box bp-green">
+              <h3>Step 3｜錯題雙端同步</h3>
+              <p>透過 Google 登入串接 Firestore，讓網頁與 Android App 即時追蹤錯題率！</p>
+            </div>
+          </div>
+          <div class="bp-box" style="margin-top:16px;text-align:center;">
+            <strong>線上智慧學習平台入口：</strong>
+            <a href="https://ipas-ipmvp-smart-quiz-288859162862.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:800;">
+              https://ipas-ipmvp-smart-quiz-288859162862.asia-southeast1.run.app/
+            </a>
+          </div>
+        `,
+        note: '最後請大家務必掃描或點擊這個線上平台網址，登入 Google 帳號後就能隨時用手機和電腦刷題、自動追蹤錯題率。祝各位夥伴順利考取 iPAS 淨零碳規劃管理師證照！謝謝大家。'
+      }
+    ];
+
+    let cur = 0;
+    const stage = document.getElementById('slideStage');
+    const counter = document.getElementById('slideCounter');
+    const speakerPanel = document.getElementById('speakerPanel');
+    const speakerText = document.getElementById('speakerText');
+    const dotsBar = document.getElementById('dotsBar');
+
+    window.toggleAns = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    };
+
+    function renderSlide() {
+      const s = SLIDES[cur];
+      counter.textContent = `第 ${cur + 1} / ${SLIDES.length} 頁`;
+      stage.innerHTML = `
+        <div class="slide-eyebrow">${s.eyebrow}</div>
+        <h1 class="slide-h1">${s.title}</h1>
+        <p class="slide-sub">${s.sub}</p>
+        ${s.html}
+      `;
+      speakerText.textContent = s.note;
+      dotsBar.innerHTML = SLIDES.map((_, i) =>
+        `<button type="button" class="dot-btn ${i === cur ? 'active' : ''}" data-slide="${i}">${i + 1}</button>`
+      ).join('');
+      dotsBar.querySelectorAll('.dot-btn').forEach(b => {
+        b.addEventListener('click', () => { cur = Number(b.dataset.slide); renderSlide(); });
+      });
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => { if (cur > 0) { cur--; renderSlide(); } });
+    document.getElementById('btnNext').addEventListener('click', () => { if (cur < SLIDES.length - 1) { cur++; renderSlide(); } });
+    document.getElementById('btnNotes').addEventListener('click', () => { speakerPanel.classList.toggle('open'); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { if (cur < SLIDES.length - 1) { cur++; renderSlide(); } }
+      else if (e.key === 'ArrowLeft') { if (cur > 0) { cur--; renderSlide(); } }
+      else if (e.key === 'n' || e.key === 'N') { speakerPanel.classList.toggle('open'); }
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>

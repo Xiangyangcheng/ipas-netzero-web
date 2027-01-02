@@ -631,18 +631,48 @@
     };
   }
 
+  function detectTrapTags(q) {
+    var txt = [q.q || '', q.exp || ''].join(' ');
+    var tags = [];
+    if (/除以\s*1,?000|公噸|公斤|萬元|單位/.test(txt)) tags.push('① 單位／數量級陷阱');
+    if (/三次方|平方|損耗|泵浦|邊界|RSS|溫差/.test(txt)) tags.push('② 公式次方／邊界漏項');
+    if (/800\s*kW|5,?000\s*kW|10%|免徵額|25,?000|門檻|法規/.test(txt)) tags.push('③ 法規門檻混淆');
+    if (/基準年|NRA|非例行|外包|有機|加回|扣減/.test(txt)) tags.push('④ 基準年／NRA 正負號反轉');
+    if (/削峰填谷|電費|約定值|絕對|僅/.test(txt)) tags.push('⑤ 絕對字眼／偷換概念');
+    if (tags.length === 0) tags.push('② 核心觀念邊界辨析');
+    return tags;
+  }
+
+  function extractCalcHints(q) {
+    var txt = String(q.exp || '').replace(/\s+/g, ' ').trim();
+    var isCalc = /計算/.test(q.qType || '') || /步驟一|Step 1|乘以|除以/.test(txt);
+    if (!isCalc || !txt) return [];
+    var s1 = 'Step 1｜先抓出題幹已知數值與單位（確認是否須除以 1,000 換公噸或乘以運轉時數）。';
+    var s2 = 'Step 2｜套用對應物理或財務公式（注意三次方相似律、10% 損耗或 25,000 噸免徵額）。';
+    var s3 = 'Step 3｜核對「省電度數 vs. 省電費」與最終單位後，再對照四個選項數值。';
+    return [s1, s2, s3];
+  }
+
   function renderAiTutorBox(q, userAns) {
     var meta = buildAiTutorMeta(q, userAns);
+    var traps = detectTrapTags(q);
     var html = [];
     html.push('<div class="ipmvp-tutor-box">');
     html.push('<div class="ipmvp-tutor-head">');
     html.push('<span class="ipmvp-tutor-avatar" aria-hidden="true">');
     html.push('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9 17h6"/></svg>');
     html.push('</span>');
-    html.push('<div><div class="ipmvp-tutor-name">AI 學習教練｜小碳學長</div><span class="ipmvp-tutor-role">高中生白話陪練模式</span></div>');
+    html.push('<div><div class="ipmvp-tutor-name">AI 學習教練｜小碳學長</div><span class="ipmvp-tutor-role">高中生白話陪練＋3秒雷達模式</span></div>');
+    html.push('</div>');
+
+    html.push('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">');
+    for (var ti = 0; ti < traps.length; ti++) {
+      html.push('<span style="font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;">' + escapeHtml(traps[ti]) + '</span>');
+    }
     html.push('</div>');
 
     html.push('<div class="ipmvp-tutor-grid">');
+    html.push('<div class="ipmvp-tutor-block"><strong>⚡ 3 秒關鍵詞雷達：</strong>' + escapeHtml(q.law || q.origUnit || TOPIC_META[q.topicId].title) + '</div>');
     html.push('<div class="ipmvp-tutor-block"><strong>💡 白話生活比喻：</strong>' + escapeHtml(meta.metaphor) + '</div>');
     html.push('<div class="ipmvp-tutor-block"><strong>🎯 盲點拆解：</strong>' + escapeHtml(meta.trap) + '</div>');
     html.push('<div class="ipmvp-tutor-block"><strong>🧮 逐步算式／邏輯驗證：</strong><span style="white-space:pre-line;">' + escapeHtml(meta.steps) + '</span></div>');
@@ -981,6 +1011,8 @@
             var topicPool = getFilteredTopicPool(state.topicId);
             var limit = state.topicMode === 'all' ? topicPool.length : Math.min(10, topicPool.length);
             state.questions = shuffleArray(topicPool).slice(0, limit);
+          } else if (state.kind === 'mock10') {
+            state.questions = buildWeaknessMockQuestions(10);
           } else if (state.kind === 'mock20') {
             state.questions = buildWeaknessMockQuestions(20);
           } else if (state.kind === 'mock50') {
@@ -988,15 +1020,26 @@
           }
           state.currentIndex = 0;
           state.answers = {};
+          state.unlockedSteps = {};
           state.submitted = false;
           state.diagCopied = false;
           state.geminiPrescription = '';
           state.geminiError = '';
           renderQuizUI(container, state);
+        } else if (action === 'start-sprint10') {
+          startMockQuiz(container, 10);
         } else if (action === 'start-mock20') {
           startMockQuiz(container, 20);
         } else if (action === 'start-mock50') {
           startMockQuiz(container, 50);
+        } else if (action === 'unlock-step') {
+          var uqid = btn.getAttribute('data-qid');
+          if (uqid) {
+            if (!state.unlockedSteps) state.unlockedSteps = {};
+            state.unlockedSteps[uqid] = Math.min(3, (state.unlockedSteps[uqid] || 0) + 1);
+            playSfx('click');
+            renderQuizUI(container, state);
+          }
         } else if (action === 'back-mock-home') {
           renderMockExamHome(container);
         } else if (action === 'reset-wrong-stats') {
@@ -1088,7 +1131,7 @@
       } else {
         html.push('<button type="button" class="ipmvp-btn ipmvp-btn-active" data-ipmvp-action="toggle-topic-mode">返回：隨機 10 題專注模式</button>');
       }
-    } else if (state.kind === 'mock20' || state.kind === 'mock50') {
+    } else if (state.kind === 'mock10' || state.kind === 'mock20' || state.kind === 'mock50') {
       html.push('<button type="button" class="ipmvp-btn" data-ipmvp-action="back-mock-home">返回弱點總覽</button>');
     }
     html.push('</div>');
@@ -1125,6 +1168,24 @@
     html.push('</div>');
 
     html.push('<p class="ipmvp-q-stem">' + escapeHtml((state.currentIndex + 1) + '. ' + q.q) + '</p>');
+
+    var calcHints = extractCalcHints(q);
+    if (calcHints.length > 0 && !state.submitted) {
+      var unlockedCnt = (state.unlockedSteps && state.unlockedSteps[q.id]) || 0;
+      html.push('<div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:10px 12px;margin-bottom:12px;">');
+      html.push('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">');
+      html.push('<strong style="font-size:0.86rem;color:#1e40af;">🧮 計算題逐步解鎖提示（已解鎖 ' + unlockedCnt + ' / ' + calcHints.length + ' 步）</strong>');
+      if (unlockedCnt < calcHints.length) {
+        html.push('<button type="button" class="ipmvp-btn" style="min-height:1.9rem;padding:0.25rem 0.65rem;font-size:0.82rem;" data-ipmvp-action="unlock-step" data-qid="' + escapeHtml(q.id) + '">解鎖 Step ' + (unlockedCnt + 1) + '</button>');
+      }
+      html.push('</div>');
+      for (var hi = 0; hi < unlockedCnt; hi++) {
+        var hbg = hi === 0 ? '#dbeafe' : (hi === 1 ? '#fef3c7' : '#dcfce7');
+        var hfg = hi === 0 ? '#1e40af' : (hi === 1 ? '#92400e' : '#166534');
+        html.push('<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:' + hbg + ';color:' + hfg + ';font-size:0.84rem;font-weight:700;">' + escapeHtml(calcHints[hi]) + '</div>');
+      }
+      html.push('</div>');
+    }
 
     var letters = ['A', 'B', 'C', 'D'];
     html.push('<div class="ipmvp-opts">');
@@ -1379,13 +1440,18 @@
   }
 
   function startMockQuiz(container, count) {
-    var qs = count === 20 ? buildWeaknessMockQuestions(20) : buildBalancedMockQuestions(50);
+    var qs = count === 50 ? buildBalancedMockQuestions(50) : buildWeaknessMockQuestions(count);
+    var kind = count === 10 ? 'mock10' : (count === 20 ? 'mock20' : 'mock50');
+    var title = count === 10
+      ? '⚡ 10 分鐘高頻弱點衝刺（前 10 題）'
+      : (count === 20 ? '20 題錯題弱點優先特訓' : '50 題全真模擬考（100 分制）');
     renderQuizUI(container, {
-      kind: count === 20 ? 'mock20' : 'mock50',
-      bannerTitle: count === 20 ? '20 題錯題弱點優先特訓' : '50 題全真模擬考（100 分制）',
+      kind: kind,
+      bannerTitle: title,
       questions: qs,
       currentIndex: 0,
       answers: {},
+      unlockedSteps: {},
       submitted: false
     });
   }
@@ -1401,6 +1467,11 @@
     html.push('<div class="ipmvp-quiz-wrap">');
 
     html.push('<div class="ipmvp-mock-grid">');
+    html.push('<div class="ipmvp-mock-card" style="border-color:#f59e0b;background:#fffbeb;">');
+    html.push('<div><h3 style="margin:0 0 0.4rem 0;font-size:1.05rem;color:#b45309;">⚡ 10 分鐘高頻弱點衝刺（10 題）</h3><p style="margin:0;color:#475569;font-size:0.9rem;line-height:1.5;">自動篩選錯題率最高的前 10 題，附計算題逐步解鎖與 3 秒關鍵詞雷達。</p></div>');
+    html.push('<button type="button" class="ipmvp-btn" style="background:#f59e0b;color:#0f172a;border-color:#f59e0b;" data-ipmvp-action="start-sprint10">一鍵啟動 10 題弱點衝刺</button>');
+    html.push('</div>');
+
     html.push('<div class="ipmvp-mock-card">');
     html.push('<div><h3 style="margin:0 0 0.4rem 0;font-size:1.05rem;">20 題錯題弱點優先</h3><p style="margin:0;color:#475569;font-size:0.9rem;line-height:1.5;">優先挑選您歷史答錯次數較多與高錯題率主題之考題，精準補強弱項（共 ' + cache.all.length + ' 題庫存）。</p></div>');
     html.push('<button type="button" class="ipmvp-btn ipmvp-btn-primary" data-ipmvp-action="start-mock20">開始 20 題弱點特訓</button>');
